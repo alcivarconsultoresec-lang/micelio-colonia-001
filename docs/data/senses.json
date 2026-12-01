@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-01T04:56:04.509729+00:00",
+  "timestamp_utc": "2026-12-01T23:23:20.351417+00:00",
   "phase": "fase_3_sentidos_moviles",
   "runtime": "local",
   "platform": {
@@ -9,8 +9,8 @@
     "cpu_count": 4
   },
   "memory": {
-    "MemTotal": "16366628 kB",
-    "MemAvailable": "15198788 kB",
+    "MemTotal": "16366632 kB",
+    "MemAvailable": "15243384 kB",
     "SwapTotal": "3145724 kB",
     "SwapFree": "3145724 kB"
   },
@@ -19,15 +19,15 @@
       "path": "/home/runner",
       "exists": true,
       "total_mb": 147813.48,
-      "used_mb": 59547.92,
-      "free_mb": 88249.56
+      "used_mb": 59548.11,
+      "free_mb": 88249.38
     },
     "repo": {
       "path": "/home/runner/work/micelio-colonia-001/micelio-colonia-001",
       "exists": true,
       "total_mb": 147813.48,
-      "used_mb": 59547.92,
-      "free_mb": 88249.56
+      "used_mb": 59548.11,
+      "free_mb": 88249.38
     },
     "storage_download": {
       "path": "/storage/emulated/0/Download",
