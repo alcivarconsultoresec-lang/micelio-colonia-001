@@ -1,7 +1,7 @@
 {
-  "timestamp_utc": "2026-12-06T16:28:11.860058+00:00",
+  "timestamp_utc": "2026-12-06T22:52:03.005822+00:00",
   "phase": "fase_2_1_seleccion_no_saturada",
-  "cycle": 2477,
+  "cycle": 2478,
   "decision": "seleccion_natural_controlada_v2",
   "selection": {
     "mode": "elitist_safe_selection_v2",
@@ -417,23 +417,23 @@
     ],
     "extinct_last_cycle": [
       {
-        "spore_id": "g_aee9dac1",
-        "parent_id": "g_3236d553",
-        "selection_score": 0.7474,
+        "spore_id": "g_7cc1508b",
+        "parent_id": "g_341d62fa",
+        "selection_score": 0.7459,
         "generation": 15,
         "reason": "outcompeted_by_higher_fitness_variants"
       },
       {
-        "spore_id": "g_b1cbf70a",
-        "parent_id": "g_3236d553",
-        "selection_score": 0.7224,
+        "spore_id": "g_062b319b",
+        "parent_id": "g_341d62fa",
+        "selection_score": 0.7311,
         "generation": 15,
         "reason": "outcompeted_by_higher_fitness_variants"
       },
       {
-        "spore_id": "g_c2074dea",
-        "parent_id": "g_3236d553",
-        "selection_score": 0.7215,
+        "spore_id": "g_1dfdba70",
+        "parent_id": "g_341d62fa",
+        "selection_score": 0.7265,
         "generation": 15,
         "reason": "outcompeted_by_higher_fitness_variants"
       }
@@ -445,44 +445,44 @@
   },
   "children_created": [
     {
-      "spore_id": "g_c2074dea",
-      "parent_id": "g_3236d553",
-      "parent_source": "g_3236d553",
+      "spore_id": "g_7cc1508b",
+      "parent_id": "g_341d62fa",
+      "parent_source": "g_341d62fa",
       "generation": 15,
       "status": "extinct",
-      "selection_score": 0.7215,
-      "fitness": 0.9028,
-      "temperature": 0.743,
-      "exploration": 0.54,
-      "mutation_rate": 0.118,
-      "deployment": "not_deployed_virtual_only",
-      "reason": "new_child_pending_selection"
-    },
-    {
-      "spore_id": "g_aee9dac1",
-      "parent_id": "g_3236d553",
-      "parent_source": "g_3236d553",
-      "generation": 15,
-      "status": "extinct",
-      "selection_score": 0.7474,
+      "selection_score": 0.7459,
       "fitness": 0.99,
-      "temperature": 0.811,
-      "exploration": 0.619,
-      "mutation_rate": 0.157,
+      "temperature": 0.633,
+      "exploration": 0.605,
+      "mutation_rate": 0.114,
       "deployment": "not_deployed_virtual_only",
       "reason": "new_child_pending_selection"
     },
     {
-      "spore_id": "g_b1cbf70a",
-      "parent_id": "g_3236d553",
-      "parent_source": "g_3236d553",
+      "spore_id": "g_1dfdba70",
+      "parent_id": "g_341d62fa",
+      "parent_source": "g_341d62fa",
       "generation": 15,
       "status": "extinct",
-      "selection_score": 0.7224,
-      "fitness": 0.9236,
-      "temperature": 0.811,
-      "exploration": 0.599,
-      "mutation_rate": 0.148,
+      "selection_score": 0.7265,
+      "fitness": 0.9274,
+      "temperature": 0.621,
+      "exploration": 0.584,
+      "mutation_rate": 0.132,
+      "deployment": "not_deployed_virtual_only",
+      "reason": "new_child_pending_selection"
+    },
+    {
+      "spore_id": "g_062b319b",
+      "parent_id": "g_341d62fa",
+      "parent_source": "g_341d62fa",
+      "generation": 15,
+      "status": "extinct",
+      "selection_score": 0.7311,
+      "fitness": 0.9033,
+      "temperature": 0.698,
+      "exploration": 0.548,
+      "mutation_rate": 0.149,
       "deployment": "not_deployed_virtual_only",
       "reason": "new_child_pending_selection"
     }
