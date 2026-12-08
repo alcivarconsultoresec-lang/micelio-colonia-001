@@ -1,0 +1,66 @@
+{
+  "id": "EXP-EVOLUCION-100",
+  "fecha": "2026-12-08",
+  "commit": "bdf0c49",
+  "configuracion": {
+    "generaciones": 100,
+    "seed": 2026,
+    "max_colonias": 60,
+    "capacidades": true,
+    "diversidad": 0.6
+  },
+  "hipotesis": "La colonia puede pasar de 1 espacio a decenas adquiriendo capacidades nuevas y especializandose, con aptitud creciente medida sobre el espacio completo.",
+  "resultados": [
+    {
+      "gen": 1,
+      "colonias": 2,
+      "aptitud": 0.481273,
+      "distancia": 0.028,
+      "linajes": 2,
+      "cobertura": 1.0
+    },
+    {
+      "gen": 10,
+      "colonias": 2,
+      "aptitud": 0.590464,
+      "distancia": 0.4473,
+      "linajes": 2,
+      "cobertura": 2.0
+    },
+    {
+      "gen": 25,
+      "colonias": 4,
+      "aptitud": 0.470262,
+      "distancia": 0.3752,
+      "linajes": 3,
+      "cobertura": 4.0
+    },
+    {
+      "gen": 50,
+      "colonias": 13,
+      "aptitud": 0.695584,
+      "distancia": 0.4992,
+      "linajes": 7,
+      "cobertura": 6.38
+    },
+    {
+      "gen": 75,
+      "colonias": 35,
+      "aptitud": 0.738853,
+      "distancia": 0.495,
+      "linajes": 18,
+      "cobertura": 7.91
+    },
+    {
+      "gen": 100,
+      "colonias": 54,
+      "aptitud": 0.772908,
+      "distancia": 0.5099,
+      "linajes": 28,
+      "cobertura": 8.22
+    }
+  ],
+  "conclusion": "Confirmada: 2 -> 54 colonias, aptitud 0.4813 -> 0.7729 (+60.6%), distancia 0.028 -> 0.510, linajes 2 -> 28, cobertura 1.00 -> 8.22, 12 capacidades presentes.",
+  "decision": "CONSERVAR diversidad=0.6 y capacidades activas.",
+  "revertidas": []
+}

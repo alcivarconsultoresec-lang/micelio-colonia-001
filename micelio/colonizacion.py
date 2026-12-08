@@ -158,6 +158,21 @@ def _distancia(a, b):
     return min(1.0, total / 1.5)
 
 
+def _cobertura(colonia, tareas):
+    """Fracción del espacio que el campeón sabe ejecutar.
+
+    Una espora sin campo `capacidades` es legada: fue evaluada sobre el espacio
+    completo, así que cuenta como cobertura total. Sin esta regla el ecosistema
+    vivo arrastraba una cobertura de 0.02 que no describía nada real.
+    """
+    if not colonia.get("esporas") or not tareas:
+        return 0.0
+    mejor = max(colonia["esporas"], key=lambda e: e.get("aptitud", 0.0))
+    capacidades = mejor.get("capacidades")
+    if not capacidades:
+        return 1.0
+    return min(1.0, len(set(capacidades) & set(tareas)) / float(len(tareas)))
+
 def _especializacion(estado):
     """Cuánto se diferencian los campeones de cada colonia.
 
@@ -340,8 +355,8 @@ def paso(estado, rng, config):
         "migraciones": len(migraciones),
         "especializacion": _especializacion(estado),
         "cobertura_capacidades": round(
-            sum(len(set(c["esporas"][0].get("capacidades") or []))
-                for c in estado["colonias"]) / max(1, len(estado["colonias"])), 2),
+            sum(_cobertura(c, estado["espacios"][c["habitat"]]["tareas"])
+                for c in estado["colonias"]) / max(1, len(estado["colonias"])), 3),
         "aptitud_media": round(
             sum(c.get("aptitud", 0.0) for c in estado["colonias"]) / max(1, len(estado["colonias"])), 6),
     })
