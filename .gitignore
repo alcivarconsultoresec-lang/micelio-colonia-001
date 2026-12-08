@@ -1,0 +1,21 @@
+# Entornos y artefactos de ejecución
+.runs/
+.tmp/
+.test-tmp/
+.data/
+__pycache__/
+*.pyc
+*.pyo
+
+# Evidencia generada automáticamente (se copia a experimentos/)
+.runs/**/cache.json
+
+# Secretos (nunca versionar)
+.env
+.env.*
+*.key
+*.pem
+secrets.local.json
+
+# Los experimentos SÍ se versionan: son evidencia
+!experimentos/

@@ -1,0 +1,1074 @@
+{
+  "version": "5.0",
+  "creado": "2026-12-08T07:19:52Z",
+  "generacion": 12,
+  "poblacion": [
+    {
+      "id": "e_f1b8ea",
+      "generacion": 9,
+      "linaje": "e_2950e9",
+      "genoma": {
+        "id": "g_d2e387",
+        "estrategia": {
+          "temperatura": 0.544,
+          "exploracion": 0.739,
+          "tasa_mutacion": 0.292
+        }
+      },
+      "capacidades": [
+        "ordenamiento",
+        "agrupamiento"
+      ],
+      "procedencia": {
+        "ordenamiento": "inicial",
+        "agrupamiento": "inicial"
+      },
+      "recursos": 6.0,
+      "score_dev": 0.973529,
+      "coste": 2.0,
+      "eficiencia": 0.486764,
+      "detalle_dev": {
+        "agrupamiento": {
+          "tarea": "agrupamiento",
+          "score": 0.954118,
+          "detalle": {
+            "parametro": "exploracion",
+            "valor": 0.739,
+            "objetivo": 0.7,
+            "distancia": 0.039
+          }
+        },
+        "ordenamiento": {
+          "tarea": "ordenamiento",
+          "score": 0.992941,
+          "detalle": {
+            "parametro": "temperatura",
+            "valor": 0.544,
+            "objetivo": 0.55,
+            "distancia": 0.006
+          }
+        }
+      }
+    },
+    {
+      "id": "e_ff4457",
+      "generacion": 8,
+      "linaje": "e_b8ec79",
+      "genoma": {
+        "id": "g_a5dc58",
+        "estrategia": {
+          "temperatura": 0.58,
+          "exploracion": 0.747,
+          "tasa_mutacion": 0.236
+        }
+      },
+      "capacidades": [
+        "ordenamiento",
+        "agrupamiento"
+      ],
+      "procedencia": {
+        "ordenamiento": "inicial",
+        "agrupamiento": "inicial"
+      },
+      "recursos": 8.0,
+      "score_dev": 0.954706,
+      "coste": 2.0,
+      "eficiencia": 0.477353,
+      "detalle_dev": {
+        "agrupamiento": {
+          "tarea": "agrupamiento",
+          "score": 0.944706,
+          "detalle": {
+            "parametro": "exploracion",
+            "valor": 0.747,
+            "objetivo": 0.7,
+            "distancia": 0.047
+          }
+        },
+        "ordenamiento": {
+          "tarea": "ordenamiento",
+          "score": 0.964706,
+          "detalle": {
+            "parametro": "temperatura",
+            "valor": 0.58,
+            "objetivo": 0.55,
+            "distancia": 0.03
+          }
+        }
+      }
+    },
+    {
+      "id": "e_2950e9",
+      "generacion": 6,
+      "linaje": "e_014182",
+      "genoma": {
+        "id": "g_c6db02",
+        "estrategia": {
+          "temperatura": 0.544,
+          "exploracion": 0.816,
+          "tasa_mutacion": 0.255
+        }
+      },
+      "capacidades": [
+        "ordenamiento",
+        "agrupamiento"
+      ],
+      "procedencia": {
+        "ordenamiento": "inicial",
+        "agrupamiento": "inicial"
+      },
+      "recursos": 12.0,
+      "score_dev": 0.928235,
+      "coste": 2.0,
+      "eficiencia": 0.464118,
+      "detalle_dev": {
+        "agrupamiento": {
+          "tarea": "agrupamiento",
+          "score": 0.863529,
+          "detalle": {
+            "parametro": "exploracion",
+            "valor": 0.816,
+            "objetivo": 0.7,
+            "distancia": 0.116
+          }
+        },
+        "ordenamiento": {
+          "tarea": "ordenamiento",
+          "score": 0.992941,
+          "detalle": {
+            "parametro": "temperatura",
+            "valor": 0.544,
+            "objetivo": 0.55,
+            "distancia": 0.006
+          }
+        }
+      }
+    },
+    {
+      "id": "e_2ef7b3",
+      "generacion": 9,
+      "linaje": "e_2950e9",
+      "genoma": {
+        "id": "g_af0a61",
+        "estrategia": {
+          "temperatura": 0.544,
+          "exploracion": 0.816,
+          "tasa_mutacion": 0.255
+        }
+      },
+      "capacidades": [
+        "ordenamiento",
+        "agrupamiento"
+      ],
+      "procedencia": {
+        "ordenamiento": "inicial",
+        "agrupamiento": "inicial"
+      },
+      "recursos": 6.0,
+      "score_dev": 0.928235,
+      "coste": 2.0,
+      "eficiencia": 0.464118,
+      "detalle_dev": {
+        "agrupamiento": {
+          "tarea": "agrupamiento",
+          "score": 0.863529,
+          "detalle": {
+            "parametro": "exploracion",
+            "valor": 0.816,
+            "objetivo": 0.7,
+            "distancia": 0.116
+          }
+        },
+        "ordenamiento": {
+          "tarea": "ordenamiento",
+          "score": 0.992941,
+          "detalle": {
+            "parametro": "temperatura",
+            "valor": 0.544,
+            "objetivo": 0.55,
+            "distancia": 0.006
+          }
+        }
+      }
+    },
+    {
+      "id": "e_a20cb7",
+      "generacion": 10,
+      "linaje": "e_2950e9",
+      "genoma": {
+        "id": "g_a0bb4f",
+        "estrategia": {
+          "temperatura": 0.544,
+          "exploracion": 0.816,
+          "tasa_mutacion": 0.289
+        }
+      },
+      "capacidades": [
+        "ordenamiento",
+        "agrupamiento"
+      ],
+      "procedencia": {
+        "ordenamiento": "inicial",
+        "agrupamiento": "inicial"
+      },
+      "recursos": 4.0,
+      "score_dev": 0.928235,
+      "coste": 2.0,
+      "eficiencia": 0.464118,
+      "detalle_dev": {
+        "agrupamiento": {
+          "tarea": "agrupamiento",
+          "score": 0.863529,
+          "detalle": {
+            "parametro": "exploracion",
+            "valor": 0.816,
+            "objetivo": 0.7,
+            "distancia": 0.116
+          }
+        },
+        "ordenamiento": {
+          "tarea": "ordenamiento",
+          "score": 0.992941,
+          "detalle": {
+            "parametro": "temperatura",
+            "valor": 0.544,
+            "objetivo": 0.55,
+            "distancia": 0.006
+          }
+        }
+      }
+    },
+    {
+      "id": "e_0eec8b",
+      "generacion": 10,
+      "linaje": "e_2ef7b3",
+      "genoma": {
+        "id": "g_ed5eeb",
+        "estrategia": {
+          "temperatura": 0.544,
+          "exploracion": 0.816,
+          "tasa_mutacion": 0.255
+        }
+      },
+      "capacidades": [
+        "ordenamiento",
+        "agrupamiento"
+      ],
+      "procedencia": {
+        "ordenamiento": "inicial",
+        "agrupamiento": "inicial"
+      },
+      "recursos": 4.0,
+      "score_dev": 0.928235,
+      "coste": 2.0,
+      "eficiencia": 0.464118,
+      "detalle_dev": {
+        "agrupamiento": {
+          "tarea": "agrupamiento",
+          "score": 0.863529,
+          "detalle": {
+            "parametro": "exploracion",
+            "valor": 0.816,
+            "objetivo": 0.7,
+            "distancia": 0.116
+          }
+        },
+        "ordenamiento": {
+          "tarea": "ordenamiento",
+          "score": 0.992941,
+          "detalle": {
+            "parametro": "temperatura",
+            "valor": 0.544,
+            "objetivo": 0.55,
+            "distancia": 0.006
+          }
+        }
+      }
+    },
+    {
+      "id": "e_759291",
+      "generacion": 11,
+      "linaje": "e_2950e9",
+      "genoma": {
+        "id": "g_c9e396",
+        "estrategia": {
+          "temperatura": 0.544,
+          "exploracion": 0.816,
+          "tasa_mutacion": 0.255
+        }
+      },
+      "capacidades": [
+        "ordenamiento",
+        "agrupamiento"
+      ],
+      "procedencia": {
+        "ordenamiento": "inicial",
+        "agrupamiento": "inicial"
+      },
+      "recursos": 2.0,
+      "score_dev": 0.928235,
+      "coste": 2.0,
+      "eficiencia": 0.464118,
+      "detalle_dev": {
+        "agrupamiento": {
+          "tarea": "agrupamiento",
+          "score": 0.863529,
+          "detalle": {
+            "parametro": "exploracion",
+            "valor": 0.816,
+            "objetivo": 0.7,
+            "distancia": 0.116
+          }
+        },
+        "ordenamiento": {
+          "tarea": "ordenamiento",
+          "score": 0.992941,
+          "detalle": {
+            "parametro": "temperatura",
+            "valor": 0.544,
+            "objetivo": 0.55,
+            "distancia": 0.006
+          }
+        }
+      }
+    },
+    {
+      "id": "e_075f0e",
+      "generacion": 8,
+      "linaje": "e_73aa88",
+      "genoma": {
+        "id": "g_c6cf38",
+        "estrategia": {
+          "temperatura": 0.544,
+          "exploracion": 0.817,
+          "tasa_mutacion": 0.255
+        }
+      },
+      "capacidades": [
+        "ordenamiento",
+        "agrupamiento"
+      ],
+      "procedencia": {
+        "ordenamiento": "inicial",
+        "agrupamiento": "inicial"
+      },
+      "recursos": 8.0,
+      "score_dev": 0.927647,
+      "coste": 2.0,
+      "eficiencia": 0.463823,
+      "detalle_dev": {
+        "agrupamiento": {
+          "tarea": "agrupamiento",
+          "score": 0.862353,
+          "detalle": {
+            "parametro": "exploracion",
+            "valor": 0.817,
+            "objetivo": 0.7,
+            "distancia": 0.117
+          }
+        },
+        "ordenamiento": {
+          "tarea": "ordenamiento",
+          "score": 0.992941,
+          "detalle": {
+            "parametro": "temperatura",
+            "valor": 0.544,
+            "objetivo": 0.55,
+            "distancia": 0.006
+          }
+        }
+      }
+    },
+    {
+      "id": "e_17985d",
+      "generacion": 2,
+      "linaje": "e_935508",
+      "genoma": {
+        "id": "g_3f7249",
+        "estrategia": {
+          "temperatura": 0.544,
+          "exploracion": 0.837,
+          "tasa_mutacion": 0.255
+        }
+      },
+      "capacidades": [
+        "ordenamiento",
+        "agrupamiento"
+      ],
+      "procedencia": {
+        "ordenamiento": "inicial",
+        "agrupamiento": "inicial"
+      },
+      "recursos": 20.0,
+      "score_dev": 0.915882,
+      "coste": 2.0,
+      "eficiencia": 0.457941,
+      "detalle_dev": {
+        "agrupamiento": {
+          "tarea": "agrupamiento",
+          "score": 0.838824,
+          "detalle": {
+            "parametro": "exploracion",
+            "valor": 0.837,
+            "objetivo": 0.7,
+            "distancia": 0.137
+          }
+        },
+        "ordenamiento": {
+          "tarea": "ordenamiento",
+          "score": 0.992941,
+          "detalle": {
+            "parametro": "temperatura",
+            "valor": 0.544,
+            "objetivo": 0.55,
+            "distancia": 0.006
+          }
+        }
+      }
+    },
+    {
+      "id": "e_888deb",
+      "generacion": 12,
+      "linaje": "e_f1b8ea",
+      "genoma": {
+        "id": "g_9297d6",
+        "estrategia": {
+          "temperatura": 0.544,
+          "exploracion": 0.739,
+          "tasa_mutacion": 0.292
+        }
+      },
+      "capacidades": [
+        "agrupamiento",
+        "estimacion",
+        "ordenamiento"
+      ],
+      "procedencia": {
+        "ordenamiento": "inicial",
+        "agrupamiento": "inicial",
+        "estimacion": "vertical:e_f1b8ea"
+      },
+      "recursos": 0.0
+    },
+    {
+      "id": "e_89faa7",
+      "generacion": 12,
+      "linaje": "e_2ef7b3",
+      "genoma": {
+        "id": "g_287591",
+        "estrategia": {
+          "temperatura": 0.544,
+          "exploracion": 0.816,
+          "tasa_mutacion": 0.255
+        }
+      },
+      "capacidades": [
+        "ordenamiento",
+        "agrupamiento"
+      ],
+      "procedencia": {
+        "ordenamiento": "inicial",
+        "agrupamiento": "inicial"
+      },
+      "recursos": 0.0
+    },
+    {
+      "id": "e_15e5bc",
+      "generacion": 12,
+      "linaje": "e_f1b8ea",
+      "genoma": {
+        "id": "g_bcc1a9",
+        "estrategia": {
+          "temperatura": 0.511,
+          "exploracion": 0.739,
+          "tasa_mutacion": 0.292
+        }
+      },
+      "capacidades": [
+        "ordenamiento",
+        "agrupamiento"
+      ],
+      "procedencia": {
+        "ordenamiento": "inicial",
+        "agrupamiento": "inicial"
+      },
+      "recursos": 0.0
+    }
+  ],
+  "historia": [
+    {
+      "generacion": 1,
+      "best_dev": 0.901765,
+      "best_holdout": 0.584117,
+      "media_dev": 0.693491,
+      "mejor": "e_935508",
+      "capacidades": [
+        "agrupamiento",
+        "ordenamiento"
+      ],
+      "diversidad_capacidades": 7,
+      "transferencias": [
+        {
+          "utilidad": -0.049559,
+          "media_poseedores": 0.736177,
+          "media_no_poseedores": 0.785735,
+          "supera_umbral": false,
+          "motivo": "comparado con no poseedores (n=8)",
+          "salt": 3,
+          "propagar": false,
+          "capacidad": "cap:ordenamiento",
+          "motivo_rechazo": "utilidad -0.0496 < umbral 0.010",
+          "donante": "e_935508"
+        }
+      ],
+      "adquisicion_externa": null,
+      "consultas_usadas": 0,
+      "recursos_disponibles": 116.0,
+      "cupo_reproduccion": 6,
+      "poblacion": 12,
+      "economia": {
+        "engine": "micelio-resources-3.0",
+        "cycle": 0,
+        "available": 74.0,
+        "capacity": 140.0,
+        "child_cost": 7.0,
+        "totals": {
+          "allocated": 0.0,
+          "consumed": 633.0,
+          "regen": 495.0,
+          "scarcity_cycles": 0
+        },
+        "allocations": {},
+        "history_tail": []
+      }
+    },
+    {
+      "generacion": 2,
+      "best_dev": 0.901765,
+      "best_holdout": 0.584117,
+      "media_dev": 0.789199,
+      "mejor": "e_935508",
+      "capacidades": [
+        "agrupamiento",
+        "ordenamiento"
+      ],
+      "diversidad_capacidades": 9,
+      "transferencias": [
+        {
+          "utilidad": -0.167764,
+          "media_poseedores": 0.751765,
+          "media_no_poseedores": 0.919529,
+          "supera_umbral": false,
+          "motivo": "comparado con no poseedores (n=5)",
+          "salt": 3,
+          "propagar": false,
+          "capacidad": "cap:ordenamiento",
+          "motivo_rechazo": "utilidad -0.1678 < umbral 0.010",
+          "donante": "e_935508"
+        }
+      ],
+      "adquisicion_externa": null,
+      "consultas_usadas": 0,
+      "recursos_disponibles": 95.0,
+      "cupo_reproduccion": 6,
+      "poblacion": 12,
+      "economia": {
+        "engine": "micelio-resources-3.0",
+        "cycle": 0,
+        "available": 53.0,
+        "capacity": 140.0,
+        "child_cost": 7.0,
+        "totals": {
+          "allocated": 0.0,
+          "consumed": 633.0,
+          "regen": 495.0,
+          "scarcity_cycles": 0
+        },
+        "allocations": {},
+        "history_tail": []
+      }
+    },
+    {
+      "generacion": 3,
+      "best_dev": 0.915882,
+      "best_holdout": 0.598236,
+      "media_dev": 0.832619,
+      "mejor": "e_17985d",
+      "capacidades": [
+        "agrupamiento",
+        "ordenamiento"
+      ],
+      "diversidad_capacidades": 6,
+      "transferencias": [
+        {
+          "utilidad": -0.073529,
+          "media_poseedores": 0.497647,
+          "media_no_poseedores": 0.571176,
+          "supera_umbral": false,
+          "motivo": "comparado con no poseedores (n=10)",
+          "salt": 3,
+          "propagar": false,
+          "capacidad": "cap:agrupamiento",
+          "motivo_rechazo": "utilidad -0.0735 < umbral 0.010",
+          "donante": "e_17985d"
+        }
+      ],
+      "adquisicion_externa": null,
+      "consultas_usadas": 0,
+      "recursos_disponibles": 72.0,
+      "cupo_reproduccion": 6,
+      "poblacion": 12,
+      "economia": {
+        "engine": "micelio-resources-3.0",
+        "cycle": 0,
+        "available": 30.0,
+        "capacity": 140.0,
+        "child_cost": 7.0,
+        "totals": {
+          "allocated": 0.0,
+          "consumed": 633.0,
+          "regen": 495.0,
+          "scarcity_cycles": 0
+        },
+        "allocations": {},
+        "history_tail": []
+      }
+    },
+    {
+      "generacion": 4,
+      "best_dev": 0.915882,
+      "best_holdout": 0.598236,
+      "media_dev": 0.865086,
+      "mejor": "e_17985d",
+      "capacidades": [
+        "agrupamiento",
+        "ordenamiento"
+      ],
+      "diversidad_capacidades": 7,
+      "transferencias": [
+        {
+          "utilidad": -0.006912,
+          "media_poseedores": 0.497647,
+          "media_no_poseedores": 0.504559,
+          "supera_umbral": false,
+          "motivo": "comparado con no poseedores (n=8)",
+          "salt": 3,
+          "propagar": false,
+          "capacidad": "cap:agrupamiento",
+          "motivo_rechazo": "utilidad -0.0069 < umbral 0.010",
+          "donante": "e_17985d"
+        }
+      ],
+      "adquisicion_externa": null,
+      "consultas_usadas": 0,
+      "recursos_disponibles": 49.0,
+      "cupo_reproduccion": 6,
+      "poblacion": 12,
+      "economia": {
+        "engine": "micelio-resources-3.0",
+        "cycle": 0,
+        "available": 7.0,
+        "capacity": 140.0,
+        "child_cost": 7.0,
+        "totals": {
+          "allocated": 0.0,
+          "consumed": 633.0,
+          "regen": 495.0,
+          "scarcity_cycles": 0
+        },
+        "allocations": {},
+        "history_tail": []
+      }
+    },
+    {
+      "generacion": 5,
+      "best_dev": 0.915882,
+      "best_holdout": 0.598236,
+      "media_dev": 0.866231,
+      "mejor": "e_17985d",
+      "capacidades": [
+        "agrupamiento",
+        "ordenamiento"
+      ],
+      "diversidad_capacidades": 5,
+      "transferencias": [
+        {
+          "utilidad": -0.069412,
+          "media_poseedores": 0.497647,
+          "media_no_poseedores": 0.567059,
+          "supera_umbral": false,
+          "motivo": "comparado con no poseedores (n=4)",
+          "salt": 3,
+          "propagar": false,
+          "capacidad": "cap:agrupamiento",
+          "motivo_rechazo": "utilidad -0.0694 < umbral 0.010",
+          "donante": "e_17985d"
+        }
+      ],
+      "adquisicion_externa": null,
+      "consultas_usadas": 0,
+      "recursos_disponibles": 26.0,
+      "cupo_reproduccion": 3,
+      "poblacion": 12,
+      "economia": {
+        "engine": "micelio-resources-3.0",
+        "cycle": 0,
+        "available": 5.0,
+        "capacity": 140.0,
+        "child_cost": 7.0,
+        "totals": {
+          "allocated": 0.0,
+          "consumed": 633.0,
+          "regen": 495.0,
+          "scarcity_cycles": 0
+        },
+        "allocations": {},
+        "history_tail": []
+      }
+    },
+    {
+      "generacion": 6,
+      "best_dev": 0.915882,
+      "best_holdout": 0.598236,
+      "media_dev": 0.896915,
+      "mejor": "e_17985d",
+      "capacidades": [
+        "agrupamiento",
+        "ordenamiento"
+      ],
+      "diversidad_capacidades": 3,
+      "transferencias": [
+        {
+          "utilidad": -0.037326,
+          "media_poseedores": 0.668556,
+          "media_no_poseedores": 0.705882,
+          "supera_umbral": false,
+          "motivo": "comparado con no poseedores (n=1)",
+          "salt": 3,
+          "propagar": false,
+          "capacidad": "cap:ordenamiento",
+          "motivo_rechazo": "utilidad -0.0373 < umbral 0.010",
+          "donante": "e_17985d"
+        }
+      ],
+      "adquisicion_externa": null,
+      "consultas_usadas": 0,
+      "recursos_disponibles": 26.0,
+      "cupo_reproduccion": 3,
+      "poblacion": 12,
+      "economia": {
+        "engine": "micelio-resources-3.0",
+        "cycle": 0,
+        "available": 5.0,
+        "capacity": 140.0,
+        "child_cost": 7.0,
+        "totals": {
+          "allocated": 0.0,
+          "consumed": 633.0,
+          "regen": 495.0,
+          "scarcity_cycles": 0
+        },
+        "allocations": {},
+        "history_tail": []
+      }
+    },
+    {
+      "generacion": 7,
+      "best_dev": 0.928235,
+      "best_holdout": 0.610588,
+      "media_dev": 0.911438,
+      "mejor": "e_2950e9",
+      "capacidades": [
+        "agrupamiento",
+        "ordenamiento"
+      ],
+      "diversidad_capacidades": 2,
+      "transferencias": [
+        {
+          "utilidad": 0.189412,
+          "media_poseedores": 0.689412,
+          "media_no_poseedores": null,
+          "supera_umbral": true,
+          "motivo": "sin grupo de control; exceso sobre 0.5",
+          "salt": 3,
+          "propagar": true,
+          "capacidad": "cap:ordenamiento",
+          "donante": "e_2950e9"
+        }
+      ],
+      "adquisicion_externa": null,
+      "consultas_usadas": 0,
+      "recursos_disponibles": 25.0,
+      "cupo_reproduccion": 3,
+      "poblacion": 12,
+      "economia": {
+        "engine": "micelio-resources-3.0",
+        "cycle": 0,
+        "available": 4.0,
+        "capacity": 140.0,
+        "child_cost": 7.0,
+        "totals": {
+          "allocated": 0.0,
+          "consumed": 633.0,
+          "regen": 495.0,
+          "scarcity_cycles": 0
+        },
+        "allocations": {},
+        "history_tail": []
+      }
+    },
+    {
+      "generacion": 8,
+      "best_dev": 0.928235,
+      "best_holdout": 0.610588,
+      "media_dev": 0.912255,
+      "mejor": "e_2950e9",
+      "capacidades": [
+        "agrupamiento",
+        "ordenamiento"
+      ],
+      "diversidad_capacidades": 2,
+      "transferencias": [
+        {
+          "utilidad": -0.004902,
+          "media_poseedores": 0.495098,
+          "media_no_poseedores": null,
+          "supera_umbral": false,
+          "motivo": "sin grupo de control; exceso sobre 0.5",
+          "salt": 3,
+          "propagar": false,
+          "capacidad": "cap:agrupamiento",
+          "motivo_rechazo": "utilidad -0.0049 < umbral 0.010",
+          "donante": "e_2950e9"
+        }
+      ],
+      "adquisicion_externa": null,
+      "consultas_usadas": 0,
+      "recursos_disponibles": 25.0,
+      "cupo_reproduccion": 3,
+      "poblacion": 12,
+      "economia": {
+        "engine": "micelio-resources-3.0",
+        "cycle": 0,
+        "available": 4.0,
+        "capacity": 140.0,
+        "child_cost": 7.0,
+        "totals": {
+          "allocated": 0.0,
+          "consumed": 633.0,
+          "regen": 495.0,
+          "scarcity_cycles": 0
+        },
+        "allocations": {},
+        "history_tail": []
+      }
+    },
+    {
+      "generacion": 9,
+      "best_dev": 0.954706,
+      "best_holdout": 0.672352,
+      "media_dev": 0.921127,
+      "mejor": "e_ff4457",
+      "capacidades": [
+        "agrupamiento",
+        "ordenamiento"
+      ],
+      "diversidad_capacidades": 2,
+      "transferencias": [
+        {
+          "utilidad": 0.01049,
+          "media_poseedores": 0.51049,
+          "media_no_poseedores": null,
+          "supera_umbral": true,
+          "motivo": "sin grupo de control; exceso sobre 0.5",
+          "salt": 3,
+          "propagar": true,
+          "capacidad": "cap:agrupamiento",
+          "donante": "e_ff4457"
+        }
+      ],
+      "adquisicion_externa": null,
+      "consultas_usadas": 0,
+      "recursos_disponibles": 25.0,
+      "cupo_reproduccion": 3,
+      "poblacion": 12,
+      "economia": {
+        "engine": "micelio-resources-3.0",
+        "cycle": 0,
+        "available": 4.0,
+        "capacity": 140.0,
+        "child_cost": 7.0,
+        "totals": {
+          "allocated": 0.0,
+          "consumed": 633.0,
+          "regen": 495.0,
+          "scarcity_cycles": 0
+        },
+        "allocations": {},
+        "history_tail": []
+      }
+    },
+    {
+      "generacion": 10,
+      "best_dev": 0.973529,
+      "best_holdout": 0.655882,
+      "media_dev": 0.920931,
+      "mejor": "e_f1b8ea",
+      "capacidades": [
+        "agrupamiento",
+        "ordenamiento"
+      ],
+      "diversidad_capacidades": 3,
+      "transferencias": [
+        {
+          "utilidad": 0.188334,
+          "media_poseedores": 0.688334,
+          "media_no_poseedores": null,
+          "supera_umbral": true,
+          "motivo": "sin grupo de control; exceso sobre 0.5",
+          "salt": 3,
+          "propagar": true,
+          "capacidad": "cap:ordenamiento",
+          "donante": "e_f1b8ea"
+        }
+      ],
+      "adquisicion_externa": null,
+      "consultas_usadas": 0,
+      "recursos_disponibles": 25.0,
+      "cupo_reproduccion": 3,
+      "poblacion": 12,
+      "economia": {
+        "engine": "micelio-resources-3.0",
+        "cycle": 0,
+        "available": 4.0,
+        "capacity": 140.0,
+        "child_cost": 7.0,
+        "totals": {
+          "allocated": 0.0,
+          "consumed": 633.0,
+          "regen": 495.0,
+          "scarcity_cycles": 0
+        },
+        "allocations": {},
+        "history_tail": []
+      }
+    },
+    {
+      "generacion": 11,
+      "best_dev": 0.973529,
+      "best_holdout": 0.655882,
+      "media_dev": 0.918886,
+      "mejor": "e_f1b8ea",
+      "capacidades": [
+        "agrupamiento",
+        "ordenamiento"
+      ],
+      "diversidad_capacidades": 3,
+      "transferencias": [
+        {
+          "utilidad": 0.202353,
+          "media_poseedores": 0.702353,
+          "media_no_poseedores": null,
+          "supera_umbral": true,
+          "motivo": "sin grupo de control; exceso sobre 0.5",
+          "salt": 3,
+          "propagar": true,
+          "capacidad": "cap:ordenamiento",
+          "donante": "e_f1b8ea"
+        }
+      ],
+      "adquisicion_externa": null,
+      "consultas_usadas": 0,
+      "recursos_disponibles": 24.0,
+      "cupo_reproduccion": 3,
+      "poblacion": 12,
+      "economia": {
+        "engine": "micelio-resources-3.0",
+        "cycle": 0,
+        "available": 3.0,
+        "capacity": 140.0,
+        "child_cost": 7.0,
+        "totals": {
+          "allocated": 0.0,
+          "consumed": 633.0,
+          "regen": 495.0,
+          "scarcity_cycles": 0
+        },
+        "allocations": {},
+        "history_tail": []
+      }
+    },
+    {
+      "generacion": 12,
+      "best_dev": 0.973529,
+      "best_holdout": 0.655882,
+      "media_dev": 0.919902,
+      "mejor": "e_f1b8ea",
+      "capacidades": [
+        "agrupamiento",
+        "ordenamiento"
+      ],
+      "diversidad_capacidades": 3,
+      "transferencias": [
+        {
+          "utilidad": 0.032451,
+          "media_poseedores": 0.532451,
+          "media_no_poseedores": null,
+          "supera_umbral": true,
+          "motivo": "sin grupo de control; exceso sobre 0.5",
+          "salt": 3,
+          "propagar": true,
+          "capacidad": "cap:agrupamiento",
+          "donante": "e_f1b8ea"
+        }
+      ],
+      "adquisicion_externa": null,
+      "consultas_usadas": 0,
+      "recursos_disponibles": 23.0,
+      "cupo_reproduccion": 3,
+      "poblacion": 12,
+      "economia": {
+        "engine": "micelio-resources-3.0",
+        "cycle": 0,
+        "available": 2.0,
+        "capacity": 140.0,
+        "child_cost": 7.0,
+        "totals": {
+          "allocated": 0.0,
+          "consumed": 633.0,
+          "regen": 495.0,
+          "scarcity_cycles": 0
+        },
+        "allocations": {},
+        "history_tail": []
+      }
+    }
+  ],
+  "consultas_usadas": 0,
+  "consultas": [],
+  "config": {
+    "generaciones": 12,
+    "poblacion": 12,
+    "minutos": 2.0,
+    "seed": 2026,
+    "reanudar": false,
+    "consultar": false,
+    "consultas_max": 30,
+    "tareas": [
+      "agrupamiento",
+      "bandido",
+      "clasificacion",
+      "cooperacion",
+      "deteccion_anomalias",
+      "estabilidad",
+      "estimacion",
+      "optimizacion",
+      "ordenamiento",
+      "planificacion",
+      "presupuesto",
+      "secuenciacion"
+    ],
+    "mutacion": 0.2
+  },
+  "actualizado": "2026-12-08T07:19:53Z"
+}

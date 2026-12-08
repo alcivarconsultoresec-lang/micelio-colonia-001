@@ -1,0 +1,284 @@
+{
+  "ronda": 5,
+  "vigente_antes": {
+    "seleccion": "elitista",
+    "elitismo": 1,
+    "cruce": true,
+    "mutacion_base": 0.05,
+    "bonus_diversidad": 0.0,
+    "presion": 0.1
+  },
+  "resultados": [
+    {
+      "dev_best": 0.790877,
+      "holdout_best": 0.762213,
+      "reutilizada": false,
+      "historia": [
+        {
+          "generacion": 1,
+          "best": 0.704251,
+          "media": 0.68515,
+          "organos_operativos": 3,
+          "rol_dominante": "analista",
+          "recursos": 120.0,
+          "cupo_hijas": 15,
+          "feromona": 0.7043
+        },
+        {
+          "generacion": 2,
+          "best": 0.756312,
+          "media": 0.717548,
+          "organos_operativos": 2,
+          "rol_dominante": "analista",
+          "recursos": 60.0,
+          "cupo_hijas": 10,
+          "feromona": 1.1085
+        },
+        {
+          "generacion": 3,
+          "best": 0.756312,
+          "media": 0.731517,
+          "organos_operativos": 3,
+          "rol_dominante": "analista",
+          "recursos": 30.0,
+          "cupo_hijas": 5,
+          "feromona": 1.3106
+        },
+        {
+          "generacion": 4,
+          "best": 0.756312,
+          "media": 0.74101,
+          "organos_operativos": 3,
+          "rol_dominante": "analista",
+          "recursos": 30.0,
+          "cupo_hijas": 5,
+          "feromona": 1.4116
+        },
+        {
+          "generacion": 5,
+          "best": 0.756312,
+          "media": 0.742663,
+          "organos_operativos": 3,
+          "rol_dominante": "analista",
+          "recursos": 30.0,
+          "cupo_hijas": 5,
+          "feromona": 1.4621
+        },
+        {
+          "generacion": 6,
+          "best": 0.768812,
+          "media": 0.752336,
+          "organos_operativos": 3,
+          "rol_dominante": "analista",
+          "recursos": 30.0,
+          "cupo_hijas": 5,
+          "feromona": 1.4998
+        },
+        {
+          "generacion": 7,
+          "best": 0.768812,
+          "media": 0.756874,
+          "organos_operativos": 3,
+          "rol_dominante": "analista",
+          "recursos": 30.0,
+          "cupo_hijas": 5,
+          "feromona": 1.5187
+        },
+        {
+          "generacion": 8,
+          "best": 0.768812,
+          "media": 0.763981,
+          "organos_operativos": 2,
+          "rol_dominante": "analista",
+          "recursos": 30.0,
+          "cupo_hijas": 5,
+          "feromona": 1.5281
+        },
+        {
+          "generacion": 9,
+          "best": 0.773918,
+          "media": 0.768738,
+          "organos_operativos": 2,
+          "rol_dominante": "analista",
+          "recursos": 30.0,
+          "cupo_hijas": 5,
+          "feromona": 1.538
+        },
+        {
+          "generacion": 10,
+          "best": 0.776493,
+          "media": 0.770415,
+          "organos_operativos": 2,
+          "rol_dominante": "analista",
+          "recursos": 30.0,
+          "cupo_hijas": 5,
+          "feromona": 1.5455
+        }
+      ],
+      "organos": {
+        "organos": [
+          {
+            "organo": "organo_planificador",
+            "estado": "operativo",
+            "proposito": "ordenar el trabajo por coste/valor usando la exploración del tejido",
+            "miembros": 16,
+            "necesarios": 3,
+            "castas": [
+              "arquitecta",
+              "analista"
+            ],
+            "resultado": {
+              "plan": [
+                {
+                  "nombre": "medir_generalizacion",
+                  "coste": 2,
+                  "valor": 7
+                },
+                {
+                  "nombre": "documentar_proveedores",
+                  "coste": 1,
+                  "valor": 3
+                },
+                {
+                  "nombre": "unificar_utilidades",
+                  "coste": 3,
+                  "valor": 8
+                },
+                {
+                  "nombre": "conectar_modulos_huerfanos",
+                  "coste": 5,
+                  "valor": 9
+                },
+                {
+                  "nombre": "ampliar_banco_tareas",
+                  "coste": 8,
+                  "valor": 10
+                }
+              ],
+              "tareas": 5,
+              "exploracion_media": 0.094,
+              "tolerancia": 0.083
+            }
+          },
+          {
+            "organo": "organo_homeostasis",
+            "estado": "missing_tissue",
+            "proposito": "regular presupuesto de mutación y cupo de hijos según recursos",
+            "miembros": 0,
+            "necesarios": 2,
+            "castas": [
+              "estabilizadora",
+              "exploradora"
+            ],
+            "resultado": null
+          },
+          {
+            "organo": "organo_memoria",
+            "estado": "operativo",
+            "proposito": "consolidar experiencias en lecciones y fijar el umbral de aceptación",
+            "miembros": 16,
+            "necesarios": 2,
+            "castas": [
+              "analista",
+              "colonizadora"
+            ],
+            "resultado": {
+              "lecciones": [
+                {
+                  "generacion": 9,
+                  "score": 0.7739,
+                  "regla": "conservar parametros de la generacion ganadora"
+                },
+                {
+                  "generacion": 6,
+                  "score": 0.7688,
+                  "regla": "conservar parametros de la generacion ganadora"
+                },
+                {
+                  "generacion": 7,
+                  "score": 0.7688,
+                  "regla": "conservar parametros de la generacion ganadora"
+                }
+              ],
+              "umbral_aceptacion": 0.7551,
+              "experiencias": 9
+            }
+          }
+        ],
+        "operativos": 2,
+        "total": 3,
+        "cobertura": 0.667,
+        "resultados": {
+          "organo_planificador": {
+            "plan": [
+              {
+                "nombre": "medir_generalizacion",
+                "coste": 2,
+                "valor": 7
+              },
+              {
+                "nombre": "documentar_proveedores",
+                "coste": 1,
+                "valor": 3
+              },
+              {
+                "nombre": "unificar_utilidades",
+                "coste": 3,
+                "valor": 8
+              },
+              {
+                "nombre": "conectar_modulos_huerfanos",
+                "coste": 5,
+                "valor": 9
+              },
+              {
+                "nombre": "ampliar_banco_tareas",
+                "coste": 8,
+                "valor": 10
+              }
+            ],
+            "tareas": 5,
+            "exploracion_media": 0.094,
+            "tolerancia": 0.083
+          },
+          "organo_memoria": {
+            "lecciones": [
+              {
+                "generacion": 9,
+                "score": 0.7739,
+                "regla": "conservar parametros de la generacion ganadora"
+              },
+              {
+                "generacion": 6,
+                "score": 0.7688,
+                "regla": "conservar parametros de la generacion ganadora"
+              },
+              {
+                "generacion": 7,
+                "score": 0.7688,
+                "regla": "conservar parametros de la generacion ganadora"
+              }
+            ],
+            "umbral_aceptacion": 0.7551,
+            "experiencias": 9
+          }
+        }
+      },
+      "veredicto": "REVERTIDA"
+    },
+    {
+      "dev_best": 0.775921,
+      "holdout_best": 0.793507,
+      "reutilizada": true,
+      "veredicto": "REVERTIDA"
+    }
+  ],
+  "vigente_despues": {
+    "seleccion": "elitista",
+    "elitismo": 1,
+    "cruce": true,
+    "mutacion_base": 0.05,
+    "bonus_diversidad": 0.0,
+    "presion": 0.1
+  }
+}

@@ -1,0 +1,339 @@
+{
+  "version": "5.0",
+  "creado": "2026-12-08T07:22:47Z",
+  "generacion": 2,
+  "poblacion": [
+    {
+      "id": "e_35d148",
+      "generacion": 1,
+      "linaje": "root",
+      "genoma": {
+        "id": "g_65b00a",
+        "estrategia": {
+          "temperatura": 0.55,
+          "exploracion": 0.743,
+          "tasa_mutacion": 0.315
+        }
+      },
+      "capacidades": [
+        "presupuesto",
+        "estabilidad"
+      ],
+      "procedencia": {
+        "presupuesto": "inicial",
+        "estabilidad": "inicial"
+      },
+      "recursos": 4.0,
+      "score_dev": 0.855091,
+      "score_holdout": 0.665804,
+      "brecha": 0.189287,
+      "eficiencia": 0.380224,
+      "detalle_dev": {
+        "estabilidad": {
+          "tarea": "estabilidad",
+          "score": 0.92142,
+          "detalle": {
+            "error_medio": 1.0286,
+            "learning_rate": 0.5603
+          }
+        },
+        "presupuesto": {
+          "tarea": "presupuesto",
+          "score": 0.815294,
+          "detalle": {
+            "parametro": "exploracion",
+            "valor": 0.743,
+            "objetivo": 0.9,
+            "distancia": 0.157
+          }
+        }
+      }
+    },
+    {
+      "id": "e_d9090b",
+      "generacion": 1,
+      "linaje": "e_35d148",
+      "genoma": {
+        "id": "g_661602",
+        "estrategia": {
+          "temperatura": 0.55,
+          "exploracion": 0.743,
+          "tasa_mutacion": 0.315
+        }
+      },
+      "capacidades": [
+        "presupuesto",
+        "estabilidad"
+      ],
+      "procedencia": {
+        "presupuesto": "inicial",
+        "estabilidad": "inicial"
+      },
+      "recursos": 2.0,
+      "score_dev": 0.855091,
+      "score_holdout": 0.665804,
+      "brecha": 0.189287,
+      "eficiencia": 0.380224,
+      "detalle_dev": {
+        "estabilidad": {
+          "tarea": "estabilidad",
+          "score": 0.92142,
+          "detalle": {
+            "error_medio": 1.0286,
+            "learning_rate": 0.5603
+          }
+        },
+        "presupuesto": {
+          "tarea": "presupuesto",
+          "score": 0.815294,
+          "detalle": {
+            "parametro": "exploracion",
+            "valor": 0.743,
+            "objetivo": 0.9,
+            "distancia": 0.157
+          }
+        }
+      }
+    },
+    {
+      "id": "e_241142",
+      "generacion": 1,
+      "linaje": "root",
+      "genoma": {
+        "id": "g_e060a7",
+        "estrategia": {
+          "temperatura": 0.823,
+          "exploracion": 0.126,
+          "tasa_mutacion": 0.251
+        }
+      },
+      "capacidades": [
+        "deteccion_anomalias",
+        "optimizacion"
+      ],
+      "procedencia": {
+        "deteccion_anomalias": "inicial",
+        "optimizacion": "inicial"
+      },
+      "recursos": 4.0,
+      "score_dev": 0.778824,
+      "score_holdout": 0.734117,
+      "brecha": 0.044707,
+      "eficiencia": 0.378235,
+      "detalle_dev": {
+        "deteccion_anomalias": {
+          "tarea": "deteccion_anomalias",
+          "score": 0.589412,
+          "detalle": {
+            "parametro": "tasa_mutacion",
+            "valor": 0.251,
+            "objetivo": 0.6,
+            "distancia": 0.349
+          }
+        },
+        "optimizacion": {
+          "tarea": "optimizacion",
+          "score": 0.968235,
+          "detalle": {
+            "parametro": "temperatura",
+            "valor": 0.823,
+            "objetivo": 0.85,
+            "distancia": 0.027
+          }
+        }
+      }
+    },
+    {
+      "id": "e_d1711c",
+      "generacion": 2,
+      "linaje": "e_35d148",
+      "genoma": {
+        "id": "g_785490",
+        "estrategia": {
+          "temperatura": 0.611,
+          "exploracion": 0.743,
+          "tasa_mutacion": 0.327
+        }
+      },
+      "capacidades": [
+        "cooperacion",
+        "estabilidad",
+        "presupuesto"
+      ],
+      "procedencia": {
+        "presupuesto": "inicial",
+        "estabilidad": "inicial",
+        "cooperacion": "vertical:e_35d148"
+      },
+      "recursos": 0.0
+    },
+    {
+      "id": "e_a06d7a",
+      "generacion": 2,
+      "linaje": "e_35d148",
+      "genoma": {
+        "id": "g_f5a9ca",
+        "estrategia": {
+          "temperatura": 0.55,
+          "exploracion": 0.743,
+          "tasa_mutacion": 0.315
+        }
+      },
+      "capacidades": [
+        "presupuesto",
+        "estabilidad"
+      ],
+      "procedencia": {
+        "presupuesto": "inicial",
+        "estabilidad": "inicial"
+      },
+      "recursos": 0.0
+    },
+    {
+      "id": "e_4041f5",
+      "generacion": 2,
+      "linaje": "e_241142",
+      "genoma": {
+        "id": "g_ccbfd2",
+        "estrategia": {
+          "temperatura": 0.823,
+          "exploracion": 0.126,
+          "tasa_mutacion": 0.251
+        }
+      },
+      "capacidades": [
+        "deteccion_anomalias",
+        "optimizacion"
+      ],
+      "procedencia": {
+        "deteccion_anomalias": "inicial",
+        "optimizacion": "inicial"
+      },
+      "recursos": 0.0
+    }
+  ],
+  "historia": [
+    {
+      "generacion": 1,
+      "best_dev": 0.855091,
+      "best_holdout": 0.665804,
+      "brecha_generalizacion": 0.189287,
+      "media_dev": 0.708608,
+      "mejor": "e_35d148",
+      "capacidades": [
+        "estabilidad",
+        "presupuesto"
+      ],
+      "diversidad_capacidades": 6,
+      "transferencias": [
+        {
+          "utilidad": -0.236941,
+          "media_poseedores": 0.514118,
+          "media_no_poseedores": 0.751059,
+          "supera_umbral": false,
+          "motivo": "comparado con no poseedores (n=5)",
+          "salt": 3,
+          "propagar": false,
+          "capacidad": "cap:presupuesto",
+          "motivo_rechazo": "utilidad -0.2369 < umbral 0.010",
+          "donante": "e_35d148"
+        }
+      ],
+      "adquisicion_externa": null,
+      "consultas_usadas": 0,
+      "recursos_disponibles": 128.0,
+      "cupo_reproduccion": 3,
+      "poblacion": 6,
+      "economia": {
+        "engine": "micelio-resources-3.0",
+        "cycle": 0,
+        "available": 107.0,
+        "capacity": 140.0,
+        "child_cost": 7.0,
+        "totals": {
+          "allocated": 0.0,
+          "consumed": 66.0,
+          "regen": 33.0,
+          "scarcity_cycles": 0
+        },
+        "allocations": {},
+        "history_tail": []
+      }
+    },
+    {
+      "generacion": 2,
+      "best_dev": 0.855091,
+      "best_holdout": 0.665804,
+      "brecha_generalizacion": 0.189287,
+      "media_dev": 0.825423,
+      "mejor": "e_35d148",
+      "capacidades": [
+        "estabilidad",
+        "presupuesto"
+      ],
+      "diversidad_capacidades": 5,
+      "transferencias": [
+        {
+          "utilidad": 0.106348,
+          "media_poseedores": 0.868615,
+          "media_no_poseedores": 0.762267,
+          "supera_umbral": true,
+          "motivo": "comparado con no poseedores (n=4)",
+          "salt": 3,
+          "propagar": true,
+          "capacidad": "cap:estabilidad",
+          "donante": "e_35d148",
+          "receptor": "e_65ed0d"
+        }
+      ],
+      "adquisicion_externa": null,
+      "consultas_usadas": 0,
+      "recursos_disponibles": 128.0,
+      "cupo_reproduccion": 3,
+      "poblacion": 6,
+      "economia": {
+        "engine": "micelio-resources-3.0",
+        "cycle": 0,
+        "available": 107.0,
+        "capacity": 140.0,
+        "child_cost": 7.0,
+        "totals": {
+          "allocated": 0.0,
+          "consumed": 66.0,
+          "regen": 33.0,
+          "scarcity_cycles": 0
+        },
+        "allocations": {},
+        "history_tail": []
+      }
+    }
+  ],
+  "consultas_usadas": 0,
+  "consultas": [],
+  "config": {
+    "generaciones": 2,
+    "poblacion": 6,
+    "minutos": 1.0,
+    "seed": 2026,
+    "reanudar": false,
+    "consultar": false,
+    "consultas_max": 30,
+    "tareas": [
+      "agrupamiento",
+      "bandido",
+      "clasificacion",
+      "cooperacion",
+      "deteccion_anomalias",
+      "estabilidad",
+      "estimacion",
+      "optimizacion",
+      "ordenamiento",
+      "planificacion",
+      "presupuesto",
+      "secuenciacion"
+    ],
+    "mutacion": 0.2,
+    "seleccion": "mixta"
+  },
+  "actualizado": "2026-12-08T07:22:47Z"
+}

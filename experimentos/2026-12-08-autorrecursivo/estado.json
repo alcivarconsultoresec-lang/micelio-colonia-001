@@ -1,0 +1,3061 @@
+{
+  "iniciado": "2026-12-08T07:04:58Z",
+  "duracion_s": 15.37,
+  "diagnostico": {
+    "modulos": 26,
+    "lineas_totales": 6633,
+    "aristas": 33,
+    "huerfanos": [
+      "autorecursivo",
+      "chat_manager",
+      "control_server",
+      "llm_evolution",
+      "local_ai_router",
+      "real_tasks"
+    ],
+    "duplicados": {
+      "__init__": [
+        "autocoder",
+        "brain",
+        "chat_manager",
+        "colony",
+        "communication",
+        "construction_manager",
+        "control_server",
+        "economy",
+        "evaluator",
+        "evolution_engine",
+        "lineage",
+        "local_ai_router",
+        "mobile_senses",
+        "providers",
+        "providers",
+        "providers",
+        "resources",
+        "role_specializer",
+        "tissue_builder"
+      ],
+      "now": [
+        "autocoder",
+        "chat_manager",
+        "construction_manager",
+        "control_server",
+        "evolution_engine",
+        "local_ai_router",
+        "mobile_senses",
+        "role_specializer",
+        "tissue_builder"
+      ],
+      "read_json": [
+        "autocoder",
+        "chat_manager",
+        "construction_manager",
+        "control_server",
+        "local_ai_router",
+        "persistence",
+        "role_specializer",
+        "tissue_builder"
+      ],
+      "write_json": [
+        "autocoder",
+        "chat_manager",
+        "construction_manager",
+        "control_server",
+        "evolution_engine",
+        "local_ai_router",
+        "role_specializer",
+        "tissue_builder"
+      ],
+      "_now": [
+        "colony",
+        "communication",
+        "economy",
+        "lineage",
+        "resources"
+      ],
+      "mutate_genome": [
+        "colony",
+        "evolution_engine"
+      ],
+      "choose_parent_genome": [
+        "colony",
+        "evolution_engine"
+      ],
+      "score_spore": [
+        "colony",
+        "evolution_engine"
+      ],
+      "select_population": [
+        "colony",
+        "evolution_engine"
+      ],
+      "public_spore_summary": [
+        "colony",
+        "evolution_engine"
+      ],
+      "_atomic_write_json": [
+        "communication",
+        "lineage",
+        "resources"
+      ],
+      "save": [
+        "communication",
+        "lineage",
+        "resources"
+      ],
+      "_append": [
+        "communication",
+        "economy"
+      ],
+      "apply": [
+        "construction_manager",
+        "role_specializer"
+      ],
+      "_load": [
+        "economy",
+        "lineage",
+        "resources"
+      ],
+      "summary": [
+        "economy",
+        "resources"
+      ],
+      "_clamp": [
+        "evaluator",
+        "llm_evolution",
+        "organos"
+      ],
+      "port_open": [
+        "local_ai_router",
+        "mobile_senses"
+      ],
+      "computar": [
+        "organos",
+        "organos",
+        "organos",
+        "organos"
+      ],
+      "available": [
+        "providers",
+        "providers",
+        "providers",
+        "providers",
+        "providers",
+        "resources"
+      ]
+    },
+    "hallazgos": [
+      {
+        "id": "ARQ-ORFANDAD",
+        "severidad": "MEDIO",
+        "hallazgo": "módulo que nadie importa: autorecursivo",
+        "evidencia": "grafo de imports sin aristas entrantes",
+        "accion": "conectar desde el motor o retirar si es código muerto"
+      },
+      {
+        "id": "ARQ-ORFANDAD",
+        "severidad": "MEDIO",
+        "hallazgo": "módulo que nadie importa: chat_manager",
+        "evidencia": "grafo de imports sin aristas entrantes",
+        "accion": "conectar desde el motor o retirar si es código muerto"
+      },
+      {
+        "id": "ARQ-ORFANDAD",
+        "severidad": "MEDIO",
+        "hallazgo": "módulo que nadie importa: control_server",
+        "evidencia": "grafo de imports sin aristas entrantes",
+        "accion": "conectar desde el motor o retirar si es código muerto"
+      },
+      {
+        "id": "ARQ-ORFANDAD",
+        "severidad": "MEDIO",
+        "hallazgo": "módulo que nadie importa: llm_evolution",
+        "evidencia": "grafo de imports sin aristas entrantes",
+        "accion": "conectar desde el motor o retirar si es código muerto"
+      },
+      {
+        "id": "ARQ-ORFANDAD",
+        "severidad": "MEDIO",
+        "hallazgo": "módulo que nadie importa: local_ai_router",
+        "evidencia": "grafo de imports sin aristas entrantes",
+        "accion": "conectar desde el motor o retirar si es código muerto"
+      },
+      {
+        "id": "ARQ-ORFANDAD",
+        "severidad": "MEDIO",
+        "hallazgo": "módulo que nadie importa: real_tasks",
+        "evidencia": "grafo de imports sin aristas entrantes",
+        "accion": "conectar desde el motor o retirar si es código muerto"
+      },
+      {
+        "id": "ARQ-DUPLICADO",
+        "severidad": "BAJO",
+        "hallazgo": "función __init__ repetida en autocoder, brain, chat_manager, colony, communication, construction_manager, control_server, economy, evaluator, evolution_engine, lineage, local_ai_router, mobile_senses, providers, providers, providers, resources, role_specializer, tissue_builder",
+        "evidencia": "mismo nombre en varios módulos",
+        "accion": "unificar en persistence/utilidades"
+      },
+      {
+        "id": "ARQ-DUPLICADO",
+        "severidad": "BAJO",
+        "hallazgo": "función _append repetida en communication, economy",
+        "evidencia": "mismo nombre en varios módulos",
+        "accion": "unificar en persistence/utilidades"
+      },
+      {
+        "id": "ARQ-DUPLICADO",
+        "severidad": "BAJO",
+        "hallazgo": "función _atomic_write_json repetida en communication, lineage, resources",
+        "evidencia": "mismo nombre en varios módulos",
+        "accion": "unificar en persistence/utilidades"
+      },
+      {
+        "id": "ARQ-DUPLICADO",
+        "severidad": "BAJO",
+        "hallazgo": "función _clamp repetida en evaluator, llm_evolution, organos",
+        "evidencia": "mismo nombre en varios módulos",
+        "accion": "unificar en persistence/utilidades"
+      },
+      {
+        "id": "ARQ-DUPLICADO",
+        "severidad": "BAJO",
+        "hallazgo": "función _load repetida en economy, lineage, resources",
+        "evidencia": "mismo nombre en varios módulos",
+        "accion": "unificar en persistence/utilidades"
+      },
+      {
+        "id": "ARQ-DUPLICADO",
+        "severidad": "BAJO",
+        "hallazgo": "función _now repetida en colony, communication, economy, lineage, resources",
+        "evidencia": "mismo nombre en varios módulos",
+        "accion": "unificar en persistence/utilidades"
+      },
+      {
+        "id": "ARQ-DUPLICADO",
+        "severidad": "BAJO",
+        "hallazgo": "función apply repetida en construction_manager, role_specializer",
+        "evidencia": "mismo nombre en varios módulos",
+        "accion": "unificar en persistence/utilidades"
+      },
+      {
+        "id": "ARQ-DUPLICADO",
+        "severidad": "BAJO",
+        "hallazgo": "función available repetida en providers, providers, providers, providers, providers, resources",
+        "evidencia": "mismo nombre en varios módulos",
+        "accion": "unificar en persistence/utilidades"
+      },
+      {
+        "id": "ARQ-DUPLICADO",
+        "severidad": "BAJO",
+        "hallazgo": "función choose_parent_genome repetida en colony, evolution_engine",
+        "evidencia": "mismo nombre en varios módulos",
+        "accion": "unificar en persistence/utilidades"
+      },
+      {
+        "id": "ARQ-DUPLICADO",
+        "severidad": "BAJO",
+        "hallazgo": "función computar repetida en organos, organos, organos, organos",
+        "evidencia": "mismo nombre en varios módulos",
+        "accion": "unificar en persistence/utilidades"
+      },
+      {
+        "id": "ARQ-DUPLICADO",
+        "severidad": "BAJO",
+        "hallazgo": "función mutate_genome repetida en colony, evolution_engine",
+        "evidencia": "mismo nombre en varios módulos",
+        "accion": "unificar en persistence/utilidades"
+      },
+      {
+        "id": "ARQ-DUPLICADO",
+        "severidad": "BAJO",
+        "hallazgo": "función now repetida en autocoder, chat_manager, construction_manager, control_server, evolution_engine, local_ai_router, mobile_senses, role_specializer, tissue_builder",
+        "evidencia": "mismo nombre en varios módulos",
+        "accion": "unificar en persistence/utilidades"
+      },
+      {
+        "id": "ARQ-DUPLICADO",
+        "severidad": "BAJO",
+        "hallazgo": "función port_open repetida en local_ai_router, mobile_senses",
+        "evidencia": "mismo nombre en varios módulos",
+        "accion": "unificar en persistence/utilidades"
+      },
+      {
+        "id": "ARQ-DUPLICADO",
+        "severidad": "BAJO",
+        "hallazgo": "función public_spore_summary repetida en colony, evolution_engine",
+        "evidencia": "mismo nombre en varios módulos",
+        "accion": "unificar en persistence/utilidades"
+      },
+      {
+        "id": "ARQ-DUPLICADO",
+        "severidad": "BAJO",
+        "hallazgo": "función read_json repetida en autocoder, chat_manager, construction_manager, control_server, local_ai_router, persistence, role_specializer, tissue_builder",
+        "evidencia": "mismo nombre en varios módulos",
+        "accion": "unificar en persistence/utilidades"
+      },
+      {
+        "id": "ARQ-DUPLICADO",
+        "severidad": "BAJO",
+        "hallazgo": "función save repetida en communication, lineage, resources",
+        "evidencia": "mismo nombre en varios módulos",
+        "accion": "unificar en persistence/utilidades"
+      },
+      {
+        "id": "ARQ-DUPLICADO",
+        "severidad": "BAJO",
+        "hallazgo": "función score_spore repetida en colony, evolution_engine",
+        "evidencia": "mismo nombre en varios módulos",
+        "accion": "unificar en persistence/utilidades"
+      },
+      {
+        "id": "ARQ-DUPLICADO",
+        "severidad": "BAJO",
+        "hallazgo": "función select_population repetida en colony, evolution_engine",
+        "evidencia": "mismo nombre en varios módulos",
+        "accion": "unificar en persistence/utilidades"
+      },
+      {
+        "id": "ARQ-DUPLICADO",
+        "severidad": "BAJO",
+        "hallazgo": "función summary repetida en economy, resources",
+        "evidencia": "mismo nombre en varios módulos",
+        "accion": "unificar en persistence/utilidades"
+      },
+      {
+        "id": "ARQ-DUPLICADO",
+        "severidad": "BAJO",
+        "hallazgo": "función write_json repetida en autocoder, chat_manager, construction_manager, control_server, evolution_engine, local_ai_router, role_specializer, tissue_builder",
+        "evidencia": "mismo nombre en varios módulos",
+        "accion": "unificar en persistence/utilidades"
+      },
+      {
+        "id": "ARQ-DIOS",
+        "severidad": "MEDIO",
+        "hallazgo": "módulo grande: autorecursivo (527 líneas)",
+        "evidencia": "tamaño superior a 400 líneas",
+        "accion": "extraer submódulos con responsabilidad única"
+      },
+      {
+        "id": "ARQ-DIOS",
+        "severidad": "MEDIO",
+        "hallazgo": "módulo grande: colony (838 líneas)",
+        "evidencia": "tamaño superior a 400 líneas",
+        "accion": "extraer submódulos con responsabilidad única"
+      },
+      {
+        "id": "ARQ-DIOS",
+        "severidad": "MEDIO",
+        "hallazgo": "módulo grande: evolution_engine (461 líneas)",
+        "evidencia": "tamaño superior a 400 líneas",
+        "accion": "extraer submódulos con responsabilidad única"
+      }
+    ]
+  },
+  "linea_base": {
+    "config": {
+      "seleccion": "elitista",
+      "elitismo": 2,
+      "cruce": false,
+      "mutacion_base": 0.1,
+      "bonus_diversidad": 0.0,
+      "presion": 0.1
+    },
+    "dev": 0.762755,
+    "holdout": 0.78617,
+    "organos": {
+      "organos": [
+        {
+          "organo": "organo_planificador",
+          "estado": "operativo",
+          "proposito": "ordenar el trabajo por coste/valor usando la exploración del tejido",
+          "miembros": 16,
+          "necesarios": 3,
+          "castas": [
+            "arquitecta",
+            "analista"
+          ],
+          "resultado": {
+            "plan": [
+              {
+                "nombre": "medir_generalizacion",
+                "coste": 2,
+                "valor": 7
+              },
+              {
+                "nombre": "documentar_proveedores",
+                "coste": 1,
+                "valor": 3
+              },
+              {
+                "nombre": "unificar_utilidades",
+                "coste": 3,
+                "valor": 8
+              },
+              {
+                "nombre": "conectar_modulos_huerfanos",
+                "coste": 5,
+                "valor": 9
+              },
+              {
+                "nombre": "ampliar_banco_tareas",
+                "coste": 8,
+                "valor": 10
+              }
+            ],
+            "tareas": 5,
+            "exploracion_media": 0.441,
+            "tolerancia": 0.204
+          }
+        },
+        {
+          "organo": "organo_homeostasis",
+          "estado": "missing_tissue",
+          "proposito": "regular presupuesto de mutación y cupo de hijos según recursos",
+          "miembros": 0,
+          "necesarios": 2,
+          "castas": [
+            "estabilizadora",
+            "exploradora"
+          ],
+          "resultado": null
+        },
+        {
+          "organo": "organo_memoria",
+          "estado": "operativo",
+          "proposito": "consolidar experiencias en lecciones y fijar el umbral de aceptación",
+          "miembros": 16,
+          "necesarios": 2,
+          "castas": [
+            "analista",
+            "colonizadora"
+          ],
+          "resultado": {
+            "lecciones": [
+              {
+                "generacion": 6,
+                "score": 0.7448,
+                "regla": "conservar parametros de la generacion ganadora"
+              },
+              {
+                "generacion": 7,
+                "score": 0.7448,
+                "regla": "conservar parametros de la generacion ganadora"
+              },
+              {
+                "generacion": 8,
+                "score": 0.7448,
+                "regla": "conservar parametros de la generacion ganadora"
+              }
+            ],
+            "umbral_aceptacion": 0.7299,
+            "experiencias": 9
+          }
+        }
+      ],
+      "operativos": 2,
+      "total": 3,
+      "cobertura": 0.667,
+      "resultados": {
+        "organo_planificador": {
+          "plan": [
+            {
+              "nombre": "medir_generalizacion",
+              "coste": 2,
+              "valor": 7
+            },
+            {
+              "nombre": "documentar_proveedores",
+              "coste": 1,
+              "valor": 3
+            },
+            {
+              "nombre": "unificar_utilidades",
+              "coste": 3,
+              "valor": 8
+            },
+            {
+              "nombre": "conectar_modulos_huerfanos",
+              "coste": 5,
+              "valor": 9
+            },
+            {
+              "nombre": "ampliar_banco_tareas",
+              "coste": 8,
+              "valor": 10
+            }
+          ],
+          "tareas": 5,
+          "exploracion_media": 0.441,
+          "tolerancia": 0.204
+        },
+        "organo_memoria": {
+          "lecciones": [
+            {
+              "generacion": 6,
+              "score": 0.7448,
+              "regla": "conservar parametros de la generacion ganadora"
+            },
+            {
+              "generacion": 7,
+              "score": 0.7448,
+              "regla": "conservar parametros de la generacion ganadora"
+            },
+            {
+              "generacion": 8,
+              "score": 0.7448,
+              "regla": "conservar parametros de la generacion ganadora"
+            }
+          ],
+          "umbral_aceptacion": 0.7299,
+          "experiencias": 9
+        }
+      }
+    }
+  },
+  "vigente": {
+    "config": {
+      "seleccion": "elitista",
+      "elitismo": 1,
+      "cruce": true,
+      "mutacion_base": 0.05,
+      "bonus_diversidad": 0.0,
+      "presion": 0.1
+    },
+    "dev": 0.782986,
+    "holdout": 0.800699
+  },
+  "conservadas": [
+    {
+      "ronda": 1,
+      "config": {
+        "seleccion": "elitista",
+        "elitismo": 2,
+        "cruce": false,
+        "mutacion_base": 0.05,
+        "bonus_diversidad": 0.0,
+        "presion": 0.1
+      },
+      "antes": 0.78617,
+      "despues": 0.788286,
+      "delta": 0.002116
+    },
+    {
+      "ronda": 2,
+      "config": {
+        "seleccion": "elitista",
+        "elitismo": 1,
+        "cruce": true,
+        "mutacion_base": 0.05,
+        "bonus_diversidad": 0.0,
+        "presion": 0.1
+      },
+      "antes": 0.788286,
+      "despues": 0.800699,
+      "delta": 0.012413
+    }
+  ],
+  "revertidas": [
+    {
+      "ronda": 1,
+      "config": {
+        "seleccion": "elitista",
+        "elitismo": 2,
+        "cruce": false,
+        "mutacion_base": 0.1,
+        "bonus_diversidad": 0.05,
+        "presion": 0.35
+      },
+      "holdout": 0.779856,
+      "delta": -0.00843,
+      "motivo": "no supera el margen 0.002"
+    },
+    {
+      "ronda": 2,
+      "config": {
+        "seleccion": "elitista",
+        "elitismo": 2,
+        "cruce": false,
+        "mutacion_base": 0.05,
+        "bonus_diversidad": 0.12,
+        "presion": 0.1
+      },
+      "holdout": 0.770481,
+      "delta": -0.030218,
+      "motivo": "no supera el margen 0.002"
+    },
+    {
+      "ronda": 3,
+      "config": {
+        "seleccion": "elitista",
+        "elitismo": 1,
+        "cruce": true,
+        "mutacion_base": 0.28,
+        "bonus_diversidad": 0.0,
+        "presion": 0.1
+      },
+      "holdout": 0.790121,
+      "delta": -0.010578,
+      "motivo": "no supera el margen 0.002"
+    },
+    {
+      "ronda": 3,
+      "config": {
+        "seleccion": "elitista",
+        "elitismo": 1,
+        "cruce": true,
+        "mutacion_base": 0.05,
+        "bonus_diversidad": 0.05,
+        "presion": 0.1
+      },
+      "holdout": 0.793507,
+      "delta": -0.007192,
+      "motivo": "no supera el margen 0.002"
+    },
+    {
+      "ronda": 4,
+      "config": {
+        "seleccion": "elitista",
+        "elitismo": 1,
+        "cruce": true,
+        "mutacion_base": 0.05,
+        "bonus_diversidad": 0.12,
+        "presion": 0.1
+      },
+      "holdout": 0.800699,
+      "delta": 0.0,
+      "motivo": "no supera el margen 0.002"
+    },
+    {
+      "ronda": 4,
+      "config": {
+        "seleccion": "elitista",
+        "elitismo": 1,
+        "cruce": false,
+        "mutacion_base": 0.05,
+        "bonus_diversidad": 0.0,
+        "presion": 0.1
+      },
+      "holdout": 0.768709,
+      "delta": -0.03199,
+      "motivo": "no supera el margen 0.002"
+    },
+    {
+      "ronda": 5,
+      "config": {
+        "seleccion": "elitista",
+        "elitismo": 1,
+        "cruce": true,
+        "mutacion_base": 0.1,
+        "bonus_diversidad": 0.0,
+        "presion": 0.1
+      },
+      "holdout": 0.762213,
+      "delta": -0.038486,
+      "motivo": "no supera el margen 0.002"
+    },
+    {
+      "ronda": 5,
+      "config": {
+        "seleccion": "elitista",
+        "elitismo": 1,
+        "cruce": true,
+        "mutacion_base": 0.05,
+        "bonus_diversidad": 0.05,
+        "presion": 0.1
+      },
+      "holdout": 0.793507,
+      "delta": -0.007192,
+      "motivo": "no supera el margen 0.002"
+    }
+  ],
+  "reutilizadas": 1,
+  "rondas": [
+    {
+      "ronda": 1,
+      "vigente_antes": {
+        "seleccion": "elitista",
+        "elitismo": 2,
+        "cruce": false,
+        "mutacion_base": 0.05,
+        "bonus_diversidad": 0.0,
+        "presion": 0.1
+      },
+      "resultados": [
+        {
+          "dev_best": 0.758868,
+          "holdout_best": 0.788286,
+          "reutilizada": false,
+          "historia": [
+            {
+              "generacion": 1,
+              "best": 0.704251,
+              "media": 0.68515,
+              "organos_operativos": 3,
+              "rol_dominante": "analista",
+              "recursos": 120.0,
+              "cupo_hijas": 14,
+              "feromona": 0.7043
+            },
+            {
+              "generacion": 2,
+              "best": 0.729251,
+              "media": 0.695623,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 66.0,
+              "cupo_hijas": 11,
+              "feromona": 1.0815
+            },
+            {
+              "generacion": 3,
+              "best": 0.729251,
+              "media": 0.720682,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.27
+            },
+            {
+              "generacion": 4,
+              "best": 0.729251,
+              "media": 0.727504,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.3643
+            },
+            {
+              "generacion": 5,
+              "best": 0.729251,
+              "media": 0.729251,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.4115
+            },
+            {
+              "generacion": 6,
+              "best": 0.744829,
+              "media": 0.730225,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.4505
+            },
+            {
+              "generacion": 7,
+              "best": 0.744829,
+              "media": 0.732172,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.47
+            },
+            {
+              "generacion": 8,
+              "best": 0.744829,
+              "media": 0.735777,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.4798
+            },
+            {
+              "generacion": 9,
+              "best": 0.744829,
+              "media": 0.742304,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.4847
+            },
+            {
+              "generacion": 10,
+              "best": 0.744829,
+              "media": 0.744318,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.4871
+            }
+          ],
+          "organos": {
+            "organos": [
+              {
+                "organo": "organo_planificador",
+                "estado": "operativo",
+                "proposito": "ordenar el trabajo por coste/valor usando la exploración del tejido",
+                "miembros": 16,
+                "necesarios": 3,
+                "castas": [
+                  "arquitecta",
+                  "analista"
+                ],
+                "resultado": {
+                  "plan": [
+                    {
+                      "nombre": "medir_generalizacion",
+                      "coste": 2,
+                      "valor": 7
+                    },
+                    {
+                      "nombre": "documentar_proveedores",
+                      "coste": 1,
+                      "valor": 3
+                    },
+                    {
+                      "nombre": "unificar_utilidades",
+                      "coste": 3,
+                      "valor": 8
+                    },
+                    {
+                      "nombre": "conectar_modulos_huerfanos",
+                      "coste": 5,
+                      "valor": 9
+                    },
+                    {
+                      "nombre": "ampliar_banco_tareas",
+                      "coste": 8,
+                      "valor": 10
+                    }
+                  ],
+                  "tareas": 5,
+                  "exploracion_media": 0.442,
+                  "tolerancia": 0.205
+                }
+              },
+              {
+                "organo": "organo_homeostasis",
+                "estado": "missing_tissue",
+                "proposito": "regular presupuesto de mutación y cupo de hijos según recursos",
+                "miembros": 0,
+                "necesarios": 2,
+                "castas": [
+                  "estabilizadora",
+                  "exploradora"
+                ],
+                "resultado": null
+              },
+              {
+                "organo": "organo_memoria",
+                "estado": "operativo",
+                "proposito": "consolidar experiencias en lecciones y fijar el umbral de aceptación",
+                "miembros": 16,
+                "necesarios": 2,
+                "castas": [
+                  "analista",
+                  "colonizadora"
+                ],
+                "resultado": {
+                  "lecciones": [
+                    {
+                      "generacion": 6,
+                      "score": 0.7448,
+                      "regla": "conservar parametros de la generacion ganadora"
+                    },
+                    {
+                      "generacion": 7,
+                      "score": 0.7448,
+                      "regla": "conservar parametros de la generacion ganadora"
+                    },
+                    {
+                      "generacion": 8,
+                      "score": 0.7448,
+                      "regla": "conservar parametros de la generacion ganadora"
+                    }
+                  ],
+                  "umbral_aceptacion": 0.7299,
+                  "experiencias": 9
+                }
+              }
+            ],
+            "operativos": 2,
+            "total": 3,
+            "cobertura": 0.667,
+            "resultados": {
+              "organo_planificador": {
+                "plan": [
+                  {
+                    "nombre": "medir_generalizacion",
+                    "coste": 2,
+                    "valor": 7
+                  },
+                  {
+                    "nombre": "documentar_proveedores",
+                    "coste": 1,
+                    "valor": 3
+                  },
+                  {
+                    "nombre": "unificar_utilidades",
+                    "coste": 3,
+                    "valor": 8
+                  },
+                  {
+                    "nombre": "conectar_modulos_huerfanos",
+                    "coste": 5,
+                    "valor": 9
+                  },
+                  {
+                    "nombre": "ampliar_banco_tareas",
+                    "coste": 8,
+                    "valor": 10
+                  }
+                ],
+                "tareas": 5,
+                "exploracion_media": 0.442,
+                "tolerancia": 0.205
+              },
+              "organo_memoria": {
+                "lecciones": [
+                  {
+                    "generacion": 6,
+                    "score": 0.7448,
+                    "regla": "conservar parametros de la generacion ganadora"
+                  },
+                  {
+                    "generacion": 7,
+                    "score": 0.7448,
+                    "regla": "conservar parametros de la generacion ganadora"
+                  },
+                  {
+                    "generacion": 8,
+                    "score": 0.7448,
+                    "regla": "conservar parametros de la generacion ganadora"
+                  }
+                ],
+                "umbral_aceptacion": 0.7299,
+                "experiencias": 9
+              }
+            }
+          },
+          "veredicto": "CONSERVADA"
+        },
+        {
+          "dev_best": 0.762198,
+          "holdout_best": 0.779856,
+          "reutilizada": false,
+          "historia": [
+            {
+              "generacion": 1,
+              "best": 0.704251,
+              "media": 0.68515,
+              "organos_operativos": 3,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.0754
+            },
+            {
+              "generacion": 2,
+              "best": 0.729251,
+              "media": 0.710192,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.267
+            },
+            {
+              "generacion": 3,
+              "best": 0.735746,
+              "media": 0.723998,
+              "organos_operativos": 2,
+              "rol_dominante": "arquitecta",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.3692
+            },
+            {
+              "generacion": 4,
+              "best": 0.735746,
+              "media": 0.728259,
+              "organos_operativos": 2,
+              "rol_dominante": "arquitecta",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.4203
+            },
+            {
+              "generacion": 5,
+              "best": 0.735746,
+              "media": 0.73142,
+              "organos_operativos": 2,
+              "rol_dominante": "arquitecta",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.4458
+            },
+            {
+              "generacion": 6,
+              "best": 0.735746,
+              "media": 0.733461,
+              "organos_operativos": 2,
+              "rol_dominante": "arquitecta",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.4586
+            },
+            {
+              "generacion": 7,
+              "best": 0.747632,
+              "media": 0.736582,
+              "organos_operativos": 1,
+              "rol_dominante": "arquitecta",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.4769
+            },
+            {
+              "generacion": 8,
+              "best": 0.747632,
+              "media": 0.737059,
+              "organos_operativos": 1,
+              "rol_dominante": "arquitecta",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.4861
+            },
+            {
+              "generacion": 9,
+              "best": 0.747632,
+              "media": 0.73851,
+              "organos_operativos": 1,
+              "rol_dominante": "arquitecta",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.4906
+            },
+            {
+              "generacion": 10,
+              "best": 0.747632,
+              "media": 0.73969,
+              "organos_operativos": 1,
+              "rol_dominante": "arquitecta",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.4929
+            }
+          ],
+          "organos": {
+            "organos": [
+              {
+                "organo": "organo_planificador",
+                "estado": "operativo",
+                "proposito": "ordenar el trabajo por coste/valor usando la exploración del tejido",
+                "miembros": 16,
+                "necesarios": 3,
+                "castas": [
+                  "arquitecta",
+                  "analista"
+                ],
+                "resultado": {
+                  "plan": [
+                    {
+                      "nombre": "medir_generalizacion",
+                      "coste": 2,
+                      "valor": 7
+                    },
+                    {
+                      "nombre": "documentar_proveedores",
+                      "coste": 1,
+                      "valor": 3
+                    },
+                    {
+                      "nombre": "unificar_utilidades",
+                      "coste": 3,
+                      "valor": 8
+                    },
+                    {
+                      "nombre": "conectar_modulos_huerfanos",
+                      "coste": 5,
+                      "valor": 9
+                    },
+                    {
+                      "nombre": "ampliar_banco_tareas",
+                      "coste": 8,
+                      "valor": 10
+                    }
+                  ],
+                  "tareas": 5,
+                  "exploracion_media": 0.409,
+                  "tolerancia": 0.193
+                }
+              },
+              {
+                "organo": "organo_homeostasis",
+                "estado": "missing_tissue",
+                "proposito": "regular presupuesto de mutación y cupo de hijos según recursos",
+                "miembros": 0,
+                "necesarios": 2,
+                "castas": [
+                  "estabilizadora",
+                  "exploradora"
+                ],
+                "resultado": null
+              },
+              {
+                "organo": "organo_memoria",
+                "estado": "missing_tissue",
+                "proposito": "consolidar experiencias en lecciones y fijar el umbral de aceptación",
+                "miembros": 1,
+                "necesarios": 2,
+                "castas": [
+                  "analista",
+                  "colonizadora"
+                ],
+                "resultado": null
+              }
+            ],
+            "operativos": 1,
+            "total": 3,
+            "cobertura": 0.333,
+            "resultados": {
+              "organo_planificador": {
+                "plan": [
+                  {
+                    "nombre": "medir_generalizacion",
+                    "coste": 2,
+                    "valor": 7
+                  },
+                  {
+                    "nombre": "documentar_proveedores",
+                    "coste": 1,
+                    "valor": 3
+                  },
+                  {
+                    "nombre": "unificar_utilidades",
+                    "coste": 3,
+                    "valor": 8
+                  },
+                  {
+                    "nombre": "conectar_modulos_huerfanos",
+                    "coste": 5,
+                    "valor": 9
+                  },
+                  {
+                    "nombre": "ampliar_banco_tareas",
+                    "coste": 8,
+                    "valor": 10
+                  }
+                ],
+                "tareas": 5,
+                "exploracion_media": 0.409,
+                "tolerancia": 0.193
+              }
+            }
+          },
+          "veredicto": "REVERTIDA"
+        }
+      ],
+      "vigente_despues": {
+        "seleccion": "elitista",
+        "elitismo": 2,
+        "cruce": false,
+        "mutacion_base": 0.05,
+        "bonus_diversidad": 0.0,
+        "presion": 0.1
+      }
+    },
+    {
+      "ronda": 2,
+      "vigente_antes": {
+        "seleccion": "elitista",
+        "elitismo": 1,
+        "cruce": true,
+        "mutacion_base": 0.05,
+        "bonus_diversidad": 0.0,
+        "presion": 0.1
+      },
+      "resultados": [
+        {
+          "dev_best": 0.782986,
+          "holdout_best": 0.800699,
+          "reutilizada": false,
+          "historia": [
+            {
+              "generacion": 1,
+              "best": 0.704251,
+              "media": 0.68515,
+              "organos_operativos": 3,
+              "rol_dominante": "analista",
+              "recursos": 120.0,
+              "cupo_hijas": 15,
+              "feromona": 0.7043
+            },
+            {
+              "generacion": 2,
+              "best": 0.756312,
+              "media": 0.717345,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 60.0,
+              "cupo_hijas": 10,
+              "feromona": 1.1085
+            },
+            {
+              "generacion": 3,
+              "best": 0.756722,
+              "media": 0.736526,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.311
+            },
+            {
+              "generacion": 4,
+              "best": 0.770405,
+              "media": 0.749127,
+              "organos_operativos": 3,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.4259
+            },
+            {
+              "generacion": 5,
+              "best": 0.770405,
+              "media": 0.756883,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.4833
+            },
+            {
+              "generacion": 6,
+              "best": 0.770405,
+              "media": 0.757959,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.5121
+            },
+            {
+              "generacion": 7,
+              "best": 0.770405,
+              "media": 0.758432,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.5264
+            },
+            {
+              "generacion": 8,
+              "best": 0.770405,
+              "media": 0.764023,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.5336
+            },
+            {
+              "generacion": 9,
+              "best": 0.770405,
+              "media": 0.770405,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.5372
+            },
+            {
+              "generacion": 10,
+              "best": 0.781729,
+              "media": 0.771113,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.5503
+            }
+          ],
+          "organos": {
+            "organos": [
+              {
+                "organo": "organo_planificador",
+                "estado": "operativo",
+                "proposito": "ordenar el trabajo por coste/valor usando la exploración del tejido",
+                "miembros": 16,
+                "necesarios": 3,
+                "castas": [
+                  "arquitecta",
+                  "analista"
+                ],
+                "resultado": {
+                  "plan": [
+                    {
+                      "nombre": "medir_generalizacion",
+                      "coste": 2,
+                      "valor": 7
+                    },
+                    {
+                      "nombre": "documentar_proveedores",
+                      "coste": 1,
+                      "valor": 3
+                    },
+                    {
+                      "nombre": "unificar_utilidades",
+                      "coste": 3,
+                      "valor": 8
+                    },
+                    {
+                      "nombre": "conectar_modulos_huerfanos",
+                      "coste": 5,
+                      "valor": 9
+                    },
+                    {
+                      "nombre": "ampliar_banco_tareas",
+                      "coste": 8,
+                      "valor": 10
+                    }
+                  ],
+                  "tareas": 5,
+                  "exploracion_media": 0.422,
+                  "tolerancia": 0.198
+                }
+              },
+              {
+                "organo": "organo_homeostasis",
+                "estado": "missing_tissue",
+                "proposito": "regular presupuesto de mutación y cupo de hijos según recursos",
+                "miembros": 0,
+                "necesarios": 2,
+                "castas": [
+                  "estabilizadora",
+                  "exploradora"
+                ],
+                "resultado": null
+              },
+              {
+                "organo": "organo_memoria",
+                "estado": "operativo",
+                "proposito": "consolidar experiencias en lecciones y fijar el umbral de aceptación",
+                "miembros": 16,
+                "necesarios": 2,
+                "castas": [
+                  "analista",
+                  "colonizadora"
+                ],
+                "resultado": {
+                  "lecciones": [
+                    {
+                      "generacion": 4,
+                      "score": 0.7704,
+                      "regla": "conservar parametros de la generacion ganadora"
+                    },
+                    {
+                      "generacion": 5,
+                      "score": 0.7704,
+                      "regla": "conservar parametros de la generacion ganadora"
+                    },
+                    {
+                      "generacion": 6,
+                      "score": 0.7704,
+                      "regla": "conservar parametros de la generacion ganadora"
+                    }
+                  ],
+                  "umbral_aceptacion": 0.755,
+                  "experiencias": 9
+                }
+              }
+            ],
+            "operativos": 2,
+            "total": 3,
+            "cobertura": 0.667,
+            "resultados": {
+              "organo_planificador": {
+                "plan": [
+                  {
+                    "nombre": "medir_generalizacion",
+                    "coste": 2,
+                    "valor": 7
+                  },
+                  {
+                    "nombre": "documentar_proveedores",
+                    "coste": 1,
+                    "valor": 3
+                  },
+                  {
+                    "nombre": "unificar_utilidades",
+                    "coste": 3,
+                    "valor": 8
+                  },
+                  {
+                    "nombre": "conectar_modulos_huerfanos",
+                    "coste": 5,
+                    "valor": 9
+                  },
+                  {
+                    "nombre": "ampliar_banco_tareas",
+                    "coste": 8,
+                    "valor": 10
+                  }
+                ],
+                "tareas": 5,
+                "exploracion_media": 0.422,
+                "tolerancia": 0.198
+              },
+              "organo_memoria": {
+                "lecciones": [
+                  {
+                    "generacion": 4,
+                    "score": 0.7704,
+                    "regla": "conservar parametros de la generacion ganadora"
+                  },
+                  {
+                    "generacion": 5,
+                    "score": 0.7704,
+                    "regla": "conservar parametros de la generacion ganadora"
+                  },
+                  {
+                    "generacion": 6,
+                    "score": 0.7704,
+                    "regla": "conservar parametros de la generacion ganadora"
+                  }
+                ],
+                "umbral_aceptacion": 0.755,
+                "experiencias": 9
+              }
+            }
+          },
+          "veredicto": "CONSERVADA"
+        },
+        {
+          "dev_best": 0.753057,
+          "holdout_best": 0.770481,
+          "reutilizada": false,
+          "historia": [
+            {
+              "generacion": 1,
+              "best": 0.704251,
+              "media": 0.68515,
+              "organos_operativos": 3,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.0886
+            },
+            {
+              "generacion": 2,
+              "best": 0.729251,
+              "media": 0.710192,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.2736
+            },
+            {
+              "generacion": 3,
+              "best": 0.729251,
+              "media": 0.721395,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.3661
+            },
+            {
+              "generacion": 4,
+              "best": 0.729251,
+              "media": 0.723572,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.4124
+            },
+            {
+              "generacion": 5,
+              "best": 0.729251,
+              "media": 0.724744,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.4355
+            },
+            {
+              "generacion": 6,
+              "best": 0.729251,
+              "media": 0.728377,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.447
+            },
+            {
+              "generacion": 7,
+              "best": 0.729251,
+              "media": 0.729251,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.4528
+            },
+            {
+              "generacion": 8,
+              "best": 0.729251,
+              "media": 0.729163,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.4557
+            },
+            {
+              "generacion": 9,
+              "best": 0.729251,
+              "media": 0.729251,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.4571
+            },
+            {
+              "generacion": 10,
+              "best": 0.732776,
+              "media": 0.729132,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.4614
+            }
+          ],
+          "organos": {
+            "organos": [
+              {
+                "organo": "organo_planificador",
+                "estado": "operativo",
+                "proposito": "ordenar el trabajo por coste/valor usando la exploración del tejido",
+                "miembros": 16,
+                "necesarios": 3,
+                "castas": [
+                  "arquitecta",
+                  "analista"
+                ],
+                "resultado": {
+                  "plan": [
+                    {
+                      "nombre": "medir_generalizacion",
+                      "coste": 2,
+                      "valor": 7
+                    },
+                    {
+                      "nombre": "documentar_proveedores",
+                      "coste": 1,
+                      "valor": 3
+                    },
+                    {
+                      "nombre": "unificar_utilidades",
+                      "coste": 3,
+                      "valor": 8
+                    },
+                    {
+                      "nombre": "conectar_modulos_huerfanos",
+                      "coste": 5,
+                      "valor": 9
+                    },
+                    {
+                      "nombre": "ampliar_banco_tareas",
+                      "coste": 8,
+                      "valor": 10
+                    }
+                  ],
+                  "tareas": 5,
+                  "exploracion_media": 0.511,
+                  "tolerancia": 0.229
+                }
+              },
+              {
+                "organo": "organo_homeostasis",
+                "estado": "missing_tissue",
+                "proposito": "regular presupuesto de mutación y cupo de hijos según recursos",
+                "miembros": 0,
+                "necesarios": 2,
+                "castas": [
+                  "estabilizadora",
+                  "exploradora"
+                ],
+                "resultado": null
+              },
+              {
+                "organo": "organo_memoria",
+                "estado": "operativo",
+                "proposito": "consolidar experiencias en lecciones y fijar el umbral de aceptación",
+                "miembros": 16,
+                "necesarios": 2,
+                "castas": [
+                  "analista",
+                  "colonizadora"
+                ],
+                "resultado": {
+                  "lecciones": [
+                    {
+                      "generacion": 2,
+                      "score": 0.7293,
+                      "regla": "conservar parametros de la generacion ganadora"
+                    },
+                    {
+                      "generacion": 3,
+                      "score": 0.7293,
+                      "regla": "conservar parametros de la generacion ganadora"
+                    },
+                    {
+                      "generacion": 4,
+                      "score": 0.7293,
+                      "regla": "conservar parametros de la generacion ganadora"
+                    }
+                  ],
+                  "umbral_aceptacion": 0.7147,
+                  "experiencias": 9
+                }
+              }
+            ],
+            "operativos": 2,
+            "total": 3,
+            "cobertura": 0.667,
+            "resultados": {
+              "organo_planificador": {
+                "plan": [
+                  {
+                    "nombre": "medir_generalizacion",
+                    "coste": 2,
+                    "valor": 7
+                  },
+                  {
+                    "nombre": "documentar_proveedores",
+                    "coste": 1,
+                    "valor": 3
+                  },
+                  {
+                    "nombre": "unificar_utilidades",
+                    "coste": 3,
+                    "valor": 8
+                  },
+                  {
+                    "nombre": "conectar_modulos_huerfanos",
+                    "coste": 5,
+                    "valor": 9
+                  },
+                  {
+                    "nombre": "ampliar_banco_tareas",
+                    "coste": 8,
+                    "valor": 10
+                  }
+                ],
+                "tareas": 5,
+                "exploracion_media": 0.511,
+                "tolerancia": 0.229
+              },
+              "organo_memoria": {
+                "lecciones": [
+                  {
+                    "generacion": 2,
+                    "score": 0.7293,
+                    "regla": "conservar parametros de la generacion ganadora"
+                  },
+                  {
+                    "generacion": 3,
+                    "score": 0.7293,
+                    "regla": "conservar parametros de la generacion ganadora"
+                  },
+                  {
+                    "generacion": 4,
+                    "score": 0.7293,
+                    "regla": "conservar parametros de la generacion ganadora"
+                  }
+                ],
+                "umbral_aceptacion": 0.7147,
+                "experiencias": 9
+              }
+            }
+          },
+          "veredicto": "REVERTIDA"
+        }
+      ],
+      "vigente_despues": {
+        "seleccion": "elitista",
+        "elitismo": 1,
+        "cruce": true,
+        "mutacion_base": 0.05,
+        "bonus_diversidad": 0.0,
+        "presion": 0.1
+      }
+    },
+    {
+      "ronda": 3,
+      "vigente_antes": {
+        "seleccion": "elitista",
+        "elitismo": 1,
+        "cruce": true,
+        "mutacion_base": 0.05,
+        "bonus_diversidad": 0.0,
+        "presion": 0.1
+      },
+      "resultados": [
+        {
+          "dev_best": 0.784021,
+          "holdout_best": 0.790121,
+          "reutilizada": false,
+          "historia": [
+            {
+              "generacion": 1,
+              "best": 0.704251,
+              "media": 0.68515,
+              "organos_operativos": 3,
+              "rol_dominante": "analista",
+              "recursos": 120.0,
+              "cupo_hijas": 15,
+              "feromona": 0.7043
+            },
+            {
+              "generacion": 2,
+              "best": 0.740106,
+              "media": 0.714317,
+              "organos_operativos": 3,
+              "rol_dominante": "analista",
+              "recursos": 60.0,
+              "cupo_hijas": 10,
+              "feromona": 1.0923
+            },
+            {
+              "generacion": 3,
+              "best": 0.751288,
+              "media": 0.731272,
+              "organos_operativos": 2,
+              "rol_dominante": "arquitecta",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.2975
+            },
+            {
+              "generacion": 4,
+              "best": 0.789434,
+              "media": 0.745672,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.4382
+            },
+            {
+              "generacion": 5,
+              "best": 0.789434,
+              "media": 0.753393,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.5085
+            },
+            {
+              "generacion": 6,
+              "best": 0.789434,
+              "media": 0.757823,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.5436
+            },
+            {
+              "generacion": 7,
+              "best": 0.789434,
+              "media": 0.768011,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.5612
+            },
+            {
+              "generacion": 8,
+              "best": 0.789434,
+              "media": 0.777538,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.57
+            },
+            {
+              "generacion": 9,
+              "best": 0.790805,
+              "media": 0.785954,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.5758
+            },
+            {
+              "generacion": 10,
+              "best": 0.790805,
+              "media": 0.78968,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.5787
+            }
+          ],
+          "organos": {
+            "organos": [
+              {
+                "organo": "organo_planificador",
+                "estado": "operativo",
+                "proposito": "ordenar el trabajo por coste/valor usando la exploración del tejido",
+                "miembros": 16,
+                "necesarios": 3,
+                "castas": [
+                  "arquitecta",
+                  "analista"
+                ],
+                "resultado": {
+                  "plan": [
+                    {
+                      "nombre": "medir_generalizacion",
+                      "coste": 2,
+                      "valor": 7
+                    },
+                    {
+                      "nombre": "documentar_proveedores",
+                      "coste": 1,
+                      "valor": 3
+                    },
+                    {
+                      "nombre": "unificar_utilidades",
+                      "coste": 3,
+                      "valor": 8
+                    },
+                    {
+                      "nombre": "conectar_modulos_huerfanos",
+                      "coste": 5,
+                      "valor": 9
+                    },
+                    {
+                      "nombre": "ampliar_banco_tareas",
+                      "coste": 8,
+                      "valor": 10
+                    }
+                  ],
+                  "tareas": 5,
+                  "exploracion_media": 0.391,
+                  "tolerancia": 0.187
+                }
+              },
+              {
+                "organo": "organo_homeostasis",
+                "estado": "missing_tissue",
+                "proposito": "regular presupuesto de mutación y cupo de hijos según recursos",
+                "miembros": 0,
+                "necesarios": 2,
+                "castas": [
+                  "estabilizadora",
+                  "exploradora"
+                ],
+                "resultado": null
+              },
+              {
+                "organo": "organo_memoria",
+                "estado": "operativo",
+                "proposito": "consolidar experiencias en lecciones y fijar el umbral de aceptación",
+                "miembros": 16,
+                "necesarios": 2,
+                "castas": [
+                  "analista",
+                  "colonizadora"
+                ],
+                "resultado": {
+                  "lecciones": [
+                    {
+                      "generacion": 9,
+                      "score": 0.7908,
+                      "regla": "conservar parametros de la generacion ganadora"
+                    },
+                    {
+                      "generacion": 4,
+                      "score": 0.7894,
+                      "regla": "conservar parametros de la generacion ganadora"
+                    },
+                    {
+                      "generacion": 5,
+                      "score": 0.7894,
+                      "regla": "conservar parametros de la generacion ganadora"
+                    }
+                  ],
+                  "umbral_aceptacion": 0.7741,
+                  "experiencias": 9
+                }
+              }
+            ],
+            "operativos": 2,
+            "total": 3,
+            "cobertura": 0.667,
+            "resultados": {
+              "organo_planificador": {
+                "plan": [
+                  {
+                    "nombre": "medir_generalizacion",
+                    "coste": 2,
+                    "valor": 7
+                  },
+                  {
+                    "nombre": "documentar_proveedores",
+                    "coste": 1,
+                    "valor": 3
+                  },
+                  {
+                    "nombre": "unificar_utilidades",
+                    "coste": 3,
+                    "valor": 8
+                  },
+                  {
+                    "nombre": "conectar_modulos_huerfanos",
+                    "coste": 5,
+                    "valor": 9
+                  },
+                  {
+                    "nombre": "ampliar_banco_tareas",
+                    "coste": 8,
+                    "valor": 10
+                  }
+                ],
+                "tareas": 5,
+                "exploracion_media": 0.391,
+                "tolerancia": 0.187
+              },
+              "organo_memoria": {
+                "lecciones": [
+                  {
+                    "generacion": 9,
+                    "score": 0.7908,
+                    "regla": "conservar parametros de la generacion ganadora"
+                  },
+                  {
+                    "generacion": 4,
+                    "score": 0.7894,
+                    "regla": "conservar parametros de la generacion ganadora"
+                  },
+                  {
+                    "generacion": 5,
+                    "score": 0.7894,
+                    "regla": "conservar parametros de la generacion ganadora"
+                  }
+                ],
+                "umbral_aceptacion": 0.7741,
+                "experiencias": 9
+              }
+            }
+          },
+          "veredicto": "REVERTIDA"
+        },
+        {
+          "dev_best": 0.775921,
+          "holdout_best": 0.793507,
+          "reutilizada": false,
+          "historia": [
+            {
+              "generacion": 1,
+              "best": 0.704251,
+              "media": 0.68515,
+              "organos_operativos": 3,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.0983
+            },
+            {
+              "generacion": 2,
+              "best": 0.729251,
+              "media": 0.712483,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.2785
+            },
+            {
+              "generacion": 3,
+              "best": 0.739209,
+              "media": 0.72521,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.3784
+            },
+            {
+              "generacion": 4,
+              "best": 0.739251,
+              "media": 0.731482,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.4285
+            },
+            {
+              "generacion": 5,
+              "best": 0.769569,
+              "media": 0.736825,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.4839
+            },
+            {
+              "generacion": 6,
+              "best": 0.769569,
+              "media": 0.746388,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.5115
+            },
+            {
+              "generacion": 7,
+              "best": 0.771677,
+              "media": 0.751387,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.5275
+            },
+            {
+              "generacion": 8,
+              "best": 0.771677,
+              "media": 0.760379,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.5355
+            },
+            {
+              "generacion": 9,
+              "best": 0.779569,
+              "media": 0.771082,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.5474
+            },
+            {
+              "generacion": 10,
+              "best": 0.779569,
+              "media": 0.770171,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.5533
+            }
+          ],
+          "organos": {
+            "organos": [
+              {
+                "organo": "organo_planificador",
+                "estado": "operativo",
+                "proposito": "ordenar el trabajo por coste/valor usando la exploración del tejido",
+                "miembros": 16,
+                "necesarios": 3,
+                "castas": [
+                  "arquitecta",
+                  "analista"
+                ],
+                "resultado": {
+                  "plan": [
+                    {
+                      "nombre": "medir_generalizacion",
+                      "coste": 2,
+                      "valor": 7
+                    },
+                    {
+                      "nombre": "documentar_proveedores",
+                      "coste": 1,
+                      "valor": 3
+                    },
+                    {
+                      "nombre": "unificar_utilidades",
+                      "coste": 3,
+                      "valor": 8
+                    },
+                    {
+                      "nombre": "conectar_modulos_huerfanos",
+                      "coste": 5,
+                      "valor": 9
+                    },
+                    {
+                      "nombre": "ampliar_banco_tareas",
+                      "coste": 8,
+                      "valor": 10
+                    }
+                  ],
+                  "tareas": 5,
+                  "exploracion_media": 0.362,
+                  "tolerancia": 0.177
+                }
+              },
+              {
+                "organo": "organo_homeostasis",
+                "estado": "missing_tissue",
+                "proposito": "regular presupuesto de mutación y cupo de hijos según recursos",
+                "miembros": 0,
+                "necesarios": 2,
+                "castas": [
+                  "estabilizadora",
+                  "exploradora"
+                ],
+                "resultado": null
+              },
+              {
+                "organo": "organo_memoria",
+                "estado": "operativo",
+                "proposito": "consolidar experiencias en lecciones y fijar el umbral de aceptación",
+                "miembros": 16,
+                "necesarios": 2,
+                "castas": [
+                  "analista",
+                  "colonizadora"
+                ],
+                "resultado": {
+                  "lecciones": [
+                    {
+                      "generacion": 9,
+                      "score": 0.7796,
+                      "regla": "conservar parametros de la generacion ganadora"
+                    },
+                    {
+                      "generacion": 7,
+                      "score": 0.7717,
+                      "regla": "conservar parametros de la generacion ganadora"
+                    },
+                    {
+                      "generacion": 8,
+                      "score": 0.7717,
+                      "regla": "conservar parametros de la generacion ganadora"
+                    }
+                  ],
+                  "umbral_aceptacion": 0.7588,
+                  "experiencias": 9
+                }
+              }
+            ],
+            "operativos": 2,
+            "total": 3,
+            "cobertura": 0.667,
+            "resultados": {
+              "organo_planificador": {
+                "plan": [
+                  {
+                    "nombre": "medir_generalizacion",
+                    "coste": 2,
+                    "valor": 7
+                  },
+                  {
+                    "nombre": "documentar_proveedores",
+                    "coste": 1,
+                    "valor": 3
+                  },
+                  {
+                    "nombre": "unificar_utilidades",
+                    "coste": 3,
+                    "valor": 8
+                  },
+                  {
+                    "nombre": "conectar_modulos_huerfanos",
+                    "coste": 5,
+                    "valor": 9
+                  },
+                  {
+                    "nombre": "ampliar_banco_tareas",
+                    "coste": 8,
+                    "valor": 10
+                  }
+                ],
+                "tareas": 5,
+                "exploracion_media": 0.362,
+                "tolerancia": 0.177
+              },
+              "organo_memoria": {
+                "lecciones": [
+                  {
+                    "generacion": 9,
+                    "score": 0.7796,
+                    "regla": "conservar parametros de la generacion ganadora"
+                  },
+                  {
+                    "generacion": 7,
+                    "score": 0.7717,
+                    "regla": "conservar parametros de la generacion ganadora"
+                  },
+                  {
+                    "generacion": 8,
+                    "score": 0.7717,
+                    "regla": "conservar parametros de la generacion ganadora"
+                  }
+                ],
+                "umbral_aceptacion": 0.7588,
+                "experiencias": 9
+              }
+            }
+          },
+          "veredicto": "REVERTIDA"
+        }
+      ],
+      "vigente_despues": {
+        "seleccion": "elitista",
+        "elitismo": 1,
+        "cruce": true,
+        "mutacion_base": 0.05,
+        "bonus_diversidad": 0.0,
+        "presion": 0.1
+      }
+    },
+    {
+      "ronda": 4,
+      "vigente_antes": {
+        "seleccion": "elitista",
+        "elitismo": 1,
+        "cruce": true,
+        "mutacion_base": 0.05,
+        "bonus_diversidad": 0.0,
+        "presion": 0.1
+      },
+      "resultados": [
+        {
+          "dev_best": 0.782986,
+          "holdout_best": 0.800699,
+          "reutilizada": false,
+          "historia": [
+            {
+              "generacion": 1,
+              "best": 0.704251,
+              "media": 0.68515,
+              "organos_operativos": 3,
+              "rol_dominante": "analista",
+              "recursos": 120.0,
+              "cupo_hijas": 15,
+              "feromona": 0.7043
+            },
+            {
+              "generacion": 2,
+              "best": 0.756312,
+              "media": 0.717345,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 60.0,
+              "cupo_hijas": 10,
+              "feromona": 1.1085
+            },
+            {
+              "generacion": 3,
+              "best": 0.756722,
+              "media": 0.736526,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.311
+            },
+            {
+              "generacion": 4,
+              "best": 0.770405,
+              "media": 0.749127,
+              "organos_operativos": 3,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.4259
+            },
+            {
+              "generacion": 5,
+              "best": 0.770405,
+              "media": 0.756883,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.4833
+            },
+            {
+              "generacion": 6,
+              "best": 0.770405,
+              "media": 0.757959,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.5121
+            },
+            {
+              "generacion": 7,
+              "best": 0.770405,
+              "media": 0.758432,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.5264
+            },
+            {
+              "generacion": 8,
+              "best": 0.770405,
+              "media": 0.764023,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.5336
+            },
+            {
+              "generacion": 9,
+              "best": 0.770405,
+              "media": 0.770405,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.5372
+            },
+            {
+              "generacion": 10,
+              "best": 0.781729,
+              "media": 0.771113,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.5503
+            }
+          ],
+          "organos": {
+            "organos": [
+              {
+                "organo": "organo_planificador",
+                "estado": "operativo",
+                "proposito": "ordenar el trabajo por coste/valor usando la exploración del tejido",
+                "miembros": 16,
+                "necesarios": 3,
+                "castas": [
+                  "arquitecta",
+                  "analista"
+                ],
+                "resultado": {
+                  "plan": [
+                    {
+                      "nombre": "medir_generalizacion",
+                      "coste": 2,
+                      "valor": 7
+                    },
+                    {
+                      "nombre": "documentar_proveedores",
+                      "coste": 1,
+                      "valor": 3
+                    },
+                    {
+                      "nombre": "unificar_utilidades",
+                      "coste": 3,
+                      "valor": 8
+                    },
+                    {
+                      "nombre": "conectar_modulos_huerfanos",
+                      "coste": 5,
+                      "valor": 9
+                    },
+                    {
+                      "nombre": "ampliar_banco_tareas",
+                      "coste": 8,
+                      "valor": 10
+                    }
+                  ],
+                  "tareas": 5,
+                  "exploracion_media": 0.422,
+                  "tolerancia": 0.198
+                }
+              },
+              {
+                "organo": "organo_homeostasis",
+                "estado": "missing_tissue",
+                "proposito": "regular presupuesto de mutación y cupo de hijos según recursos",
+                "miembros": 0,
+                "necesarios": 2,
+                "castas": [
+                  "estabilizadora",
+                  "exploradora"
+                ],
+                "resultado": null
+              },
+              {
+                "organo": "organo_memoria",
+                "estado": "operativo",
+                "proposito": "consolidar experiencias en lecciones y fijar el umbral de aceptación",
+                "miembros": 16,
+                "necesarios": 2,
+                "castas": [
+                  "analista",
+                  "colonizadora"
+                ],
+                "resultado": {
+                  "lecciones": [
+                    {
+                      "generacion": 4,
+                      "score": 0.7704,
+                      "regla": "conservar parametros de la generacion ganadora"
+                    },
+                    {
+                      "generacion": 5,
+                      "score": 0.7704,
+                      "regla": "conservar parametros de la generacion ganadora"
+                    },
+                    {
+                      "generacion": 6,
+                      "score": 0.7704,
+                      "regla": "conservar parametros de la generacion ganadora"
+                    }
+                  ],
+                  "umbral_aceptacion": 0.755,
+                  "experiencias": 9
+                }
+              }
+            ],
+            "operativos": 2,
+            "total": 3,
+            "cobertura": 0.667,
+            "resultados": {
+              "organo_planificador": {
+                "plan": [
+                  {
+                    "nombre": "medir_generalizacion",
+                    "coste": 2,
+                    "valor": 7
+                  },
+                  {
+                    "nombre": "documentar_proveedores",
+                    "coste": 1,
+                    "valor": 3
+                  },
+                  {
+                    "nombre": "unificar_utilidades",
+                    "coste": 3,
+                    "valor": 8
+                  },
+                  {
+                    "nombre": "conectar_modulos_huerfanos",
+                    "coste": 5,
+                    "valor": 9
+                  },
+                  {
+                    "nombre": "ampliar_banco_tareas",
+                    "coste": 8,
+                    "valor": 10
+                  }
+                ],
+                "tareas": 5,
+                "exploracion_media": 0.422,
+                "tolerancia": 0.198
+              },
+              "organo_memoria": {
+                "lecciones": [
+                  {
+                    "generacion": 4,
+                    "score": 0.7704,
+                    "regla": "conservar parametros de la generacion ganadora"
+                  },
+                  {
+                    "generacion": 5,
+                    "score": 0.7704,
+                    "regla": "conservar parametros de la generacion ganadora"
+                  },
+                  {
+                    "generacion": 6,
+                    "score": 0.7704,
+                    "regla": "conservar parametros de la generacion ganadora"
+                  }
+                ],
+                "umbral_aceptacion": 0.755,
+                "experiencias": 9
+              }
+            }
+          },
+          "veredicto": "REVERTIDA"
+        },
+        {
+          "dev_best": 0.751243,
+          "holdout_best": 0.768709,
+          "reutilizada": false,
+          "historia": [
+            {
+              "generacion": 1,
+              "best": 0.704251,
+              "media": 0.68515,
+              "organos_operativos": 3,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.0886
+            },
+            {
+              "generacion": 2,
+              "best": 0.729251,
+              "media": 0.708626,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.2736
+            },
+            {
+              "generacion": 3,
+              "best": 0.729251,
+              "media": 0.719111,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.3661
+            },
+            {
+              "generacion": 4,
+              "best": 0.729251,
+              "media": 0.72532,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.4124
+            },
+            {
+              "generacion": 5,
+              "best": 0.729251,
+              "media": 0.727801,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.4355
+            },
+            {
+              "generacion": 6,
+              "best": 0.729251,
+              "media": 0.729251,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.447
+            },
+            {
+              "generacion": 7,
+              "best": 0.729251,
+              "media": 0.729251,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.4528
+            },
+            {
+              "generacion": 8,
+              "best": 0.730934,
+              "media": 0.729356,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.4573
+            },
+            {
+              "generacion": 9,
+              "best": 0.732776,
+              "media": 0.729682,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.4615
+            },
+            {
+              "generacion": 10,
+              "best": 0.732776,
+              "media": 0.729758,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.4636
+            }
+          ],
+          "organos": {
+            "organos": [
+              {
+                "organo": "organo_planificador",
+                "estado": "operativo",
+                "proposito": "ordenar el trabajo por coste/valor usando la exploración del tejido",
+                "miembros": 16,
+                "necesarios": 3,
+                "castas": [
+                  "arquitecta",
+                  "analista"
+                ],
+                "resultado": {
+                  "plan": [
+                    {
+                      "nombre": "medir_generalizacion",
+                      "coste": 2,
+                      "valor": 7
+                    },
+                    {
+                      "nombre": "documentar_proveedores",
+                      "coste": 1,
+                      "valor": 3
+                    },
+                    {
+                      "nombre": "unificar_utilidades",
+                      "coste": 3,
+                      "valor": 8
+                    },
+                    {
+                      "nombre": "conectar_modulos_huerfanos",
+                      "coste": 5,
+                      "valor": 9
+                    },
+                    {
+                      "nombre": "ampliar_banco_tareas",
+                      "coste": 8,
+                      "valor": 10
+                    }
+                  ],
+                  "tareas": 5,
+                  "exploracion_media": 0.509,
+                  "tolerancia": 0.228
+                }
+              },
+              {
+                "organo": "organo_homeostasis",
+                "estado": "missing_tissue",
+                "proposito": "regular presupuesto de mutación y cupo de hijos según recursos",
+                "miembros": 0,
+                "necesarios": 2,
+                "castas": [
+                  "estabilizadora",
+                  "exploradora"
+                ],
+                "resultado": null
+              },
+              {
+                "organo": "organo_memoria",
+                "estado": "operativo",
+                "proposito": "consolidar experiencias en lecciones y fijar el umbral de aceptación",
+                "miembros": 16,
+                "necesarios": 2,
+                "castas": [
+                  "analista",
+                  "colonizadora"
+                ],
+                "resultado": {
+                  "lecciones": [
+                    {
+                      "generacion": 9,
+                      "score": 0.7328,
+                      "regla": "conservar parametros de la generacion ganadora"
+                    },
+                    {
+                      "generacion": 8,
+                      "score": 0.7309,
+                      "regla": "conservar parametros de la generacion ganadora"
+                    },
+                    {
+                      "generacion": 2,
+                      "score": 0.7293,
+                      "regla": "conservar parametros de la generacion ganadora"
+                    }
+                  ],
+                  "umbral_aceptacion": 0.7164,
+                  "experiencias": 9
+                }
+              }
+            ],
+            "operativos": 2,
+            "total": 3,
+            "cobertura": 0.667,
+            "resultados": {
+              "organo_planificador": {
+                "plan": [
+                  {
+                    "nombre": "medir_generalizacion",
+                    "coste": 2,
+                    "valor": 7
+                  },
+                  {
+                    "nombre": "documentar_proveedores",
+                    "coste": 1,
+                    "valor": 3
+                  },
+                  {
+                    "nombre": "unificar_utilidades",
+                    "coste": 3,
+                    "valor": 8
+                  },
+                  {
+                    "nombre": "conectar_modulos_huerfanos",
+                    "coste": 5,
+                    "valor": 9
+                  },
+                  {
+                    "nombre": "ampliar_banco_tareas",
+                    "coste": 8,
+                    "valor": 10
+                  }
+                ],
+                "tareas": 5,
+                "exploracion_media": 0.509,
+                "tolerancia": 0.228
+              },
+              "organo_memoria": {
+                "lecciones": [
+                  {
+                    "generacion": 9,
+                    "score": 0.7328,
+                    "regla": "conservar parametros de la generacion ganadora"
+                  },
+                  {
+                    "generacion": 8,
+                    "score": 0.7309,
+                    "regla": "conservar parametros de la generacion ganadora"
+                  },
+                  {
+                    "generacion": 2,
+                    "score": 0.7293,
+                    "regla": "conservar parametros de la generacion ganadora"
+                  }
+                ],
+                "umbral_aceptacion": 0.7164,
+                "experiencias": 9
+              }
+            }
+          },
+          "veredicto": "REVERTIDA"
+        }
+      ],
+      "vigente_despues": {
+        "seleccion": "elitista",
+        "elitismo": 1,
+        "cruce": true,
+        "mutacion_base": 0.05,
+        "bonus_diversidad": 0.0,
+        "presion": 0.1
+      }
+    },
+    {
+      "ronda": 5,
+      "vigente_antes": {
+        "seleccion": "elitista",
+        "elitismo": 1,
+        "cruce": true,
+        "mutacion_base": 0.05,
+        "bonus_diversidad": 0.0,
+        "presion": 0.1
+      },
+      "resultados": [
+        {
+          "dev_best": 0.790877,
+          "holdout_best": 0.762213,
+          "reutilizada": false,
+          "historia": [
+            {
+              "generacion": 1,
+              "best": 0.704251,
+              "media": 0.68515,
+              "organos_operativos": 3,
+              "rol_dominante": "analista",
+              "recursos": 120.0,
+              "cupo_hijas": 15,
+              "feromona": 0.7043
+            },
+            {
+              "generacion": 2,
+              "best": 0.756312,
+              "media": 0.717548,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 60.0,
+              "cupo_hijas": 10,
+              "feromona": 1.1085
+            },
+            {
+              "generacion": 3,
+              "best": 0.756312,
+              "media": 0.731517,
+              "organos_operativos": 3,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.3106
+            },
+            {
+              "generacion": 4,
+              "best": 0.756312,
+              "media": 0.74101,
+              "organos_operativos": 3,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.4116
+            },
+            {
+              "generacion": 5,
+              "best": 0.756312,
+              "media": 0.742663,
+              "organos_operativos": 3,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.4621
+            },
+            {
+              "generacion": 6,
+              "best": 0.768812,
+              "media": 0.752336,
+              "organos_operativos": 3,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.4998
+            },
+            {
+              "generacion": 7,
+              "best": 0.768812,
+              "media": 0.756874,
+              "organos_operativos": 3,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.5187
+            },
+            {
+              "generacion": 8,
+              "best": 0.768812,
+              "media": 0.763981,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.5281
+            },
+            {
+              "generacion": 9,
+              "best": 0.773918,
+              "media": 0.768738,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.538
+            },
+            {
+              "generacion": 10,
+              "best": 0.776493,
+              "media": 0.770415,
+              "organos_operativos": 2,
+              "rol_dominante": "analista",
+              "recursos": 30.0,
+              "cupo_hijas": 5,
+              "feromona": 1.5455
+            }
+          ],
+          "organos": {
+            "organos": [
+              {
+                "organo": "organo_planificador",
+                "estado": "operativo",
+                "proposito": "ordenar el trabajo por coste/valor usando la exploración del tejido",
+                "miembros": 16,
+                "necesarios": 3,
+                "castas": [
+                  "arquitecta",
+                  "analista"
+                ],
+                "resultado": {
+                  "plan": [
+                    {
+                      "nombre": "medir_generalizacion",
+                      "coste": 2,
+                      "valor": 7
+                    },
+                    {
+                      "nombre": "documentar_proveedores",
+                      "coste": 1,
+                      "valor": 3
+                    },
+                    {
+                      "nombre": "unificar_utilidades",
+                      "coste": 3,
+                      "valor": 8
+                    },
+                    {
+                      "nombre": "conectar_modulos_huerfanos",
+                      "coste": 5,
+                      "valor": 9
+                    },
+                    {
+                      "nombre": "ampliar_banco_tareas",
+                      "coste": 8,
+                      "valor": 10
+                    }
+                  ],
+                  "tareas": 5,
+                  "exploracion_media": 0.094,
+                  "tolerancia": 0.083
+                }
+              },
+              {
+                "organo": "organo_homeostasis",
+                "estado": "missing_tissue",
+                "proposito": "regular presupuesto de mutación y cupo de hijos según recursos",
+                "miembros": 0,
+                "necesarios": 2,
+                "castas": [
+                  "estabilizadora",
+                  "exploradora"
+                ],
+                "resultado": null
+              },
+              {
+                "organo": "organo_memoria",
+                "estado": "operativo",
+                "proposito": "consolidar experiencias en lecciones y fijar el umbral de aceptación",
+                "miembros": 16,
+                "necesarios": 2,
+                "castas": [
+                  "analista",
+                  "colonizadora"
+                ],
+                "resultado": {
+                  "lecciones": [
+                    {
+                      "generacion": 9,
+                      "score": 0.7739,
+                      "regla": "conservar parametros de la generacion ganadora"
+                    },
+                    {
+                      "generacion": 6,
+                      "score": 0.7688,
+                      "regla": "conservar parametros de la generacion ganadora"
+                    },
+                    {
+                      "generacion": 7,
+                      "score": 0.7688,
+                      "regla": "conservar parametros de la generacion ganadora"
+                    }
+                  ],
+                  "umbral_aceptacion": 0.7551,
+                  "experiencias": 9
+                }
+              }
+            ],
+            "operativos": 2,
+            "total": 3,
+            "cobertura": 0.667,
+            "resultados": {
+              "organo_planificador": {
+                "plan": [
+                  {
+                    "nombre": "medir_generalizacion",
+                    "coste": 2,
+                    "valor": 7
+                  },
+                  {
+                    "nombre": "documentar_proveedores",
+                    "coste": 1,
+                    "valor": 3
+                  },
+                  {
+                    "nombre": "unificar_utilidades",
+                    "coste": 3,
+                    "valor": 8
+                  },
+                  {
+                    "nombre": "conectar_modulos_huerfanos",
+                    "coste": 5,
+                    "valor": 9
+                  },
+                  {
+                    "nombre": "ampliar_banco_tareas",
+                    "coste": 8,
+                    "valor": 10
+                  }
+                ],
+                "tareas": 5,
+                "exploracion_media": 0.094,
+                "tolerancia": 0.083
+              },
+              "organo_memoria": {
+                "lecciones": [
+                  {
+                    "generacion": 9,
+                    "score": 0.7739,
+                    "regla": "conservar parametros de la generacion ganadora"
+                  },
+                  {
+                    "generacion": 6,
+                    "score": 0.7688,
+                    "regla": "conservar parametros de la generacion ganadora"
+                  },
+                  {
+                    "generacion": 7,
+                    "score": 0.7688,
+                    "regla": "conservar parametros de la generacion ganadora"
+                  }
+                ],
+                "umbral_aceptacion": 0.7551,
+                "experiencias": 9
+              }
+            }
+          },
+          "veredicto": "REVERTIDA"
+        },
+        {
+          "dev_best": 0.775921,
+          "holdout_best": 0.793507,
+          "reutilizada": true,
+          "veredicto": "REVERTIDA"
+        }
+      ],
+      "vigente_despues": {
+        "seleccion": "elitista",
+        "elitismo": 1,
+        "cruce": true,
+        "mutacion_base": 0.05,
+        "bonus_diversidad": 0.0,
+        "presion": 0.1
+      }
+    }
+  ],
+  "parametros": {
+    "generaciones": 10,
+    "poblacion": 16,
+    "seed": 1234
+  }
+}

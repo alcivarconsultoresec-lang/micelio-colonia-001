@@ -1,0 +1,510 @@
+{
+  "generated_at": "2026-12-08T05:49:28.287127+00:00",
+  "workdir": "C:\\Users\\lefer\\OneDrive\\Documentos\\GLOBALIA M2M\\micelio\\.runs\\bench1",
+  "history": [
+    {
+      "cycle": 1,
+      "generation": 2,
+      "children_created": 3,
+      "best_evaluation": 0.711941,
+      "best_current": 0.711941,
+      "previous_best": 0.0,
+      "delta": 0.711941,
+      "survivors": 3,
+      "extinct": 0,
+      "role_diversity": 2,
+      "roles": {
+        "estabilizadora": 1,
+        "analista": 2
+      },
+      "capabilities_pool": [
+        "cooperacion",
+        "generar_respuesta",
+        "planificacion"
+      ],
+      "lineage": {
+        "version": "3.0",
+        "nodes": 3,
+        "placeholders": 1,
+        "edges": 3,
+        "max_generation": 2,
+        "max_depth": 1,
+        "deepest_spore": "g_545db5c4",
+        "branching": {
+          "max_children": 3,
+          "parents": 1
+        },
+        "capability_frequency": {
+          "generar_respuesta": 3,
+          "cooperacion": 2,
+          "planificacion": 3
+        },
+        "capabilities_distinct": 3
+      },
+      "economy": {
+        "records": 16,
+        "units": 4,
+        "cost_cents": 1.5,
+        "tokens_in": 78,
+        "tokens_out": 306,
+        "cpu_ms": 10.488,
+        "revenue_usd": 0.0,
+        "contribution": 0.701492,
+        "capability_value_usd": 2.0,
+        "net_usd": -0.015
+      }
+    },
+    {
+      "cycle": 2,
+      "generation": 3,
+      "children_created": 3,
+      "best_evaluation": 0.727338,
+      "best_current": 0.727338,
+      "previous_best": 0.711941,
+      "delta": 0.015397,
+      "survivors": 6,
+      "extinct": 0,
+      "role_diversity": 2,
+      "roles": {
+        "analista": 3,
+        "estabilizadora": 3
+      },
+      "capabilities_pool": [
+        "cooperacion",
+        "generar_respuesta",
+        "planificacion"
+      ],
+      "lineage": {
+        "version": "3.0",
+        "nodes": 6,
+        "placeholders": 1,
+        "edges": 6,
+        "max_generation": 3,
+        "max_depth": 2,
+        "deepest_spore": "g_44393c36",
+        "branching": {
+          "max_children": 3,
+          "parents": 2
+        },
+        "capability_frequency": {
+          "generar_respuesta": 6,
+          "cooperacion": 3,
+          "planificacion": 6
+        },
+        "capabilities_distinct": 3
+      },
+      "economy": {
+        "records": 33,
+        "units": 7,
+        "cost_cents": 3.0,
+        "tokens_in": 153,
+        "tokens_out": 609,
+        "cpu_ms": 14.104,
+        "revenue_usd": 0.0,
+        "contribution": 2.118831,
+        "capability_value_usd": 3.75,
+        "net_usd": -0.03
+      }
+    },
+    {
+      "cycle": 3,
+      "generation": 4,
+      "children_created": 3,
+      "best_evaluation": 0.729283,
+      "best_current": 0.729283,
+      "previous_best": 0.727338,
+      "delta": 0.001945,
+      "survivors": 9,
+      "extinct": 0,
+      "role_diversity": 3,
+      "roles": {
+        "arquitecta": 1,
+        "estabilizadora": 3,
+        "analista": 5
+      },
+      "capabilities_pool": [
+        "cooperacion",
+        "estabilidad",
+        "generar_respuesta",
+        "planificacion"
+      ],
+      "lineage": {
+        "version": "3.0",
+        "nodes": 9,
+        "placeholders": 1,
+        "edges": 9,
+        "max_generation": 4,
+        "max_depth": 3,
+        "deepest_spore": "g_00c6d8f6",
+        "branching": {
+          "max_children": 3,
+          "parents": 3
+        },
+        "capability_frequency": {
+          "generar_respuesta": 9,
+          "cooperacion": 4,
+          "planificacion": 9,
+          "estabilidad": 1
+        },
+        "capabilities_distinct": 4
+      },
+      "economy": {
+        "records": 51,
+        "units": 10,
+        "cost_cents": 4.5,
+        "tokens_in": 231,
+        "tokens_out": 915,
+        "cpu_ms": 17.85,
+        "revenue_usd": 0.0,
+        "contribution": 4.2603740000000005,
+        "capability_value_usd": 5.75,
+        "net_usd": -0.045
+      }
+    },
+    {
+      "cycle": 4,
+      "generation": 5,
+      "children_created": 3,
+      "best_evaluation": 0.743991,
+      "best_current": 0.743991,
+      "previous_best": 0.729283,
+      "delta": 0.014708,
+      "survivors": 12,
+      "extinct": 0,
+      "role_diversity": 3,
+      "roles": {
+        "arquitecta": 4,
+        "estabilizadora": 3,
+        "analista": 5
+      },
+      "capabilities_pool": [
+        "cooperacion",
+        "estabilidad",
+        "generar_respuesta",
+        "planificacion"
+      ],
+      "lineage": {
+        "version": "3.0",
+        "nodes": 12,
+        "placeholders": 1,
+        "edges": 12,
+        "max_generation": 5,
+        "max_depth": 4,
+        "deepest_spore": "g_37de5105",
+        "branching": {
+          "max_children": 3,
+          "parents": 4
+        },
+        "capability_frequency": {
+          "generar_respuesta": 12,
+          "cooperacion": 7,
+          "planificacion": 12,
+          "estabilidad": 4
+        },
+        "capabilities_distinct": 4
+      },
+      "economy": {
+        "records": 70,
+        "units": 13,
+        "cost_cents": 6.0,
+        "tokens_in": 321,
+        "tokens_out": 1233,
+        "cpu_ms": 21.235,
+        "revenue_usd": 0.0,
+        "contribution": 7.126069000000001,
+        "capability_value_usd": 8.75,
+        "net_usd": -0.06
+      }
+    },
+    {
+      "cycle": 5,
+      "generation": 5,
+      "children_created": 3,
+      "best_evaluation": 0.743991,
+      "best_current": 0.743991,
+      "previous_best": 0.743991,
+      "delta": 0.0,
+      "survivors": 15,
+      "extinct": 0,
+      "role_diversity": 4,
+      "roles": {
+        "arquitecta": 4,
+        "colonizadora": 1,
+        "estabilizadora": 4,
+        "analista": 6
+      },
+      "capabilities_pool": [
+        "cooperacion",
+        "estabilidad",
+        "generar_respuesta",
+        "planificacion"
+      ],
+      "lineage": {
+        "version": "3.0",
+        "nodes": 15,
+        "placeholders": 1,
+        "edges": 15,
+        "max_generation": 5,
+        "max_depth": 4,
+        "deepest_spore": "g_37de5105",
+        "branching": {
+          "max_children": 3,
+          "parents": 5
+        },
+        "capability_frequency": {
+          "generar_respuesta": 15,
+          "cooperacion": 10,
+          "planificacion": 15,
+          "estabilidad": 5
+        },
+        "capabilities_distinct": 4
+      },
+      "economy": {
+        "records": 90,
+        "units": 16,
+        "cost_cents": 7.5,
+        "tokens_in": 405,
+        "tokens_out": 1545,
+        "cpu_ms": 31.714,
+        "revenue_usd": 0.0,
+        "contribution": 10.709247000000001,
+        "capability_value_usd": 11.25,
+        "net_usd": -0.075
+      }
+    },
+    {
+      "cycle": 6,
+      "generation": 5,
+      "children_created": 3,
+      "best_evaluation": 0.743991,
+      "best_current": 0.743991,
+      "previous_best": 0.743991,
+      "delta": 0.0,
+      "survivors": 18,
+      "extinct": 0,
+      "role_diversity": 5,
+      "roles": {
+        "arquitecta": 4,
+        "colonizadora": 3,
+        "estabilizadora": 4,
+        "analista": 6,
+        "exploradora": 1
+      },
+      "capabilities_pool": [
+        "cooperacion",
+        "estabilidad",
+        "generar_respuesta",
+        "planificacion"
+      ],
+      "lineage": {
+        "version": "3.0",
+        "nodes": 18,
+        "placeholders": 1,
+        "edges": 18,
+        "max_generation": 5,
+        "max_depth": 4,
+        "deepest_spore": "g_37de5105",
+        "branching": {
+          "max_children": 3,
+          "parents": 6
+        },
+        "capability_frequency": {
+          "generar_respuesta": 18,
+          "cooperacion": 13,
+          "planificacion": 18,
+          "estabilidad": 8
+        },
+        "capabilities_distinct": 4
+      },
+      "economy": {
+        "records": 111,
+        "units": 19,
+        "cost_cents": 9.0,
+        "tokens_in": 495,
+        "tokens_out": 1863,
+        "cpu_ms": 34.521,
+        "revenue_usd": 0.0,
+        "contribution": 14.971634000000002,
+        "capability_value_usd": 14.25,
+        "net_usd": -0.09
+      }
+    },
+    {
+      "cycle": 7,
+      "generation": 6,
+      "children_created": 3,
+      "best_evaluation": 0.743991,
+      "best_current": 0.743991,
+      "previous_best": 0.743991,
+      "delta": 0.0,
+      "survivors": 21,
+      "extinct": 0,
+      "role_diversity": 5,
+      "roles": {
+        "colonizadora": 3,
+        "arquitecta": 6,
+        "estabilizadora": 4,
+        "analista": 6,
+        "exploradora": 2
+      },
+      "capabilities_pool": [
+        "cooperacion",
+        "estabilidad",
+        "generar_respuesta",
+        "planificacion"
+      ],
+      "lineage": {
+        "version": "3.0",
+        "nodes": 21,
+        "placeholders": 1,
+        "edges": 21,
+        "max_generation": 6,
+        "max_depth": 5,
+        "deepest_spore": "g_e86a9089",
+        "branching": {
+          "max_children": 4,
+          "parents": 8
+        },
+        "capability_frequency": {
+          "generar_respuesta": 21,
+          "cooperacion": 16,
+          "planificacion": 21,
+          "estabilidad": 11
+        },
+        "capabilities_distinct": 4
+      },
+      "economy": {
+        "records": 134,
+        "units": 22,
+        "cost_cents": 10.5,
+        "tokens_in": 585,
+        "tokens_out": 2181,
+        "cpu_ms": 37.472,
+        "revenue_usd": 0.0,
+        "contribution": 20.673407,
+        "capability_value_usd": 17.25,
+        "net_usd": -0.105
+      }
+    },
+    {
+      "cycle": 8,
+      "generation": 6,
+      "children_created": 3,
+      "best_evaluation": 0.743991,
+      "best_current": 0.743991,
+      "previous_best": 0.743991,
+      "delta": 0.0,
+      "survivors": 24,
+      "extinct": 0,
+      "role_diversity": 5,
+      "roles": {
+        "colonizadora": 4,
+        "arquitecta": 7,
+        "estabilizadora": 4,
+        "analista": 6,
+        "exploradora": 3
+      },
+      "capabilities_pool": [
+        "cooperacion",
+        "estabilidad",
+        "generar_respuesta",
+        "planificacion"
+      ],
+      "lineage": {
+        "version": "3.0",
+        "nodes": 24,
+        "placeholders": 1,
+        "edges": 24,
+        "max_generation": 6,
+        "max_depth": 5,
+        "deepest_spore": "g_e86a9089",
+        "branching": {
+          "max_children": 5,
+          "parents": 9
+        },
+        "capability_frequency": {
+          "generar_respuesta": 24,
+          "cooperacion": 19,
+          "planificacion": 24,
+          "estabilidad": 14
+        },
+        "capabilities_distinct": 4
+      },
+      "economy": {
+        "records": 158,
+        "units": 25,
+        "cost_cents": 12.0,
+        "tokens_in": 675,
+        "tokens_out": 2499,
+        "cpu_ms": 40.539,
+        "revenue_usd": 0.0,
+        "contribution": 27.050878000000004,
+        "capability_value_usd": 20.25,
+        "net_usd": -0.12
+      }
+    }
+  ],
+  "verdict": {
+    "generations": 8,
+    "initial_best": 0.711941,
+    "final_best": 0.743991,
+    "improvement": 0.03205,
+    "improved": true,
+    "best_sequence": [
+      0.711941,
+      0.727338,
+      0.729283,
+      0.743991,
+      0.743991,
+      0.743991,
+      0.743991,
+      0.743991
+    ],
+    "max_generation_reached": 6,
+    "lineage": {
+      "version": "3.0",
+      "nodes": 24,
+      "placeholders": 1,
+      "edges": 24,
+      "max_generation": 6,
+      "max_depth": 5,
+      "deepest_spore": "g_e86a9089",
+      "branching": {
+        "max_children": 5,
+        "parents": 9
+      },
+      "capability_frequency": {
+        "generar_respuesta": 24,
+        "cooperacion": 19,
+        "planificacion": 24,
+        "estabilidad": 14
+      },
+      "capabilities_distinct": 4
+    },
+    "economy": {
+      "records": 158,
+      "units": 25,
+      "cost_cents": 12.0,
+      "tokens_in": 675,
+      "tokens_out": 2499,
+      "cpu_ms": 40.539,
+      "revenue_usd": 0.0,
+      "contribution": 27.050878000000004,
+      "capability_value_usd": 20.25,
+      "net_usd": -0.12
+    },
+    "roles": {
+      "colonizadora": 4,
+      "arquitecta": 7,
+      "estabilizadora": 4,
+      "analista": 6,
+      "exploradora": 3
+    },
+    "capabilities_pool": [
+      "cooperacion",
+      "estabilidad",
+      "generar_respuesta",
+      "planificacion"
+    ]
+  }
+}

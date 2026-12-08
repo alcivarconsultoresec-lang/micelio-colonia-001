@@ -1,0 +1,225 @@
+{
+  "started_at": "2026-12-08T06:21:20Z",
+  "seed": 7,
+  "generations": [
+    {
+      "generation": 1,
+      "best": 0.0,
+      "mean": 0.0,
+      "individuals": [
+        {
+          "genoma_id": "g_25287852",
+          "estilo": "json_estricto",
+          "temperatura": 0.66,
+          "max_tokens": 600,
+          "seed": 7,
+          "cache_key": "7b8d471349c4148ca5aa4c0a",
+          "degraded": true,
+          "modelo": null,
+          "latencia_ms": 29053.9,
+          "tokens": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0
+          },
+          "score": 0.0,
+          "detalle": {},
+          "error": "ningún modelo gratuito respondió: [{'model': 'nvidia/nemotron-3.5-lightning:free', 'error': 'respuesta vacía del modelo nvidia/nemotron-3.5-lightning:free'}, {'model': 'google/gemma-4-31b-it:free', 'error': 'HTTP 429 en /chat/completions: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly",
+          "genoma": {
+            "id": "g_25287852",
+            "parent_id": null,
+            "generation": 1,
+            "estrategia": {
+              "estilo": "json_estricto",
+              "temperatura": 0.66,
+              "max_tokens": 600
+            }
+          },
+          "generacion": 1
+        },
+        {
+          "genoma_id": "g_68b38ea5",
+          "estilo": "directo",
+          "temperatura": 0.57,
+          "max_tokens": 400,
+          "seed": 7,
+          "cache_key": "157a968273ffe75ea18064df",
+          "degraded": true,
+          "modelo": null,
+          "latencia_ms": 20272.8,
+          "tokens": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0
+          },
+          "score": 0.0,
+          "detalle": {},
+          "error": "ningún modelo gratuito respondió: [{'model': 'nvidia/nemotron-3.5-lightning:free', 'error': 'respuesta vacía del modelo nvidia/nemotron-3.5-lightning:free'}, {'model': 'google/gemma-4-31b-it:free', 'error': 'HTTP 429 en /chat/completions: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly",
+          "genoma": {
+            "id": "g_68b38ea5",
+            "parent_id": null,
+            "generation": 1,
+            "estrategia": {
+              "estilo": "directo",
+              "temperatura": 0.57,
+              "max_tokens": 400
+            }
+          },
+          "generacion": 1
+        },
+        {
+          "genoma_id": "g_ba8f37ac",
+          "estilo": "directo",
+          "temperatura": 0.64,
+          "max_tokens": 400,
+          "seed": 7,
+          "cache_key": "157a968273ffe75ea18064df",
+          "degraded": true,
+          "modelo": null,
+          "latencia_ms": 18943.0,
+          "tokens": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0
+          },
+          "score": 0.0,
+          "detalle": {},
+          "error": "ningún modelo gratuito respondió: [{'model': 'nvidia/nemotron-3.5-lightning:free', 'error': 'respuesta vacía del modelo nvidia/nemotron-3.5-lightning:free'}, {'model': 'google/gemma-4-31b-it:free', 'error': 'HTTP 429 en /chat/completions: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly",
+          "genoma": {
+            "id": "g_ba8f37ac",
+            "parent_id": null,
+            "generation": 1,
+            "estrategia": {
+              "estilo": "directo",
+              "temperatura": 0.64,
+              "max_tokens": 400
+            }
+          },
+          "generacion": 1
+        }
+      ]
+    },
+    {
+      "generation": 2,
+      "best": 1.0,
+      "mean": 0.333333,
+      "individuals": [
+        {
+          "genoma_id": "g_be088564",
+          "estilo": "json_estricto",
+          "temperatura": 0.71,
+          "max_tokens": 689,
+          "seed": 7,
+          "cache_key": "7b8d471349c4148ca5aa4c0a",
+          "degraded": true,
+          "modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "latencia_ms": 50527.3,
+          "tokens": {
+            "prompt_tokens": 519,
+            "completion_tokens": 683
+          },
+          "score": 1.0,
+          "detalle": {
+            "aritmetica": 1.0,
+            "extraccion": 1.0,
+            "clasificacion": 1.0
+          },
+          "error": null,
+          "items_ok": 9,
+          "items_total": 9,
+          "fallos_previos": [
+            {
+              "model": "nvidia/nemotron-3.5-lightning:free",
+              "error": "respuesta vacía del modelo nvidia/nemotron-3.5-lightning:free"
+            },
+            {
+              "model": "google/gemma-4-31b-it:free",
+              "error": "HTTP 429 en /chat/completions: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\",\"provi"
+            },
+            {
+              "model": "google/gemma-4-31b-it:free",
+              "error": "HTTP 429 en /chat/completions: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\",\"provi"
+            },
+            {
+              "model": "google/gemma-4-26b-a4b-it:free",
+              "error": "HTTP 429 en /chat/completions: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-4-26b-a4b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\",\"p"
+            },
+            {
+              "model": "google/gemma-4-26b-a4b-it:free",
+              "error": "HTTP 429 en /chat/completions: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-4-26b-a4b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\",\"p"
+            }
+          ],
+          "respuesta": "{\"aritmetica\":[576,507,453,56],\"extraccion\":[{\"pedido\":\"PED-590\",\"unidades\":31,\"precio\":1.94},{\"pedido\":\"PED-590\",\"unidades\":57,\"precio\":2.54}],\"clasificacion\":[\"PRIORIDAD_BAJA\",\"NORMAL\",\"NORMAL\"]}",
+          "genoma": {
+            "id": "g_be088564",
+            "parent_id": "g_25287852",
+            "generation": 2,
+            "estrategia": {
+              "estilo": "json_estricto",
+              "temperatura": 0.71,
+              "max_tokens": 689
+            }
+          },
+          "generacion": 2
+        },
+        {
+          "genoma_id": "g_5474a20d",
+          "estilo": "paso_a_paso",
+          "temperatura": 0.5,
+          "max_tokens": 632,
+          "seed": 7,
+          "cache_key": "325f199278cda7b874f2e848",
+          "degraded": true,
+          "modelo": null,
+          "latencia_ms": 26620.3,
+          "tokens": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0
+          },
+          "score": 0.0,
+          "detalle": {},
+          "error": "ningún modelo gratuito respondió: [{'model': 'nvidia/nemotron-3.5-lightning:free', 'error': 'respuesta vacía del modelo nvidia/nemotron-3.5-lightning:free'}, {'model': 'google/gemma-4-31b-it:free', 'error': 'HTTP 429 en /chat/completions: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly",
+          "genoma": {
+            "id": "g_5474a20d",
+            "parent_id": "g_25287852",
+            "generation": 2,
+            "estrategia": {
+              "estilo": "paso_a_paso",
+              "temperatura": 0.5,
+              "max_tokens": 632
+            }
+          },
+          "generacion": 2
+        },
+        {
+          "genoma_id": "g_c5d9bdd3",
+          "estilo": "paso_a_paso",
+          "temperatura": 0.48,
+          "max_tokens": 789,
+          "seed": 7,
+          "cache_key": "325f199278cda7b874f2e848",
+          "degraded": true,
+          "modelo": null,
+          "latencia_ms": 28606.1,
+          "tokens": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0
+          },
+          "score": 0.0,
+          "detalle": {},
+          "error": "ningún modelo gratuito respondió: [{'model': 'nvidia/nemotron-3.5-lightning:free', 'error': 'respuesta vacía del modelo nvidia/nemotron-3.5-lightning:free'}, {'model': 'google/gemma-4-31b-it:free', 'error': 'HTTP 429 en /chat/completions: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly",
+          "genoma": {
+            "id": "g_c5d9bdd3",
+            "parent_id": "g_25287852",
+            "generation": 2,
+            "estrategia": {
+              "estilo": "paso_a_paso",
+              "temperatura": 0.48,
+              "max_tokens": 789
+            }
+          },
+          "generacion": 2
+        }
+      ]
+    }
+  ],
+  "population_size": 3,
+  "finished_at": "2026-12-08T06:24:25Z"
+}

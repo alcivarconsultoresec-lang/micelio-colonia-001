@@ -1,0 +1,477 @@
+{
+  "version": "5.0",
+  "creado": "2026-12-08T07:21:23Z",
+  "generacion": 3,
+  "poblacion": [
+    {
+      "id": "e_fcde3b",
+      "generacion": 1,
+      "linaje": "root",
+      "genoma": {
+        "id": "g_3c3bcf",
+        "estrategia": {
+          "temperatura": 1.047,
+          "exploracion": 0.427,
+          "tasa_mutacion": 0.106
+        }
+      },
+      "capacidades": [
+        "clasificacion",
+        "agrupamiento"
+      ],
+      "procedencia": {
+        "clasificacion": "inicial",
+        "agrupamiento": "inicial"
+      },
+      "recursos": 6.0,
+      "score_dev": 0.705882,
+      "score_holdout": 0.927059,
+      "brecha": -0.221177,
+      "eficiencia": 0.408235,
+      "detalle_dev": {
+        "agrupamiento": {
+          "tarea": "agrupamiento",
+          "score": 0.678824,
+          "detalle": {
+            "parametro": "exploracion",
+            "valor": 0.427,
+            "objetivo": 0.7,
+            "distancia": 0.273
+          }
+        },
+        "clasificacion": {
+          "tarea": "clasificacion",
+          "score": 0.732941,
+          "detalle": {
+            "parametro": "exploracion",
+            "valor": 0.427,
+            "objetivo": 0.2,
+            "distancia": 0.227
+          }
+        }
+      }
+    },
+    {
+      "id": "e_6295f3",
+      "generacion": 1,
+      "linaje": "e_fcde3b",
+      "genoma": {
+        "id": "g_5d8c75",
+        "estrategia": {
+          "temperatura": 1.047,
+          "exploracion": 0.427,
+          "tasa_mutacion": 0.106
+        }
+      },
+      "capacidades": [
+        "clasificacion",
+        "agrupamiento"
+      ],
+      "procedencia": {
+        "clasificacion": "inicial",
+        "agrupamiento": "inicial"
+      },
+      "recursos": 4.0,
+      "score_dev": 0.705882,
+      "score_holdout": 0.927059,
+      "brecha": -0.221177,
+      "eficiencia": 0.408235,
+      "detalle_dev": {
+        "agrupamiento": {
+          "tarea": "agrupamiento",
+          "score": 0.678824,
+          "detalle": {
+            "parametro": "exploracion",
+            "valor": 0.427,
+            "objetivo": 0.7,
+            "distancia": 0.273
+          }
+        },
+        "clasificacion": {
+          "tarea": "clasificacion",
+          "score": 0.732941,
+          "detalle": {
+            "parametro": "exploracion",
+            "valor": 0.427,
+            "objetivo": 0.2,
+            "distancia": 0.227
+          }
+        }
+      }
+    },
+    {
+      "id": "e_bf6c5d",
+      "generacion": 2,
+      "linaje": "e_6295f3",
+      "genoma": {
+        "id": "g_0bb9b0",
+        "estrategia": {
+          "temperatura": 1.196,
+          "exploracion": 0.427,
+          "tasa_mutacion": 0.106
+        }
+      },
+      "capacidades": [
+        "clasificacion",
+        "agrupamiento"
+      ],
+      "procedencia": {
+        "clasificacion": "inicial",
+        "agrupamiento": "inicial"
+      },
+      "recursos": 2.0,
+      "score_dev": 0.705882,
+      "score_holdout": 0.927059,
+      "brecha": -0.221177,
+      "eficiencia": 0.408235,
+      "detalle_dev": {
+        "agrupamiento": {
+          "tarea": "agrupamiento",
+          "score": 0.678824,
+          "detalle": {
+            "parametro": "exploracion",
+            "valor": 0.427,
+            "objetivo": 0.7,
+            "distancia": 0.273
+          }
+        },
+        "clasificacion": {
+          "tarea": "clasificacion",
+          "score": 0.732941,
+          "detalle": {
+            "parametro": "exploracion",
+            "valor": 0.427,
+            "objetivo": 0.2,
+            "distancia": 0.227
+          }
+        }
+      }
+    },
+    {
+      "id": "e_be03a6",
+      "generacion": 2,
+      "linaje": "e_6295f3",
+      "genoma": {
+        "id": "g_9d60a7",
+        "estrategia": {
+          "temperatura": 1.047,
+          "exploracion": 0.427,
+          "tasa_mutacion": 0.106
+        }
+      },
+      "capacidades": [
+        "clasificacion",
+        "agrupamiento"
+      ],
+      "procedencia": {
+        "clasificacion": "inicial",
+        "agrupamiento": "inicial"
+      },
+      "recursos": 2.0,
+      "score_dev": 0.705882,
+      "score_holdout": 0.927059,
+      "brecha": -0.221177,
+      "eficiencia": 0.408235,
+      "detalle_dev": {
+        "agrupamiento": {
+          "tarea": "agrupamiento",
+          "score": 0.678824,
+          "detalle": {
+            "parametro": "exploracion",
+            "valor": 0.427,
+            "objetivo": 0.7,
+            "distancia": 0.273
+          }
+        },
+        "clasificacion": {
+          "tarea": "clasificacion",
+          "score": 0.732941,
+          "detalle": {
+            "parametro": "exploracion",
+            "valor": 0.427,
+            "objetivo": 0.2,
+            "distancia": 0.227
+          }
+        }
+      }
+    },
+    {
+      "id": "e_2a85d1",
+      "generacion": 3,
+      "linaje": "e_bf6c5d",
+      "genoma": {
+        "id": "g_662919",
+        "estrategia": {
+          "temperatura": 1.163,
+          "exploracion": 0.427,
+          "tasa_mutacion": 0.109
+        }
+      },
+      "capacidades": [
+        "clasificacion",
+        "agrupamiento"
+      ],
+      "procedencia": {
+        "clasificacion": "inicial",
+        "agrupamiento": "inicial"
+      },
+      "recursos": 0.0
+    },
+    {
+      "id": "e_3f22e6",
+      "generacion": 3,
+      "linaje": "e_be03a6",
+      "genoma": {
+        "id": "g_fdbdaf",
+        "estrategia": {
+          "temperatura": 1.047,
+          "exploracion": 0.427,
+          "tasa_mutacion": 0.106
+        }
+      },
+      "capacidades": [
+        "clasificacion",
+        "agrupamiento"
+      ],
+      "procedencia": {
+        "clasificacion": "inicial",
+        "agrupamiento": "inicial"
+      },
+      "recursos": 0.0
+    },
+    {
+      "id": "e_fd7f86",
+      "generacion": 3,
+      "linaje": "e_bf6c5d",
+      "genoma": {
+        "id": "g_b03589",
+        "estrategia": {
+          "temperatura": 1.196,
+          "exploracion": 0.427,
+          "tasa_mutacion": 0.106
+        }
+      },
+      "capacidades": [
+        "clasificacion",
+        "agrupamiento"
+      ],
+      "procedencia": {
+        "clasificacion": "inicial",
+        "agrupamiento": "inicial"
+      },
+      "recursos": 0.0
+    },
+    {
+      "id": "e_997031",
+      "generacion": 3,
+      "linaje": "e_bf6c5d",
+      "genoma": {
+        "id": "g_2f254e",
+        "estrategia": {
+          "temperatura": 1.196,
+          "exploracion": 0.427,
+          "tasa_mutacion": 0.106
+        }
+      },
+      "capacidades": [
+        "clasificacion",
+        "agrupamiento"
+      ],
+      "procedencia": {
+        "clasificacion": "inicial",
+        "agrupamiento": "inicial"
+      },
+      "recursos": 0.0
+    }
+  ],
+  "historia": [
+    {
+      "generacion": 1,
+      "best_dev": 0.705882,
+      "best_holdout": 0.927059,
+      "brecha_generalizacion": -0.221177,
+      "media_dev": 0.561174,
+      "mejor": "e_fcde3b",
+      "capacidades": [
+        "agrupamiento",
+        "clasificacion"
+      ],
+      "diversidad_capacidades": 9,
+      "transferencias": [
+        {
+          "utilidad": 0.089706,
+          "media_poseedores": 0.815294,
+          "media_no_poseedores": 0.725588,
+          "supera_umbral": true,
+          "motivo": "comparado con no poseedores (n=4)",
+          "salt": 3,
+          "propagar": true,
+          "capacidad": "cap:agrupamiento",
+          "donante": "e_fcde3b",
+          "receptor": "e_259ba7"
+        }
+      ],
+      "adquisicion_externa": {
+        "ok": false,
+        "motivo": "ningún modelo gratuito respondió: [{'model': 'nvidia/nemotron-3.5-lightning:free', 'error': 'HTTP 429 en /chat/completions: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&",
+        "registro": null
+      },
+      "consultas_usadas": 1,
+      "recursos_disponibles": 124.0,
+      "cupo_reproduccion": 4,
+      "poblacion": 8,
+      "economia": {
+        "engine": "micelio-resources-3.0",
+        "cycle": 0,
+        "available": 96.0,
+        "capacity": 140.0,
+        "child_cost": 7.0,
+        "totals": {
+          "allocated": 0.0,
+          "consumed": 136.0,
+          "regen": 89.0,
+          "scarcity_cycles": 0
+        },
+        "allocations": {},
+        "history_tail": []
+      }
+    },
+    {
+      "generacion": 2,
+      "best_dev": 0.705882,
+      "best_holdout": 0.927059,
+      "brecha_generalizacion": -0.221177,
+      "media_dev": 0.660319,
+      "mejor": "e_fcde3b",
+      "capacidades": [
+        "agrupamiento",
+        "clasificacion"
+      ],
+      "diversidad_capacidades": 5,
+      "transferencias": [
+        {
+          "utilidad": 0.158824,
+          "media_poseedores": 0.874118,
+          "media_no_poseedores": 0.715294,
+          "supera_umbral": true,
+          "motivo": "comparado con no poseedores (n=6)",
+          "salt": 3,
+          "propagar": true,
+          "capacidad": "cap:clasificacion",
+          "donante": "e_fcde3b",
+          "receptor": "e_cca853"
+        }
+      ],
+      "adquisicion_externa": {
+        "ok": false,
+        "motivo": "presupuesto de consultas agotado",
+        "registro": null
+      },
+      "consultas_usadas": 1,
+      "recursos_disponibles": 121.0,
+      "cupo_reproduccion": 4,
+      "poblacion": 8,
+      "economia": {
+        "engine": "micelio-resources-3.0",
+        "cycle": 0,
+        "available": 93.0,
+        "capacity": 140.0,
+        "child_cost": 7.0,
+        "totals": {
+          "allocated": 0.0,
+          "consumed": 136.0,
+          "regen": 89.0,
+          "scarcity_cycles": 0
+        },
+        "allocations": {},
+        "history_tail": []
+      }
+    },
+    {
+      "generacion": 3,
+      "best_dev": 0.705882,
+      "best_holdout": 0.927059,
+      "brecha_generalizacion": -0.221177,
+      "media_dev": 0.62625,
+      "mejor": "e_fcde3b",
+      "capacidades": [
+        "agrupamiento",
+        "clasificacion"
+      ],
+      "diversidad_capacidades": 2,
+      "transferencias": [
+        {
+          "utilidad": 0.243529,
+          "media_poseedores": 0.945882,
+          "media_no_poseedores": 0.702353,
+          "supera_umbral": true,
+          "motivo": "comparado con no poseedores (n=2)",
+          "salt": 3,
+          "propagar": true,
+          "capacidad": "cap:agrupamiento",
+          "donante": "e_fcde3b",
+          "receptor": "e_054c66"
+        }
+      ],
+      "adquisicion_externa": {
+        "ok": false,
+        "motivo": "presupuesto de consultas agotado",
+        "registro": null
+      },
+      "consultas_usadas": 1,
+      "recursos_disponibles": 121.0,
+      "cupo_reproduccion": 4,
+      "poblacion": 8,
+      "economia": {
+        "engine": "micelio-resources-3.0",
+        "cycle": 0,
+        "available": 93.0,
+        "capacity": 140.0,
+        "child_cost": 7.0,
+        "totals": {
+          "allocated": 0.0,
+          "consumed": 136.0,
+          "regen": 89.0,
+          "scarcity_cycles": 0
+        },
+        "allocations": {},
+        "history_tail": []
+      }
+    }
+  ],
+  "consultas_usadas": 1,
+  "consultas": [
+    {
+      "cuando": "2026-12-08T07:21:28Z",
+      "ok": false,
+      "error": "ningún modelo gratuito respondió: [{'model': 'nvidia/nemotron-3.5-lightning:free', 'error': 'HTTP 429 en /chat/completions: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&",
+      "local": 0.13334
+    }
+  ],
+  "config": {
+    "generaciones": 3,
+    "poblacion": 8,
+    "minutos": 2.0,
+    "seed": 88,
+    "reanudar": false,
+    "consultar": true,
+    "consultas_max": 1,
+    "tareas": [
+      "agrupamiento",
+      "bandido",
+      "clasificacion",
+      "cooperacion",
+      "deteccion_anomalias",
+      "estabilidad",
+      "estimacion",
+      "optimizacion",
+      "ordenamiento",
+      "planificacion",
+      "presupuesto",
+      "secuenciacion"
+    ],
+    "mutacion": 0.2,
+    "seleccion": "mixta"
+  },
+  "actualizado": "2026-12-08T07:21:29Z"
+}
