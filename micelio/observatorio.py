@@ -434,10 +434,10 @@ con cifras ficticias. Directiva Ω · sección XII.</footer>
         html.escape(str(col.get("latido") or "sin latido")),
         "vivo" if col.get("hijo_vivo") else "detenido",
         _v(col.get("reinicios")),
-        _kpi("cumplidos", "%s/%s" % (cumpl.get("cumplidos"), cumpl.get("total"))),
-        _kpi("parciales", cumpl.get("parciales")),
-        _kpi("no cumplidos", cumpl.get("no_cumplidos")),
-        _kpi("medido en", cumpl.get("generado_en")),
+        _kpi("cumplidos", ("%s/%s" % (cumpl.get("cumplidos"), cumpl.get("total"))) if cumpl else None),
+        _kpi("parciales", cumpl.get("parciales") if cumpl else None),
+        _kpi("no cumplidos", cumpl.get("no_cumplidos") if cumpl else None),
+        _kpi("medido en", cumpl.get("generado_en") if cumpl else None),
         filas_cumpl,
     )
 
