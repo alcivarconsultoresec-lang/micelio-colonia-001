@@ -16,8 +16,8 @@ import os
 import tempfile
 import time
 
-RETRIES = int(os.getenv("MICELIO_WRITE_RETRIES", "8"))
-BASE_DELAY = float(os.getenv("MICELIO_WRITE_DELAY", "0.05"))
+RETRIES = int(os.getenv("MICELIO_WRITE_RETRIES", "25"))
+BASE_DELAY = float(os.getenv("MICELIO_WRITE_DELAY", "0.08"))
 
 
 def replace_with_retry(src, dst, retries=None, base_delay=None):
@@ -31,7 +31,16 @@ def replace_with_retry(src, dst, retries=None, base_delay=None):
             return True
         except (PermissionError, OSError) as error:  # WinError 5 / 32
             last_error = error
-            time.sleep(delay * (attempt + 1))
+            time.sleep(min(2.0, delay * (attempt + 1)))
+    # Último recurso: dejar el contenido en un respaldo al lado del destino.
+    try:
+        respaldo = dst + ".fallback"
+        if os.path.exists(src):
+            if os.path.exists(respaldo):
+                os.unlink(respaldo)
+            os.replace(src, respaldo)
+    except OSError:
+        pass
     raise last_error if last_error else OSError("no se pudo reemplazar %s" % dst)
 
 

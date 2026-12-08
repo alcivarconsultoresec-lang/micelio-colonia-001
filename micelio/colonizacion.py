@@ -442,13 +442,68 @@ def paso(estado, rng, config):
 # --------------------------------------------------------------------------
 # Ciclo con persistencia y reanudación
 # --------------------------------------------------------------------------
+
+CAMPOS_ESPORA = ("id", "generacion", "linaje", "linaje_id", "genoma",
+                 "capacidades", "aptitud", "aptitud_holdout")
+CAMPOS_COLONIA = ("id", "habitat", "fundada_en", "origen", "linaje_id",
+                  "sin_vitalidad", "aptitud", "aptitud_holdout", "historia")
+MAX_HISTORIA_ESTADO = 200
+
+
+def _compactar(estado):
+    """Copia el estado sin campos derivados ni historial ilimitado.
+
+    El archivo pasó de ~19 MB a una fracción: eso evita el bloqueo del
+    sincronizador de OneDrive al reemplazarlo.
+    """
+    colonias = []
+    for colonia in estado.get("colonias") or []:
+        limpia = {clave: colonia.get(clave) for clave in CAMPOS_COLONIA if clave in colonia}
+        limpia["historia"] = (colonia.get("historia") or [])[-20:]
+        limpia["esporas"] = [
+            {clave: espora.get(clave) for clave in CAMPOS_ESPORA if clave in espora}
+            for espora in (colonia.get("esporas") or [])
+        ]
+        colonias.append(limpia)
+    compacto = {
+        "version": estado.get("version"),
+        "creado": estado.get("creado"),
+        "actualizado": estado.get("actualizado"),
+        "generacion": estado.get("generacion"),
+        "colonias": colonias,
+        "espacios": estado.get("espacios") or {},
+        "adyacencia": estado.get("adyacencia") or {},
+        "mundo": estado.get("mundo") or [],
+        "historia": (estado.get("historia") or [])[-MAX_HISTORIA_ESTADO:],
+        "config": estado.get("config") or {},
+        "consultas": estado.get("consultas") or [],
+        "consultas_usadas": estado.get("consultas_usadas", 0),
+    }
+    if "cierre" in estado:
+        compacto["cierre"] = estado["cierre"]
+    return compacto
+
+
+def _anexar_historial(base, registro):
+    """Añade una línea al historial sin reescribir el archivo."""
+    try:
+        os.makedirs(base, exist_ok=True)
+        with open(os.path.join(base, "historial.jsonl"), "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(registro, ensure_ascii=False) + "\n")
+    except OSError:
+        pass
+
 def ejecutar(config, base=BASE):
     os.makedirs(base, exist_ok=True)
     ruta = os.path.join(base, "estado.json")
     rng = random.Random(config["seed"])
 
     if config.get("reanudar") and os.path.exists(ruta):
-        estado = read_json(ruta, None)
+        try:
+            estado = read_json(ruta, None)
+        except OSError:
+            respaldo = ruta + ".fallback"
+            estado = read_json(respaldo, None) if os.path.exists(respaldo) else None
     else:
         estado = {
             "version": VERSION,
@@ -469,7 +524,9 @@ def ejecutar(config, base=BASE):
         while estado["generacion"] < config["generaciones"]:
             resultado = paso(estado, rng, config)
             estado["actualizado"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-            atomic_write_json(ruta, estado)
+            atomic_write_json(ruta, _compactar(estado))
+            if estado["historia"]:
+                _anexar_historial(base, estado["historia"][-1])
             print("gen %2d · colonias %d · espacios %d/%d · fundadas %d · extintas %d · aptitud %.4f" % (
                 resultado["generacion"], resultado["colonias"], len(resultado["habitats"]),
                 len(estado["espacios"]), len(resultado["fundaciones"]), len(resultado["extinciones"]),

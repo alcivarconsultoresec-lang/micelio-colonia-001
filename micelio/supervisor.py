@@ -36,7 +36,13 @@ def _ahora():
 
 
 def _leer_estado(base):
-    estado = read_json(os.path.join(base, "estado.json"), None) or {}
+    try:
+        estado = read_json(os.path.join(base, "estado.json"), None) or {}
+    except OSError:
+        try:
+            estado = read_json(os.path.join(base, "estado.json.fallback"), None) or {}
+        except OSError:
+            estado = {}
     return {
         "generacion": estado.get("generacion"),
         "colonias": len(estado.get("colonias") or []),
