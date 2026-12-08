@@ -72,6 +72,21 @@ def _estado_viva(repo, runs):
     return _leer_json(os.path.join(repo, runs, "colonizacion-viva", "estado.json"))
 
 
+def _evidencia_externa(repo):
+    """Devuelve la mejor evidencia de capacidad externa demostrada, si existe."""
+    raiz = os.path.join(repo, "experimentos", "externos")
+    mejor = None
+    if not os.path.isdir(raiz):
+        return None
+    for nombre in sorted(os.listdir(raiz)):
+        datos = _leer_json(os.path.join(raiz, nombre, "resultado.json"))
+        if not datos or datos.get("veredicto") != "capacidad_nueva_demostrada":
+            continue
+        if mejor is None or (datos.get("fecha") or "") > (mejor.get("fecha") or ""):
+            mejor = datos
+    return mejor
+
+
 def _resumen_publicado(repo, runs):
     return _leer_json(os.path.join(repo, runs, "publicacion", "resumen.json"))
 
@@ -116,6 +131,7 @@ def evaluar(repo=".", runs=".runs", experimentos="experimentos"):
         (p.get("provider") in ("openrouter", "openai_compatible", "ollama")) and p.get("available")
         for p in proveedores)
     consultas = int(viva.get("consultas_usadas") or 0)
+    externa = _evidencia_externa(repo)
 
     cumplidos, parciales, no_cumplidos = [], [], []
 
@@ -158,9 +174,11 @@ def evaluar(repo=".", runs=".runs", experimentos="experimentos"):
         "%s esporas con capacidades conservadas en el estado vivo" % len(con_capacidades)))
     resultados.append(marcar(
         "evaluacion_capacidades",
-        "parcial" if esporas else "no",
-        "holdout disponible; capacidades nuevas con modelo real: %s (consultas=%s)" % (
-            "sí" if proveedor_real and consultas else "no", consultas)))
+        "cumplido" if externa else ("parcial" if esporas else "no"),
+        "capacidad externa demostrada en holdout: %+.4f (%s)" % (
+            (externa.get("resultados") or {}).get("ganancia_holdout", 0.0),
+            (externa.get("resultados") or {}).get("modelo") or "sin modelo") if externa else
+        "holdout disponible; capacidades nuevas con modelo real: no (consultas=%s)" % consultas))
     resultados.append(marcar(
         "prevencion_regresiones",
         "cumplido" if any(p in decisiones for p in ("revertir", "no conservar")) else "parcial",

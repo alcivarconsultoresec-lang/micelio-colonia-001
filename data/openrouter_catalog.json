@@ -1,12 +1,12 @@
 {
-  "fetched_at": 1796710712.7060618,
-  "total_models": 471,
+  "fetched_at": 1796753062.8603761,
+  "total_models": 476,
   "free_models": [
     {
-      "id": "nvidia/nemotron-3.5-lightning:free",
-      "name": "NVIDIA: Nemotron 3.5 Lightning (free)",
-      "context_length": 1000000,
-      "modality": "text->text"
+      "id": "openrouter/free",
+      "name": "Free Models Router",
+      "context_length": 200000,
+      "modality": "text+image->text"
     },
     {
       "id": "google/gemma-4-31b-it:free",
@@ -33,30 +33,6 @@
       "modality": "text->text"
     },
     {
-      "id": "openrouter/free",
-      "name": "Free Models Router",
-      "context_length": 200000,
-      "modality": "text+image->text"
-    },
-    {
-      "id": "particle-ai/particle-1:free",
-      "name": "Particle AI: Particle-1 (free)",
-      "context_length": 1048576,
-      "modality": "text+image->text"
-    },
-    {
-      "id": "stealth/tinsel-alpha",
-      "name": "Tinsel Alpha",
-      "context_length": 1048576,
-      "modality": "text+image+file+audio+video->text"
-    },
-    {
-      "id": "nvidia/nemotron-3.5-super-vl:free",
-      "name": "NVIDIA: Nemotron 3.5 Super VL (free)",
-      "context_length": 1000000,
-      "modality": "text+image+video->text"
-    },
-    {
       "id": "scaledown/toolcall:free",
       "name": "ScaleDown: Toolcall (free)",
       "context_length": 1000000,
@@ -67,6 +43,30 @@
       "name": "Recursive: Flint 1.1 (free)",
       "context_length": 262144,
       "modality": "text->text"
+    },
+    {
+      "id": "particle-ai/particle-1:free",
+      "name": "Particle AI: Particle-1 (free)",
+      "context_length": 1048576,
+      "modality": "text+image->text"
+    },
+    {
+      "id": "meta/muse-ember-1.1:free",
+      "name": "Meta: Muse Ember 1.1 (free)",
+      "context_length": 1048576,
+      "modality": "text+image+file+audio+video->text"
+    },
+    {
+      "id": "nvidia/nemotron-3.5-lightning:free",
+      "name": "NVIDIA: Nemotron 3.5 Lightning (free)",
+      "context_length": 1000000,
+      "modality": "text->text"
+    },
+    {
+      "id": "nvidia/nemotron-3.5-super-vl:free",
+      "name": "NVIDIA: Nemotron 3.5 Super VL (free)",
+      "context_length": 1000000,
+      "modality": "text+image+video->text"
     },
     {
       "id": "~recursive/flint-latest:free",
