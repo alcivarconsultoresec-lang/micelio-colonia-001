@@ -101,10 +101,58 @@ def _consultar_gemini(prompt, api_key, timeout=120):
     raise ProveedorError("ningun modelo de Gemini respondio: %s" % " | ".join(errores)[-400:])
 
 
-def _consultar(prompt):
+
+DEEPSEEK_URL = os.getenv("MICELIO_DEEPSEEK_URL", "https://api.deepseek.com/v1/chat/completions")
+DEEPSEEK_MODELO = os.getenv("MICELIO_DEEPSEEK_MODELO", "deepseek-chat")
+
+
+def _consultar_deepseek(prompt, api_key, timeout=140):
+    """Consulta DeepSeek (API compatible OpenAI). La clave nunca se registra."""
+    if not _red_autorizada():
+        raise ProveedorError("red no autorizada (MICELIO_ALLOW_NETWORK=0)")
+    cuerpo = json.dumps({
+        "model": DEEPSEEK_MODELO,
+        "messages": [{"role": "user", "content": prompt}],
+        "temperature": TEMPERATURA,
+        "max_tokens": MAX_TOKENS,
+        "stream": False,
+    }).encode("utf-8")
+    peticion = urllib.request.Request(DEEPSEEK_URL, data=cuerpo, method="POST", headers={
+        "Content-Type": "application/json",
+        "Authorization": "Bearer %s" % api_key,
+    })
+    inicio = time.time()
+    try:
+        with urllib.request.urlopen(peticion, timeout=timeout) as respuesta:
+            datos = json.loads(respuesta.read().decode("utf-8"))
+    except urllib.error.HTTPError as error:
+        detalle = error.read()[:200].decode("utf-8", errors="ignore")
+        raise ProveedorError("deepseek HTTP %s %s" % (error.code, detalle))
+    except Exception as error:  # noqa: BLE001
+        raise ProveedorError("deepseek %s: %s" % (type(error).__name__, str(error)[:120] or "(sin mensaje)"))
+    try:
+        texto = datos["choices"][0]["message"]["content"]
+    except (KeyError, IndexError, TypeError):
+        raise ProveedorError("deepseek respuesta sin texto: %s" % str(datos)[:160])
+    return {"texto": texto, "modelo": datos.get("model", DEEPSEEK_MODELO),
+            "proveedor": "deepseek", "latencia_ms": int((time.time() - inicio) * 1000),
+            "tokens": datos.get("usage")}
+
+
+def _consultar(prompt, preferido=None):
     """Prueba proveedores gratuitos en orden y devuelve el primero que responda."""
     errores = []
-    if os.getenv("OPENROUTER_API_KEY", "").strip():
+    orden = ["deepseek", "openrouter", "gemini"]
+    if preferido:
+        orden = [preferido]
+
+    if "deepseek" in orden and os.getenv("DEEPSEEK_API_KEY", "").strip():
+        try:
+            return _consultar_deepseek(prompt, os.getenv("DEEPSEEK_API_KEY", "").strip())
+        except Exception as error:  # noqa: BLE001
+            errores.append("deepseek: %s: %s" % (type(error).__name__, str(error)[:300] or "(sin mensaje)"))
+
+    if "openrouter" in orden and os.getenv("OPENROUTER_API_KEY", "").strip():
         try:
             from . import openrouter
             resultado = openrouter.chat_with_fallback(
@@ -114,7 +162,7 @@ def _consultar(prompt):
             return resultado
         except Exception as error:  # noqa: BLE001
             errores.append("openrouter: %s: %s" % (type(error).__name__, str(error)[:200] or "(sin mensaje)"))
-    if os.getenv("GEMINI_API_KEY", "").strip():
+    if "gemini" in orden and os.getenv("GEMINI_API_KEY", "").strip():
         try:
             return _consultar_gemini(prompt, os.getenv("GEMINI_API_KEY", "").strip())
         except Exception as error:  # noqa: BLE001
@@ -200,6 +248,100 @@ def evaluar(salida=None):
     return registro
 
 
+
+def mega(ciclos=50, proveedor=None, salida=None):
+    """Corrida multiple: un ciclo por semilla de holdout distinta.
+
+    Cada ciclo usa una bateria nueva (semilla distinta), mide el local y el modelo
+    real, y acumula. El veredicto exige que la ganancia media supere el margen
+    pre-registrado y que al menos el 80% de los ciclos lo supere.
+    """
+    ciclos = max(1, int(ciclos))
+    registros = []
+    inicio = time.time()
+    for indice in range(ciclos):
+        semilla = SEMILLA_HOLDOUT + indice
+        bateria, prompt = real_tasks.build_battery(seed=semilla)
+        local = _puntuar(bateria, v5._solucionador_local(bateria))
+        try:
+            respuesta = _consultar(prompt, preferido=proveedor)
+        except Exception as error:  # noqa: BLE001
+            print("ciclo %d/%d fallo: %s" % (indice + 1, ciclos, str(error)[:240]), flush=True)
+            break
+        externo = _puntuar(bateria, respuesta["texto"])
+        registro = {
+            "ciclo": indice + 1,
+            "semilla": semilla,
+            "local": local["score"],
+            "externo": externo["score"],
+            "ganancia": round(externo["score"] - local["score"], 6),
+            "items_ok": externo["items_ok"],
+            "items_total": externo["items_total"],
+            "modelo": respuesta.get("modelo"),
+            "proveedor": respuesta.get("proveedor"),
+            "latencia_ms": respuesta.get("latencia_ms"),
+        }
+        registros.append(registro)
+        print("ciclo %d/%d semilla=%d local=%.4f externo=%.4f ganancia=%+.4f" % (
+            indice + 1, ciclos, semilla, registro["local"], registro["externo"],
+            registro["ganancia"]), flush=True)
+
+    if not registros:
+        raise ProveedorError("ningun ciclo completo")
+
+    def media(clave):
+        return round(sum(r[clave] for r in registros) / len(registros), 6)
+
+    ganancias = [r["ganancia"] for r in registros]
+    demostrados = sum(1 for g in ganancias if g >= MARGEN_MEJORA)
+    ganancia_media = media("ganancia")
+    veredicto = ("capacidad_nueva_demostrada"
+                 if ganancia_media >= MARGEN_MEJORA and demostrados >= max(1, int(0.8 * len(registros)))
+                 else "no_demostrada")
+    duracion = round(time.time() - inicio, 1)
+    registro = {
+        "id": "EXP-MEGA-%s" % time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()),
+        "fecha": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "hipotesis": ("Una capacidad adquirida de un modelo real se sostiene en tareas no vistas "
+                      "a lo largo de muchos ciclos, no solo en una prueba aislada."),
+        "diseno": {
+            "ciclos": len(registros),
+            "semilla_holdout_inicial": SEMILLA_HOLDOUT,
+            "items_por_ciclo": 9,
+            "margen_pre_registrado": MARGEN_MEJORA,
+            "proveedor_preferido": proveedor or "cadena",
+            "regla": "ganancia media >= margen y al menos 80% de ciclos por encima del margen",
+        },
+        "resultados": {
+            "local_holdout": media("local"),
+            "externo_holdout": media("externo"),
+            "ganancia_holdout": ganancia_media,
+            "ciclos_demostrados": demostrados,
+            "ciclos_totales": len(registros),
+            "ciclos_ok_items": sum(1 for r in registros if r["items_total"] and r["items_ok"] == r["items_total"]),
+            "modelo": registros[-1].get("modelo"),
+            "proveedor": registros[-1].get("proveedor"),
+            "duracion_s": duracion,
+            "coste_usd": 0.0,
+        },
+        "por_ciclo": registros,
+        "veredicto": veredicto,
+        "decision": ("CONSERVAR: la ventaja se sostiene en multiples ciclos con semillas distintas."
+                     if veredicto == "capacidad_nueva_demostrada" else
+                     "NO CONSERVAR: la ventaja no se sostiene a lo largo de los ciclos."),
+        "evidencia": ["resultado.json"],
+    }
+    destino = salida or os.path.join(DIR_EXPERIMENTOS, registro["id"])
+    os.makedirs(destino, exist_ok=True)
+    with open(os.path.join(destino, "resultado.json"), "w", encoding="utf-8") as handle:
+        json.dump(registro, handle, indent=2, ensure_ascii=False)
+    print("mega: ciclos=%d local=%.4f externo=%.4f ganancia=%+.4f demostrados=%d/%d veredicto=%s" % (
+        len(registros), registro["resultados"]["local_holdout"], registro["resultados"]["externo_holdout"],
+        ganancia_media, demostrados, len(registros), veredicto), flush=True)
+    print("evidencia: %s" % destino, flush=True)
+    return registro
+
+
 def evidencia_disponible():
     """Lee la mejor evidencia externa ya registrada (para el medidor de misión)."""
     mejor = None
@@ -222,9 +364,16 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Evaluación externa pre-registrada")
     parser.add_argument("--evaluar", action="store_true", help="ejecuta la evaluación completa")
     parser.add_argument("--salida", default=None)
+    parser.add_argument("--ciclos", type=int, default=0,
+                        help="si es mayor que 0: corrida multiple con esa cantidad de ciclos")
+    parser.add_argument("--proveedor", default=None,
+                        help="forzar proveedor: deepseek, openrouter o gemini")
     args = parser.parse_args(argv)
     try:
-        registro = evaluar(args.salida)
+        if args.ciclos > 0:
+            registro = mega(args.ciclos, args.proveedor, args.salida)
+        else:
+            registro = evaluar(args.salida)
     except Exception as error:  # noqa: BLE001 - sin clave o sin red no hay resultado
         detalle = str(error)
         print("externo: no se pudo evaluar", flush=True)

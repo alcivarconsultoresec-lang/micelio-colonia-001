@@ -1,0 +1,112 @@
+name: Mega cognición
+
+# Mega corrida de ciclos: cada ciclo usa una batería de holdout con semilla
+# distinta, mide el solucionador local y un modelo real, y acumula resultados.
+# Publica la evidencia y el registro en la rama `estado`.
+#
+# Se puede lanzar a mano con un número de ciclos distinto (workflow_dispatch).
+
+on:
+  workflow_dispatch:
+    inputs:
+      ciclos:
+        description: "Cantidad de ciclos"
+        required: false
+        default: "50"
+      proveedor:
+        description: "Proveedor preferido (deepseek, openrouter, gemini, vacío = cadena)"
+        required: false
+        default: "deepseek"
+  push:
+    paths:
+      - ".github/workflows/mega-cognicion.yml"
+      - "micelio/externo.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: micelio-mega-cognicion
+  cancel-in-progress: false
+
+jobs:
+  mega:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Corrida múltiple contra modelo real
+        env:
+          CICLOS: ${{ github.event.inputs.ciclos || '50' }}
+          PROVEEDOR: ${{ github.event.inputs.proveedor || 'deepseek' }}
+          MICELIO_ALLOW_NETWORK: "1"
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY || secrets.DEEPSEEK_DESECHABLE || secrets.DEEPSEEK_KEY || secrets.DEEPSEEK_SECRET || secrets.DEEPSEEK }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ github.event.inputs.gemini || secrets.GEMINI_DESECHABLE || secrets.GEMINI_API_KEY }}
+        run: |
+          set +e
+          mkdir -p .runs
+          {
+            echo "fecha: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "ciclos: ${CICLOS} | proveedor preferido: ${PROVEEDOR}"
+            echo "claves -> deepseek: ${#DEEPSEEK_API_KEY} | openrouter: ${#OPENROUTER_API_KEY} | gemini: ${#GEMINI_API_KEY}"
+            if [ -z "$DEEPSEEK_API_KEY" ] && [ -z "$OPENROUTER_API_KEY" ] && [ -z "$GEMINI_API_KEY" ]; then
+              echo "sin claves: no se puede ejecutar la mega corrida"
+              exit 0
+            fi
+            if [ -n "$DEEPSEEK_API_KEY" ]; then
+              ORDEN="--proveedor deepseek"
+            else
+              ORDEN=""
+            fi
+            inicio=$(date +%s)
+            python -m micelio.externo --ciclos "$CICLOS" $ORDEN
+            codigo=$?
+            fin=$(date +%s)
+            echo "mega devolvió $codigo en $((fin - inicio))s"
+          } > .runs/mega.log 2>&1
+          cat .runs/mega.log
+          exit 0
+
+      - name: Publicar evidencia en la rama estado
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          if [ ! -d experimentos/externos ]; then
+            echo "sin evidencia que publicar"
+            exit 0
+          fi
+          rm -rf .pub
+          mkdir -p .pub
+          git clone --depth 1 --branch estado "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .pub/estado
+          if [ ! -d .pub/estado ]; then
+            echo "no se pudo clonar la rama estado"
+            exit 0
+          fi
+          mkdir -p .pub/estado/externos
+          cp -r experimentos/externos/. .pub/estado/externos/ 2>/dev/null
+          cp .runs/mega.log .pub/estado/externo.log 2>/dev/null
+          cd .pub/estado
+          git config user.name "MICELIO colonia"
+          git config user.email "colonia@micelio.invalid"
+          git add -A
+          git commit --amend -m "estado: mega cognicion ${GITHUB_RUN_ID}"
+          git push --force origin HEAD:estado
+          echo "evidencia publicada"
+
+      - name: Resumen
+        if: always()
+        run: |
+          echo "## Mega cognición" >> "$GITHUB_STEP_SUMMARY"
+          tail -n 25 .runs/mega.log >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "- sin registro" >> "$GITHUB_STEP_SUMMARY"

@@ -26,7 +26,6 @@ on:
       - ".github/workflows/colonia-nucleo.yml"
       - "scripts/ci_estado.py"
       - "micelio/cumplimiento.py"
-      - "micelio/externo.py"
 
 # verificacion de cognicion externa con clave: 2026-12-08T15:58:03Z
 
