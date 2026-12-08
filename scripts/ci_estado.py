@@ -121,6 +121,16 @@ def _rama_existe():
 
 def publicar(destino=PUBLICACION, mensaje=None):
     """Publica los archivos en la rama de estado con un solo commit."""
+    try:
+        return _publicar(destino, mensaje)
+    except Exception as error:  # noqa: BLE001
+        import traceback
+        _log("ERROR publicando: %s" % error)
+        _log(traceback.format_exc()[-800:])
+        return 4
+
+
+def _publicar(destino=PUBLICACION, mensaje=None):
     repo = os.environ.get("GITHUB_REPOSITORY", "")
     token = os.environ.get("GITHUB_TOKEN", "")
     if not repo or not token:
@@ -128,7 +138,14 @@ def publicar(destino=PUBLICACION, mensaje=None):
         return 2
 
     url = "https://x-access-token:%s@github.com/%s.git" % (token, repo)
-    trabajo = tempfile.mkdtemp(prefix="estado-")
+    trabajo = os.path.join(".runs", "worktree-estado")
+    try:
+        if os.path.isdir(trabajo):
+            shutil.rmtree(trabajo, ignore_errors=True)
+        os.makedirs(trabajo, exist_ok=True)
+    except OSError as error:
+        _log("no se pudo preparar el directorio de trabajo: %s" % error)
+        return 3
 
     if _rama_existe():
         codigo, _, error = _git("clone", "--depth", "1", "--branch", RAMO_ESTADO, url, trabajo)
@@ -173,8 +190,14 @@ def publicar(destino=PUBLICACION, mensaje=None):
         return 0
 
     modo_force = "--force-with-lease" if amend else "--force"
-    codigo, _, error = _git("-C", trabajo, "push", modo_force,
-                            "origin", "HEAD:refs/heads/%s" % RAMO_ESTADO)
+    _log("publicando %s archivos desde %s" % (len(os.listdir(trabajo)), trabajo))
+    # La URL ya lleva la credencial: se empuja contra ella directamente, sin
+    # depender de un remoto configurado ni de helpers (que fallan en sandboxes).
+    codigo, _, error = _git("-C", trabajo,
+                            "-c", "credential.helper=",
+                            "-c", "core.askPass=",
+                            "push", modo_force,
+                            url, "HEAD:refs/heads/%s" % RAMO_ESTADO)
     if codigo != 0:
         _log("push rechazado: %s" % error[:200])
         return 1
