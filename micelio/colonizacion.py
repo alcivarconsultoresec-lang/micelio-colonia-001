@@ -149,6 +149,47 @@ def colonia_fundadora(rng, habitat, tamano=6):
     }
 
 
+def _distancia(a, b):
+    """Distancia normalizada entre dos estrategias (0 idénticas, 1 opuestas)."""
+    claves = ("temperatura", "exploracion", "tasa_mutacion")
+    total = 0.0
+    for clave in claves:
+        total += abs(float(a.get(clave, 0.5)) - float(b.get(clave, 0.5)))
+    return min(1.0, total / 1.5)
+
+
+def _especializacion(estado):
+    """Cuánto se diferencian los campeones de cada colonia.
+
+    Si todas las colonias llegan al mismo genoma, no hay especialización: hay un
+    óptimo único. Si el territorio crece y las distancias crecen con él, cada
+    espacio está seleccionando linajes distintos.
+    """
+    campeones = []
+    for colonia in estado["colonias"]:
+        if not colonia["esporas"]:
+            continue
+        mejor = max(colonia["esporas"], key=lambda e: e.get("aptitud", 0.0))
+        campeones.append(mejor["genoma"]["estrategia"])
+    distancias = []
+    for i, primero in enumerate(campeones):
+        for segundo in campeones[i + 1:]:
+            distancias.append(_distancia(primero, segundo))
+    media = round(sum(distancias) / len(distancias), 4) if distancias else 0.0
+    parametros = {}
+    for clave in ("temperatura", "exploracion", "tasa_mutacion"):
+        valores = [float(c.get(clave, 0.5)) for c in campeones]
+        if valores:
+            media_p = sum(valores) / len(valores)
+            varianza = sum((v - media_p) ** 2 for v in valores) / len(valores)
+            parametros[clave] = round(varianza ** 0.5, 4)
+    return {
+        "distancia_media": media,
+        "desviacion_parametros": parametros,
+        "linajes": len({c.get("origen") for c in estado["colonias"]}),
+        "campeones": len(campeones),
+    }
+
 def _nuevo_espacio(rng, estado):
     """Crea un espacio nuevo cuando todos los conocidos están ocupados.
 
@@ -215,7 +256,15 @@ def paso(estado, rng, config):
             espora["aptitud"] = _aptitud(espora, tareas, banco.SALT_DEV, config.get("capacidades", False))[0]
             espora["aptitud_holdout"] = _aptitud(espora, tareas, banco.SALT_HOLDOUT, config.get("capacidades", False))[0]
         colonia["esporas"] = supervivientes + nuevas
-        colonia["esporas"].sort(key=lambda e: e["aptitud"], reverse=True)
+        bonus = float(config.get("diversidad", 0.0))
+        if bonus > 0:
+            referencia = max(colonia["esporas"], key=lambda e: e["aptitud"])["genoma"]["estrategia"]
+            colonia["esporas"].sort(
+                key=lambda e: e["aptitud"] + bonus * _distancia(
+                    referencia, e["genoma"]["estrategia"]),
+                reverse=True)
+        else:
+            colonia["esporas"].sort(key=lambda e: e["aptitud"], reverse=True)
         colonia["esporas"] = colonia["esporas"][: config["tamano_colonia"]]
 
         # 3. vitalidad: sin aptitud mínima durante GENERACIONES_GRACIA se extingue
@@ -289,6 +338,7 @@ def paso(estado, rng, config):
         "expansiones": len(expansiones),
         "extinciones": len(extinciones),
         "migraciones": len(migraciones),
+        "especializacion": _especializacion(estado),
         "cobertura_capacidades": round(
             sum(len(set(c["esporas"][0].get("capacidades") or []))
                 for c in estado["colonias"]) / max(1, len(estado["colonias"])), 2),
@@ -372,6 +422,8 @@ def main(argv=None):
     parser.add_argument("--habitat-inicial", default="cuenca")
     parser.add_argument("--seed", type=int, default=2026)
     parser.add_argument("--reanudar", action="store_true")
+    parser.add_argument("--diversidad", type=float, default=0.6,
+                        help="bonus por distancia al campeon local")
     parser.add_argument("--capacidades", action="store_true",
                         help="las esporas deben adquirir capacidades para cada espacio")
     parser.add_argument("--base", default=BASE)
@@ -384,6 +436,7 @@ def main(argv=None):
         "seed": args.seed,
         "reanudar": args.reanudar,
         "capacidades": args.capacidades,
+        "diversidad": args.diversidad,
     }
     resumen = ejecutar(config, base=args.base)
     print(json.dumps(resumen, indent=2, ensure_ascii=False))

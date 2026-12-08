@@ -1,0 +1,30 @@
+{
+  "id": "EXP-ESPECIALIZACION",
+  "fecha": "2026-12-08",
+  "commit": "c408673",
+  "hipotesis": "Una presion de diversidad local permite colonizar mas espacios y especializa los linajes, sin degradar la aptitud.",
+  "diseno": "50 generaciones, seed 2026, max 22 colonias, capacidades activas, diversidad 0.0 vs 0.6.",
+  "resultados": {
+    "sin_presion": {
+      "colonias": 3,
+      "generacion": 50,
+      "distancia_inicial": 0.028,
+      "distancia_final": 0.1867,
+      "aptitud_inicial": 0.481273,
+      "aptitud_final": 0.480374,
+      "linajes": 3
+    },
+    "con_presion": {
+      "colonias": 20,
+      "generacion": 50,
+      "distancia_inicial": 0.028,
+      "distancia_final": 0.3271,
+      "aptitud_inicial": 0.481273,
+      "aptitud_final": 0.695892,
+      "linajes": 10
+    }
+  },
+  "conclusion": "Confirmada: con presion 20 colonias vs 3, distancia entre campeones 0.187 -> 0.327, linajes 3 -> 10, aptitud +0.2155.",
+  "decision": "CONSERVAR diversidad=0.6 como default.",
+  "revertidas": []
+}
