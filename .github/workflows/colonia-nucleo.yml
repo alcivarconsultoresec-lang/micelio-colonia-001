@@ -17,6 +17,10 @@ on:
         description: "Presupuesto de tiempo de pared de la corrida"
         required: false
         default: "300"
+      gemini:
+        description: "Clave Gemini desechable (si no existe el secreto GEMINI_API_KEY)"
+        required: false
+        default: ""
   push:
     paths:
       - ".github/workflows/colonia-nucleo.yml"
@@ -93,7 +97,7 @@ jobs:
         if: always()
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ github.event.inputs.gemini || secrets.GEMINI_API_KEY }}
           MICELIO_ALLOW_NETWORK: "1"
         run: |
           set +e
