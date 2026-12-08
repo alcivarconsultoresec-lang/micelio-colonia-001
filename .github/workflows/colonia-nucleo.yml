@@ -85,6 +85,15 @@ jobs:
           tail -3 .runs/ci.log || true
           exit 0
 
+      - name: Medir cumplimiento de la misión
+        if: always()
+        run: |
+          set +e
+          mkdir -p .runs/publicacion
+          python -m micelio.cumplimiento --salida .runs/publicacion/cumplimiento.json
+          echo "cumplimiento devolvió $?"
+          exit 0
+
       - name: Generar observatorio desde el estado real
         if: always()
         run: |

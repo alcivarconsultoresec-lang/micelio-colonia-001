@@ -187,7 +187,7 @@ def _publicar(destino=PUBLICACION, mensaje=None):
         _git("-C", trabajo, "checkout", "--orphan", RAMO_ESTADO)
         amend = False
 
-    for nombre in ("estado.json.gz", "historial.jsonl.gz", "resumen.json"):
+    for nombre in ("estado.json.gz", "historial.jsonl.gz", "resumen.json", "cumplimiento.json"):
         origen = os.path.join(destino, nombre)
         if os.path.exists(origen):
             shutil.copy2(origen, os.path.join(trabajo, nombre))

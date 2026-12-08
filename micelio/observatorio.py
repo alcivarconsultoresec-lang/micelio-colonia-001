@@ -130,6 +130,7 @@ def recolectar(repo=".", runs=".runs", experimentos="experimentos"):
     viva, viva_meta = _leer(os.path.join(runs, "colonizacion-viva", "estado.json"))
     latido, latido_meta = _leer(os.path.join(runs, "colonizacion-viva", "heartbeat.json"))
     proveedores, proveedores_meta = _proveedores()
+    cumplimiento, cumplimiento_meta = _leer(os.path.join(runs, "publicacion", "cumplimiento.json"))
 
     datos_deriva = proposito.detectar_deriva(
         historia, [item["datos"] for item in exp_lista])
@@ -166,6 +167,8 @@ def recolectar(repo=".", runs=".runs", experimentos="experimentos"):
                           "evidencia": len(item["datos"].get("evidencia") or []),
                           "meta": item["meta"]} for item in exp_lista],
         "experimentos_meta": exp_meta,
+        "cumplimiento": cumplimiento or {},
+        "cumplimiento_meta": cumplimiento_meta,
         "proposito": proposito.inyectar(repo),
         "deriva": datos_deriva,
         "plan": proposito.seleccionar_siguiente(datos_deriva["alertas"]),
@@ -254,6 +257,14 @@ def generar_html(datos):
             html.escape(str(p.get("categoria"))), html.escape(str(p.get("accion"))),
             html.escape(str(p.get("motivo"))))
         for p in (datos.get("plan") or [])) or '<tr><td colspan="3" class="sin">sin plan</td></tr>'
+
+    cumpl = datos.get("cumplimiento") or {}
+    filas_cumpl = "".join(
+        '<tr><td>%s</td><td class="%s">%s</td><td>%s</td></tr>' % (
+            html.escape(str(r.get("nombre") or r.get("requisito"))),
+            {"cumplido": "ok", "parcial": "alerta"}.get(str(r.get("estado")), "mal"),
+            html.escape(str(r.get("estado"))), html.escape(str(r.get("evidencia"))))
+        for r in (cumpl.get("requisitos") or [])) or '<tr><td colspan="3" class="sin">sin medición de cumplimiento</td></tr>'
 
     filas_prov = "".join(
         '<tr><td>%s</td><td class="%s">%s</td><td>%s</td></tr>' % (
@@ -366,6 +377,15 @@ def generar_html(datos):
   <div class="origen">origen: .runs/colonizacion-viva/estado.json + heartbeat.json · latido %s · proceso %s · reinicios %s</div>
 </section>
 
+<section>
+  <h2>7 · Cumplimiento de misión (medido desde artefactos)</h2>
+  <div class="grid">%s %s %s %s</div>
+  <table style="margin-top:12px"><thead><tr><th>requisito</th><th>estado</th><th>evidencia</th></tr></thead>
+  <tbody>%s</tbody></table>
+  <div class="origen">origen: .runs/publicacion/cumplimiento.json · calculado por micelio/cumplimiento.py ·
+  sin evidencia no se declara cumplido</div>
+</section>
+
 </main>
 <footer>Dashboard generada desde artefactos reales. Cada bloque indica su archivo de origen y
 fecha de modificación. Los valores ausentes se muestran como «sin datos»; no se rellenan
@@ -414,6 +434,11 @@ con cifras ficticias. Directiva Ω · sección XII.</footer>
         html.escape(str(col.get("latido") or "sin latido")),
         "vivo" if col.get("hijo_vivo") else "detenido",
         _v(col.get("reinicios")),
+        _kpi("cumplidos", "%s/%s" % (cumpl.get("cumplidos"), cumpl.get("total"))),
+        _kpi("parciales", cumpl.get("parciales")),
+        _kpi("no cumplidos", cumpl.get("no_cumplidos")),
+        _kpi("medido en", cumpl.get("generado_en")),
+        filas_cumpl,
     )
 
 

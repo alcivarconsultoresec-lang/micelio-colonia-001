@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MICELIO · Observatorio</title><style>
+:root{--fondo:#0d1117;--panel:#161b22;--borde:#30363d;--texto:#e6edf3;--tenue:#8b949e;
+--verde:#3fb950;--ambar:#d29922;--rojo:#f85149;--azul:#58a6ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+header{padding:20px 28px;border-bottom:1px solid var(--borde);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+h1{font-size:20px;margin:0}h2{font-size:15px;margin:0 0 10px;color:var(--azul)}
+main{padding:20px 28px;display:grid;gap:18px}
+section{background:var(--panel);border:1px solid var(--borde);border-radius:8px;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.kpi{border:1px solid var(--borde);border-radius:6px;padding:10px}
+.kpi .v{font-size:20px;font-weight:700}.kpi .l{color:var(--tenue);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--borde);vertical-align:top}
+th{color:var(--tenue);font-weight:600}
+.origen{color:var(--tenue);font-size:11px;word-break:break-all}
+.ok{color:var(--verde)}.alerta{color:var(--ambar)}.mal{color:var(--rojo)}.sin{color:var(--tenue)}
+footer{padding:16px 28px;color:var(--tenue);border-top:1px solid var(--borde);font-size:12px}
+</style></head>
+<body>
+<header>
+  <div><h1>MICELIO · Observatorio</h1>
+  <div class="origen">generado 2026-12-08T17:01:13Z · versión observatorio 1.0</div></div>
+  <div class="origen">commit 4505c2a · rama master · tags sin tags · árbol limpio</div>
+</header>
+<main>
+
+<section>
+  <h2>1 · Identidad y estado</h2>
+  <div class="grid">
+    <div class="kpi"><div class="v">8053</div><div class="l">generación</div></div> <div class="kpi"><div class="v">0</div><div class="l">población</div></div> <div class="kpi"><div class="v"><span class="sin">sin datos</span></div><div class="l">mejor dev</div></div> <div class="kpi"><div class="v"><span class="sin">sin datos</span></div><div class="l">mejor holdout</div></div> <div class="kpi"><div class="v"><span class="sin">sin datos</span></div><div class="l">brecha</div></div> <div class="kpi"><div class="v">0</div><div class="l">consultas externas</div></div>
+  </div>
+  <div class="grid" style="margin-top:12px">
+    <div class="kpi"><div class="v"><span class="sin">sin datos</span></div><div class="l">Python</div></div> <div class="kpi"><div class="v"><span class="sin">sin datos</span></div><div class="l">CPUs</div></div> <div class="kpi"><div class="v"><span class="sin">sin datos</span></div><div class="l">red</div></div>
+  </div>
+  <div class="origen">origen: .runs\nube\colonizacion-viva\estado.json · modificado 2026-12-08T17:01:05Z · 1069259 bytes</div>
+  <div class="origen">propósito: <span class="alerta">el estado no tiene propósito inyectado</span> · digest 1e062c0b11e6020c</div>
+</section>
+
+<section>
+  <h2>2 · Evolución (generaciones reales)</h2>
+  <table><thead><tr><th>gen</th><th>dev</th><th>holdout</th><th>brecha</th><th>diversidad</th><th>capacidades</th></tr></thead>
+  <tbody><tr><td>8042</td><td><span class="sin">sin datos</span></td><td><span class="sin">sin datos</span></td><td>0.0</td><td><span class="sin">sin datos</span></td><td><span class="sin">sin datos</span></td></tr><tr><td>8043</td><td><span class="sin">sin datos</span></td><td><span class="sin">sin datos</span></td><td>0.0</td><td><span class="sin">sin datos</span></td><td><span class="sin">sin datos</span></td></tr><tr><td>8044</td><td><span class="sin">sin datos</span></td><td><span class="sin">sin datos</span></td><td>0.0</td><td><span class="sin">sin datos</span></td><td><span class="sin">sin datos</span></td></tr><tr><td>8045</td><td><span class="sin">sin datos</span></td><td><span class="sin">sin datos</span></td><td>0.0</td><td><span class="sin">sin datos</span></td><td><span class="sin">sin datos</span></td></tr><tr><td>8046</td><td><span class="sin">sin datos</span></td><td><span class="sin">sin datos</span></td><td>0.0</td><td><span class="sin">sin datos</span></td><td><span class="sin">sin datos</span></td></tr><tr><td>8047</td><td><span class="sin">sin datos</span></td><td><span class="sin">sin datos</span></td><td>0.0</td><td><span class="sin">sin datos</span></td><td><span class="sin">sin datos</span></td></tr><tr><td>8048</td><td><span class="sin">sin datos</span></td><td><span class="sin">sin datos</span></td><td>0.0</td><td><span class="sin">sin datos</span></td><td><span class="sin">sin datos</span></td></tr><tr><td>8049</td><td><span class="sin">sin datos</span></td><td><span class="sin">sin datos</span></td><td>0.0</td><td><span class="sin">sin datos</span></td><td><span class="sin">sin datos</span></td></tr><tr><td>8050</td><td><span class="sin">sin datos</span></td><td><span class="sin">sin datos</span></td><td>0.0</td><td><span class="sin">sin datos</span></td><td><span class="sin">sin datos</span></td></tr><tr><td>8051</td><td><span class="sin">sin datos</span></td><td><span class="sin">sin datos</span></td><td>0.0</td><td><span class="sin">sin datos</span></td><td><span class="sin">sin datos</span></td></tr><tr><td>8052</td><td><span class="sin">sin datos</span></td><td><span class="sin">sin datos</span></td><td>0.0</td><td><span class="sin">sin datos</span></td><td><span class="sin">sin datos</span></td></tr><tr><td>8053</td><td><span class="sin">sin datos</span></td><td><span class="sin">sin datos</span></td><td>0.0</td><td><span class="sin">sin datos</span></td><td><span class="sin">sin datos</span></td></tr></tbody></table>
+  <div class="origen">origen: .runs\nube\colonizacion-viva\estado.json · modificado 2026-12-08T17:01:05Z · 1069259 bytes</div>
+</section>
+
+<section>
+  <h2>3 · Inteligencia y aprendizaje</h2>
+  <table><thead><tr><th>bucle</th><th>holdout base</th><th>holdout vigente</th><th>conservadas</th><th>revertidas</th></tr></thead>
+  <tbody><tr><td>autorrecursivo</td><td><span class="sin">sin datos</span></td><td><span class="sin">sin datos</span></td><td><span class="sin">sin datos</span></td><td><span class="sin">sin datos</span></td></tr></tbody></table>
+  <div class="origen">origen: .runs\nube\noche\auto\estado.json — <span class="mal">no existe</span></div>
+  <table style="margin-top:12px"><thead><tr><th>experimento</th><th>fecha</th><th>decisión</th><th>dev</th><th>evidencia</th></tr></thead>
+  <tbody><tr><td>EXP-2026-12-08-BRECHA</td><td>2026-12-08</td><td>CONSERVAR modo perturbacion como default del banco. REVERTIDO el uso de rotacion como criterio de generalizacion.</td><td><span class="sin">sin datos</span></td><td>0</td></tr><tr><td>EXP-AMBIENTE</td><td>2026-12-08</td><td>NO CONSERVAR como default; queda como opcion (--perturbacion-cada) con evidencia neutral.</td><td><span class="sin">sin datos</span></td><td>0</td></tr><tr><td>EXP-DISPERSION</td><td>2026-12-08</td><td>REVERTIR: dispersion predictiva desactivada por defecto; queda como opcion con evidencia en contra.</td><td><span class="sin">sin datos</span></td><td>0</td></tr><tr><td>EXP-ESPECIALIZACION</td><td>2026-12-08</td><td>CONSERVAR diversidad=0.6 como default.</td><td><span class="sin">sin datos</span></td><td>0</td></tr><tr><td>EXP-EVOLUCION-100</td><td>2026-12-08</td><td>CONSERVAR diversidad=0.6 y capacidades activas.</td><td>0.772908</td><td>0</td></tr><tr><td>EXP-EVOLUCION-200</td><td>2026-12-08</td><td>CONSERVAR configuracion actual (capacidades + diversidad 0.6 + dispersion aleatoria).</td><td>0.823958</td><td>0</td></tr><tr><td>EXP-HERRAMIENTAS</td><td>2026-12-08</td><td>NO CONSERVAR como default; queda como opcion (--herramientas) con evidencia cercana a significativa. Repetir con mas semillas antes de activar.</td><td><span class="sin">sin datos</span></td><td>0</td></tr><tr><td>EXP-LINAJE</td><td>2026-12-08</td><td>NO CONSERVAR la cuota como default (queda en 0.0). El problema del monopolio se registra como limitacion abierta.</td><td><span class="sin">sin datos</span></td><td>0</td></tr><tr><td>EXP-MUNDO-ABIERTO</td><td>2026-12-08</td><td>CONSERVAR mundo abierto activo (el supervisor lo reenvia por defecto).</td><td><span class="sin">sin datos</span></td><td>0</td></tr><tr><td>NOCHE-2026-12-08</td><td>2026-12-08</td><td>CONSERVAR el bucle autorrecursivo (mejora +0.0106 en holdout). REVERTIDAS las variantes sin mejora. PENDIENTE resolver brecha de generalizacion (0.42).</td><td>0.966332</td><td>7</td></tr></tbody></table>
+  <div class="origen">origen: experimentos · 10 archivos</div>
+</section>
+
+<section>
+  <h2>4 · Autonomía (deriva detectada y plan)</h2>
+  <table><thead><tr><th>severidad</th><th>tipo</th><th>evidencia</th><th>acción</th></tr></thead>
+  <tbody><tr><td class="mal">ALTO</td><td>experimento_sin_evidencia</td><td>9 experimento(s) sin archivos de evidencia</td><td>no conservar conclusiones sin artefactos reproducibles</td></tr><tr><td class="alerta">MEDIO</td><td>experimento_repetido</td><td>6 experimento(s) con configuración idéntica</td><td>reutilizar la medición existente en vez de re-ejecutar</td></tr></tbody></table>
+  <table style="margin-top:12px"><thead><tr><th>categoría</th><th>acción</th><th>motivo</th></tr></thead>
+  <tbody><tr><td>integridad</td><td>no conservar conclusiones sin artefactos reproducibles</td><td>9 experimento(s) sin archivos de evidencia</td></tr><tr><td>evidencia</td><td>reutilizar la medición existente en vez de re-ejecutar</td><td>6 experimento(s) con configuración idéntica</td></tr></tbody></table>
+</section>
+
+<section>
+  <h2>5 · Integridad y evidencia</h2>
+  <div class="grid">
+    <div class="kpi"><div class="v">12</div><div class="l">checkpoint gen</div></div> <div class="kpi"><div class="v">63a8e68ddead0fea</div><div class="l">hash estado</div></div> <div class="kpi"><div class="v"><span class="sin">sin datos</span></div><div class="l">paquete bytes</div></div> <div class="kpi"><div class="v">10</div><div class="l">experimentos</div></div>
+  </div>
+  <table style="margin-top:12px"><thead><tr><th>proveedor</th><th>estado</th><th>motivo</th></tr></thead>
+  <tbody><tr><td>deterministic</td><td class="ok">disponible</td><td>local, sin red</td></tr><tr><td>openrouter</td><td class="sin">no disponible</td><td>red no autorizada (MICELIO_ALLOW_NETWORK=0)</td></tr><tr><td>ollama</td><td class="sin">no disponible</td><td>red no autorizada (MICELIO_ALLOW_NETWORK=0)</td></tr><tr><td>openai_compatible</td><td class="sin">no disponible</td><td>red no autorizada (MICELIO_ALLOW_NETWORK=0)</td></tr></tbody></table>
+  <div class="origen">origen: experimentos\nocturnos\NOCHE-2026-12-08\continuidad.json · modificado 2026-12-08T07:51:20Z · 28086 bytes</div>
+  <div class="origen">sonda sin red: solo proveedores locales</div>
+</section>
+
+<section>
+  <h2>6 · Colonia viva (colonización en curso)</h2>
+  <div class="grid"><div class="kpi"><div class="v">8053</div><div class="l">generación viva</div></div> <div class="kpi"><div class="v">357</div><div class="l">colonias</div></div> <div class="kpi"><div class="v">359</div><div class="l">espacios</div></div> <div class="kpi"><div class="v">12 / 0</div><div class="l">fundadas / expansiones</div></div> <div class="kpi"><div class="v">0.698102</div><div class="l">aptitud media</div></div></div>
+  <table style="margin-top:12px"><thead><tr><th>gen</th><th>colonias</th><th>espacios</th><th>aptitud media</th></tr></thead>
+  <tbody><tr><td>8042</td><td>358</td><td>358</td><td>0.696495</td></tr><tr><td>8043</td><td>357</td><td>357</td><td>0.698024</td></tr><tr><td>8044</td><td>357</td><td>357</td><td>0.699278</td></tr><tr><td>8045</td><td>357</td><td>357</td><td>0.69946</td></tr><tr><td>8046</td><td>358</td><td>358</td><td>0.697218</td></tr><tr><td>8047</td><td>358</td><td>358</td><td>0.696519</td></tr><tr><td>8048</td><td>357</td><td>357</td><td>0.698352</td></tr><tr><td>8049</td><td>357</td><td>357</td><td>0.698077</td></tr><tr><td>8050</td><td>357</td><td>357</td><td>0.698213</td></tr><tr><td>8051</td><td>358</td><td>358</td><td>0.696909</td></tr><tr><td>8052</td><td>358</td><td>358</td><td>0.69612</td></tr><tr><td>8053</td><td>357</td><td>357</td><td>0.698102</td></tr></tbody></table>
+  <div class="origen">origen: .runs/colonizacion-viva/estado.json + heartbeat.json · latido sin latido · proceso detenido · reinicios <span class="sin">sin datos</span></div>
+</section>
+
+</main>
+<footer>Dashboard generada desde artefactos reales. Cada bloque indica su archivo de origen y
+fecha de modificación. Los valores ausentes se muestran como «sin datos»; no se rellenan
+con cifras ficticias. Directiva Ω · sección XII.</footer>
+</body></html>

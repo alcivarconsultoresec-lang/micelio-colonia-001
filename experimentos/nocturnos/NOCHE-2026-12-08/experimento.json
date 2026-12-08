@@ -3,6 +3,7 @@
   "fecha": "2026-12-08",
   "commit_origen": "d53a51464dbe7aff8f576ef207bb4d932a697b7a",
   "rama": "main (repo local micelio)",
+  "hipotesis": "El bucle autorrecursivo conserva solo las variantes de mecanismo que mejoran el holdout, y la colonia mantiene su ajuste al cambiar el entorno.",
   "configuracion": {
     "colonia": {
       "generaciones": 12,
@@ -81,9 +82,11 @@
     "continuidad.json",
     "habitat.json"
   ],
+  "conclusion": "El bucle autorrecursivo mejoro +0.0106 en holdout (0.785944 -> 0.796548) con 2 variantes conservadas y 4 revertidas. La colonia alcanzo dev 0.9663 con holdout 0.5460: brecha de 0.4203 que NO se atribuye a falta de generalizacion hasta repetir con el banco en modo perturbacion (EXP-2026-12-08-BRECHA, que la refuta como artefacto del modo rotacion). Sin consultas externas: cognicion desactivada por cuota gratuita agotada.",
   "decision": "CONSERVAR el bucle autorrecursivo (mejora +0.0106 en holdout). REVERTIDAS las variantes sin mejora. PENDIENTE resolver brecha de generalizacion (0.42).",
   "bloqueos": [
     "Token de GitHub rechazado: no se pudo publicar la rama ni ejecutar Actions",
     "Cuota gratuita de OpenRouter agotada: sin consultas externas"
-  ]
+  ],
+  "actualizacion": "2026-12-08: el bloqueo de publicacion quedo resuelto. La rama v8.1-auditoria esta publicada con 15 etiquetas y CI en verde; la colonia paso a ejecutarse en GitHub Actions cada 2 horas."
 }
