@@ -263,11 +263,27 @@ def generar_html(datos):
             html.escape(str(p.get("reason") or "")))
         for p in (datos.get("proveedores") or [])) or '<tr><td colspan="3" class="sin">sin sonda</td></tr>'
 
+    def _metrica_exp(experimento):
+        """Extrae una métrica del experimento sin asumir su forma.
+
+        Los experimentos guardan `resultados` como diccionario (colonia) o como
+        lista de puntos (evolución); asumir una sola forma rompía la dashboard.
+        """
+        resultados = experimento.get("resultados")
+        if isinstance(resultados, dict):
+            colonia = resultados.get("colonia") or {}
+            return colonia.get("dev")
+        if isinstance(resultados, list) and resultados:
+            ultimo = resultados[-1]
+            if isinstance(ultimo, dict):
+                return ultimo.get("dev", ultimo.get("aptitud"))
+        return None
+
     filas_exp = "".join(
         '<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (
             html.escape(str(e.get("id"))), html.escape(str(e.get("fecha"))),
             html.escape(str(e.get("decision"))),
-            _v((e.get("resultados") or {}).get("colonia", {}).get("dev")),
+            _v(_metrica_exp(e)),
             _v(e.get("evidencia")))
         for e in (datos.get("experimentos") or [])) or '<tr><td colspan="5" class="sin">sin experimentos</td></tr>'
 
