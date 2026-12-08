@@ -480,7 +480,7 @@ def demostracion(familia=None, raiz=DIR):
     utilidad = capacidad.utilidad
 
     demo = {
-        "id": "DEMO-%s" % time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()),
+        "id": "DEMO-%s-%s" % (capacidad.familia, time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())),
         "fecha": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "capacidad": capacidad.id,
         "familia": capacidad.familia,
