@@ -1,8 +1,8 @@
 {
-  "generado_en": "2026-12-08T17:34:59Z",
+  "generado_en": "2026-12-08T17:42:46Z",
   "version_observatorio": "1.0",
   "git": {
-    "commit": "4505c2a",
+    "commit": "edbba21",
     "rama": "master",
     "tags": "",
     "sucio": true
@@ -13643,8 +13643,8 @@
       "meta": {
         "ruta": "experimentos\\nocturnos\\NOCHE-2026-12-08\\experimento.json",
         "existe": true,
-        "mtime": "2026-12-08T07:51:57Z",
-        "bytes": 2243
+        "mtime": "2026-12-08T17:36:06Z",
+        "bytes": 3058
       }
     }
   ],
@@ -13654,16 +13654,16 @@
     "total": 10
   },
   "cumplimiento": {
-    "generado_en": "2026-12-08T17:34:57Z",
+    "generado_en": "2026-12-08T17:42:35Z",
     "total": 17,
-    "cumplidos": 7,
-    "parciales": 9,
+    "cumplidos": 15,
+    "parciales": 1,
     "no_cumplidos": 1,
     "requisitos": [
       {
         "requisito": "ciclo_operativo",
-        "estado": "parcial",
-        "evidencia": "2 módulos de ciclo, 0 experimentos con decisión",
+        "estado": "cumplido",
+        "evidencia": "2 módulos de ciclo, 10 experimentos con decisión",
         "nombre": "Ciclo operativo completo"
       },
       {
@@ -13674,26 +13674,26 @@
       },
       {
         "requisito": "reconocimiento_limitaciones",
-        "estado": "parcial",
+        "estado": "cumplido",
         "evidencia": "limitaciones declaradas en README y en conclusiones de experimentos",
         "nombre": "Reconocimiento de limitaciones"
       },
       {
         "requisito": "organizacion_recursos",
-        "estado": "parcial",
-        "evidencia": "estado de 4751061 bytes, proveedor determinista sin red",
+        "estado": "cumplido",
+        "evidencia": "estado 4751061 bytes (225670 comprimido), proveedor determinista sin red",
         "nombre": "Organización de recursos"
       },
       {
         "requisito": "experimentos",
-        "estado": "parcial",
-        "evidencia": "0 experimentos con evidencia",
+        "estado": "cumplido",
+        "evidencia": "10 experimentos con evidencia",
         "nombre": "Experimentos con evidencia"
       },
       {
         "requisito": "aprendizaje",
-        "estado": "parcial",
-        "evidencia": "decisiones registradas: ninguna",
+        "estado": "cumplido",
+        "evidencia": "decisiones registradas: CONSERVAR configuracion actu, CONSERVAR diversidad=0.6 com, CONSERVAR diversidad=0.6 y c, CONSERVAR el bucle autorrecu, CONSERVAR modo perturbacion , CONSERVAR ",
         "nombre": "Aprendizaje medido"
       },
       {
@@ -13710,7 +13710,7 @@
       },
       {
         "requisito": "prevencion_regresiones",
-        "estado": "parcial",
+        "estado": "cumplido",
         "evidencia": "variantes revertidas registradas",
         "nombre": "Prevención de regresiones"
       },
@@ -13728,8 +13728,8 @@
       },
       {
         "requisito": "decisiones_justificadas",
-        "estado": "parcial",
-        "evidencia": "0 de 0 experimentos con decisión y conclusión",
+        "estado": "cumplido",
+        "evidencia": "10 de 10 experimentos con decisión y conclusión",
         "nombre": "Decisiones justificadas"
       },
       {
@@ -13741,7 +13741,7 @@
       {
         "requisito": "observabilidad_real",
         "estado": "cumplido",
-        "evidencia": "dashboard de 12493 bytes con procedencia por bloque",
+        "evidencia": "dashboard de 12725 bytes con procedencia por bloque",
         "nombre": "Observabilidad real"
       },
       {
@@ -13752,7 +13752,7 @@
       },
       {
         "requisito": "distincion_exito_fracaso",
-        "estado": "parcial",
+        "estado": "cumplido",
         "evidencia": "hay decisiones de conservar y de revertir con evidencia",
         "nombre": "Distinción entre éxito y fracaso"
       },
@@ -13767,8 +13767,8 @@
   "cumplimiento_meta": {
     "ruta": ".runs\\publicacion\\cumplimiento.json",
     "existe": true,
-    "mtime": "2026-12-08T17:34:57Z",
-    "bytes": 3779
+    "mtime": "2026-12-08T17:42:35Z",
+    "bytes": 3962
   },
   "proposito": {
     "version": "1.0",
