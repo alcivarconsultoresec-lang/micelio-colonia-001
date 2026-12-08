@@ -32,13 +32,13 @@ from . import real_tasks, v5
 MARGEN_MEJORA = 0.002      # pre-registrado antes de ver resultados
 SEMILLA_DEV = 7
 SEMILLA_HOLDOUT = 3
-MAX_TOKENS = 8192
+MAX_TOKENS = 2048
 TEMPERATURA = 0.2
 DIR_EXPERIMENTOS = os.path.join("experimentos", "externos")
 
 
 
-GEMINI_MODELOS = ("gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-flash-latest", "gemini-2.0-flash")
+GEMINI_MODELOS = ("gemini-2.5-flash", "gemini-2.0-flash")
 
 
 class ProveedorError(RuntimeError):
@@ -49,7 +49,7 @@ def _red_autorizada():
     return os.getenv("MICELIO_ALLOW_NETWORK", "0") == "1"
 
 
-def _consultar_gemini(prompt, api_key, timeout=90):
+def _consultar_gemini(prompt, api_key, timeout=120):
     """Consulta Gemini (Google AI Studio) por REST. La clave nunca se registra."""
     if not _red_autorizada():
         raise ProveedorError("red no autorizada (MICELIO_ALLOW_NETWORK=0)")
@@ -84,7 +84,7 @@ def _consultar_gemini(prompt, api_key, timeout=90):
                 datos = None
                 break
             except Exception as error:  # noqa: BLE001
-                errores.append("%s -> %s" % (modelo, str(error)[:120]))
+                errores.append("%s -> %s: %s" % (modelo, type(error).__name__, str(error)[:120] or "(sin mensaje)"))
                 datos = None
                 break
         if not datos:
@@ -111,13 +111,13 @@ def _consultar(prompt):
             resultado["proveedor"] = "openrouter"
             return resultado
         except Exception as error:  # noqa: BLE001
-            errores.append("openrouter: %s" % str(error)[:160])
+            errores.append("openrouter: %s: %s" % (type(error).__name__, str(error)[:200] or "(sin mensaje)"))
     if os.getenv("GEMINI_API_KEY", "").strip():
         try:
             return _consultar_gemini(prompt, os.getenv("GEMINI_API_KEY", "").strip())
         except Exception as error:  # noqa: BLE001
-            errores.append("gemini: %s" % str(error)[:160])
-    raise ProveedorError("sin proveedor disponible: %s" % " | ".join(errores)[-400:])
+            errores.append("gemini: %s: %s" % (type(error).__name__, str(error)[:300] or "(sin mensaje)"))
+    raise ProveedorError("sin proveedor disponible: %s" % " | ".join(errores)[-900:])
 
 
 def _digest(texto):
