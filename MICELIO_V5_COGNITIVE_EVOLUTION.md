@@ -1,7 +1,7 @@
 # MICELIO v5 — Evolución cognitiva
 
 **Fecha:** 8 de diciembre de 2026
-**Proyecto:** `C:\Users\lefer\OneDrive\Documentos\GLOBALIA M2M\micelio\`
+**Proyecto:** `<MICELIO>\`
 **Evidencia cruda:** `experimentos/2026-12-08-v5/` (8 archivos)
 **Presupuesto aplicado:** 0 USD gastados · 1 consulta externa intentada (cuota gratuita diaria agotada) · 0 modificaciones irreversibles · estado guardado en cada generación.
 
@@ -128,7 +128,7 @@ Registro por consulta: modelo, latencia, tokens, nota local, nota externa, ganan
 ## 7. Procedimiento de arranque
 
 ```powershell
-cd "C:\Users\lefer\OneDrive\Documentos\GLOBALIA M2M\micelio"
+cd "<MICELIO>"
 
 # Arranque normal (8 generaciones, 2 minutos)
 .\arrancar-micelio.ps1
@@ -141,7 +141,7 @@ $env:OPENROUTER_API_KEY = "<tu-clave>"
 .\arrancar-micelio.ps1 -Consultar -ConsultasMax 10
 
 # Directo con Python
-$py = "C:\Users\lefer\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe"
+$py = "python"
 & $py -m micelio.v5 --generaciones 12 --poblacion 12 --minutos 5
 & $py -m unittest discover -s tests
 ```

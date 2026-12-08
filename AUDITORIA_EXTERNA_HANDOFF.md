@@ -11,7 +11,7 @@
 **Copia de trabajo (máquina del propietario):**
 
 ```
-C:\Users\lefer\OneDrive\Documentos\GLOBALIA M2M\micelio\
+<MICELIO>\
 ```
 
 **Límite importante:** esa carpeta contiene un repositorio Git **propio de MICELIO** (`.git` dentro de `micelio\`). La carpeta padre es otro proyecto (`GLOBALIA M2M`) que **no forma parte de esta auditoría** y no debe modificarse. Trabajar solo dentro de `micelio\`.
@@ -22,7 +22,7 @@ C:\Users\lefer\OneDrive\Documentos\GLOBALIA M2M\micelio\
 **Bundle (esto es lo que debe recibir el auditor):**
 
 ```
-C:\Users\lefer\OneDrive\Documentos\GLOBALIA M2M\micelio\micelio-v5-noche.bundle
+<MICELIO>\micelio-v5-noche.bundle
 ```
 
 - Tamaño: ~4,5 MB · contiene **historial completo** (`git bundle verify` → “records a complete history”).
@@ -72,7 +72,7 @@ micelio/
 **Requisito:** Python 3.10+. En la máquina del propietario **no está instalado**; se usó el intérprete del entorno:
 
 ```
-C:\Users\lefer\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe
+python
 ```
 
 En una máquina limpia: instalar Python desde `python.org` y ejecutar desde `micelio\`:

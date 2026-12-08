@@ -46,8 +46,8 @@ Evidencia del bench: `.runs/evidence/bench-*.md` y `.json`.
 ## 4. Cómo se ejecuta
 
 ```powershell
-$py = "C:\Users\lefer\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe"
-cd "C:\Users\lefer\OneDrive\Documentos\GLOBALIA M2M\micelio"
+$py = "python"
+cd "<MICELIO>"
 
 & $py -m unittest discover -s tests                 # suite
 & $py -m micelio.cli run --repo "./.runs/colonia" --cycles 5

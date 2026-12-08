@@ -1,7 +1,7 @@
 # MICELIO — Informe de autonomía y autorrecursividad
 
 **Fecha:** 8 de diciembre de 2026
-**Proyecto:** `C:\Users\lefer\OneDrive\Documentos\GLOBALIA M2M\micelio\`
+**Proyecto:** `<MICELIO>\`
 **Base:** runtime v3 recuperado + integraciones v4.1 (OpenRouter, tareas reales) + v4.2 (autorrecursividad, órganos, holdout)
 **Evidencia cruda:** `experimentos/2026-12-08-autorrecursivo/`
 
@@ -113,8 +113,8 @@ delta        dev +0.020231  holdout +0.014529
 ## 11. Instrucciones para reanudar
 
 ```powershell
-$py = "C:\Users\lefer\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe"
-cd "C:\Users\lefer\OneDrive\Documentos\GLOBALIA M2M\micelio"
+$py = "python"
+cd "<MICELIO>"
 
 # 1. Verificar el estado
 & $py -m unittest discover -s tests          # 76 pruebas

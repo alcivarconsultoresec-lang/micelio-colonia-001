@@ -1,12 +1,12 @@
-name: MICELIO CI
+﻿name: MICELIO CI
 
-# Ejecución automática en infraestructura de GitHub (Objetivo 2 y 9).
+# EjecuciÃ³n automÃ¡tica en infraestructura de GitHub (Objetivo 2 y 9).
 # No usa red externa ni claves: la colonia corre con el proveedor determinista.
 # El estado de la colonia se publica como artefacto para continuidad (Objetivo 4).
 
 on:
   push:
-    branches: ["v5-noche", "main"]
+    branches: ["v8*", "v5-noche", "master", "main"]
   pull_request:
   workflow_dispatch:
     inputs:
@@ -44,7 +44,7 @@ jobs:
       - name: Suite completa (determinista, sin red)
         run: python -m unittest discover -s tests -v
 
-      - name: Descubrimiento del hábitat
+      - name: Descubrimiento del hÃ¡bitat
         run: python -c "from micelio import habitat; import json; print(json.dumps(habitat.detectar(), indent=2, ensure_ascii=False))"
 
       - name: Colonia v5
@@ -85,3 +85,4 @@ jobs:
             .runs/auto-ci/**
           retention-days: 14
           if-no-files-found: warn
+

@@ -1,7 +1,7 @@
 # MICELIO — Informe de autonomía nocturna
 
 **Ejecución:** noche del 8 de diciembre de 2026
-**Repositorio local de desarrollo:** `C:\Users\lefer\OneDrive\Documentos\GLOBALIA M2M\micelio\` (repo Git propio, commit `d53a514`, tag `v5.0-noche`)
+**Repositorio local de desarrollo:** `<MICELIO>\` (repo Git propio, commit `d53a514`, tag `v5.0-noche`)
 **Repositorio canónico remoto:** `github.com/alcivarconsultoresec-lang/micelio-colonia-001`
 **Evidencia:** `experimentos/nocturnos/NOCHE-2026-12-08/`
 
@@ -167,7 +167,7 @@ tests/test_autorecursivo.py            ->  13/13 OK
 **Para publicar (cuando haya un token válido):**
 
 ```powershell
-cd "C:\Users\lefer\OneDrive\Documentos\GLOBALIA M2M\micelio"
+cd "<MICELIO>"
 $env:GH_TOKEN = "<token-válido>"
 $basic = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("x-access-token:$env:GH_TOKEN"))
 git -c credential.helper= -c "http.https://github.com/.extraheader=Authorization: Basic $basic" `
@@ -180,7 +180,7 @@ Eso publica la rama `v5-noche` (no toca `main`) y dispara `MICELIO CI`. Los arte
 
 ```powershell
 .\arrancar-micelio.ps1 -Reanudar
-$py = "C:\Users\lefer\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe"
+$py = "python"
 & $py -m micelio.v5 --reanudar --generaciones 12
 & $py -m micelio.autorecursivo --rondas 3 --salida .runs/auto
 ```

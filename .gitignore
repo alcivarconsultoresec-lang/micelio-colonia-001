@@ -1,4 +1,4 @@
-# Entornos y artefactos de ejecución
+﻿# Entornos y artefactos de ejecuciÃ³n
 .runs/
 .tmp/
 .test-tmp/
@@ -7,7 +7,7 @@ __pycache__/
 *.pyc
 *.pyo
 
-# Evidencia generada automáticamente (se copia a experimentos/)
+# Evidencia generada automÃ¡ticamente (se copia a experimentos/)
 .runs/**/cache.json
 
 # Secretos (nunca versionar)
@@ -17,5 +17,9 @@ __pycache__/
 *.pem
 secrets.local.json
 
-# Los experimentos SÍ se versionan: son evidencia
+# Los experimentos SÃ se versionan: son evidencia
 !experimentos/
+*.bundle
+experimentos/ESTADO_VIVO.json
+experimentos/*/launcher.log
+

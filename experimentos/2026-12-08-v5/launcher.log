@@ -1,5 +1,5 @@
 ﻿[2026-12-08T04:22:44] MICELIO v5 - arranque
-[2026-12-08T04:22:45] Python 3.12 en C:\Users\lefer\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe
+[2026-12-08T04:22:45] Python 3.12 en python
 [2026-12-08T04:22:46] Validacion: import ok
-[2026-12-08T04:22:46] Ejecutando: C:\Users\lefer\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe -m micelio.v5 --generaciones 2 --minutos 1 --poblacion 6 --consultas-max 30 --base C:\Users\lefer\OneDrive\Documentos\GLOBALIA M2M\micelio\.runs\v5
-[2026-12-08T04:22:47] Finalizado con codigo 0. Estado en C:\Users\lefer\OneDrive\Documentos\GLOBALIA M2M\micelio\.runs\v5\estado.json
+[2026-12-08T04:22:46] Ejecutando: python -m micelio.v5 --generaciones 2 --minutos 1 --poblacion 6 --consultas-max 30 --base <MICELIO>\.runs\v5
+[2026-12-08T04:22:47] Finalizado con codigo 0. Estado en <MICELIO>\.runs\v5\estado.json
