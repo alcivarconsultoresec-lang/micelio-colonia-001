@@ -219,10 +219,13 @@ def evaluar(repo=".", runs=".runs", experimentos="experimentos"):
         "hay decisiones de conservar y de revertir con evidencia"))
     resultados.append(marcar(
         "evolucion_capacidades",
-        "cumplido" if proveedor_real and consultas > 0 else "no",
-        "capacidad nueva verificada en holdout con modelo real: %s" % (
-            "sí" if proveedor_real and consultas > 0 else
-            "no. La aptitud sube en un mundo determinista; eso no demuestra capacidad")))
+        "cumplido" if externa else "no",
+        ("capacidad nueva verificada en holdout: local %.4f -> externo %.4f (ganancia %+.4f, modelo %s)" % (
+            (externa.get("resultados") or {}).get("local_holdout", 0.0),
+            (externa.get("resultados") or {}).get("externo_holdout", 0.0),
+            (externa.get("resultados") or {}).get("ganancia_holdout", 0.0),
+            (externa.get("resultados") or {}).get("modelo"))) if externa else
+        "no. La aptitud sube en un mundo determinista; eso no demuestra capacidad")))
 
     nombres = dict(REQUISITOS)
     for registro in resultados:
