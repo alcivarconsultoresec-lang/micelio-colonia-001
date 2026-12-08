@@ -55,6 +55,8 @@ ADYACENCIA = {
     "profundo": ["delta", "cruce"],
 }
 
+HABITAT_COGNITIVO = "cognitivo"
+
 UMBRAL_COLONIZACION = 0.62      # aptitud mínima para emitir dispersión
 UMBRAL_SUPERVIVENCIA = 0.45     # por debajo, la colonia pierde vitalidad
 GENERACIONES_GRACIA = 4         # generaciones antes de extinguirse
@@ -64,7 +66,8 @@ FLUJO_GENICO = 0.15             # probabilidad de migración vecina por generaci
 # --------------------------------------------------------------------------
 # Esporas y colonias
 # --------------------------------------------------------------------------
-def nueva_espora(rng, generacion=1, padre=None, tareas=None, usar_capacidades=False):
+def nueva_espora(rng, generacion=1, padre=None, tareas=None, usar_capacidades=False,
+                 permitir_adquisicion=True):
     """Crea una espora. Con ``usar_capacidades`` arranca sabiendo solo 2 tareas.
 
     La cobertura incompleta es deliberada: al colonizar un espacio nuevo la espora
@@ -101,13 +104,16 @@ def nueva_espora(rng, generacion=1, padre=None, tareas=None, usar_capacidades=Fa
         if padre is not None and padre.get("capacidades"):
             # herencia vertical de capacidades
             heredadas = list(padre["capacidades"])
-            if rng.random() < 0.5:
+            if permitir_adquisicion and rng.random() < 0.5:
                 faltan = [x for x in tareas if x not in heredadas]
                 if faltan:
                     heredadas.append(rng.choice(faltan))   # adquisición
             espora["capacidades"] = sorted(set(heredadas))
-        else:
+        elif permitir_adquisicion:
             espora["capacidades"] = sorted(rng.sample(list(tareas), min(2, len(tareas))))
+        else:
+            # En espacios cognitivos nadie nace sabiendo: solo se hereda.
+            espora["capacidades"] = []
     return espora
 
 
@@ -119,6 +125,8 @@ def _aptitud(espora, tareas, salt, usar_capacidades=False, indice_mundo=None):
     Con capacidades solo cuenta lo que la espora sabe hacer, sobre el tamaño
     completo del espacio.
     """
+    if tareas and all(str(x).startswith("cognitiva:") for x in tareas):
+        return _aptitud_cognitiva(espora, tareas, usar_capacidades), {}
     if indice_mundo is not None:
         if usar_capacidades and espora.get("capacidades"):
             cubiertas = [x for x in tareas if x in espora["capacidades"]]
@@ -163,6 +171,57 @@ def colonia_fundadora(rng, habitat, tamano=6):
     }
     colonia["linaje_id"] = colonia["esporas"][0].get("linaje_id") if colonia["esporas"] else None
     return colonia
+
+
+_CACHE_CAPACIDADES = {}
+
+
+def _cargar_capacidad(familia, raiz=os.path.join("experimentos", "cognitivas")):
+    """Carga la capacidad seleccionada de una familia (programa ejecutable)."""
+    if familia in _CACHE_CAPACIDADES:
+        return _CACHE_CAPACIDADES[familia]
+    objeto = None
+    if os.path.isdir(raiz):
+        from . import cognitivas
+        candidatos = []
+        for nombre in os.listdir(raiz):
+            archivo = os.path.join(raiz, nombre, "capacidad.json")
+            if not os.path.exists(archivo):
+                continue
+            try:
+                with open(archivo, "r", encoding="utf-8") as handle:
+                    datos = json.load(handle)
+            except (OSError, json.JSONDecodeError):
+                continue
+            if datos.get("familia") != familia:
+                continue
+            if not (datos.get("utilidad") or {}).get("seleccionada"):
+                continue
+            candidatos.append((datos.get("procedencia", {}).get("fecha") or "", archivo))
+        if candidatos:
+            archivo = sorted(candidatos)[-1][1]
+            try:
+                objeto = cognitivas.CapacidadCognitiva.cargar(archivo)
+            except (cognitivas.CodigoInvalido, OSError, json.JSONDecodeError):
+                objeto = None
+    _CACHE_CAPACIDADES[familia] = objeto
+    return objeto
+
+
+def _aptitud_cognitiva(espora, tareas, usar_capacidades=False):
+    """Aptitud en un espacio cognitivo: ejecuta la capacidad heredada o el ingenuo."""
+    from . import cognitivas
+    total = 0.0
+    for tarea in tareas:
+        familia = tarea.split(":", 1)[1] if ":" in tarea else tarea
+        capacidad = None
+        if usar_capacidades and tarea in (espora.get("capacidades") or []):
+            capacidad = _cargar_capacidad(familia)
+        if capacidad is not None:
+            total += capacidad.puntuar(cognitivas.SEMILLAS_HOLDOUT)["score"]
+        else:
+            total += cognitivas.puntuar(familia, "ingenuo", cognitivas.SEMILLAS_HOLDOUT)["score"]
+    return round(total / max(1, len(tareas)), 6)
 
 
 def _distancia(a, b):
@@ -325,8 +384,9 @@ def paso(estado, rng, config):
         nuevas = []
         while len(supervivientes) + len(nuevas) < config["tamano_colonia"]:
             padre = rng.choice(supervivientes)
-            nuevas.append(nueva_espora(rng, generacion, padre, tareas,
-                                       config.get("capacidades", False)))
+            nuevas.append(nueva_espora(
+                rng, generacion, padre, tareas, config.get("capacidades", False),
+                permitir_adquisicion=not any(str(x).startswith("cognitiva:") for x in tareas)))
         for espora in nuevas:
             # Las nuevas se miden en su propio hábitat antes de competir: sin esto
             # no tienen aptitud y no pueden ordenarse (defecto detectado al ejecutar).
@@ -391,8 +451,12 @@ def paso(estado, rng, config):
                         "fundada_en": generacion,
                         "origen": "dispersión desde %s" % colonia["id"],
                         "linaje_id": fundador.get("linaje_id"),
-                        "esporas": [nueva_espora(rng, generacion, fundador, tareas_hija_prev,
-                                              config.get("capacidades", False)) for _ in range(4)],
+                        "esporas": [nueva_espora(
+                            rng, generacion, fundador, tareas_hija_prev,
+                            config.get("capacidades", False),
+                            permitir_adquisicion=not any(
+                                str(x).startswith("cognitiva:") for x in tareas_hija_prev))
+                            for _ in range(4)],
                         "sin_vitalidad": 0,
                         "historia": [],
                     }
@@ -414,7 +478,10 @@ def paso(estado, rng, config):
                             if c["id"] != colonia["id"] and c["habitat"] in estado["adyacencia"][colonia["habitat"]]]
         if vecinas_ocupadas and rng.random() < FLUJO_GENICO:
             donante = rng.choice(vecinas_ocupadas)
-            migrante = nueva_espora(rng, generacion, donante["esporas"][0])
+            campeon = max(donante["esporas"], key=lambda e: e.get("aptitud") or 0.0)
+            migrante = nueva_espora(
+                rng, generacion, campeon, tareas,
+                config.get("capacidades", False), permitir_adquisicion=False)
             colonia["esporas"].append(migrante)
             migraciones.append({"generacion": generacion, "desde": donante["id"],
                                 "hacia": colonia["id"], "espora": migrante["id"]})
@@ -552,6 +619,9 @@ def _compactar(estado):
     }
     if "cierre" in estado:
         compacto["cierre"] = estado["cierre"]
+    for extra in ("capacidad_inyectada", "cognitivo_familia"):
+        if extra in estado:
+            compacto[extra] = estado[extra]
     return compacto
 
 
@@ -588,6 +658,17 @@ def ejecutar(config, base=BASE):
             "historia": [],
             "config": {k: v for k, v in config.items() if k != "reanudar"},
         }
+        if config.get("cognitivo"):
+            familia = config.get("cognitivo_familia") or "unidades"
+            estado["espacios"][HABITAT_COGNITIVO] = {
+                "tareas": ["cognitiva:%s" % familia]}
+            estado["adyacencia"][HABITAT_COGNITIVO] = ["cruce"]
+            estado["adyacencia"].setdefault("cruce", [])
+            if HABITAT_COGNITIVO not in estado["adyacencia"]["cruce"]:
+                estado["adyacencia"]["cruce"].append(HABITAT_COGNITIVO)
+            estado["colonias"].append(colonia_fundadora(
+                rng, HABITAT_COGNITIVO, config["tamano_colonia"]))
+            estado["cognitivo_familia"] = familia
 
     estado.setdefault("mundo", mundo.inicial())
     inicio = time.time()
@@ -596,6 +677,53 @@ def ejecutar(config, base=BASE):
         while (estado["generacion"] < config["generaciones"]
                and (limite_segundos <= 0 or time.time() - inicio < limite_segundos)):
             resultado = paso(estado, rng, config)
+            familia_cog = estado.get("cognitivo_familia")
+            if (config.get("cognitivo") and config.get("capacidad")
+                    and not estado.get("capacidad_inyectada")
+                    and estado["generacion"] >= int(config.get("inyectar_en", 3))):
+                tarea_cog = "cognitiva:%s" % familia_cog
+                colonias_cog = [c for c in estado["colonias"]
+                                if c["habitat"] == HABITAT_COGNITIVO]
+                if colonias_cog:
+                    colonia_cog = max(colonias_cog, key=lambda c: c.get("aptitud") or 0)
+                    receptora = max(colonia_cog["esporas"],
+                                    key=lambda e: e.get("aptitud") or 0)
+                    receptora["capacidades"] = sorted(
+                        set(receptora.get("capacidades") or []) | {tarea_cog})
+                    tareas_cog = estado["espacios"][HABITAT_COGNITIVO]["tareas"]
+                    aptitud_cog = _aptitud_cognitiva(receptora, tareas_cog, True)
+                    receptora["aptitud"] = aptitud_cog
+                    receptora["aptitud_holdout"] = aptitud_cog
+                    colonia_cog["aptitud"] = aptitud_cog
+                    colonia_cog["aptitud_holdout"] = aptitud_cog
+                    colonia_cog["sin_vitalidad"] = 0
+                    estado["capacidad_inyectada"] = {
+                        "generacion": estado["generacion"],
+                        "capacidad": config["capacidad"],
+                        "espora": receptora["id"],
+                        "colonia": colonia_cog["id"],
+                    }
+                    print("capacidad %s inyectada en %s (%s)" % (
+                        config["capacidad"], receptora["id"], colonia_cog["id"]), flush=True)
+            if estado["historia"]:
+                colonias_cog = [c for c in estado["colonias"]
+                                if c["habitat"] == HABITAT_COGNITIVO]
+                estado["historia"][-1]["cognitivo"] = {
+                    "colonias": len(colonias_cog),
+                    "aptitud": round(max((c.get("aptitud") or 0) for c in colonias_cog), 6)
+                    if colonias_cog else 0.0,
+                    "esporas_con_capacidad": sum(
+                        1 for c in colonias_cog for e in c["esporas"]
+                        if any(str(x).startswith("cognitiva:")
+                               for x in (e.get("capacidades") or []))),
+                    "transferidas": sum(
+                        1 for c in estado["colonias"]
+                        if c["habitat"] != HABITAT_COGNITIVO
+                        for e in c["esporas"]
+                        if any(str(x).startswith("cognitiva:")
+                               for x in (e.get("capacidades") or []))),
+                    "capacidad_inyectada": bool(estado.get("capacidad_inyectada")),
+                }
             estado["actualizado"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
             atomic_write_json(ruta, _compactar(estado))
             if estado["historia"]:
@@ -646,6 +774,12 @@ def main(argv=None):
                         help="presupuesto de tiempo de pared (0 = sin limite)")
     parser.add_argument("--novedad-cada", type=int, default=0,
                         help="cada N generaciones nace una tarea nueva (mundo abierto)")
+    parser.add_argument("--cognitivo", action="store_true",
+                        help="añade un habitat cognitivo con tareas de capacidad")
+    parser.add_argument("--cognitivo-familia", default="unidades")
+    parser.add_argument("--capacidad", default=None,
+                        help="id de capacidad a inyectar en el habitat cognitivo")
+    parser.add_argument("--inyectar-en", type=int, default=3)
     parser.add_argument("--herramientas", action="store_true",
                         help="permite exportar capacidades entre colonias vecinas")
     parser.add_argument("--umbral-herramienta", type=float, default=0.10)
@@ -674,6 +808,10 @@ def main(argv=None):
         "diversidad": args.diversidad,
         "mundo_abierto": args.mundo_abierto,
         "herramientas": args.herramientas,
+        "cognitivo": args.cognitivo,
+        "cognitivo_familia": args.cognitivo_familia,
+        "capacidad": args.capacidad,
+        "inyectar_en": args.inyectar_en,
         "umbral_herramienta": args.umbral_herramienta,
         "cuota_linaje": args.cuota_linaje,
         "novedad_cada": args.novedad_cada,

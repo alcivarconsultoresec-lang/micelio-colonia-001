@@ -69,6 +69,20 @@ jobs:
           cat .runs/cognitivas.log
           exit 0
 
+      - name: Experimento en el motor real (ancestros vs descendientes)
+        if: always()
+        env:
+          MICELIO_ALLOW_NETWORK: "0"
+        run: |
+          set +e
+          {
+            echo "fecha: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            python -m micelio.cognitivo_experimento
+            echo "experimento devolvio $?"
+          } > .runs/cognitivo.log 2>&1
+          cat .runs/cognitivo.log
+          exit 0
+
       - name: Publicar evidencia en la rama estado
         if: always()
         env:
@@ -87,7 +101,13 @@ jobs:
             mkdir -p .pub/estado/cognitivas
             cp -r experimentos/cognitivas/. .pub/estado/cognitivas/
           fi
+          rm -rf .pub/estado/cognitivo
+          if [ -d experimentos/cognitivo ]; then
+            mkdir -p .pub/estado/cognitivo
+            cp -r experimentos/cognitivo/. .pub/estado/cognitivo/
+          fi
           cp .runs/cognitivas.log .pub/estado/cognitivas.log 2>/dev/null
+          cp .runs/cognitivo.log .pub/estado/cognitivo.log 2>/dev/null
           cd .pub/estado
           git config user.name "MICELIO colonia"
           git config user.email "colonia@micelio.invalid"
