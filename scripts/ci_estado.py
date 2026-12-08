@@ -190,17 +190,19 @@ def _publicar(destino=PUBLICACION, mensaje=None):
         _log("no se pudo preparar el directorio de trabajo: %s" % error)
         return 3
 
-    if _rama_existe():
-        codigo, _, error = _git("clone", "--depth", "1", "--branch", RAMO_ESTADO, url, trabajo)
-        if codigo != 0:
-            _log("no se pudo clonar la rama estado: %s" % error[:160])
-            return 1
+    # Se intenta clonar SIEMPRE la rama existente: si se rehace desde cero por un
+    # fallo de deteccion, se pierden archivos ya publicados (paso real: desaparecio
+    # cumplimiento.json). Solo si el clon falla de verdad se crea la rama.
+    codigo, _, error = _git("clone", "--depth", "1", "--branch", RAMO_ESTADO, url, trabajo)
+    if codigo == 0:
         amend = True
     else:
+        shutil.rmtree(trabajo, ignore_errors=True)
         os.makedirs(trabajo, exist_ok=True)
         _git("init", trabajo)
         _git("-C", trabajo, "checkout", "--orphan", RAMO_ESTADO)
         amend = False
+        _log("rama %s no existia: se crea (clon: %s)" % (RAMO_ESTADO, error[:120]))
 
     for nombre in ("estado.json.gz", "historial.jsonl.gz", "resumen.json", "cumplimiento.json"):
         origen = os.path.join(destino, nombre)
