@@ -127,6 +127,8 @@ def recolectar(repo=".", runs=".runs", experimentos="experimentos"):
     cont, cont_meta = _continuidad(experimentos)
     habitat, habitat_meta = _leer(os.path.join(runs, "habitat", "habitat.json"))
     auto, auto_meta = _leer(os.path.join(runs, "noche", "auto", "estado.json"))
+    viva, viva_meta = _leer(os.path.join(runs, "colonizacion-viva", "estado.json"))
+    latido, latido_meta = _leer(os.path.join(runs, "colonizacion-viva", "heartbeat.json"))
     proveedores, proveedores_meta = _proveedores()
 
     datos_deriva = proposito.detectar_deriva(
@@ -142,6 +144,19 @@ def recolectar(repo=".", runs=".runs", experimentos="experimentos"):
         "autorrecursivo_meta": auto_meta,
         "habitat": habitat or {},
         "habitat_meta": habitat_meta,
+        "colonizacion": {
+            "generacion": (viva or {}).get("generacion"),
+            "colonias": len((viva or {}).get("colonias") or []),
+            "espacios": len((viva or {}).get("espacios") or {}),
+            "historia": ((viva or {}).get("historia") or [])[-12:],
+            "fundadas": sum(h.get("fundaciones", 0) for h in ((viva or {}).get("historia") or [])),
+            "expansiones": sum(h.get("expansiones", 0) for h in ((viva or {}).get("historia") or [])),
+            "extinciones": sum(h.get("extinciones", 0) for h in ((viva or {}).get("historia") or [])),
+            "aptitud_media": (((viva or {}).get("historia") or [{}])[-1]).get("aptitud_media"),
+            "latido": (latido or {}).get("latido"),
+            "hijo_vivo": (latido or {}).get("hijo_vivo"),
+            "reinicios": (latido or {}).get("reinicios"),
+        },
         "proveedores": proveedores,
         "proveedores_meta": proveedores_meta,
         "continuidad": {"paquete": cont, "meta": cont_meta},
@@ -260,6 +275,13 @@ def generar_html(datos):
     estado_prop = ("ok" if verificacion.get("ok") else "alerta") if verificacion else "sin"
     texto_verif = html.escape(str(verificacion.get("motivo") or "no verificado"))
 
+    col = datos.get("colonizacion") or {}
+    filas_viva = "".join(
+        "<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (
+            _v(h.get("generacion")), _v(h.get("colonias")),
+            _v(len(h.get("habitats_ocupados") or [])), _v(h.get("aptitud_media")))
+        for h in (col.get("historia") or [])) or '<tr><td colspan="4" class="sin">sin datos de colonizacion</td></tr>'
+
     return """<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -320,6 +342,14 @@ def generar_html(datos):
   <div class="origen">%s</div>
 </section>
 
+<section>
+  <h2>6 · Colonia viva (colonización en curso)</h2>
+  <div class="grid">%s %s %s %s %s</div>
+  <table style="margin-top:12px"><thead><tr><th>gen</th><th>colonias</th><th>espacios</th><th>aptitud media</th></tr></thead>
+  <tbody>%s</tbody></table>
+  <div class="origen">origen: .runs/colonizacion-viva/estado.json + heartbeat.json · latido %s · proceso %s · reinicios %s</div>
+</section>
+
 </main>
 <footer>Dashboard generada desde artefactos reales. Cada bloque indica su archivo de origen y
 fecha de modificación. Los valores ausentes se muestran como «sin datos»; no se rellenan
@@ -359,6 +389,15 @@ con cifras ficticias. Directiva Ω · sección XII.</footer>
         filas_prov,
         _procedencia((datos.get("continuidad") or {}).get("meta")),
         html.escape(str((datos.get("proveedores_meta") or {}).get("nota") or "")),
+        _kpi("generación viva", col.get("generacion")),
+        _kpi("colonias", col.get("colonias")),
+        _kpi("espacios", col.get("espacios")),
+        _kpi("fundadas / expansiones", "%s / %s" % (col.get("fundadas"), col.get("expansiones"))),
+        _kpi("aptitud media", col.get("aptitud_media")),
+        filas_viva,
+        html.escape(str(col.get("latido") or "sin latido")),
+        "vivo" if col.get("hijo_vivo") else "detenido",
+        _v(col.get("reinicios")),
     )
 
 
