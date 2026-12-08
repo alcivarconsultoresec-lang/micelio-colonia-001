@@ -29,7 +29,7 @@ import os
 import time
 import traceback
 
-from . import banco, capacidades, real_tasks
+from . import banco, capacidades, proposito, real_tasks
 from .evaluator import SporeEvaluator  # noqa: F401  (compatibilidad de import)
 from .persistence import atomic_write_json, read_json
 from .resources import ResourcePool
@@ -281,6 +281,7 @@ def _paso(estado, rng, catalogo, pool, config):
         "cupo_reproduccion": cupo,
         "poblacion": len(poblacion),
         "economia": pool.summary(),
+        "deriva": proposito.detectar_deriva(estado["historia"])["total"],
     }
     estado["historia"].append(registro)
     return registro
@@ -296,6 +297,7 @@ def _estado_inicial(config, rng, catalogo):
         "historia": [],
         "consultas_usadas": 0,
         "consultas": [],
+        "proposito": proposito.inyectar("."),
         "config": {k: v for k, v in config.items() if k != "catalogo"},
     }
 
@@ -309,6 +311,10 @@ def ejecutar(config, base=BASE):
     if config["reanudar"] and os.path.exists(ruta_estado):
         estado = read_json(ruta_estado, {}) or {}
         print("Reanudando desde generación %s" % estado.get("generacion"), flush=True)
+        verificacion = proposito.verificar(estado, ".")
+        if not verificacion.get("ok"):
+            print("Reinyectando propósito: %s" % verificacion.get("motivo"), flush=True)
+            estado["proposito"] = proposito.inyectar(".")
         # Reconstruye los objetos Capacidad externas registradas.
         for consulta in estado.get("consultas", []):
             if consulta.get("ok") and "clasificacion" not in catalogo:
@@ -356,6 +362,8 @@ def ejecutar(config, base=BASE):
             "generacion", "best_dev", "best_holdout", "media_dev",
             "diversidad_capacidades", "consultas_usadas", "recursos_disponibles")}
             for r in estado["historia"]],
+        "deriva": proposito.detectar_deriva(estado["historia"])["alertas"],
+        "plan": proposito.seleccionar_siguiente(proposito.detectar_deriva(estado["historia"])["alertas"]),
         "duracion_s": round(time.time() - inicio, 2),
     }
     atomic_write_json(os.path.join(base, "resumen.json"), resumen)

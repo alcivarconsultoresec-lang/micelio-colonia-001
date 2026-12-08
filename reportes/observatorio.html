@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MICELIO · Observatorio</title><style>
+:root{--fondo:#0d1117;--panel:#161b22;--borde:#30363d;--texto:#e6edf3;--tenue:#8b949e;
+--verde:#3fb950;--ambar:#d29922;--rojo:#f85149;--azul:#58a6ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+header{padding:20px 28px;border-bottom:1px solid var(--borde);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+h1{font-size:20px;margin:0}h2{font-size:15px;margin:0 0 10px;color:var(--azul)}
+main{padding:20px 28px;display:grid;gap:18px}
+section{background:var(--panel);border:1px solid var(--borde);border-radius:8px;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.kpi{border:1px solid var(--borde);border-radius:6px;padding:10px}
+.kpi .v{font-size:20px;font-weight:700}.kpi .l{color:var(--tenue);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--borde);vertical-align:top}
+th{color:var(--tenue);font-weight:600}
+.origen{color:var(--tenue);font-size:11px;word-break:break-all}
+.ok{color:var(--verde)}.alerta{color:var(--ambar)}.mal{color:var(--rojo)}.sin{color:var(--tenue)}
+footer{padding:16px 28px;color:var(--tenue);border-top:1px solid var(--borde);font-size:12px}
+</style></head>
+<body>
+<header>
+  <div><h1>MICELIO · Observatorio</h1>
+  <div class="origen">generado 2026-12-08T08:20:02Z · versión observatorio 1.0</div></div>
+  <div class="origen">commit 1037d5a · rama master · tags v5.1-noche · árbol sucio</div>
+</header>
+<main>
+
+<section>
+  <h2>1 · Identidad y estado</h2>
+  <div class="grid">
+    <div class="kpi"><div class="v">6</div><div class="l">generación</div></div> <div class="kpi"><div class="v">8</div><div class="l">población</div></div> <div class="kpi"><div class="v">0.89647</div><div class="l">mejor dev</div></div> <div class="kpi"><div class="v">0.608235</div><div class="l">mejor holdout</div></div> <div class="kpi"><div class="v">0.2882</div><div class="l">brecha</div></div> <div class="kpi"><div class="v">0</div><div class="l">consultas externas</div></div>
+  </div>
+  <div class="grid" style="margin-top:12px">
+    <div class="kpi"><div class="v">3.12.14</div><div class="l">Python</div></div> <div class="kpi"><div class="v">4</div><div class="l">CPUs</div></div> <div class="kpi"><div class="v">sí</div><div class="l">red</div></div>
+  </div>
+  <div class="origen">origen: .runs\interrupcion\estado.json · modificado 2026-12-08T08:19:20Z · 16767 bytes</div>
+  <div class="origen">propósito: <span class="ok">coincide</span> · digest 1e062c0b11e6020c</div>
+</section>
+
+<section>
+  <h2>2 · Evolución (generaciones reales)</h2>
+  <table><thead><tr><th>gen</th><th>dev</th><th>holdout</th><th>brecha</th><th>diversidad</th><th>capacidades</th></tr></thead>
+  <tbody><tr><td>1</td><td>0.855091</td><td>0.670757</td><td>0.1843</td><td>8</td><td>estabilidad, presupuesto</td></tr><tr><td>2</td><td>0.855091</td><td>0.670757</td><td>0.1843</td><td>6</td><td>estabilidad, presupuesto</td></tr><tr><td>3</td><td>0.855091</td><td>0.670757</td><td>0.1843</td><td>6</td><td>estabilidad, presupuesto</td></tr><tr><td>4</td><td>0.855091</td><td>0.670757</td><td>0.1843</td><td>4</td><td>estabilidad, presupuesto</td></tr><tr><td>5</td><td>0.89647</td><td>0.608235</td><td>0.2882</td><td>4</td><td>estimacion, ordenamiento</td></tr><tr><td>6</td><td>0.89647</td><td>0.608235</td><td>0.2882</td><td>5</td><td>estimacion, ordenamiento</td></tr></tbody></table>
+  <div class="origen">origen: .runs\interrupcion\estado.json · modificado 2026-12-08T08:19:20Z · 16767 bytes</div>
+</section>
+
+<section>
+  <h2>3 · Inteligencia y aprendizaje</h2>
+  <table><thead><tr><th>bucle</th><th>holdout base</th><th>holdout vigente</th><th>conservadas</th><th>revertidas</th></tr></thead>
+  <tbody><tr><td>autorrecursivo</td><td>0.785944</td><td>0.796548</td><td>2</td><td>4</td></tr></tbody></table>
+  <div class="origen">origen: .runs\noche\auto\estado.json · modificado 2026-12-08T07:51:02Z · 74337 bytes</div>
+  <table style="margin-top:12px"><thead><tr><th>experimento</th><th>fecha</th><th>decisión</th><th>dev</th><th>evidencia</th></tr></thead>
+  <tbody><tr><td>NOCHE-2026-12-08</td><td>2026-12-08</td><td>CONSERVAR el bucle autorrecursivo (mejora +0.0106 en holdout). REVERTIDAS las variantes sin mejora. PENDIENTE resolver brecha de generalizacion (0.42).</td><td>0.966332</td><td>7</td></tr></tbody></table>
+  <div class="origen">origen: experimentos · 1 archivos</div>
+</section>
+
+<section>
+  <h2>4 · Autonomía (deriva detectada y plan)</h2>
+  <table><thead><tr><th>severidad</th><th>tipo</th><th>evidencia</th><th>acción</th></tr></thead>
+  <tbody><tr><td colspan="4" class="ok">sin alertas de deriva</td></tr></tbody></table>
+  <table style="margin-top:12px"><thead><tr><th>categoría</th><th>acción</th><th>motivo</th></tr></thead>
+  <tbody><tr><td>mejora</td><td>continuar el ciclo autorrecursivo con una hipótesis nueva</td><td>sin deriva detectada</td></tr></tbody></table>
+</section>
+
+<section>
+  <h2>5 · Integridad y evidencia</h2>
+  <div class="grid">
+    <div class="kpi"><div class="v">12</div><div class="l">checkpoint gen</div></div> <div class="kpi"><div class="v">63a8e68ddead0fea</div><div class="l">hash estado</div></div> <div class="kpi"><div class="v"><span class="sin">sin datos</span></div><div class="l">paquete bytes</div></div> <div class="kpi"><div class="v">1</div><div class="l">experimentos</div></div>
+  </div>
+  <table style="margin-top:12px"><thead><tr><th>proveedor</th><th>estado</th><th>motivo</th></tr></thead>
+  <tbody><tr><td>deterministic</td><td class="ok">disponible</td><td>local, sin red</td></tr><tr><td>openrouter</td><td class="sin">no disponible</td><td>red no autorizada (MICELIO_ALLOW_NETWORK=0)</td></tr><tr><td>ollama</td><td class="sin">no disponible</td><td>red no autorizada (MICELIO_ALLOW_NETWORK=0)</td></tr><tr><td>openai_compatible</td><td class="sin">no disponible</td><td>red no autorizada (MICELIO_ALLOW_NETWORK=0)</td></tr></tbody></table>
+  <div class="origen">origen: experimentos\nocturnos\NOCHE-2026-12-08\continuidad.json · modificado 2026-12-08T07:51:20Z · 28086 bytes</div>
+  <div class="origen">sonda sin red: solo proveedores locales</div>
+</section>
+
+</main>
+<footer>Dashboard generada desde artefactos reales. Cada bloque indica su archivo de origen y
+fecha de modificación. Los valores ausentes se muestran como «sin datos»; no se rellenan
+con cifras ficticias. Directiva Ω · sección XII.</footer>
+</body></html>
