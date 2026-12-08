@@ -225,7 +225,7 @@ def evaluar(repo=".", runs=".runs", experimentos="experimentos"):
             (externa.get("resultados") or {}).get("externo_holdout", 0.0),
             (externa.get("resultados") or {}).get("ganancia_holdout", 0.0),
             (externa.get("resultados") or {}).get("modelo"))) if externa else
-        "no. La aptitud sube en un mundo determinista; eso no demuestra capacidad")))
+        "no. La aptitud sube en un mundo determinista; eso no demuestra capacidad"))
 
     nombres = dict(REQUISITOS)
     for registro in resultados:
