@@ -1,0 +1,113 @@
+{
+  "id": "EXP-MUNDO-ABIERTO",
+  "fecha": "2026-12-08",
+  "commit": "5d27154",
+  "hipotesis": "Un mundo cuyas tareas mutan y se multiplican evita el techo del banco fijo: la aptitud se sostiene aunque el entorno sea progresivamente mas dificil.",
+  "diseno": "250 generaciones, seed 2026, max 60 colonias, capacidades activas, mundo abierto. Control: mundo fijo de 12 tareas.",
+  "resultados": {
+    "mundo_abierto": {
+      "generacion": 250,
+      "colonias": 40,
+      "tareas_mundo": 47,
+      "aptitud_final": 0.704111,
+      "linajes": 17,
+      "curva": [
+        {
+          "gen": 1,
+          "tareas": 12,
+          "colonias": 2,
+          "aptitud": 0.519476,
+          "linajes": 2
+        },
+        {
+          "gen": 25,
+          "tareas": 16,
+          "colonias": 8,
+          "aptitud": 0.674242,
+          "linajes": 4
+        },
+        {
+          "gen": 50,
+          "tareas": 32,
+          "colonias": 24,
+          "aptitud": 0.687628,
+          "linajes": 10
+        },
+        {
+          "gen": 100,
+          "tareas": 39,
+          "colonias": 31,
+          "aptitud": 0.700263,
+          "linajes": 12
+        },
+        {
+          "gen": 150,
+          "tareas": 41,
+          "colonias": 33,
+          "aptitud": 0.70765,
+          "linajes": 12
+        },
+        {
+          "gen": 200,
+          "tareas": 42,
+          "colonias": 34,
+          "aptitud": 0.705836,
+          "linajes": 12
+        },
+        {
+          "gen": 250,
+          "tareas": 47,
+          "colonias": 40,
+          "aptitud": 0.704111,
+          "linajes": 17
+        }
+      ]
+    },
+    "mundo_fijo": {
+      "generacion": 120,
+      "colonias": 40,
+      "tareas_mundo": 12,
+      "aptitud_final": 0.820808,
+      "linajes": 16,
+      "curva": [
+        {
+          "gen": 1,
+          "tareas": 12,
+          "colonias": 2,
+          "aptitud": 0.519476,
+          "linajes": 2
+        },
+        {
+          "gen": 25,
+          "tareas": 12,
+          "colonias": 13,
+          "aptitud": 0.708146,
+          "linajes": 8
+        },
+        {
+          "gen": 50,
+          "tareas": 12,
+          "colonias": 38,
+          "aptitud": 0.791216,
+          "linajes": 15
+        },
+        {
+          "gen": 100,
+          "tareas": 12,
+          "colonias": 40,
+          "aptitud": 0.816669,
+          "linajes": 16
+        },
+        {
+          "gen": 120,
+          "tareas": 12,
+          "colonias": 40,
+          "aptitud": 0.820808,
+          "linajes": 16
+        }
+      ]
+    }
+  },
+  "conclusion": "El mundo pasa de 12 a 47 tareas con 40 colonias y aptitud sostenida en 0.704111. El banco fijo satura con 12 tareas.",
+  "decision": "CONSERVAR mundo abierto activo (el supervisor lo reenvia por defecto)."
+}

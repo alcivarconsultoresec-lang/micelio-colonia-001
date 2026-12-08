@@ -45,7 +45,7 @@ def _leer_estado(base):
     }
 
 
-def _comando(base, max_colonias, seed, diversidad, capacidades):
+def _comando(base, max_colonias, seed, diversidad, capacidades, mundo_abierto=True):
     comando = [
         sys.executable, "-u", "-m", "micelio.colonizacion",
         "--reanudar",
@@ -57,12 +57,15 @@ def _comando(base, max_colonias, seed, diversidad, capacidades):
     ]
     if capacidades:
         comando.append("--capacidades")
+    if mundo_abierto:
+        comando.append("--mundo-abierto")
     return comando
 
 
 def ejecutar(base=".runs/colonizacion-viva", max_reinicios=MAX_REINICIOS_POR_DEFECTO,
              espera_inicial=1.0, espera_maxima=30.0, heartbeat_segundos=5.0,
-             max_colonias=400, seed=2026, diversidad=0.6, capacidades=True):
+             max_colonias=400, seed=2026, diversidad=0.6, capacidades=True,
+             mundo_abierto=True):
     os.makedirs(base, exist_ok=True)
     ruta_latido = os.path.join(base, "heartbeat.json")
     ruta_log = os.path.join(base, "supervisor.log")
@@ -83,7 +86,7 @@ def ejecutar(base=".runs/colonizacion-viva", max_reinicios=MAX_REINICIOS_POR_DEF
         except (AttributeError, ValueError, OSError):
             pass
 
-    comando = _comando(base, max_colonias, seed, diversidad, capacidades)
+    comando = _comando(base, max_colonias, seed, diversidad, capacidades, mundo_abierto)
     log("supervisor iniciado: %s" % " ".join(comando))
 
     reinicios = 0
@@ -169,6 +172,8 @@ def main(argv=None):
     parser.add_argument("--seed", type=int, default=2026)
     parser.add_argument("--diversidad", type=float, default=0.6)
     parser.add_argument("--sin-capacidades", action="store_true")
+    parser.add_argument("--mundo-fijo", action="store_true",
+                        help="desactiva la creacion de tareas nuevas (mundo abierto)")
     args = parser.parse_args(argv)
     resultado = ejecutar(
         base=args.base,
@@ -180,6 +185,7 @@ def main(argv=None):
         seed=args.seed,
         diversidad=args.diversidad,
         capacidades=not args.sin_capacidades,
+        mundo_abierto=not args.mundo_fijo,
     )
     print(json.dumps(resultado, indent=2, ensure_ascii=False))
     return 0

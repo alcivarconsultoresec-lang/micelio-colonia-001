@@ -32,7 +32,7 @@ import os
 import random
 import time
 
-from . import banco
+from . import banco, mundo
 from .persistence import atomic_write_json, read_json
 
 VERSION = "6.0"
@@ -111,11 +111,23 @@ def nueva_espora(rng, generacion=1, padre=None, tareas=None, usar_capacidades=Fa
     return espora
 
 
-def _aptitud(espora, tareas, salt, usar_capacidades=False):
-    """Aptitud en un espacio. Con capacidades cuenta solo lo que la espora sabe hacer.
+def _aptitud(espora, tareas, salt, usar_capacidades=False, indice_mundo=None):
+    """Aptitud en un espacio.
 
-    Si no cubre ninguna tarea del espacio, la aptitud es 0: no puede colonizarlo.
+    Si se recibe el índice del mundo abierto, la puntuación sale de las tareas
+    dinámicas (que mutan y se multiplican); si no, del banco estático de 12.
+    Con capacidades solo cuenta lo que la espora sabe hacer, sobre el tamaño
+    completo del espacio.
     """
+    if indice_mundo is not None:
+        if usar_capacidades and espora.get("capacidades"):
+            cubiertas = [x for x in tareas if x in espora["capacidades"]]
+            if not cubiertas:
+                return 0.0, {}
+            suma = sum(mundo.puntuar(indice_mundo[x], espora["genoma"], salt)
+                       for x in cubiertas if x in indice_mundo)
+            return round(suma / len(tareas), 6), {}
+        return mundo.puntuar_espacio(espora["genoma"], tareas, indice_mundo, salt), {}
     if usar_capacidades and espora.get("capacidades"):
         cubiertas = [x for x in tareas if x in espora["capacidades"]]
         if not cubiertas:
@@ -220,7 +232,8 @@ def _nuevo_espacio(rng, estado):
     while "espacio_%02d" % indice in existentes:
         indice += 1
     nombre = "espacio_%02d" % indice
-    tareas = sorted(rng.sample(banco.ids(), 4))
+    tareas = sorted(rng.sample([t["id"] for t in estado["mundo"]],
+                               min(4, len(estado["mundo"]))))
     ocupados = sorted({c["habitat"] for c in estado["colonias"]} & existentes)
     vecinos = sorted(rng.sample(ocupados, min(2, len(ocupados))))
     return nombre, tareas, vecinos
@@ -238,17 +251,26 @@ def paso(estado, rng, config):
     dispersiones_descartadas = 0
     registro = []
 
+    indice_mundo = mundo.indice(estado.get("mundo") or [])
+    tareas_nuevas_mundo = []
+
     # Expansión del universo: si todo está ocupado, aparece un espacio nuevo.
     ocupados = {c["habitat"] for c in estado["colonias"]}
     if (len(ocupados) >= len(estado["espacios"])
             and len(estado["colonias"]) < config["max_colonias"]):
         nombre, tareas_nuevas, vecinos = _nuevo_espacio(rng, estado)
+        if config.get("mundo_abierto"):
+            creadas = mundo.mutar(estado["mundo"], rng, generacion, 1)
+            for creada in creadas:
+                tareas_nuevas = sorted(set(tareas_nuevas) | {creada["id"]})
+                tareas_nuevas_mundo.append(creada["id"])
         estado["espacios"][nombre] = {"tareas": tareas_nuevas}
         estado["adyacencia"][nombre] = list(vecinos)
         for vecino in vecinos:
             estado["adyacencia"].setdefault(vecino, []).append(nombre)
         expansiones.append({"generacion": generacion, "espacio": nombre, "tareas": tareas_nuevas})
 
+    indice_mundo = mundo.indice(estado.get("mundo") or [])
     perturbaciones = []
     cada = int(config.get("perturbacion_cada", 0) or 0)
     if cada > 0 and generacion % cada == 0 and estado["colonias"]:
@@ -268,8 +290,8 @@ def paso(estado, rng, config):
         tareas = estado["espacios"][colonia["habitat"]]["tareas"]
         # 1. evaluación en el hábitat propio y en su versión desplazada
         for espora in colonia["esporas"]:
-            espora["aptitud"] = _aptitud(espora, tareas, banco.SALT_DEV, config.get("capacidades", False))[0]
-            espora["aptitud_holdout"] = _aptitud(espora, tareas, banco.SALT_HOLDOUT, config.get("capacidades", False))[0]
+            espora["aptitud"] = _aptitud(espora, tareas, banco.SALT_DEV, config.get("capacidades", False), indice_mundo)[0]
+            espora["aptitud_holdout"] = _aptitud(espora, tareas, banco.SALT_HOLDOUT, config.get("capacidades", False), indice_mundo)[0]
         colonia["esporas"].sort(key=lambda e: e["aptitud"], reverse=True)
         mejor = colonia["esporas"][0]
         aptitud = round(sum(e["aptitud"] for e in colonia["esporas"]) / len(colonia["esporas"]), 6)
@@ -288,8 +310,8 @@ def paso(estado, rng, config):
         for espora in nuevas:
             # Las nuevas se miden en su propio hábitat antes de competir: sin esto
             # no tienen aptitud y no pueden ordenarse (defecto detectado al ejecutar).
-            espora["aptitud"] = _aptitud(espora, tareas, banco.SALT_DEV, config.get("capacidades", False))[0]
-            espora["aptitud_holdout"] = _aptitud(espora, tareas, banco.SALT_HOLDOUT, config.get("capacidades", False))[0]
+            espora["aptitud"] = _aptitud(espora, tareas, banco.SALT_DEV, config.get("capacidades", False), indice_mundo)[0]
+            espora["aptitud_holdout"] = _aptitud(espora, tareas, banco.SALT_HOLDOUT, config.get("capacidades", False), indice_mundo)[0]
         colonia["esporas"] = supervivientes + nuevas
         bonus = float(config.get("diversidad", 0.0))
         if bonus > 0:
@@ -321,7 +343,7 @@ def paso(estado, rng, config):
                     for vecino in vecinos:
                         tareas_vecino = estado["espacios"][vecino]["tareas"]
                         esperado, _ = _aptitud(mejor, tareas_vecino, banco.SALT_DEV,
-                                               config.get("capacidades", False))
+                                               config.get("capacidades", False), indice_mundo)
                         candidatos.append((esperado, vecino))
                     candidatos.sort(reverse=True)
                     esperado, destino = candidatos[0]
@@ -347,8 +369,8 @@ def paso(estado, rng, config):
                     }
                     tareas_hija = estado["espacios"][destino]["tareas"]
                     for espora in hija["esporas"]:
-                        espora["aptitud"] = _aptitud(espora, tareas_hija, banco.SALT_DEV, config.get("capacidades", False))[0]
-                        espora["aptitud_holdout"] = _aptitud(espora, tareas_hija, banco.SALT_HOLDOUT, config.get("capacidades", False))[0]
+                        espora["aptitud"] = _aptitud(espora, tareas_hija, banco.SALT_DEV, config.get("capacidades", False), indice_mundo)[0]
+                        espora["aptitud_holdout"] = _aptitud(espora, tareas_hija, banco.SALT_HOLDOUT, config.get("capacidades", False), indice_mundo)[0]
                     hija["aptitud"] = round(
                         sum(e["aptitud"] for e in hija["esporas"]) / len(hija["esporas"]), 6)
                     hija["aptitud_holdout"] = round(
@@ -396,6 +418,8 @@ def paso(estado, rng, config):
         "especializacion": _especializacion(estado),
         "dispersiones_descartadas": dispersiones_descartadas,
         "perturbaciones": len(perturbaciones),
+        "tareas_mundo": len(estado.get("mundo") or []),
+        "tareas_nuevas": max(0, len(estado.get("mundo") or []) - 12),
         "habitat_perturbado": perturbaciones[0]["espacio"] if perturbaciones else None,
         "linaje_max_espacios": max(
             [sum(1 for c in estado["colonias"] if c.get("linaje_id") == l)
@@ -432,12 +456,14 @@ def ejecutar(config, base=BASE):
             "generacion": 0,
             "colonias": [colonia_fundadora(rng, config["habitat_inicial"],
                                           config["tamano_colonia"])],
+            "mundo": mundo.inicial(),
             "espacios": {nombre: {"tareas": list(tareas)} for nombre, tareas in HABITATS.items()},
             "adyacencia": {nombre: list(vecinos) for nombre, vecinos in ADYACENCIA.items()},
             "historia": [],
             "config": {k: v for k, v in config.items() if k != "reanudar"},
         }
 
+    estado.setdefault("mundo", mundo.inicial())
     inicio = time.time()
     try:
         while estado["generacion"] < config["generaciones"]:
@@ -486,6 +512,8 @@ def main(argv=None):
     parser.add_argument("--dispersion-predictiva", action="store_true",
                         help="solo funda colonias si el candidato supera el umbral (refutado: frena la expansion)")
     parser.add_argument("--umbral-dispersion", type=float, default=0.45)
+    parser.add_argument("--mundo-abierto", action="store_true",
+                        help="las tareas mutan y se multiplican: entorno abierto")
     parser.add_argument("--perturbacion-cada", type=int, default=0,
                         help="cada N generaciones un espacio cambia de condiciones (0 = nunca)")
     parser.add_argument("--perturbacion-tareas", type=int, default=2,
@@ -505,6 +533,7 @@ def main(argv=None):
         "reanudar": args.reanudar,
         "capacidades": args.capacidades,
         "diversidad": args.diversidad,
+        "mundo_abierto": args.mundo_abierto,
         "perturbacion_cada": args.perturbacion_cada,
         "perturbacion_tareas": args.perturbacion_tareas,
         "dispersion_predictiva": args.dispersion_predictiva,
