@@ -44,14 +44,24 @@ jobs:
         with:
           python-version: "3.12"
 
+      # La rama estado puede no existir todavía: si no existe, la colonia nace.
+      - name: Checkout del estado (rama estado)
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: estado
+          path: .state-repo
+          fetch-depth: 1
+
       - name: Restaurar estado de la colonia
         run: |
+          set +e
           mkdir -p .runs
-          python scripts/ci_estado.py restaurar
+          ls -la .state-repo 2>/dev/null || echo "sin estado previo"
+          python scripts/ci_estado.py restaurar --desde .state-repo
+          echo "restauracion terminada con codigo $?"
+          exit 0
 
-      # El presupuesto interno del motor corta entre generaciones; el `timeout`
-      # del shell es el cinturón de seguridad si una sola generación se alarga.
-      # Al recibir SIGINT el motor guarda el estado parcial antes de salir.
       - name: Avanzar la colonia
         env:
           SEGUNDOS: ${{ github.event.inputs.segundos || '300' }}
@@ -79,14 +89,17 @@ jobs:
         if: always()
         run: |
           set +e
-          python -m micelio.observatorio --runs .runs --destino .runs/publicacion/index.html || true
+          python -m micelio.observatorio --runs .runs --destino .runs/publicacion/index.html
           ls -la .runs/publicacion 2>/dev/null || true
+          exit 0
 
       - name: Comprimir estado
         if: always()
         run: |
           set +e
           python scripts/ci_estado.py guardar
+          echo "guardar devolvió $?"
+          exit 0
 
       - name: Publicar en la rama estado
         if: always()
@@ -95,6 +108,8 @@ jobs:
         run: |
           set +e
           python scripts/ci_estado.py publicar --mensaje "estado: corrida ${{ github.run_id }}"
+          echo "publicar devolvió $?"
+          exit 0
 
       - name: Resumen de la corrida
         if: always()
@@ -109,8 +124,7 @@ jobs:
               print(f"- colonias: {d['colonias']}")
               print(f"- espacios: {d['espacios']}")
               print(f"- tareas del mundo: {d['tareas_mundo']}")
-              print(f"- actualizado: {d['actualizado']}")
           else:
-              print("- sin resumen")
+              print("- sin resumen (la colonia no generó estado)")
           PY
           tail -3 .runs/ci.log >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true

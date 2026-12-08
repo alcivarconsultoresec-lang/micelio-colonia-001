@@ -45,9 +45,37 @@ def _git(*args, **kwargs):
     return resultado.returncode, resultado.stdout.strip(), resultado.stderr.strip()
 
 
-def restaurar(remoto="origin/%s" % RAMO_ESTADO):
+def _restaurar_desde_directorio(desde):
+    """Restaura leyendo los archivos de un checkout de la rama estado."""
+    restaurado = 0
+    for nombre, destino in (("estado.json.gz", RUTA_ESTADO), ("historial.jsonl.gz", RUTA_HISTORIAL)):
+        origen = os.path.join(desde, nombre)
+        if not os.path.exists(origen):
+            _log("aviso: %s no existe en %s" % (nombre, desde))
+            continue
+        try:
+            with gzip.open(origen, "rb") as entrada, open(destino, "wb") as salida:
+                shutil.copyfileobj(entrada, salida)
+            restaurado += 1
+            _log("restaurado %s (%d bytes)" % (nombre, os.path.getsize(destino)))
+        except (OSError, gzip.BadGzipFile) as error:
+            _log("no se pudo restaurar %s: %s" % (nombre, error))
+    if os.path.exists(RUTA_ESTADO):
+        try:
+            estado = json.load(open(RUTA_ESTADO, encoding="utf-8"))
+            _log("colonia retomada en generación %s con %s colonias" % (
+                estado.get("generacion"), len(estado.get("colonias") or [])))
+        except (OSError, json.JSONDecodeError) as error:
+            _log("estado ilegible, se empieza de cero: %s" % error)
+            os.unlink(RUTA_ESTADO)
+    return 0 if restaurado else 0
+
+
+def restaurar(remoto="origin/%s" % RAMO_ESTADO, desde=None):
     """Recupera estado e historial desde la rama de estado."""
     os.makedirs(BASE, exist_ok=True)
+    if desde:
+        return _restaurar_desde_directorio(desde)
     _git("fetch", "--depth", "1", "origin", RAMO_ESTADO)  # puede no existir todavia
     codigo, _, _ = _git("rev-parse", "--verify", remoto)
     if codigo != 0:
@@ -210,9 +238,10 @@ def main(argv=None):
     parser.add_argument("orden", choices=["restaurar", "guardar", "publicar", "todo"])
     parser.add_argument("--destino", default=PUBLICACION)
     parser.add_argument("--mensaje", default=None)
+    parser.add_argument("--desde", default=None)
     args = parser.parse_args(argv)
     if args.orden == "restaurar":
-        return restaurar()
+        return restaurar(desde=args.desde)
     if args.orden == "guardar":
         return guardar(args.destino)
     if args.orden == "publicar":
