@@ -17,7 +17,18 @@
 **Límite importante:** esa carpeta contiene un repositorio Git **propio de MICELIO** (`.git` dentro de `micelio\`). La carpeta padre es otro proyecto (`GLOBALIA M2M`) que **no forma parte de esta auditoría** y no debe modificarse. Trabajar solo dentro de `micelio\`.
 
 **Repositorio canónico remoto:** `https://github.com/alcivarconsultoresec-lang/micelio-colonia-001.git`
-**Estado de publicación:** **la rama nueva NO está publicada.** El token disponible fue rechazado por GitHub (`Invalid username or token`). Por eso el material para revisión viaja como **bundle de Git**, no por `git clone`.
+**Estado de publicación: PUBLICADO Y VERIFICADO.** La versión auditada está en la rama
+**`v8.1-auditoria`** (commit de código `676fab8c92c3356374446caeb58624e324146816`),
+con 15 etiquetas y CI en verde (run `48069308037`). `main` se mantiene intacta por
+contener la historia heredada de la colonia original.
+
+Clonación directa por un tercero:
+
+```
+git clone --branch v8.1-auditoria https://github.com/alcivarconsultoresec-lang/micelio-colonia-001.git
+```
+
+El bundle local sigue disponible como respaldo de la máquina del propietario.
 
 **Bundle (esto es lo que debe recibir el auditor):**
 
