@@ -21,6 +21,7 @@ on:
     paths:
       - ".github/workflows/colonia-nucleo.yml"
       - "scripts/ci_estado.py"
+      - "micelio/cumplimiento.py"
 
 permissions:
   contents: write
