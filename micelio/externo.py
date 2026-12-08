@@ -32,13 +32,13 @@ from . import real_tasks, v5
 MARGEN_MEJORA = 0.002      # pre-registrado antes de ver resultados
 SEMILLA_DEV = 7
 SEMILLA_HOLDOUT = 3
-MAX_TOKENS = 700
+MAX_TOKENS = 8192
 TEMPERATURA = 0.2
 DIR_EXPERIMENTOS = os.path.join("experimentos", "externos")
 
 
 
-GEMINI_MODELOS = ("gemini-2.5-flash", "gemini-2.0-flash", "gemini-flash-latest")
+GEMINI_MODELOS = ("gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-flash-latest", "gemini-2.0-flash")
 
 
 class ProveedorError(RuntimeError):
@@ -57,23 +57,37 @@ def _consultar_gemini(prompt, api_key, timeout=90):
     for modelo in GEMINI_MODELOS:
         url = ("https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent?key=%s"
                % (modelo, api_key))
-        cuerpo = json.dumps({
-            "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": TEMPERATURA, "maxOutputTokens": MAX_TOKENS},
-        }).encode("utf-8")
-        peticion = urllib.request.Request(url, data=cuerpo,
-                                          headers={"Content-Type": "application/json"},
-                                          method="POST")
-        inicio = time.time()
-        try:
-            with urllib.request.urlopen(peticion, timeout=timeout) as respuesta:
-                datos = json.loads(respuesta.read().decode("utf-8"))
-        except urllib.error.HTTPError as error:
-            detalle = error.read()[:200].decode("utf-8", errors="ignore")
-            errores.append("%s -> HTTP %s %s" % (modelo, error.code, detalle))
-            continue
-        except Exception as error:  # noqa: BLE001
-            errores.append("%s -> %s" % (modelo, str(error)[:120]))
+        # El razonamiento consume tokens de salida y trunco el JSON en la primera
+        # prueba real (respuesta cortada). Se apaga en los modelos que lo permiten
+        # y se amplia el presupuesto de salida.
+        for con_razonamiento in ((False, True) if "2.5" in modelo else (True,)):
+            configuracion = {"temperature": TEMPERATURA, "maxOutputTokens": MAX_TOKENS}
+            if "2.5" in modelo and not con_razonamiento:
+                configuracion["thinkingConfig"] = {"thinkingBudget": 0}
+            cuerpo = json.dumps({
+                "contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": configuracion,
+            }).encode("utf-8")
+            peticion = urllib.request.Request(url, data=cuerpo,
+                                              headers={"Content-Type": "application/json"},
+                                              method="POST")
+            inicio = time.time()
+            try:
+                with urllib.request.urlopen(peticion, timeout=timeout) as respuesta:
+                    datos = json.loads(respuesta.read().decode("utf-8"))
+                break
+            except urllib.error.HTTPError as error:
+                detalle = error.read()[:200].decode("utf-8", errors="ignore")
+                if error.code == 400 and "thinking" in detalle.lower() and not con_razonamiento:
+                    continue  # el modelo no admite apagar el razonamiento: se reintenta sin
+                errores.append("%s -> HTTP %s %s" % (modelo, error.code, detalle))
+                datos = None
+                break
+            except Exception as error:  # noqa: BLE001
+                errores.append("%s -> %s" % (modelo, str(error)[:120]))
+                datos = None
+                break
+        if not datos:
             continue
         try:
             texto = datos["candidates"][0]["content"]["parts"][0]["text"]
