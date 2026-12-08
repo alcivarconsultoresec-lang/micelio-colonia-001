@@ -515,11 +515,10 @@ def paso(estado, rng, config):
 # Ciclo con persistencia y reanudación
 # --------------------------------------------------------------------------
 
-CAMPOS_ESPORA = ("id", "generacion", "linaje", "linaje_id", "genoma",
-                 "capacidades", "aptitud", "aptitud_holdout")
+CAMPOS_ESPORA = ("id", "generacion", "linaje_id", "genoma", "capacidades", "aptitud")
 CAMPOS_COLONIA = ("id", "habitat", "fundada_en", "origen", "linaje_id",
                   "sin_vitalidad", "aptitud", "aptitud_holdout", "historia")
-MAX_HISTORIA_ESTADO = 200
+MAX_HISTORIA_ESTADO = 20
 
 
 def _compactar(estado):
@@ -531,7 +530,7 @@ def _compactar(estado):
     colonias = []
     for colonia in estado.get("colonias") or []:
         limpia = {clave: colonia.get(clave) for clave in CAMPOS_COLONIA if clave in colonia}
-        limpia["historia"] = (colonia.get("historia") or [])[-20:]
+        limpia["historia"] = (colonia.get("historia") or [])[-2:]
         limpia["esporas"] = [
             {clave: espora.get(clave) for clave in CAMPOS_ESPORA if clave in espora}
             for espora in (colonia.get("esporas") or [])
@@ -592,8 +591,10 @@ def ejecutar(config, base=BASE):
 
     estado.setdefault("mundo", mundo.inicial())
     inicio = time.time()
+    limite_segundos = float(config.get("max_segundos", 0) or 0)
     try:
-        while estado["generacion"] < config["generaciones"]:
+        while (estado["generacion"] < config["generaciones"]
+               and (limite_segundos <= 0 or time.time() - inicio < limite_segundos)):
             resultado = paso(estado, rng, config)
             estado["actualizado"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
             atomic_write_json(ruta, _compactar(estado))
@@ -641,6 +642,8 @@ def main(argv=None):
     parser.add_argument("--dispersion-predictiva", action="store_true",
                         help="solo funda colonias si el candidato supera el umbral (refutado: frena la expansion)")
     parser.add_argument("--umbral-dispersion", type=float, default=0.45)
+    parser.add_argument("--max-segundos", type=float, default=0,
+                        help="presupuesto de tiempo de pared (0 = sin limite)")
     parser.add_argument("--novedad-cada", type=int, default=0,
                         help="cada N generaciones nace una tarea nueva (mundo abierto)")
     parser.add_argument("--herramientas", action="store_true",
@@ -674,6 +677,7 @@ def main(argv=None):
         "umbral_herramienta": args.umbral_herramienta,
         "cuota_linaje": args.cuota_linaje,
         "novedad_cada": args.novedad_cada,
+        "max_segundos": args.max_segundos,
         "perturbacion_cada": args.perturbacion_cada,
         "perturbacion_tareas": args.perturbacion_tareas,
         "dispersion_predictiva": args.dispersion_predictiva,

@@ -17,6 +17,31 @@ ni servicios externos para ejecutar el sistema, las pruebas o los experimentos.
 En Windows, si el comando `python` no existe, instalar desde
 <https://www.python.org/downloads/windows/> marcando *Add python.exe to PATH*.
 
+## La colonia vive en GitHub (no en una computadora)
+
+El workflow **`Colonia núcleo`** (`.github/workflows/colonia-nucleo.yml`) ejecuta la
+colonia **cada 2 horas**, sin depender de ninguna máquina personal:
+
+1. restaura el estado desde la rama **`estado`** (`scripts/ci_estado.py restaurar`);
+2. avanza generaciones con presupuesto de tiempo (`--max-segundos`);
+3. genera el observatorio desde el estado real;
+4. publica el estado comprimido de vuelta en la rama `estado`.
+
+La rama `estado` se reescribe con **un solo commit** (amend) para que el
+repositorio no crezca con el tiempo. Contiene `estado.json.gz`,
+`historial.jsonl.gz`, `resumen.json`, `index.html` y un `LEEME.md`.
+
+**Para ver la colonia en el navegador** (una sola vez, requiere al propietario):
+*Settings → Pages → Source: Deploy from a branch → Branch `estado` → carpeta `/`*.
+Queda pública en `https://alcivarconsultoresec-lang.github.io/micelio-colonia-001/`.
+
+Inspección sin clonar:
+
+```
+git clone --branch estado https://github.com/alcivarconsultoresec-lang/micelio-colonia-001.git estado-colonia
+python -c "import gzip,json;print(json.load(gzip.open('estado-colonia/estado.json.gz'))['generacion'])"
+```
+
 ## Ejecutar las pruebas
 
 ```powershell

@@ -1,0 +1,99 @@
+name: Colonia núcleo
+
+# MICELIO vive aquí: cada ejecución reanuda la colonia desde la rama `estado`,
+# avanza generaciones y vuelve a publicar el estado. No depende de ninguna
+# computadora personal.
+#
+# Requisito único del propietario (una vez): Settings → Pages → Source:
+# "Deploy from a branch" → Branch: `estado` / carpeta `/`. Después el observatorio
+# queda visible en https://alcivarconsultoresec-lang.github.io/micelio-colonia-001/
+
+on:
+  schedule:
+    # cada 2 horas, en el minuto 17 (evita la hora en punto, más cargada)
+    - cron: "17 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      segundos:
+        description: "Presupuesto de tiempo de pared de la corrida"
+        required: false
+        default: "420"
+  push:
+    paths:
+      - ".github/workflows/colonia-nucleo.yml"
+      - "scripts/ci_estado.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: micelio-colonia-nucleo
+  cancel-in-progress: false
+
+jobs:
+  avanzar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restaurar estado de la colonia
+        run: python scripts/ci_estado.py restaurar
+
+      - name: Avanzar la colonia
+        env:
+          SEGUNDOS: ${{ github.event.inputs.segundos || '420' }}
+        run: |
+          set -e
+          echo "Presupuesto: ${SEGUNDOS}s"
+          python -m micelio.colonizacion \
+            --reanudar \
+            --generaciones 10000000 \
+            --max-colonias 400 \
+            --diversidad 0.6 \
+            --capacidades \
+            --mundo-abierto \
+            --novedad-cada 8 \
+            --max-segundos "$SEGUNDOS" \
+            --base .runs/colonizacion-viva
+
+      - name: Generar observatorio desde el estado real
+        run: |
+          python -m micelio.observatorio \
+            --runs .runs \
+            --destino .runs/publicacion/index.html
+
+      - name: Comprimir estado
+        run: python scripts/ci_estado.py guardar
+
+      - name: Publicar en la rama estado
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python scripts/ci_estado.py publicar \
+            --mensaje "estado: corrida ${{ github.run_id }}"
+
+      - name: Resumen de la corrida
+        run: |
+          echo "## Colonia MICELIO" >> "$GITHUB_STEP_SUMMARY"
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, os
+          ruta = ".runs/publicacion/resumen.json"
+          if os.path.exists(ruta):
+              d = json.load(open(ruta, encoding="utf-8"))
+              print(f"- generación: {d['generacion']}")
+              print(f"- colonias: {d['colonias']}")
+              print(f"- espacios: {d['espacios']}")
+              print(f"- tareas del mundo: {d['tareas_mundo']}")
+              print(f"- actualizado: {d['actualizado']}")
+          else:
+              print("- sin resumen")
+          PY
