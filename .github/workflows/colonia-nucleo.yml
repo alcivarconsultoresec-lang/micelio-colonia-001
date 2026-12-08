@@ -18,7 +18,7 @@ on:
         required: false
         default: "300"
       gemini:
-        description: "Clave Gemini desechable (si no existe el secreto GEMINI_API_KEY)"
+        description: "Clave Gemini desechable (si no existe un secreto con la clave)"
         required: false
         default: ""
   push:
@@ -97,7 +97,7 @@ jobs:
         if: always()
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          GEMINI_API_KEY: ${{ github.event.inputs.gemini || secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ github.event.inputs.gemini || secrets.GEMINI_DESECHABLE || secrets.GEMINI_API_KEY }}
           MICELIO_ALLOW_NETWORK: "1"
         run: |
           set +e
