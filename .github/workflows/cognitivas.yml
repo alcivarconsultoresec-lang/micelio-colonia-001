@@ -75,10 +75,6 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set +e
-          if [ ! -d experimentos/cognitivas ]; then
-            echo "sin evidencia que publicar"
-            exit 0
-          fi
           rm -rf .pub
           mkdir -p .pub
           git clone --depth 1 --branch estado "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .pub/estado
@@ -87,8 +83,10 @@ jobs:
             exit 0
           fi
           rm -rf .pub/estado/cognitivas
-          mkdir -p .pub/estado/cognitivas
-          cp -r experimentos/cognitivas/. .pub/estado/cognitivas/
+          if [ -d experimentos/cognitivas ]; then
+            mkdir -p .pub/estado/cognitivas
+            cp -r experimentos/cognitivas/. .pub/estado/cognitivas/
+          fi
           cp .runs/cognitivas.log .pub/estado/cognitivas.log 2>/dev/null
           cd .pub/estado
           git config user.name "MICELIO colonia"

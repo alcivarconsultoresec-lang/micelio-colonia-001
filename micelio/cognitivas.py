@@ -55,7 +55,7 @@ NODOS_PERMITIDOS = {
     ast.Or, ast.Add, ast.Sub, ast.Mult, ast.Div, ast.FloorDiv, ast.Mod, ast.Pow,
     ast.USub, ast.UAdd, ast.Eq, ast.NotEq, ast.Lt, ast.LtE, ast.Gt, ast.GtE,
     ast.In, ast.NotIn, ast.Is, ast.IsNot, ast.comprehension, ast.ListComp,
-    ast.GeneratorExp, ast.Starred,
+    ast.GeneratorExp, ast.Starred, ast.Import, ast.ImportFrom, ast.alias,
 }
 NOMBRES_PROHIBIDOS = {
     "import", "os", "sys", "open", "eval", "exec", "execfile", "compile",
@@ -196,6 +196,13 @@ def validar_codigo(codigo):
     for nodo in ast.walk(arbol):
         if type(nodo) not in NODOS_PERMITIDOS:
             raise CodigoInvalido("nodo no permitido: %s" % type(nodo).__name__)
+        if isinstance(nodo, ast.Import):
+            for alias in nodo.names:
+                if alias.name.split(".")[0] not in ("re", "datetime"):
+                    raise CodigoInvalido("import no permitido: %s" % alias.name)
+        if isinstance(nodo, ast.ImportFrom):
+            if (nodo.module or "").split(".")[0] not in ("re", "datetime"):
+                raise CodigoInvalido("from-import no permitido: %s" % nodo.module)
         if isinstance(nodo, ast.Name) and nodo.id in NOMBRES_PROHIBIDOS:
             raise CodigoInvalido("nombre prohibido: %s" % nodo.id)
         if isinstance(nodo, ast.Attribute) and nodo.attr.startswith("__"):
@@ -206,14 +213,23 @@ def validar_codigo(codigo):
     return arbol
 
 
+def _import_permitido(nombre, *args, **kwargs):
+    """Solo re y datetime: el programa no puede tocar el sistema."""
+    if nombre.split(".")[0] not in ("re", "datetime"):
+        raise ImportError("import no permitido en la capacidad: %s" % nombre)
+    import importlib
+    return importlib.import_module(nombre)
+
+
 def _entorno():
     return {
+        "__import__": _import_permitido,
         "re": re, "datetime": datetime, "float": float, "int": int, "str": str,
         "len": len, "round": round, "sorted": sorted, "sum": sum, "min": min,
         "max": max, "abs": abs, "range": range, "dict": dict, "list": list,
         "tuple": tuple, "set": set, "zip": zip, "enumerate": enumerate,
         "any": any, "all": all, "isinstance": isinstance,
-        "__builtins__": {},
+        "__builtins__": {"__import__": _import_permitido},
     }
 
 
@@ -355,12 +371,25 @@ def adquirir(familia, proveedor=None, raiz=DIR, consultar=None):
 
     from . import externo
     inicio = time.time()
+    respuesta_cruda = None
     if consultar is None:
         consultar = externo._consultar
     respuesta = consultar(prompt, preferido=proveedor)
+    respuesta_cruda = respuesta
     latencia = int((time.time() - inicio) * 1000)
-    codigo = _extraer_codigo(respuesta.get("texto"))
-    validar_codigo(codigo)
+    try:
+        codigo = _extraer_codigo(respuesta.get("texto"))
+        validar_codigo(codigo)
+    except Exception as error:  # noqa: BLE001 - se guarda el fallo, no se oculta
+        fallo = os.path.join(raiz, "FALLO-%s" % time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()))
+        os.makedirs(fallo, exist_ok=True)
+        with open(os.path.join(fallo, "respuesta.txt"), "w", encoding="utf-8") as handle:
+            handle.write(str(respuesta.get("texto"))[:20000])
+        with open(os.path.join(fallo, "error.txt"), "w", encoding="utf-8") as handle:
+            handle.write("%s: %s" % (type(error).__name__, error))
+        print("adquisicion %s fallo al validar: %s (respuesta guardada en %s)" % (
+            familia, error, fallo), flush=True)
+        raise
     resolver = compilar(codigo)
 
     dev_score = puntuar(familia, resolver, SEMILLAS_DEV)
