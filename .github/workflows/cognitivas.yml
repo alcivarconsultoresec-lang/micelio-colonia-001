@@ -1,0 +1,105 @@
+name: Capacidades cognitivas
+
+# Adquiere una capacidad cognitiva ejecutable (código, no respuestas), la evalúa
+# contra holdout y controles locales, demuestra herencia y transferencia, y publica
+# la evidencia en la rama `estado`.
+
+on:
+  workflow_dispatch:
+    inputs:
+      familia:
+        description: "Familia (fechas, unidades o vacío para ambas)"
+        required: false
+        default: ""
+  push:
+    paths:
+      - ".github/workflows/cognitivas.yml"
+      - "micelio/cognitivas.py"
+      - "tests/test_cognitivas.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: micelio-cognitivas
+  cancel-in-progress: false
+
+jobs:
+  adquirir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pruebas del módulo
+        run: python -m unittest tests.test_cognitivas -v
+
+      - name: Adquirir y demostrar capacidades
+        env:
+          FAMILIA: ${{ github.event.inputs.familia || '' }}
+          MICELIO_ALLOW_NETWORK: "1"
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY || secrets.DEEPSEEK_DESECHABLE || secrets.DEEPSEEK_KEY || secrets.DEEPSEEK_SECRET || secrets.DEEPSEEK }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_DESECHABLE || secrets.GEMINI_API_KEY }}
+        run: |
+          set +e
+          mkdir -p .runs
+          {
+            echo "fecha: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "claves -> deepseek: ${#DEEPSEEK_API_KEY} | openrouter: ${#OPENROUTER_API_KEY} | gemini: ${#GEMINI_API_KEY}"
+            if [ -z "$DEEPSEEK_API_KEY" ] && [ -z "$OPENROUTER_API_KEY" ] && [ -z "$GEMINI_API_KEY" ]; then
+              echo "sin claves de proveedor: no se puede adquirir"
+              exit 0
+            fi
+            if [ -n "$FAMILIA" ]; then
+              python -m micelio.cognitivas --todo --familia "$FAMILIA"
+            else
+              python -m micelio.cognitivas --todo
+            fi
+            echo "adquisicion devolvio $?"
+          } > .runs/cognitivas.log 2>&1
+          cat .runs/cognitivas.log
+          exit 0
+
+      - name: Publicar evidencia en la rama estado
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          if [ ! -d experimentos/cognitivas ]; then
+            echo "sin evidencia que publicar"
+            exit 0
+          fi
+          rm -rf .pub
+          mkdir -p .pub
+          git clone --depth 1 --branch estado "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .pub/estado
+          if [ ! -d .pub/estado ]; then
+            echo "no se pudo clonar la rama estado"
+            exit 0
+          fi
+          rm -rf .pub/estado/cognitivas
+          mkdir -p .pub/estado/cognitivas
+          cp -r experimentos/cognitivas/. .pub/estado/cognitivas/
+          cp .runs/cognitivas.log .pub/estado/cognitivas.log 2>/dev/null
+          cd .pub/estado
+          git config user.name "MICELIO colonia"
+          git config user.email "colonia@micelio.invalid"
+          git add -A
+          git commit --amend -m "estado: capacidades cognitivas ${GITHUB_RUN_ID}"
+          git push --force origin HEAD:estado
+          echo "evidencia publicada"
+
+      - name: Resumen
+        if: always()
+        run: |
+          echo "## Capacidades cognitivas" >> "$GITHUB_STEP_SUMMARY"
+          tail -n 30 .runs/cognitivas.log >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "- sin registro" >> "$GITHUB_STEP_SUMMARY"
