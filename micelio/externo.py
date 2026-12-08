@@ -24,6 +24,8 @@ import hashlib
 import json
 import os
 import time
+import urllib.error
+import urllib.request
 
 from . import real_tasks, v5
 
@@ -33,6 +35,75 @@ SEMILLA_HOLDOUT = 3
 MAX_TOKENS = 700
 TEMPERATURA = 0.2
 DIR_EXPERIMENTOS = os.path.join("experimentos", "externos")
+
+
+
+GEMINI_MODELOS = ("gemini-2.5-flash", "gemini-2.0-flash", "gemini-flash-latest")
+
+
+class ProveedorError(RuntimeError):
+    """No hay proveedor que responda: se informa, no se inventa."""
+
+
+def _red_autorizada():
+    return os.getenv("MICELIO_ALLOW_NETWORK", "0") == "1"
+
+
+def _consultar_gemini(prompt, api_key, timeout=90):
+    """Consulta Gemini (Google AI Studio) por REST. La clave nunca se registra."""
+    if not _red_autorizada():
+        raise ProveedorError("red no autorizada (MICELIO_ALLOW_NETWORK=0)")
+    errores = []
+    for modelo in GEMINI_MODELOS:
+        url = ("https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent?key=%s"
+               % (modelo, api_key))
+        cuerpo = json.dumps({
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": TEMPERATURA, "maxOutputTokens": MAX_TOKENS},
+        }).encode("utf-8")
+        peticion = urllib.request.Request(url, data=cuerpo,
+                                          headers={"Content-Type": "application/json"},
+                                          method="POST")
+        inicio = time.time()
+        try:
+            with urllib.request.urlopen(peticion, timeout=timeout) as respuesta:
+                datos = json.loads(respuesta.read().decode("utf-8"))
+        except urllib.error.HTTPError as error:
+            detalle = error.read()[:200].decode("utf-8", errors="ignore")
+            errores.append("%s -> HTTP %s %s" % (modelo, error.code, detalle))
+            continue
+        except Exception as error:  # noqa: BLE001
+            errores.append("%s -> %s" % (modelo, str(error)[:120]))
+            continue
+        try:
+            texto = datos["candidates"][0]["content"]["parts"][0]["text"]
+        except (KeyError, IndexError, TypeError):
+            errores.append("%s -> respuesta sin texto" % modelo)
+            continue
+        return {"texto": texto, "modelo": modelo, "proveedor": "gemini",
+                "latencia_ms": int((time.time() - inicio) * 1000)}
+    raise ProveedorError("ningun modelo de Gemini respondio: %s" % " | ".join(errores)[-400:])
+
+
+def _consultar(prompt):
+    """Prueba proveedores gratuitos en orden y devuelve el primero que responda."""
+    errores = []
+    if os.getenv("OPENROUTER_API_KEY", "").strip():
+        try:
+            from . import openrouter
+            resultado = openrouter.chat_with_fallback(
+                [{"role": "user", "content": prompt}],
+                max_tokens=MAX_TOKENS, temperature=TEMPERATURA, attempts_limit=4)
+            resultado["proveedor"] = "openrouter"
+            return resultado
+        except Exception as error:  # noqa: BLE001
+            errores.append("openrouter: %s" % str(error)[:160])
+    if os.getenv("GEMINI_API_KEY", "").strip():
+        try:
+            return _consultar_gemini(prompt, os.getenv("GEMINI_API_KEY", "").strip())
+        except Exception as error:  # noqa: BLE001
+            errores.append("gemini: %s" % str(error)[:160])
+    raise ProveedorError("sin proveedor disponible: %s" % " | ".join(errores)[-400:])
 
 
 def _digest(texto):
@@ -51,16 +122,9 @@ def evaluar(salida=None):
     local_dev = _puntuar(bateria_dev, v5._solucionador_local(bateria_dev))
     local_hold = _puntuar(bateria_hold, v5._solucionador_local(bateria_hold))
 
-    from . import openrouter
-
     respuestas = {}
     for nombre, prompt in (("dev", prompt_dev), ("holdout", prompt_hold)):
-        respuestas[nombre] = openrouter.chat_with_fallback(
-            [{"role": "user", "content": prompt}],
-            max_tokens=MAX_TOKENS,
-            temperature=TEMPERATURA,
-            attempts_limit=4,
-        )
+        respuestas[nombre] = _consultar(prompt)
 
     externo_dev = _puntuar(bateria_dev, respuestas["dev"]["texto"])
     externo_hold = _puntuar(bateria_hold, respuestas["holdout"]["texto"])
@@ -92,6 +156,7 @@ def evaluar(salida=None):
             "items_ok_externo_holdout": externo_hold["items_ok"],
             "items_total_holdout": externo_hold["items_total"],
             "modelo": respuestas["holdout"].get("modelo"),
+            "proveedor": respuestas["holdout"].get("proveedor"),
             "latencia_ms": respuestas["holdout"].get("latencia_ms"),
             "tokens": respuestas["holdout"].get("usage"),
             "coste_usd": 0.0,

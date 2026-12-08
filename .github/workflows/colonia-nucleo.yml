@@ -93,17 +93,18 @@ jobs:
         if: always()
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           MICELIO_ALLOW_NETWORK: "1"
         run: |
           set +e
           mkdir -p .runs
           {
             echo "fecha: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            if [ -z "$OPENROUTER_API_KEY" ]; then
-              echo "sin OPENROUTER_API_KEY: se omite la cognición externa"
+            echo "openrouter: ${#OPENROUTER_API_KEY} caracteres | gemini: ${#GEMINI_API_KEY} caracteres"
+            if [ -z "$OPENROUTER_API_KEY" ] && [ -z "$GEMINI_API_KEY" ]; then
+              echo "sin claves de proveedor: se omite la cognición externa"
               exit 0
             fi
-            echo "clave presente (longitud ${#OPENROUTER_API_KEY})"
             python -m micelio.externo --evaluar
             echo "externo devolvió $?"
           } > .runs/externo.log 2>&1
