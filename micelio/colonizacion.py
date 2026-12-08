@@ -1,0 +1,351 @@
+"""Colonización de espacios nuevos (MICELIO v6).
+
+Qué mecanismo implementa, en términos reales:
+
+* **Hábitat** = subconjunto del banco de tareas + un clima (desplazamiento de
+  objetivo). Cada hábitat exige un genoma distinto porque los objetivos de las
+  tareas están en conflicto: no se puede ser óptimo en todos a la vez.
+* **Colonia** = población de esporas con genoma y capacidades, asentada en un
+  hábitat. Su aptitud se mide en ese hábitat (desarrollo) y en su versión
+  desplazada (holdout), con la misma varita que usa el resto del sistema.
+* **Colonización** = cuando una colonia alcanza aptitud suficiente en su hábitat,
+  emite una **espora de dispersión** que funda una colonia hija en un hábitat
+  adyacente, sembrada con ese genoma. La hija debe sobrevivir varias
+  generaciones o se extingue (coste de fundación).
+* **Flujo génico** = las colonias vecinas intercambian esporas con una
+  probabilidad baja; eso permite que una capacidad útil cruce de un espacio a
+  otro sin que el sistema la diseñe.
+* **Extinción** = una colonia sin aptitud mínima durante N generaciones
+  desaparece y libera su espacio, que puede ser recolonizado después.
+
+Persistencia: el estado completo se guarda en cada generación y se puede
+reanudar. No hay dependencia de red ni de proveedores.
+
+Uso::
+
+    python -m micelio.colonizacion --generaciones 20 --colonias 1 --resumen
+"""
+
+import argparse
+import json
+import os
+import random
+import time
+
+from . import banco
+from .persistence import atomic_write_json, read_json
+
+VERSION = "6.0"
+BASE = ".runs/colonizacion"
+
+# Partición del banco en espacios con exigencias distintas (objetivos en conflicto).
+HABITATS = {
+    "cuenca": ["clasificacion", "ordenamiento", "estimacion", "agrupamiento"],
+    "ladera": ["optimizacion", "deteccion_anomalias", "secuenciacion", "presupuesto"],
+    "delta": ["bandido", "estabilidad", "planificacion", "cooperacion"],
+    "cruce": ["clasificacion", "optimizacion", "bandido", "presupuesto"],
+    "profundo": ["agrupamiento", "secuenciacion", "cooperacion", "estimacion"],
+}
+
+ADYACENCIA = {
+    "cuenca": ["ladera", "cruce"],
+    "ladera": ["cuenca", "delta", "cruce"],
+    "delta": ["ladera", "profundo"],
+    "cruce": ["cuenca", "ladera", "profundo"],
+    "profundo": ["delta", "cruce"],
+}
+
+UMBRAL_COLONIZACION = 0.62      # aptitud mínima para emitir dispersión
+UMBRAL_SUPERVIVENCIA = 0.45     # por debajo, la colonia pierde vitalidad
+GENERACIONES_GRACIA = 4         # generaciones antes de extinguirse
+FLUJO_GENICO = 0.15             # probabilidad de migración vecina por generación
+
+
+# --------------------------------------------------------------------------
+# Esporas y colonias
+# --------------------------------------------------------------------------
+def nueva_espora(rng, generacion=1, padre=None):
+    if padre is None:
+        estrategia = {
+            "temperatura": round(rng.uniform(0.1, 1.1), 3),
+            "exploracion": round(rng.uniform(0.05, 0.9), 3),
+            "tasa_mutacion": round(rng.uniform(0.02, 0.45), 3),
+        }
+        identificador = "e_%06x" % rng.getrandbits(24)
+        linaje = "fundadora"
+    else:
+        estrategia = dict(padre["genoma"]["estrategia"])
+        for clave, delta, bajo, alto in (
+            ("temperatura", 0.15, 0.05, 1.2),
+            ("exploracion", 0.12, 0.02, 0.95),
+            ("tasa_mutacion", 0.06, 0.01, 0.5),
+        ):
+            if rng.random() < 0.6:
+                estrategia[clave] = round(
+                    max(bajo, min(alto, estrategia[clave] + rng.uniform(-delta, delta))), 3)
+        identificador = "e_%06x" % rng.getrandbits(24)
+        linaje = padre["id"]
+    return {
+        "id": identificador,
+        "generacion": generacion,
+        "linaje": linaje,
+        "genoma": {"id": "g_%06x" % rng.getrandbits(24), "estrategia": estrategia},
+    }
+
+
+def _aptitud(espora, tareas, salt):
+    resultado = banco.evaluar(espora["genoma"], [], salt, tareas)
+    return resultado["score"], resultado["tareas"]
+
+
+def aptitud_colonia(colonia, salt=banco.SALT_DEV):
+    tareas = estado["espacios"][colonia["habitat"]]["tareas"]
+    puntuaciones = [_aptitud(espora, tareas, salt)[0] for espora in colonia["esporas"]]
+    if not puntuaciones:
+        return 0.0
+    return round(sum(puntuaciones) / len(puntuaciones), 6)
+
+
+def colonia_fundadora(rng, habitat, tamano=6):
+    return {
+        "id": "c_%06x" % rng.getrandbits(24),
+        "habitat": habitat,
+        "fundada_en": 1,
+        "origen": "fundadora",
+        "esporas": [nueva_espora(rng, 1) for _ in range(tamano)],
+        "sin_vitalidad": 0,
+        "historia": [],
+    }
+
+
+def _nuevo_espacio(rng, estado):
+    """Crea un espacio nuevo cuando todos los conocidos están ocupados.
+
+    Es la diferencia entre un mapa fijo y un ecosistema que crece: el conjunto de
+    hábitats no está cerrado, se amplía cuando la colonia agota los disponibles.
+    """
+    existentes = set(estado["espacios"])
+    indice = 1
+    while "espacio_%02d" % indice in existentes:
+        indice += 1
+    nombre = "espacio_%02d" % indice
+    tareas = sorted(rng.sample(banco.ids(), 4))
+    ocupados = sorted({c["habitat"] for c in estado["colonias"]} & existentes)
+    vecinos = sorted(rng.sample(ocupados, min(2, len(ocupados))))
+    return nombre, tareas, vecinos
+
+# --------------------------------------------------------------------------
+# Un paso de la ecología
+# --------------------------------------------------------------------------
+def paso(estado, rng, config):
+    generacion = int(estado["generacion"]) + 1
+    estado["generacion"] = generacion
+    migraciones = []
+    extinciones = []
+    fundaciones = []
+    expansiones = []
+    registro = []
+
+    # Expansión del universo: si todo está ocupado, aparece un espacio nuevo.
+    ocupados = {c["habitat"] for c in estado["colonias"]}
+    if (len(ocupados) >= len(estado["espacios"])
+            and len(estado["colonias"]) < config["max_colonias"]):
+        nombre, tareas_nuevas, vecinos = _nuevo_espacio(rng, estado)
+        estado["espacios"][nombre] = {"tareas": tareas_nuevas}
+        estado["adyacencia"][nombre] = list(vecinos)
+        for vecino in vecinos:
+            estado["adyacencia"].setdefault(vecino, []).append(nombre)
+        expansiones.append({"generacion": generacion, "espacio": nombre, "tareas": tareas_nuevas})
+
+    for colonia in list(estado["colonias"]):
+        tareas = estado["espacios"][colonia["habitat"]]["tareas"]
+        # 1. evaluación en el hábitat propio y en su versión desplazada
+        for espora in colonia["esporas"]:
+            espora["aptitud"] = _aptitud(espora, tareas, banco.SALT_DEV)[0]
+            espora["aptitud_holdout"] = _aptitud(espora, tareas, banco.SALT_HOLDOUT)[0]
+        colonia["esporas"].sort(key=lambda e: e["aptitud"], reverse=True)
+        mejor = colonia["esporas"][0]
+        aptitud = round(sum(e["aptitud"] for e in colonia["esporas"]) / len(colonia["esporas"]), 6)
+        aptitud_holdout = round(
+            sum(e["aptitud_holdout"] for e in colonia["esporas"]) / len(colonia["esporas"]), 6)
+        colonia["aptitud"] = aptitud
+        colonia["aptitud_holdout"] = aptitud_holdout
+
+        # 2. selección y reproducción local (las mejores se reproducen)
+        supervivientes = colonia["esporas"][: max(2, len(colonia["esporas"]) // 2)]
+        nuevas = []
+        while len(supervivientes) + len(nuevas) < config["tamano_colonia"]:
+            padre = rng.choice(supervivientes)
+            nuevas.append(nueva_espora(rng, generacion, padre))
+        for espora in nuevas:
+            # Las nuevas se miden en su propio hábitat antes de competir: sin esto
+            # no tienen aptitud y no pueden ordenarse (defecto detectado al ejecutar).
+            espora["aptitud"] = _aptitud(espora, tareas, banco.SALT_DEV)[0]
+            espora["aptitud_holdout"] = _aptitud(espora, tareas, banco.SALT_HOLDOUT)[0]
+        colonia["esporas"] = supervivientes + nuevas
+        colonia["esporas"].sort(key=lambda e: e["aptitud"], reverse=True)
+        colonia["esporas"] = colonia["esporas"][: config["tamano_colonia"]]
+
+        # 3. vitalidad: sin aptitud mínima durante GENERACIONES_GRACIA se extingue
+        if aptitud < UMBRAL_SUPERVIVENCIA:
+            colonia["sin_vitalidad"] = int(colonia.get("sin_vitalidad", 0)) + 1
+        else:
+            colonia["sin_vitalidad"] = 0
+
+        # 4. colonización: emite dispersión a un hábitat adyacente libre
+        if aptitud_holdout >= UMBRAL_COLONIZACION:
+            vecinos = [h for h in estado["adyacencia"][colonia["habitat"]]
+                       if not any(c["habitat"] == h for c in estado["colonias"])]
+            if vecinos and len(estado["colonias"]) < config["max_colonias"]:
+                destino = rng.choice(vecinos)
+                hija = {
+                    "id": "c_%06x" % rng.getrandbits(24),
+                    "habitat": destino,
+                    "fundada_en": generacion,
+                    "origen": "dispersión desde %s" % colonia["id"],
+                    "esporas": [nueva_espora(rng, generacion, mejor) for _ in range(4)],
+                    "sin_vitalidad": 0,
+                    "historia": [],
+                }
+                tareas_hija = estado["espacios"][destino]["tareas"]
+                for espora in hija["esporas"]:
+                    espora["aptitud"] = _aptitud(espora, tareas_hija, banco.SALT_DEV)[0]
+                    espora["aptitud_holdout"] = _aptitud(espora, tareas_hija, banco.SALT_HOLDOUT)[0]
+                hija["aptitud"] = round(
+                    sum(e["aptitud"] for e in hija["esporas"]) / len(hija["esporas"]), 6)
+                hija["aptitud_holdout"] = round(
+                    sum(e["aptitud_holdout"] for e in hija["esporas"]) / len(hija["esporas"]), 6)
+                estado["colonias"].append(hija)
+                fundaciones.append({"generacion": generacion, "habitat": destino,
+                                    "padre": colonia["id"], "hija": hija["id"],
+                                    "aptitud_padre_holdout": aptitud_holdout})
+
+        # 5. flujo génico con una colonia vecina ocupada
+        vecinas_ocupadas = [c for c in estado["colonias"]
+                            if c["id"] != colonia["id"] and c["habitat"] in estado["adyacencia"][colonia["habitat"]]]
+        if vecinas_ocupadas and rng.random() < FLUJO_GENICO:
+            donante = rng.choice(vecinas_ocupadas)
+            migrante = nueva_espora(rng, generacion, donante["esporas"][0])
+            colonia["esporas"].append(migrante)
+            migraciones.append({"generacion": generacion, "desde": donante["id"],
+                                "hacia": colonia["id"], "espora": migrante["id"]})
+
+        colonia["historia"].append({
+            "generacion": generacion,
+            "aptitud": aptitud,
+            "aptitud_holdout": aptitud_holdout,
+            "esporas": len(colonia["esporas"]),
+        })
+        registro.append({"colonia": colonia["id"], "habitat": colonia["habitat"],
+                         "aptitud": aptitud, "holdout": aptitud_holdout,
+                         "esporas": len(colonia["esporas"])})
+
+    # 6. extinciones
+    for colonia in list(estado["colonias"]):
+        if int(colonia.get("sin_vitalidad", 0)) >= GENERACIONES_GRACIA:
+            estado["colonias"].remove(colonia)
+            extinciones.append({"generacion": generacion, "colonia": colonia["id"],
+                                "habitat": colonia["habitat"], "motivo": "sin vitalidad"})
+
+    estado["historia"].append({
+        "generacion": generacion,
+        "colonias": len(estado["colonias"]),
+        "habitats_ocupados": sorted({c["habitat"] for c in estado["colonias"]}),
+        "fundaciones": len(fundaciones),
+        "expansiones": len(expansiones),
+        "extinciones": len(extinciones),
+        "migraciones": len(migraciones),
+        "aptitud_media": round(
+            sum(c.get("aptitud", 0.0) for c in estado["colonias"]) / max(1, len(estado["colonias"])), 6),
+    })
+    return {"generacion": generacion, "colonias": len(estado["colonias"]),
+            "habitats": sorted({c["habitat"] for c in estado["colonias"]}),
+            "fundaciones": fundaciones, "extinciones": extinciones, "expansiones": expansiones,
+            "migraciones": len(migraciones), "registro": registro}
+
+
+# --------------------------------------------------------------------------
+# Ciclo con persistencia y reanudación
+# --------------------------------------------------------------------------
+def ejecutar(config, base=BASE):
+    os.makedirs(base, exist_ok=True)
+    ruta = os.path.join(base, "estado.json")
+    rng = random.Random(config["seed"])
+
+    if config.get("reanudar") and os.path.exists(ruta):
+        estado = read_json(ruta, None)
+    else:
+        estado = {
+            "version": VERSION,
+            "creado": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "generacion": 0,
+            "colonias": [colonia_fundadora(rng, config["habitat_inicial"],
+                                          config["tamano_colonia"])],
+            "espacios": {nombre: {"tareas": list(tareas)} for nombre, tareas in HABITATS.items()},
+            "adyacencia": {nombre: list(vecinos) for nombre, vecinos in ADYACENCIA.items()},
+            "historia": [],
+            "config": {k: v for k, v in config.items() if k != "reanudar"},
+        }
+
+    inicio = time.time()
+    try:
+        while estado["generacion"] < config["generaciones"]:
+            resultado = paso(estado, rng, config)
+            estado["actualizado"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+            atomic_write_json(ruta, estado)
+            print("gen %2d · colonias %d · espacios %d/%d · fundadas %d · extintas %d · aptitud %.4f" % (
+                resultado["generacion"], resultado["colonias"], len(resultado["habitats"]),
+                len(estado["espacios"]), len(resultado["fundaciones"]), len(resultado["extinciones"]),
+                estado["historia"][-1]["aptitud_media"]), flush=True)
+    except KeyboardInterrupt:
+        estado["cierre"] = {"motivo": "interrupcion",
+                            "cuando": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+        atomic_write_json(ruta, estado)
+        print("cierre seguro: estado guardado", flush=True)
+
+    habitats = sorted({c["habitat"] for c in estado["colonias"]})
+    resumen = {
+        "estado_json": ruta,
+        "generaciones": estado["generacion"],
+        "colonias_vivas": len(estado["colonias"]),
+        "habitats_ocupados": habitats,
+        "habitats_totales": len(estado["espacios"]),
+        "colonias_fundadas": sum(h["fundaciones"] for h in estado["historia"]),
+        "extinciones": sum(h["extinciones"] for h in estado["historia"]),
+        "expansiones": sum(h.get("expansiones", 0) for h in estado["historia"]),
+        "migraciones": sum(h["migraciones"] for h in estado["historia"]),
+        "aptitud_media_final": estado["historia"][-1]["aptitud_media"] if estado["historia"] else None,
+        "duracion_s": round(time.time() - inicio, 2),
+        "serie": [{"gen": h["generacion"], "colonias": h["colonias"],
+                   "habitats": len(h["habitats_ocupados"]),
+                   "espacios": len(estado["espacios"])} for h in estado["historia"]],
+    }
+    atomic_write_json(os.path.join(base, "resumen.json"), resumen)
+    return resumen
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Colonización de espacios (MICELIO v6)")
+    parser.add_argument("--generaciones", type=int, default=20)
+    parser.add_argument("--tamano-colonia", type=int, default=8)
+    parser.add_argument("--max-colonias", type=int, default=6)
+    parser.add_argument("--habitat-inicial", default="cuenca")
+    parser.add_argument("--seed", type=int, default=2026)
+    parser.add_argument("--reanudar", action="store_true")
+    parser.add_argument("--base", default=BASE)
+    args = parser.parse_args(argv)
+    config = {
+        "generaciones": args.generaciones,
+        "tamano_colonia": args.tamano_colonia,
+        "max_colonias": args.max_colonias,
+        "habitat_inicial": args.habitat_inicial,
+        "seed": args.seed,
+        "reanudar": args.reanudar,
+    }
+    resumen = ejecutar(config, base=args.base)
+    print(json.dumps(resumen, indent=2, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":  # pragma: no cover
+    raise SystemExit(main())
