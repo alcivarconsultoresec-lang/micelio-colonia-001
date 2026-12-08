@@ -32,13 +32,14 @@ from . import real_tasks, v5
 MARGEN_MEJORA = 0.002      # pre-registrado antes de ver resultados
 SEMILLA_DEV = 7
 SEMILLA_HOLDOUT = 3
-MAX_TOKENS = 2048
+MAX_TOKENS = 4096
 TEMPERATURA = 0.2
 DIR_EXPERIMENTOS = os.path.join("experimentos", "externos")
 
 
 
-GEMINI_MODELOS = ("gemini-2.5-flash", "gemini-2.0-flash")
+GEMINI_MODELOS = ("gemini-3.5-flash-lite", "gemini-3.5-flash",
+                  "gemini-flash-latest", "gemini-3.1-flash-lite")
 
 
 class ProveedorError(RuntimeError):
@@ -60,9 +61,10 @@ def _consultar_gemini(prompt, api_key, timeout=120):
         # El razonamiento consume tokens de salida y trunco el JSON en la primera
         # prueba real (respuesta cortada). Se apaga en los modelos que lo permiten
         # y se amplia el presupuesto de salida.
-        for con_razonamiento in ((False, True) if "2.5" in modelo else (True,)):
+        sin_razonamiento = ("2.5" in modelo or modelo.startswith("gemini-3"))
+        for con_razonamiento in ((False, True) if sin_razonamiento else (True,)):
             configuracion = {"temperature": TEMPERATURA, "maxOutputTokens": MAX_TOKENS}
-            if "2.5" in modelo and not con_razonamiento:
+            if sin_razonamiento and not con_razonamiento:
                 configuracion["thinkingConfig"] = {"thinkingBudget": 0}
             cuerpo = json.dumps({
                 "contents": [{"parts": [{"text": prompt}]}],
