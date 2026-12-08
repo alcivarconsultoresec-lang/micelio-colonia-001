@@ -10,14 +10,13 @@ name: Colonia núcleo
 
 on:
   schedule:
-    # cada 2 horas, en el minuto 17 (evita la hora en punto, más cargada)
     - cron: "17 */2 * * *"
   workflow_dispatch:
     inputs:
       segundos:
         description: "Presupuesto de tiempo de pared de la corrida"
         required: false
-        default: "420"
+        default: "300"
   push:
     paths:
       - ".github/workflows/colonia-nucleo.yml"
@@ -38,7 +37,7 @@ jobs:
       - name: Checkout del código
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 1
 
       - name: Python 3.12
         uses: actions/setup-python@v5
@@ -46,47 +45,62 @@ jobs:
           python-version: "3.12"
 
       - name: Restaurar estado de la colonia
-        run: python scripts/ci_estado.py restaurar
+        run: |
+          mkdir -p .runs
+          python scripts/ci_estado.py restaurar
 
+      # El presupuesto interno del motor corta entre generaciones; el `timeout`
+      # del shell es el cinturón de seguridad si una sola generación se alarga.
+      # Al recibir SIGINT el motor guarda el estado parcial antes de salir.
       - name: Avanzar la colonia
         env:
-          SEGUNDOS: ${{ github.event.inputs.segundos || '420' }}
+          SEGUNDOS: ${{ github.event.inputs.segundos || '300' }}
         run: |
-          set -e
-          echo "Presupuesto: ${SEGUNDOS}s"
-          echo "Inicio: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          timeout --signal=INT --kill-after=30 "$((SEGUNDOS + 30))" \
-          python -m micelio.colonizacion \
-            --reanudar \
-            --generaciones 10000000 \
-            --max-colonias 400 \
-            --diversidad 0.6 \
-            --capacidades \
-            --mundo-abierto \
-            --novedad-cada 8 \
-            --max-segundos "$SEGUNDOS" \
-            --base .runs/colonizacion-viva
+          set +e
+          mkdir -p .runs
+          echo "Presupuesto: ${SEGUNDOS}s · inicio $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          timeout --signal=INT --kill-after=20 "$((SEGUNDOS + 40))" \
+            python -m micelio.colonizacion \
+              --reanudar \
+              --generaciones 10000000 \
+              --max-colonias 400 \
+              --diversidad 0.6 \
+              --capacidades \
+              --mundo-abierto \
+              --novedad-cada 8 \
+              --max-segundos "$SEGUNDOS" \
+              --base .runs/colonizacion-viva > .runs/ci.log 2>&1
+          codigo=$?
+          echo "colonia terminó con código $codigo (124 = límite de tiempo)"
+          tail -3 .runs/ci.log || true
+          exit 0
 
       - name: Generar observatorio desde el estado real
+        if: always()
         run: |
-          python -m micelio.observatorio \
-            --runs .runs \
-            --destino .runs/publicacion/index.html
+          set +e
+          python -m micelio.observatorio --runs .runs --destino .runs/publicacion/index.html || true
+          ls -la .runs/publicacion 2>/dev/null || true
 
       - name: Comprimir estado
-        run: python scripts/ci_estado.py guardar
+        if: always()
+        run: |
+          set +e
+          python scripts/ci_estado.py guardar
 
       - name: Publicar en la rama estado
+        if: always()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python scripts/ci_estado.py publicar \
-            --mensaje "estado: corrida ${{ github.run_id }}"
+          set +e
+          python scripts/ci_estado.py publicar --mensaje "estado: corrida ${{ github.run_id }}"
 
       - name: Resumen de la corrida
+        if: always()
         run: |
           echo "## Colonia MICELIO" >> "$GITHUB_STEP_SUMMARY"
-          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY" || true
           import json, os
           ruta = ".runs/publicacion/resumen.json"
           if os.path.exists(ruta):
@@ -99,3 +113,4 @@ jobs:
           else:
               print("- sin resumen")
           PY
+          tail -3 .runs/ci.log >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
