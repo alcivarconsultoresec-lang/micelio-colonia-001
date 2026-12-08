@@ -1,0 +1,30 @@
+{
+  "id": "EXP-HERRAMIENTAS",
+  "fecha": "2026-12-08",
+  "commit": "f648169",
+  "hipotesis": "Exportar capacidades demostradas entre colonias vecinas aumenta la aptitud del ecosistema porque ahorra re-aprendizaje.",
+  "diseno": "100 generaciones, 30 colonias max, mundo abierto con novedad cada 10, capacidades activas; 10 semillas pareadas; condicion A sin exportacion, condicion B con exportacion (umbral 0.10). Metrica: media de aptitud de las ultimas 20 generaciones.",
+  "resultados": {
+    "sin_herramientas": 0.7105,
+    "con_herramientas": 0.7466,
+    "delta_medio": 0.0361,
+    "sd": 0.0589,
+    "t_pareado": 1.94,
+    "semillas_positivas": 7,
+    "n": 10,
+    "deltas": [
+      0.1126,
+      0.0997,
+      0.0044,
+      0.0,
+      0.0983,
+      0.0288,
+      -0.0053,
+      0.0837,
+      -0.0639,
+      0.0027
+    ]
+  },
+  "conclusion": "TENDENCIA POSITIVA NO SIGNIFICATIVA: +0.0361 de media, 7/10 semillas a favor, t=1.94 < 2.26 (df=9). El mecanismo funciona (catalogo de 6-9 herramientas por corrida) pero la evidencia no alcanza para activarlo por defecto.",
+  "decision": "NO CONSERVAR como default; queda como opcion (--herramientas) con evidencia cercana a significativa. Repetir con mas semillas antes de activar."
+}

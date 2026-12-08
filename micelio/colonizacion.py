@@ -253,6 +253,7 @@ def paso(estado, rng, config):
 
     indice_mundo = mundo.indice(estado.get("mundo") or [])
     tareas_nuevas_mundo = []
+    herramientas_exportadas = []
 
     # Expansión del universo: si todo está ocupado, aparece un espacio nuevo.
     ocupados = {c["habitat"] for c in estado["colonias"]}
@@ -390,6 +391,45 @@ def paso(estado, rng, config):
             migraciones.append({"generacion": generacion, "desde": donante["id"],
                                 "hacia": colonia["id"], "espora": migrante["id"]})
 
+        # Herramientas: una capacidad demostrada en una colonia vecina se puede
+        # adoptar aquí si aporta cobertura real en este espacio.
+        if config.get("herramientas"):
+            tareas_propias = estado["espacios"][colonia["habitat"]]["tareas"]
+            for vecino_id in estado["adyacencia"][colonia["habitat"]]:
+                vecino = next((c for c in estado["colonias"] if c["habitat"] == vecino_id), None)
+                if vecino is None or not vecino["esporas"] or not colonia["esporas"]:
+                    continue
+                capacidades_vecino = {cap for espora in vecino["esporas"]
+                                      for cap in (espora.get("capacidades") or [])}
+                propias = {cap for espora in colonia["esporas"]
+                           for cap in (espora.get("capacidades") or [])}
+                faltantes = [cap for cap in capacidades_vecino
+                             if cap not in propias and cap in tareas_propias]
+                if not faltantes:
+                    continue
+                espora_receptora = max(colonia["esporas"], key=lambda e: e.get("aptitud", 0.0))
+                for cap in sorted(faltantes):
+                    tarea = indice_mundo.get(cap)
+                    if tarea is None:
+                        continue
+                    ganancia = mundo.puntuar(tarea, espora_receptora["genoma"],
+                                             banco.SALT_DEV) / max(1, len(tareas_propias))
+                    if ganancia < float(config.get("umbral_herramienta", 0.10)):
+                        continue
+                    espora_receptora["capacidades"] = sorted(
+                        set(espora_receptora.get("capacidades") or []) | {cap})
+                    registro_herramienta = estado.setdefault("herramientas", {}).setdefault(
+                        cap, {"exportaciones": 0, "ganancia_media": 0.0, "espacios": []})
+                    total = registro_herramienta["exportaciones"]
+                    registro_herramienta["ganancia_media"] = round(
+                        (registro_herramienta["ganancia_media"] * total + ganancia) / (total + 1), 6)
+                    registro_herramienta["exportaciones"] = total + 1
+                    if colonia["habitat"] not in registro_herramienta["espacios"]:
+                        registro_herramienta["espacios"].append(colonia["habitat"])
+                    herramientas_exportadas.append({
+                        "generacion": generacion, "capacidad": cap,
+                        "desde": vecino["id"], "hacia": colonia["id"], "ganancia": round(ganancia, 6)})
+
         colonia["historia"].append({
             "generacion": generacion,
             "aptitud": aptitud,
@@ -420,6 +460,8 @@ def paso(estado, rng, config):
         "perturbaciones": len(perturbaciones),
         "tareas_mundo": len(estado.get("mundo") or []),
         "tareas_nuevas": max(0, len(estado.get("mundo") or []) - 12),
+        "herramientas_exportadas": len(herramientas_exportadas),
+        "catalogo_herramientas": len(estado.get("herramientas") or {}),
         "habitat_perturbado": perturbaciones[0]["espacio"] if perturbaciones else None,
         "linaje_max_espacios": max(
             [sum(1 for c in estado["colonias"] if c.get("linaje_id") == l)
@@ -571,6 +613,9 @@ def main(argv=None):
     parser.add_argument("--umbral-dispersion", type=float, default=0.45)
     parser.add_argument("--novedad-cada", type=int, default=0,
                         help="cada N generaciones nace una tarea nueva (mundo abierto)")
+    parser.add_argument("--herramientas", action="store_true",
+                        help="permite exportar capacidades entre colonias vecinas")
+    parser.add_argument("--umbral-herramienta", type=float, default=0.10)
     parser.add_argument("--mundo-abierto", action="store_true",
                         help="las tareas mutan y se multiplican: entorno abierto")
     parser.add_argument("--perturbacion-cada", type=int, default=0,
@@ -593,6 +638,8 @@ def main(argv=None):
         "capacidades": args.capacidades,
         "diversidad": args.diversidad,
         "mundo_abierto": args.mundo_abierto,
+        "herramientas": args.herramientas,
+        "umbral_herramienta": args.umbral_herramienta,
         "novedad_cada": args.novedad_cada,
         "perturbacion_cada": args.perturbacion_cada,
         "perturbacion_tareas": args.perturbacion_tareas,

@@ -1,0 +1,3587 @@
+{
+  "version": "6.0",
+  "creado": "2026-12-08T11:15:50Z",
+  "actualizado": "2026-12-08T11:15:52Z",
+  "generacion": 100,
+  "colonias": [
+    {
+      "id": "c_9089d6",
+      "habitat": "cuenca",
+      "fundada_en": 1,
+      "origen": "fundadora",
+      "linaje_id": "e_047c47",
+      "sin_vitalidad": 0,
+      "aptitud": 0.535312,
+      "aptitud_holdout": 0.532574,
+      "historia": [
+        {
+          "generacion": 81,
+          "aptitud": 0.526783,
+          "aptitud_holdout": 0.524706,
+          "esporas": 8
+        },
+        {
+          "generacion": 82,
+          "aptitud": 0.562518,
+          "aptitud_holdout": 0.557647,
+          "esporas": 8
+        },
+        {
+          "generacion": 83,
+          "aptitud": 0.552408,
+          "aptitud_holdout": 0.543787,
+          "esporas": 8
+        },
+        {
+          "generacion": 84,
+          "aptitud": 0.560165,
+          "aptitud_holdout": 0.551544,
+          "esporas": 8
+        },
+        {
+          "generacion": 85,
+          "aptitud": 0.533199,
+          "aptitud_holdout": 0.524779,
+          "esporas": 8
+        },
+        {
+          "generacion": 86,
+          "aptitud": 0.548805,
+          "aptitud_holdout": 0.547022,
+          "esporas": 8
+        },
+        {
+          "generacion": 87,
+          "aptitud": 0.529228,
+          "aptitud_holdout": 0.52375,
+          "esporas": 8
+        },
+        {
+          "generacion": 88,
+          "aptitud": 0.548842,
+          "aptitud_holdout": 0.54022,
+          "esporas": 8
+        },
+        {
+          "generacion": 89,
+          "aptitud": 0.530276,
+          "aptitud_holdout": 0.53579,
+          "esporas": 8
+        },
+        {
+          "generacion": 90,
+          "aptitud": 0.561728,
+          "aptitud_holdout": 0.553309,
+          "esporas": 8
+        },
+        {
+          "generacion": 91,
+          "aptitud": 0.56886,
+          "aptitud_holdout": 0.569522,
+          "esporas": 8
+        },
+        {
+          "generacion": 92,
+          "aptitud": 0.563879,
+          "aptitud_holdout": 0.559007,
+          "esporas": 8
+        },
+        {
+          "generacion": 93,
+          "aptitud": 0.545313,
+          "aptitud_holdout": 0.548456,
+          "esporas": 8
+        },
+        {
+          "generacion": 94,
+          "aptitud": 0.540276,
+          "aptitud_holdout": 0.536287,
+          "esporas": 8
+        },
+        {
+          "generacion": 95,
+          "aptitud": 0.579632,
+          "aptitud_holdout": 0.576636,
+          "esporas": 8
+        },
+        {
+          "generacion": 96,
+          "aptitud": 0.542077,
+          "aptitud_holdout": 0.536397,
+          "esporas": 8
+        },
+        {
+          "generacion": 97,
+          "aptitud": 0.549228,
+          "aptitud_holdout": 0.543603,
+          "esporas": 8
+        },
+        {
+          "generacion": 98,
+          "aptitud": 0.54761,
+          "aptitud_holdout": 0.539191,
+          "esporas": 8
+        },
+        {
+          "generacion": 99,
+          "aptitud": 0.544724,
+          "aptitud_holdout": 0.536103,
+          "esporas": 8
+        },
+        {
+          "generacion": 100,
+          "aptitud": 0.535312,
+          "aptitud_holdout": 0.532574,
+          "esporas": 8
+        }
+      ],
+      "esporas": [
+        {
+          "id": "e_047c47",
+          "generacion": 1,
+          "linaje": "fundadora",
+          "linaje_id": "e_047c47",
+          "genoma": {
+            "id": "g_315cf2",
+            "estrategia": {
+              "temperatura": 0.263,
+              "exploracion": 0.617,
+              "tasa_mutacion": 0.225
+            }
+          },
+          "aptitud": 0.731765,
+          "aptitud_holdout": 0.708235
+        },
+        {
+          "id": "e_3adcbb",
+          "generacion": 1,
+          "linaje": "fundadora",
+          "linaje_id": "e_3adcbb",
+          "genoma": {
+            "id": "g_f23f10",
+            "estrategia": {
+              "temperatura": 1.008,
+              "exploracion": 0.197,
+              "tasa_mutacion": 0.399
+            }
+          },
+          "aptitud": 0.700441,
+          "aptitud_holdout": 0.702059
+        },
+        {
+          "id": "e_49cf93",
+          "generacion": 1,
+          "linaje": "fundadora",
+          "linaje_id": "e_49cf93",
+          "genoma": {
+            "id": "g_7dc2dd",
+            "estrategia": {
+              "temperatura": 0.881,
+              "exploracion": 0.374,
+              "tasa_mutacion": 0.286
+            }
+          },
+          "aptitud": 0.736765,
+          "aptitud_holdout": 0.736765
+        },
+        {
+          "id": "e_e2f4f0",
+          "generacion": 1,
+          "linaje": "fundadora",
+          "linaje_id": "e_e2f4f0",
+          "genoma": {
+            "id": "g_3048dc",
+            "estrategia": {
+              "temperatura": 0.908,
+              "exploracion": 0.407,
+              "tasa_mutacion": 0.326
+            }
+          },
+          "aptitud": 0.740588,
+          "aptitud_holdout": 0.740588
+        },
+        {
+          "id": "e_6b29a0",
+          "generacion": 100,
+          "linaje": "e_3adcbb",
+          "linaje_id": "e_3adcbb",
+          "genoma": {
+            "id": "g_967956",
+            "estrategia": {
+              "temperatura": 1.009,
+              "exploracion": 0.118,
+              "tasa_mutacion": 0.399
+            }
+          },
+          "capacidades": [
+            "estimacion",
+            "ordenamiento"
+          ],
+          "aptitud": 0.350588,
+          "aptitud_holdout": 0.374118
+        },
+        {
+          "id": "e_33e0b0",
+          "generacion": 100,
+          "linaje": "e_3adcbb",
+          "linaje_id": "e_3adcbb",
+          "genoma": {
+            "id": "g_8d7fe4",
+            "estrategia": {
+              "temperatura": 0.959,
+              "exploracion": 0.28,
+              "tasa_mutacion": 0.399
+            }
+          },
+          "capacidades": [
+            "estimacion",
+            "ordenamiento"
+          ],
+          "aptitud": 0.365294,
+          "aptitud_holdout": 0.388823
+        },
+        {
+          "id": "e_80ae41",
+          "generacion": 100,
+          "linaje": "e_3adcbb",
+          "linaje_id": "e_3adcbb",
+          "genoma": {
+            "id": "g_709364",
+            "estrategia": {
+              "temperatura": 1.027,
+              "exploracion": 0.077,
+              "tasa_mutacion": 0.43
+            }
+          },
+          "capacidades": [
+            "agrupamiento",
+            "ordenamiento"
+          ],
+          "aptitud": 0.176471,
+          "aptitud_holdout": 0.176471
+        },
+        {
+          "id": "e_3149c4",
+          "generacion": 100,
+          "linaje": "e_e2f4f0",
+          "linaje_id": "e_e2f4f0",
+          "genoma": {
+            "id": "g_8ee032",
+            "estrategia": {
+              "temperatura": 0.94,
+              "exploracion": 0.369,
+              "tasa_mutacion": 0.326
+            }
+          },
+          "capacidades": [
+            "clasificacion",
+            "ordenamiento"
+          ],
+          "aptitud": 0.335588,
+          "aptitud_holdout": 0.359117
+        }
+      ]
+    }
+  ],
+  "espacios": {
+    "cuenca": {
+      "tareas": [
+        "clasificacion",
+        "ordenamiento",
+        "estimacion",
+        "agrupamiento"
+      ]
+    },
+    "ladera": {
+      "tareas": [
+        "optimizacion",
+        "deteccion_anomalias",
+        "secuenciacion",
+        "presupuesto"
+      ]
+    },
+    "delta": {
+      "tareas": [
+        "bandido",
+        "estabilidad",
+        "planificacion",
+        "cooperacion"
+      ]
+    },
+    "cruce": {
+      "tareas": [
+        "clasificacion",
+        "optimizacion",
+        "bandido",
+        "presupuesto"
+      ]
+    },
+    "profundo": {
+      "tareas": [
+        "agrupamiento",
+        "secuenciacion",
+        "cooperacion",
+        "estimacion"
+      ]
+    }
+  },
+  "adyacencia": {
+    "cuenca": [
+      "ladera",
+      "cruce"
+    ],
+    "ladera": [
+      "cuenca",
+      "delta",
+      "cruce"
+    ],
+    "delta": [
+      "ladera",
+      "profundo"
+    ],
+    "cruce": [
+      "cuenca",
+      "ladera",
+      "profundo"
+    ],
+    "profundo": [
+      "delta",
+      "cruce"
+    ]
+  },
+  "mundo": [
+    {
+      "id": "clasificacion",
+      "tipo": "simple",
+      "parametro": "exploracion",
+      "objetivo": 0.2,
+      "tolerancia": 0.85,
+      "creada_en": 0,
+      "origen": "inicial"
+    },
+    {
+      "id": "ordenamiento",
+      "tipo": "simple",
+      "parametro": "temperatura",
+      "objetivo": 0.55,
+      "tolerancia": 0.85,
+      "creada_en": 0,
+      "origen": "inicial"
+    },
+    {
+      "id": "estimacion",
+      "tipo": "simple",
+      "parametro": "tasa_mutacion",
+      "objetivo": 0.35,
+      "tolerancia": 0.85,
+      "creada_en": 0,
+      "origen": "inicial"
+    },
+    {
+      "id": "agrupamiento",
+      "tipo": "simple",
+      "parametro": "exploracion",
+      "objetivo": 0.7,
+      "tolerancia": 0.85,
+      "creada_en": 0,
+      "origen": "inicial"
+    },
+    {
+      "id": "optimizacion",
+      "tipo": "simple",
+      "parametro": "temperatura",
+      "objetivo": 0.85,
+      "tolerancia": 0.85,
+      "creada_en": 0,
+      "origen": "inicial"
+    },
+    {
+      "id": "deteccion_anomalias",
+      "tipo": "simple",
+      "parametro": "tasa_mutacion",
+      "objetivo": 0.6,
+      "tolerancia": 0.85,
+      "creada_en": 0,
+      "origen": "inicial"
+    },
+    {
+      "id": "secuenciacion",
+      "tipo": "simple",
+      "parametro": "temperatura",
+      "objetivo": 0.15,
+      "tolerancia": 0.85,
+      "creada_en": 0,
+      "origen": "inicial"
+    },
+    {
+      "id": "presupuesto",
+      "tipo": "simple",
+      "parametro": "exploracion",
+      "objetivo": 0.9,
+      "tolerancia": 0.85,
+      "creada_en": 0,
+      "origen": "inicial"
+    },
+    {
+      "id": "bandido",
+      "tipo": "simple",
+      "parametro": "exploracion",
+      "objetivo": 0.3,
+      "tolerancia": 0.85,
+      "creada_en": 0,
+      "origen": "inicial"
+    },
+    {
+      "id": "estabilidad",
+      "tipo": "simple",
+      "parametro": "temperatura",
+      "objetivo": 0.6,
+      "tolerancia": 0.85,
+      "creada_en": 0,
+      "origen": "inicial"
+    },
+    {
+      "id": "planificacion",
+      "tipo": "simple",
+      "parametro": "exploracion",
+      "objetivo": 0.5,
+      "tolerancia": 0.85,
+      "creada_en": 0,
+      "origen": "inicial"
+    },
+    {
+      "id": "cooperacion",
+      "tipo": "simple",
+      "parametro": "temperatura",
+      "objetivo": 0.4,
+      "tolerancia": 0.85,
+      "creada_en": 0,
+      "origen": "inicial"
+    }
+  ],
+  "historia": [
+    {
+      "generacion": 1,
+      "colonias": 2,
+      "habitats_ocupados": [
+        "cuenca",
+        "ladera"
+      ],
+      "fundaciones": 1,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.04,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.03
+        },
+        "linajes": 2,
+        "campeones": 2
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 0.75,
+      "aptitud_media": 0.436407
+    },
+    {
+      "generacion": 2,
+      "colonias": 2,
+      "habitats_ocupados": [
+        "cuenca",
+        "ladera"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.1727,
+        "desviacion_parametros": {
+          "temperatura": 0.103,
+          "exploracion": 0.009,
+          "tasa_mutacion": 0.0175
+        },
+        "linajes": 2,
+        "campeones": 2
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 0.875,
+      "aptitud_media": 0.36488
+    },
+    {
+      "generacion": 3,
+      "colonias": 2,
+      "habitats_ocupados": [
+        "cuenca",
+        "ladera"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.162,
+        "desviacion_parametros": {
+          "temperatura": 0.103,
+          "exploracion": 0.001,
+          "tasa_mutacion": 0.0175
+        },
+        "linajes": 2,
+        "campeones": 2
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 0.875,
+      "aptitud_media": 0.42409
+    },
+    {
+      "generacion": 4,
+      "colonias": 2,
+      "habitats_ocupados": [
+        "cuenca",
+        "ladera"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.26,
+        "desviacion_parametros": {
+          "temperatura": 0.1685,
+          "exploracion": 0.009,
+          "tasa_mutacion": 0.0175
+        },
+        "linajes": 2,
+        "campeones": 2
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.462859
+    },
+    {
+      "generacion": 5,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 1,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.548438
+    },
+    {
+      "generacion": 6,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.532224
+    },
+    {
+      "generacion": 7,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.566323
+    },
+    {
+      "generacion": 8,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.572059
+    },
+    {
+      "generacion": 9,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.530496
+    },
+    {
+      "generacion": 10,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.547555
+    },
+    {
+      "generacion": 11,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.550993
+    },
+    {
+      "generacion": 12,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.550055
+    },
+    {
+      "generacion": 13,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.540441
+    },
+    {
+      "generacion": 14,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.527996
+    },
+    {
+      "generacion": 15,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.574982
+    },
+    {
+      "generacion": 16,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.550276
+    },
+    {
+      "generacion": 17,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.517904
+    },
+    {
+      "generacion": 18,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.535423
+    },
+    {
+      "generacion": 19,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.531893
+    },
+    {
+      "generacion": 20,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.566213
+    },
+    {
+      "generacion": 21,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.552923
+    },
+    {
+      "generacion": 22,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.541379
+    },
+    {
+      "generacion": 23,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.543952
+    },
+    {
+      "generacion": 24,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.529136
+    },
+    {
+      "generacion": 25,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.545257
+    },
+    {
+      "generacion": 26,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.552574
+    },
+    {
+      "generacion": 27,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.542555
+    },
+    {
+      "generacion": 28,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.547151
+    },
+    {
+      "generacion": 29,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.553143
+    },
+    {
+      "generacion": 30,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.542114
+    },
+    {
+      "generacion": 31,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.537426
+    },
+    {
+      "generacion": 32,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.540993
+    },
+    {
+      "generacion": 33,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.553107
+    },
+    {
+      "generacion": 34,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.546048
+    },
+    {
+      "generacion": 35,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.547996
+    },
+    {
+      "generacion": 36,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.520276
+    },
+    {
+      "generacion": 37,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.546415
+    },
+    {
+      "generacion": 38,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.534908
+    },
+    {
+      "generacion": 39,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.555864
+    },
+    {
+      "generacion": 40,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.554651
+    },
+    {
+      "generacion": 41,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.553952
+    },
+    {
+      "generacion": 42,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.559302
+    },
+    {
+      "generacion": 43,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.542849
+    },
+    {
+      "generacion": 44,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.525368
+    },
+    {
+      "generacion": 45,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.527408
+    },
+    {
+      "generacion": 46,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.54022
+    },
+    {
+      "generacion": 47,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.53454
+    },
+    {
+      "generacion": 48,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.537077
+    },
+    {
+      "generacion": 49,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.552445
+    },
+    {
+      "generacion": 50,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.538143
+    },
+    {
+      "generacion": 51,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.530055
+    },
+    {
+      "generacion": 52,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.516599
+    },
+    {
+      "generacion": 53,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.531305
+    },
+    {
+      "generacion": 54,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.54079
+    },
+    {
+      "generacion": 55,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.549982
+    },
+    {
+      "generacion": 56,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.533768
+    },
+    {
+      "generacion": 57,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.563107
+    },
+    {
+      "generacion": 58,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.504577
+    },
+    {
+      "generacion": 59,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.556783
+    },
+    {
+      "generacion": 60,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.527316
+    },
+    {
+      "generacion": 61,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.539687
+    },
+    {
+      "generacion": 62,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.558474
+    },
+    {
+      "generacion": 63,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.55057
+    },
+    {
+      "generacion": 64,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.582445
+    },
+    {
+      "generacion": 65,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.5425
+    },
+    {
+      "generacion": 66,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.539559
+    },
+    {
+      "generacion": 67,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.544044
+    },
+    {
+      "generacion": 68,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.538291
+    },
+    {
+      "generacion": 69,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.541029
+    },
+    {
+      "generacion": 70,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.52296
+    },
+    {
+      "generacion": 71,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.535129
+    },
+    {
+      "generacion": 72,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.555055
+    },
+    {
+      "generacion": 73,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.534026
+    },
+    {
+      "generacion": 74,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.561048
+    },
+    {
+      "generacion": 75,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.549963
+    },
+    {
+      "generacion": 76,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.560496
+    },
+    {
+      "generacion": 77,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.520644
+    },
+    {
+      "generacion": 78,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.551158
+    },
+    {
+      "generacion": 79,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.565974
+    },
+    {
+      "generacion": 80,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.526673
+    },
+    {
+      "generacion": 81,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.526783
+    },
+    {
+      "generacion": 82,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.562518
+    },
+    {
+      "generacion": 83,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.552408
+    },
+    {
+      "generacion": 84,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.560165
+    },
+    {
+      "generacion": 85,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.533199
+    },
+    {
+      "generacion": 86,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.548805
+    },
+    {
+      "generacion": 87,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.529228
+    },
+    {
+      "generacion": 88,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.548842
+    },
+    {
+      "generacion": 89,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.530276
+    },
+    {
+      "generacion": 90,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.561728
+    },
+    {
+      "generacion": 91,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.56886
+    },
+    {
+      "generacion": 92,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.563879
+    },
+    {
+      "generacion": 93,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.545313
+    },
+    {
+      "generacion": 94,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.540276
+    },
+    {
+      "generacion": 95,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.579632
+    },
+    {
+      "generacion": 96,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.542077
+    },
+    {
+      "generacion": 97,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.549228
+    },
+    {
+      "generacion": 98,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.54761
+    },
+    {
+      "generacion": 99,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.544724
+    },
+    {
+      "generacion": 100,
+      "colonias": 1,
+      "habitats_ocupados": [
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.0,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0,
+          "tasa_mutacion": 0.0
+        },
+        "linajes": 1,
+        "campeones": 1
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.535312
+    }
+  ],
+  "config": {
+    "generaciones": 100,
+    "tamano_colonia": 8,
+    "max_colonias": 30,
+    "habitat_inicial": "cuenca",
+    "seed": 313,
+    "capacidades": true,
+    "diversidad": 0.6,
+    "mundo_abierto": true,
+    "herramientas": true,
+    "umbral_herramienta": 0.1,
+    "novedad_cada": 10,
+    "perturbacion_cada": 0,
+    "perturbacion_tareas": 2,
+    "dispersion_predictiva": false,
+    "umbral_dispersion": 0.45
+  },
+  "consultas": [],
+  "consultas_usadas": 0
+}
