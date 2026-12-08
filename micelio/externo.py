@@ -224,7 +224,10 @@ def main(argv=None):
     try:
         registro = evaluar(args.salida)
     except Exception as error:  # noqa: BLE001 - sin clave o sin red no hay resultado
-        print("externo: no se pudo evaluar (%s)" % str(error)[:200], flush=True)
+        detalle = str(error)
+        print("externo: no se pudo evaluar", flush=True)
+        for trozo in detalle.split(" | "):
+            print("  - %s" % trozo[:700], flush=True)
         return 3
     return 0 if registro["veredicto"] == "capacidad_nueva_demostrada" else 0
 
