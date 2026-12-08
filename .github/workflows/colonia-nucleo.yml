@@ -33,7 +33,7 @@ concurrency:
 jobs:
   avanzar:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     steps:
       - name: Checkout del código
         uses: actions/checkout@v4
@@ -54,6 +54,8 @@ jobs:
         run: |
           set -e
           echo "Presupuesto: ${SEGUNDOS}s"
+          echo "Inicio: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          timeout --signal=INT --kill-after=30 "$((SEGUNDOS + 30))" \
           python -m micelio.colonizacion \
             --reanudar \
             --generaciones 10000000 \
