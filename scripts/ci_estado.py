@@ -186,13 +186,14 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Estado de la colonia en CI")
     parser.add_argument("orden", choices=["restaurar", "guardar", "publicar", "todo"])
     parser.add_argument("--destino", default=PUBLICACION)
+    parser.add_argument("--mensaje", default=None)
     args = parser.parse_args(argv)
     if args.orden == "restaurar":
         return restaurar()
     if args.orden == "guardar":
         return guardar(args.destino)
     if args.orden == "publicar":
-        return publicar(args.destino)
+        return publicar(args.destino, args.mensaje)
     codigo = restaurar()
     if codigo == 0:
         codigo = publicar(args.destino)
