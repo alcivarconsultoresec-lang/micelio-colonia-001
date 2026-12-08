@@ -255,6 +255,25 @@ def paso(estado, rng, config):
     tareas_nuevas_mundo = []
     herramientas_exportadas = []
 
+    # Reparto de territorio por linaje (para la cuota de colonización).
+    cuota = float(config.get("cuota_linaje", 0.0) or 0.0)
+    conteo_linajes = {}
+    for colonia_actual in estado["colonias"]:
+        clave_linaje = colonia_actual.get("linaje_id")
+        conteo_linajes[clave_linaje] = conteo_linajes.get(clave_linaje, 0) + 1
+    total_colonias = max(1, len(estado["colonias"]))
+
+    def _puede_fundar(colonia_objetivo):
+        if cuota <= 0:
+            return True
+        # Ventana de arranque: con muy pocas colonias, cualquier cuota bloquea la
+        # primera expansión y el ecosistema se queda en una sola colonia (defecto
+        # detectado al ejecutar: cuota 0.35 -> 1 colonia).
+        if total_colonias < 4:
+            return True
+        clave = colonia_objetivo.get("linaje_id")
+        return conteo_linajes.get(clave, 0) / total_colonias < cuota
+
     # Expansión del universo: si todo está ocupado, aparece un espacio nuevo.
     ocupados = {c["habitat"] for c in estado["colonias"]}
     if (len(ocupados) >= len(estado["espacios"])
@@ -356,14 +375,23 @@ def paso(estado, rng, config):
                 if destino is None:
                     pass
                 else:
+                    fundador = mejor
+                    if cuota > 0:
+                        minoritarias = [
+                            espora for espora in colonia["esporas"]
+                            if espora.get("linaje_id")
+                            and conteo_linajes.get(espora["linaje_id"], 0) / total_colonias < cuota
+                        ]
+                        if minoritarias:
+                            fundador = max(minoritarias, key=lambda e: e.get("aptitud", 0.0))
                     tareas_hija_prev = estado["espacios"][destino]["tareas"]
                     hija = {
                         "id": "c_%06x" % rng.getrandbits(24),
                         "habitat": destino,
                         "fundada_en": generacion,
                         "origen": "dispersión desde %s" % colonia["id"],
-                        "linaje_id": mejor.get("linaje_id"),
-                        "esporas": [nueva_espora(rng, generacion, mejor, tareas_hija_prev,
+                        "linaje_id": fundador.get("linaje_id"),
+                        "esporas": [nueva_espora(rng, generacion, fundador, tareas_hija_prev,
                                               config.get("capacidades", False)) for _ in range(4)],
                         "sin_vitalidad": 0,
                         "historia": [],
@@ -462,6 +490,8 @@ def paso(estado, rng, config):
         "tareas_nuevas": max(0, len(estado.get("mundo") or []) - 12),
         "herramientas_exportadas": len(herramientas_exportadas),
         "catalogo_herramientas": len(estado.get("herramientas") or {}),
+        "cuota_linaje_max": round(max(conteo_linajes.values()) / total_colonias, 4) if conteo_linajes else 0.0,
+        "linajes_territorio": len(conteo_linajes),
         "habitat_perturbado": perturbaciones[0]["espacio"] if perturbaciones else None,
         "linaje_max_espacios": max(
             [sum(1 for c in estado["colonias"] if c.get("linaje_id") == l)
@@ -616,6 +646,8 @@ def main(argv=None):
     parser.add_argument("--herramientas", action="store_true",
                         help="permite exportar capacidades entre colonias vecinas")
     parser.add_argument("--umbral-herramienta", type=float, default=0.10)
+    parser.add_argument("--cuota-linaje", type=float, default=0.0,
+                        help="fraccion maxima de territorio por linaje antes de bloquear su expansion (0 = sin cuota)")
     parser.add_argument("--mundo-abierto", action="store_true",
                         help="las tareas mutan y se multiplican: entorno abierto")
     parser.add_argument("--perturbacion-cada", type=int, default=0,
@@ -640,6 +672,7 @@ def main(argv=None):
         "mundo_abierto": args.mundo_abierto,
         "herramientas": args.herramientas,
         "umbral_herramienta": args.umbral_herramienta,
+        "cuota_linaje": args.cuota_linaje,
         "novedad_cada": args.novedad_cada,
         "perturbacion_cada": args.perturbacion_cada,
         "perturbacion_tareas": args.perturbacion_tareas,
