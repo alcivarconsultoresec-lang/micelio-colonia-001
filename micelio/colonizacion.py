@@ -512,6 +512,8 @@ def main(argv=None):
     parser.add_argument("--dispersion-predictiva", action="store_true",
                         help="solo funda colonias si el candidato supera el umbral (refutado: frena la expansion)")
     parser.add_argument("--umbral-dispersion", type=float, default=0.45)
+    parser.add_argument("--novedad-cada", type=int, default=0,
+                        help="cada N generaciones nace una tarea nueva (mundo abierto)")
     parser.add_argument("--mundo-abierto", action="store_true",
                         help="las tareas mutan y se multiplican: entorno abierto")
     parser.add_argument("--perturbacion-cada", type=int, default=0,
@@ -534,6 +536,7 @@ def main(argv=None):
         "capacidades": args.capacidades,
         "diversidad": args.diversidad,
         "mundo_abierto": args.mundo_abierto,
+        "novedad_cada": args.novedad_cada,
         "perturbacion_cada": args.perturbacion_cada,
         "perturbacion_tareas": args.perturbacion_tareas,
         "dispersion_predictiva": args.dispersion_predictiva,

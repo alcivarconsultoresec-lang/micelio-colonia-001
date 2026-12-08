@@ -45,7 +45,7 @@ def _leer_estado(base):
     }
 
 
-def _comando(base, max_colonias, seed, diversidad, capacidades, mundo_abierto=True):
+def _comando(base, max_colonias, seed, diversidad, capacidades, mundo_abierto=True, novedad_cada=8):
     comando = [
         sys.executable, "-u", "-m", "micelio.colonizacion",
         "--reanudar",
@@ -58,7 +58,7 @@ def _comando(base, max_colonias, seed, diversidad, capacidades, mundo_abierto=Tr
     if capacidades:
         comando.append("--capacidades")
     if mundo_abierto:
-        comando.append("--mundo-abierto")
+        comando.extend(["--mundo-abierto", "--novedad-cada", str(novedad_cada)])
     return comando
 
 
