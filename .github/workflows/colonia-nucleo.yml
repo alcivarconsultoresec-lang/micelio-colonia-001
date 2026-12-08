@@ -96,12 +96,18 @@ jobs:
           MICELIO_ALLOW_NETWORK: "1"
         run: |
           set +e
-          if [ -z "$OPENROUTER_API_KEY" ]; then
-            echo "sin OPENROUTER_API_KEY: se omite la cognición externa"
-            exit 0
-          fi
-          python -m micelio.externo --evaluar
-          echo "externo devolvió $?"
+          mkdir -p .runs
+          {
+            echo "fecha: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            if [ -z "$OPENROUTER_API_KEY" ]; then
+              echo "sin OPENROUTER_API_KEY: se omite la cognición externa"
+              exit 0
+            fi
+            echo "clave presente (longitud ${#OPENROUTER_API_KEY})"
+            python -m micelio.externo --evaluar
+            echo "externo devolvió $?"
+          } > .runs/externo.log 2>&1
+          cat .runs/externo.log
           exit 0
 
       - name: Medir cumplimiento de la misión

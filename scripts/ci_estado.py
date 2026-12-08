@@ -125,6 +125,12 @@ def guardar(destino=PUBLICACION):
                    compresslevel=9) as salida:
         salida.writelines(lineas)
 
+    # Registro de la corrida de cognición (exista o no la clave): se publica para
+    # que el motivo de un fallo sea auditable en vez de invisible.
+    log_externo = os.path.join(".runs", "externo.log")
+    if os.path.exists(log_externo):
+        shutil.copy2(log_externo, os.path.join(destino, "externo.log"))
+
     # La evidencia de cognición externa nace en el runner efímero: se copia para
     # publicarla en la rama estado, de modo que un tercero pueda auditarla.
     raiz_externos = os.path.join("experimentos", "externos")
@@ -202,6 +208,8 @@ def _publicar(destino=PUBLICACION, mensaje=None):
             shutil.copy2(origen, os.path.join(trabajo, nombre))
     if os.path.exists(os.path.join(destino, "index.html")):
         shutil.copy2(os.path.join(destino, "index.html"), os.path.join(trabajo, "index.html"))
+    if os.path.exists(os.path.join(destino, "externo.log")):
+        shutil.copy2(os.path.join(destino, "externo.log"), os.path.join(trabajo, "externo.log"))
     origen_externos = os.path.join(destino, "externos")
     if os.path.isdir(origen_externos):
         shutil.rmtree(os.path.join(trabajo, "externos"), ignore_errors=True)
