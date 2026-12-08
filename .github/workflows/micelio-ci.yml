@@ -1,0 +1,87 @@
+name: MICELIO CI
+
+# Ejecución automática en infraestructura de GitHub (Objetivo 2 y 9).
+# No usa red externa ni claves: la colonia corre con el proveedor determinista.
+# El estado de la colonia se publica como artefacto para continuidad (Objetivo 4).
+
+on:
+  push:
+    branches: ["v5-noche", "main"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      generaciones:
+        description: "Generaciones de la colonia"
+        required: false
+        default: "8"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: micelio-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruebas-y-colonia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Inventario del entorno
+        run: |
+          python -c "import sys, platform; print(sys.version); print(platform.platform())"
+
+      - name: Suite completa (determinista, sin red)
+        run: python -m unittest discover -s tests -v
+
+      - name: Descubrimiento del hábitat
+        run: python -c "from micelio import habitat; import json; print(json.dumps(habitat.detectar(), indent=2, ensure_ascii=False))"
+
+      - name: Colonia v5
+        run: |
+          python -m micelio.v5 --generaciones ${{ github.event.inputs.generaciones || '8' }} \
+            --poblacion 10 --minutos 3 --seed 2026 --base .runs/ci
+
+      - name: Bucle autorrecursivo
+        run: python -m micelio.autorecursivo --rondas 2 --generaciones 8 --poblacion 12 --presupuesto 120 --salida .runs/auto-ci
+
+      - name: Paquete de continuidad
+        run: python -c "from micelio import continuidad; import json; print(json.dumps(continuidad.exportar('.runs/ci/estado.json', '.runs/ci', origen='github-actions', commit='${{ github.sha }}'), ensure_ascii=False))"
+
+      - name: Resumen
+        run: |
+          echo "## Resultado" >> "$GITHUB_STEP_SUMMARY"
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, os
+          for ruta in (".runs/ci/resumen.json", ".runs/auto-ci/estado.json"):
+              if not os.path.exists(ruta):
+                  print(f"- {ruta}: no generado")
+                  continue
+              datos = json.load(open(ruta, encoding="utf-8"))
+              if "historia" in datos:
+                  ultima = datos["historia"][-1]
+                  print(f"- {ruta}: gen {ultima.get('generacion')} dev {ultima.get('best_dev')} holdout {ultima.get('best_holdout')}")
+              else:
+                  print(f"- {ruta}: base {datos.get('linea_base', {}).get('holdout')} -> vigente {datos.get('vigente', {}).get('holdout')}")
+          PY
+
+      - name: Publicar artefactos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: micelio-estado-${{ github.run_id }}
+          path: |
+            .runs/ci/**
+            .runs/auto-ci/**
+          retention-days: 14
+          if-no-files-found: warn

@@ -1,0 +1,89 @@
+{
+  "id": "NOCHE-2026-12-08",
+  "fecha": "2026-12-08",
+  "commit_origen": "d53a51464dbe7aff8f576ef207bb4d932a697b7a",
+  "rama": "main (repo local micelio)",
+  "configuracion": {
+    "colonia": {
+      "generaciones": 12,
+      "poblacion": 10,
+      "seed": 2026,
+      "seleccion": "dev"
+    },
+    "autorrecursivo": {
+      "rondas": 3,
+      "generaciones": 10,
+      "poblacion": 12,
+      "presupuesto_s": 200
+    },
+    "cognicion_externa": {
+      "activa": false,
+      "motivo": "cuota gratuita diaria agotada"
+    }
+  },
+  "entorno": {
+    "plataforma": "Windows-10-10.0.19045-SP0",
+    "python": "3.12.14",
+    "cpus": 4,
+    "disco_libre_gb": 603.25,
+    "red": {
+      "ok": true,
+      "motivo": "TCP github.com:443 alcanzable"
+    },
+    "escritura": {
+      "ok": true,
+      "motivo": "escritura verificada en .runs/habitat"
+    },
+    "proveedores_disponibles": [
+      "deterministic"
+    ]
+  },
+  "semillas": {
+    "colonia": 2026,
+    "bucle_autorrecursivo": 1234,
+    "banco_dev": 0,
+    "banco_holdout": 3
+  },
+  "recursos_utilizados": {
+    "duracion_colonia_s": null,
+    "recursos_consumidos": 767.0,
+    "consultas_externas": 0,
+    "dinero_usd": 0.0
+  },
+  "resultados": {
+    "colonia": {
+      "dev": 0.966332,
+      "holdout": 0.546014,
+      "brecha": 0.420318,
+      "capacidades": [
+        "estabilidad",
+        "presupuesto"
+      ],
+      "transferencias_aceptadas": 4
+    },
+    "autorrecursivo": {
+      "base_holdout": 0.785944,
+      "vigente_holdout": 0.796548,
+      "conservadas": 2,
+      "revertidas": 4
+    },
+    "pruebas": {
+      "total": 97,
+      "estado": "OK"
+    }
+  },
+  "evidencia": [
+    "auto-bitacora.md",
+    "autoestado.json",
+    "colonia-estado.json",
+    "colonia-resumen.json",
+    "colonia-run.log",
+    "continuidad.json",
+    "habitat.json"
+  ],
+  "decision": "CONSERVAR el bucle autorrecursivo (mejora +0.0106 en holdout). REVERTIDAS las variantes sin mejora. PENDIENTE resolver brecha de generalizacion (0.42).",
+  "bloqueos": [
+    "Token de GitHub rechazado: no se pudo publicar la rama ni ejecutar Actions",
+    "Cuota gratuita de OpenRouter agotada: sin consultas externas"
+  ]
+}

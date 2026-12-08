@@ -1,0 +1,64 @@
+{
+  "version": "1.0",
+  "medido_en": "2026-12-08T07:50:50Z",
+  "plataforma": "Windows-10-10.0.19045-SP0",
+  "python": "3.12.14",
+  "ejecutable": "C:\\Users\\lefer\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe",
+  "cwd": "C:\\Users\\lefer\\OneDrive\\Documentos\\GLOBALIA M2M\\micelio",
+  "cpus": 4,
+  "memoria_gb": null,
+  "disco_libre_gb": 603.25,
+  "escritura": {
+    "ok": true,
+    "motivo": "escritura verificada en .runs/habitat"
+  },
+  "red": {
+    "ok": true,
+    "motivo": "TCP github.com:443 alcanzable"
+  },
+  "proveedores": [
+    {
+      "provider": "deterministic",
+      "model": "micelio-heuristic-v1",
+      "available": true,
+      "reason": "local, sin red",
+      "requires_network": false,
+      "cost_per_1k_tokens": 0.0
+    },
+    {
+      "provider": "openrouter",
+      "model": "auto-free",
+      "available": false,
+      "reason": "OPENROUTER_API_KEY no definida",
+      "requires_network": true,
+      "cost_per_1k_tokens": 0.0
+    },
+    {
+      "provider": "ollama",
+      "model": "llama3.2:3b",
+      "available": false,
+      "reason": "puerto 127.0.0.1:11434 cerrado (Ollama no está corriendo)",
+      "requires_network": true,
+      "cost_per_1k_tokens": 0.0
+    },
+    {
+      "provider": "openai_compatible",
+      "model": "gpt-4o-mini",
+      "available": false,
+      "reason": "MICELIO_OPENAI_URL no definida",
+      "requires_network": true,
+      "cost_per_1k_tokens": 0.0
+    }
+  ],
+  "proveedores_disponibles": [
+    "deterministic"
+  ],
+  "presupuesto_recomendado": {
+    "generaciones": 12,
+    "poblacion": 12
+  },
+  "viable": true,
+  "motivos": [
+    "hábitat funcional"
+  ]
+}
