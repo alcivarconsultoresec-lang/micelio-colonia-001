@@ -249,6 +249,21 @@ def paso(estado, rng, config):
             estado["adyacencia"].setdefault(vecino, []).append(nombre)
         expansiones.append({"generacion": generacion, "espacio": nombre, "tareas": tareas_nuevas})
 
+    perturbaciones = []
+    cada = int(config.get("perturbacion_cada", 0) or 0)
+    if cada > 0 and generacion % cada == 0 and estado["colonias"]:
+        objetivo = rng.choice(sorted({c["habitat"] for c in estado["colonias"]}))
+        tareas_actuales = list(estado["espacios"][objetivo]["tareas"])
+        cuantas = max(1, int(config.get("perturbacion_tareas", 2)))
+        disponibles = [x for x in banco.ids() if x not in tareas_actuales]
+        rng.shuffle(disponibles)
+        for indice in range(min(cuantas, len(tareas_actuales), len(disponibles))):
+            posicion = rng.randrange(len(tareas_actuales))
+            tareas_actuales[posicion] = disponibles[indice]
+        estado["espacios"][objetivo]["tareas"] = tareas_actuales
+        perturbaciones.append({"generacion": generacion, "espacio": objetivo,
+                               "tareas_nuevas": tareas_actuales})
+
     for colonia in list(estado["colonias"]):
         tareas = estado["espacios"][colonia["habitat"]]["tareas"]
         # 1. evaluación en el hábitat propio y en su versión desplazada
@@ -380,6 +395,8 @@ def paso(estado, rng, config):
         "migraciones": len(migraciones),
         "especializacion": _especializacion(estado),
         "dispersiones_descartadas": dispersiones_descartadas,
+        "perturbaciones": len(perturbaciones),
+        "habitat_perturbado": perturbaciones[0]["espacio"] if perturbaciones else None,
         "linaje_max_espacios": max(
             [sum(1 for c in estado["colonias"] if c.get("linaje_id") == l)
              for l in {c.get("linaje_id") for c in estado["colonias"]}] or [0]),
@@ -469,6 +486,10 @@ def main(argv=None):
     parser.add_argument("--dispersion-predictiva", action="store_true",
                         help="solo funda colonias si el candidato supera el umbral (refutado: frena la expansion)")
     parser.add_argument("--umbral-dispersion", type=float, default=0.45)
+    parser.add_argument("--perturbacion-cada", type=int, default=0,
+                        help="cada N generaciones un espacio cambia de condiciones (0 = nunca)")
+    parser.add_argument("--perturbacion-tareas", type=int, default=2,
+                        help="cuantas tareas del espacio se sustituyen")
     parser.add_argument("--diversidad", type=float, default=0.6,
                         help="bonus por distancia al campeon local")
     parser.add_argument("--capacidades", action="store_true",
@@ -484,6 +505,8 @@ def main(argv=None):
         "reanudar": args.reanudar,
         "capacidades": args.capacidades,
         "diversidad": args.diversidad,
+        "perturbacion_cada": args.perturbacion_cada,
+        "perturbacion_tareas": args.perturbacion_tareas,
         "dispersion_predictiva": args.dispersion_predictiva,
         "umbral_dispersion": args.umbral_dispersion,
     }

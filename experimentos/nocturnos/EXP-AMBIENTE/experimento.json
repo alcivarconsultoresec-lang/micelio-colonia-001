@@ -1,0 +1,48 @@
+{
+  "id": "EXP-AMBIENTE",
+  "fecha": "2026-12-08",
+  "commit": "ba40024",
+  "hipotesis": "Un ambiente que cambia periodicamente produce linajes mejor adaptados (mayor aptitud final) que uno estable.",
+  "diseno": "100 generaciones, 30 colonias max, capacidades activas; 3 semillas pareadas (2026, 7, 101); condicion A estable, condicion B perturbacion cada 20 gen (2 tareas sustituidas).",
+  "resultados": {
+    "estable": {
+      "aptitud_media": 0.7935,
+      "colonias_media": 30.0,
+      "linajes_media": 14.3333,
+      "por_semilla": [
+        0.779,
+        0.8201,
+        0.7814
+      ]
+    },
+    "perturbado": {
+      "aptitud_media": 0.7983,
+      "colonias_media": 30.0,
+      "linajes_media": 14.0,
+      "por_semilla": [
+        0.8146,
+        0.7804,
+        0.7998
+      ]
+    },
+    "dinamica_medida": {
+      "caidas_observadas": [
+        -0.1074,
+        -0.0303,
+        -0.0969,
+        -0.0224
+      ],
+      "recuperacion_generaciones": [
+        5,
+        2,
+        18,
+        2
+      ]
+    }
+  },
+  "conclusion": "SIN EFECTO SIGNIFICATIVO: 0.7935 vs 0.7983 (+0.0048), dentro del ruido entre semillas (0.779-0.820 en ambas condiciones). El mecanismo funciona (caidas de hasta -0.107 y recuperacion en 1-18 generaciones) pero NO mejora la aptitud final media.",
+  "decision": "NO CONSERVAR como default; queda como opcion (--perturbacion-cada) con evidencia neutral.",
+  "revertidas": [
+    "perturbacion activada por defecto"
+  ]
+}
