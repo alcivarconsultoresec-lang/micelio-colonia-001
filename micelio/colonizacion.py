@@ -64,7 +64,12 @@ FLUJO_GENICO = 0.15             # probabilidad de migración vecina por generaci
 # --------------------------------------------------------------------------
 # Esporas y colonias
 # --------------------------------------------------------------------------
-def nueva_espora(rng, generacion=1, padre=None):
+def nueva_espora(rng, generacion=1, padre=None, tareas=None, usar_capacidades=False):
+    """Crea una espora. Con ``usar_capacidades`` arranca sabiendo solo 2 tareas.
+
+    La cobertura incompleta es deliberada: al colonizar un espacio nuevo la espora
+    no sabe hacer todo lo que el espacio exige, y su descendencia debe adquirirlo.
+    """
     if padre is None:
         estrategia = {
             "temperatura": round(rng.uniform(0.1, 1.1), 3),
@@ -85,15 +90,41 @@ def nueva_espora(rng, generacion=1, padre=None):
                     max(bajo, min(alto, estrategia[clave] + rng.uniform(-delta, delta))), 3)
         identificador = "e_%06x" % rng.getrandbits(24)
         linaje = padre["id"]
-    return {
+    espora = {
         "id": identificador,
         "generacion": generacion,
         "linaje": linaje,
         "genoma": {"id": "g_%06x" % rng.getrandbits(24), "estrategia": estrategia},
     }
+    if usar_capacidades and tareas:
+        if padre is not None and padre.get("capacidades"):
+            # herencia vertical de capacidades
+            heredadas = list(padre["capacidades"])
+            if rng.random() < 0.5:
+                faltan = [x for x in tareas if x not in heredadas]
+                if faltan:
+                    heredadas.append(rng.choice(faltan))   # adquisición
+            espora["capacidades"] = sorted(set(heredadas))
+        else:
+            espora["capacidades"] = sorted(rng.sample(list(tareas), min(2, len(tareas))))
+    return espora
 
 
-def _aptitud(espora, tareas, salt):
+def _aptitud(espora, tareas, salt, usar_capacidades=False):
+    """Aptitud en un espacio. Con capacidades cuenta solo lo que la espora sabe hacer.
+
+    Si no cubre ninguna tarea del espacio, la aptitud es 0: no puede colonizarlo.
+    """
+    if usar_capacidades and espora.get("capacidades"):
+        cubiertas = [x for x in tareas if x in espora["capacidades"]]
+        if not cubiertas:
+            return 0.0, {}
+        resultado = banco.evaluar(espora["genoma"], espora["capacidades"], salt, cubiertas)
+        # El denominador es el espacio COMPLETO, no solo lo cubierto: si no, perder
+        # capacidades subiría la nota (defecto detectado en el A/B: una colonia con
+        # menos capacidades parecía mejor porque se la medía solo en lo que sabía).
+        suma = sum(item["score"] for item in resultado["tareas"].values())
+        return round(suma / len(tareas), 6), resultado["tareas"]
     resultado = banco.evaluar(espora["genoma"], [], salt, tareas)
     return resultado["score"], resultado["tareas"]
 
@@ -161,8 +192,8 @@ def paso(estado, rng, config):
         tareas = estado["espacios"][colonia["habitat"]]["tareas"]
         # 1. evaluación en el hábitat propio y en su versión desplazada
         for espora in colonia["esporas"]:
-            espora["aptitud"] = _aptitud(espora, tareas, banco.SALT_DEV)[0]
-            espora["aptitud_holdout"] = _aptitud(espora, tareas, banco.SALT_HOLDOUT)[0]
+            espora["aptitud"] = _aptitud(espora, tareas, banco.SALT_DEV, config.get("capacidades", False))[0]
+            espora["aptitud_holdout"] = _aptitud(espora, tareas, banco.SALT_HOLDOUT, config.get("capacidades", False))[0]
         colonia["esporas"].sort(key=lambda e: e["aptitud"], reverse=True)
         mejor = colonia["esporas"][0]
         aptitud = round(sum(e["aptitud"] for e in colonia["esporas"]) / len(colonia["esporas"]), 6)
@@ -176,12 +207,13 @@ def paso(estado, rng, config):
         nuevas = []
         while len(supervivientes) + len(nuevas) < config["tamano_colonia"]:
             padre = rng.choice(supervivientes)
-            nuevas.append(nueva_espora(rng, generacion, padre))
+            nuevas.append(nueva_espora(rng, generacion, padre, tareas,
+                                       config.get("capacidades", False)))
         for espora in nuevas:
             # Las nuevas se miden en su propio hábitat antes de competir: sin esto
             # no tienen aptitud y no pueden ordenarse (defecto detectado al ejecutar).
-            espora["aptitud"] = _aptitud(espora, tareas, banco.SALT_DEV)[0]
-            espora["aptitud_holdout"] = _aptitud(espora, tareas, banco.SALT_HOLDOUT)[0]
+            espora["aptitud"] = _aptitud(espora, tareas, banco.SALT_DEV, config.get("capacidades", False))[0]
+            espora["aptitud_holdout"] = _aptitud(espora, tareas, banco.SALT_HOLDOUT, config.get("capacidades", False))[0]
         colonia["esporas"] = supervivientes + nuevas
         colonia["esporas"].sort(key=lambda e: e["aptitud"], reverse=True)
         colonia["esporas"] = colonia["esporas"][: config["tamano_colonia"]]
@@ -198,19 +230,21 @@ def paso(estado, rng, config):
                        if not any(c["habitat"] == h for c in estado["colonias"])]
             if vecinos and len(estado["colonias"]) < config["max_colonias"]:
                 destino = rng.choice(vecinos)
+                tareas_hija_prev = estado["espacios"][destino]["tareas"]
                 hija = {
                     "id": "c_%06x" % rng.getrandbits(24),
                     "habitat": destino,
                     "fundada_en": generacion,
                     "origen": "dispersión desde %s" % colonia["id"],
-                    "esporas": [nueva_espora(rng, generacion, mejor) for _ in range(4)],
+                    "esporas": [nueva_espora(rng, generacion, mejor, tareas_hija_prev,
+                                          config.get("capacidades", False)) for _ in range(4)],
                     "sin_vitalidad": 0,
                     "historia": [],
                 }
                 tareas_hija = estado["espacios"][destino]["tareas"]
                 for espora in hija["esporas"]:
-                    espora["aptitud"] = _aptitud(espora, tareas_hija, banco.SALT_DEV)[0]
-                    espora["aptitud_holdout"] = _aptitud(espora, tareas_hija, banco.SALT_HOLDOUT)[0]
+                    espora["aptitud"] = _aptitud(espora, tareas_hija, banco.SALT_DEV, config.get("capacidades", False))[0]
+                    espora["aptitud_holdout"] = _aptitud(espora, tareas_hija, banco.SALT_HOLDOUT, config.get("capacidades", False))[0]
                 hija["aptitud"] = round(
                     sum(e["aptitud"] for e in hija["esporas"]) / len(hija["esporas"]), 6)
                 hija["aptitud_holdout"] = round(
@@ -255,13 +289,19 @@ def paso(estado, rng, config):
         "expansiones": len(expansiones),
         "extinciones": len(extinciones),
         "migraciones": len(migraciones),
+        "cobertura_capacidades": round(
+            sum(len(set(c["esporas"][0].get("capacidades") or []))
+                for c in estado["colonias"]) / max(1, len(estado["colonias"])), 2),
         "aptitud_media": round(
             sum(c.get("aptitud", 0.0) for c in estado["colonias"]) / max(1, len(estado["colonias"])), 6),
     })
     return {"generacion": generacion, "colonias": len(estado["colonias"]),
             "habitats": sorted({c["habitat"] for c in estado["colonias"]}),
             "fundaciones": fundaciones, "extinciones": extinciones, "expansiones": expansiones,
-            "migraciones": len(migraciones), "registro": registro}
+            "migraciones": len(migraciones),
+        "cobertura_capacidades": round(
+            sum(len(set(c["esporas"][0].get("capacidades") or []))
+                for c in estado["colonias"]) / max(1, len(estado["colonias"])), 2), "registro": registro}
 
 
 # --------------------------------------------------------------------------
@@ -332,6 +372,8 @@ def main(argv=None):
     parser.add_argument("--habitat-inicial", default="cuenca")
     parser.add_argument("--seed", type=int, default=2026)
     parser.add_argument("--reanudar", action="store_true")
+    parser.add_argument("--capacidades", action="store_true",
+                        help="las esporas deben adquirir capacidades para cada espacio")
     parser.add_argument("--base", default=BASE)
     args = parser.parse_args(argv)
     config = {
@@ -341,6 +383,7 @@ def main(argv=None):
         "habitat_inicial": args.habitat_inicial,
         "seed": args.seed,
         "reanudar": args.reanudar,
+        "capacidades": args.capacidades,
     }
     resumen = ejecutar(config, base=args.base)
     print(json.dumps(resumen, indent=2, ensure_ascii=False))
