@@ -1,22 +1,20 @@
-"""Supervisor de la colonia viva (MICELIO v6).
+"""Supervisor de la colonia viva (MICELIO v6.1).
 
-Qué resuelve, exactamente: que la colonia no dependa de que un humano —ni un
-agente— esté mirando. El supervisor:
+Resuelve exactamente esto: que la colonia no dependa de que alguien la mire.
 
 * lanza la colonización como proceso hijo;
-* si el hijo muere (excepción, cierre del sistema, kill), **lo reinicia** con
-  espera creciente, hasta un máximo configurable;
-* escribe un latido (`heartbeat.json`) con generación, colonias y hora, para que
-  cualquier observador detecte si el sistema dejó de latir;
-* al recibir una señal de cierre, guarda el estado del hijo y termina ordenado;
+* si el hijo muere, **lo reinicia** con espera creciente, hasta un máximo;
+* escribe un latido (`heartbeat.json`) con generación, colonias y hora;
+* guarda una **instantánea versionable** (`experimentos/ESTADO_VIVO.json`) en cada
+  latido: si esta sesión muere, otra instancia reanuda sin reconstruir la historia;
+* reenvía al hijo los mecanismos conservados por experimentación
+  (presión de diversidad y capacidades activas);
 * no oculta fallos: cada reinicio queda registrado con su motivo.
-
-La continuidad real vive en el `estado.json` de la colonia: el hijo siempre
-arranca con `--reanudar`, así que un reinicio no pierde generaciones.
 
 Uso::
 
-    python -m micelio.supervisor --base .runs/colonizacion-viva --heartbeat 5
+    python -m micelio.supervisor --base .runs/colonizacion-viva --heartbeat 2
+    python -m micelio.supervisor --sin-capacidades --diversidad 0.0
 """
 
 import argparse
@@ -29,7 +27,7 @@ import time
 
 from .persistence import atomic_write_json, read_json
 
-VERSION = "1.0"
+VERSION = "6.1"
 MAX_REINICIOS_POR_DEFECTO = 100
 
 
@@ -47,12 +45,28 @@ def _leer_estado(base):
     }
 
 
+def _comando(base, max_colonias, seed, diversidad, capacidades):
+    comando = [
+        sys.executable, "-u", "-m", "micelio.colonizacion",
+        "--reanudar",
+        "--generaciones", "1000000",
+        "--max-colonias", str(max_colonias),
+        "--seed", str(seed),
+        "--diversidad", str(diversidad),
+        "--base", base,
+    ]
+    if capacidades:
+        comando.append("--capacidades")
+    return comando
+
+
 def ejecutar(base=".runs/colonizacion-viva", max_reinicios=MAX_REINICIOS_POR_DEFECTO,
              espera_inicial=1.0, espera_maxima=30.0, heartbeat_segundos=5.0,
-             max_colonias=200, seed=2026):
+             max_colonias=400, seed=2026, diversidad=0.6, capacidades=True):
     os.makedirs(base, exist_ok=True)
     ruta_latido = os.path.join(base, "heartbeat.json")
     ruta_log = os.path.join(base, "supervisor.log")
+    ruta_instantanea = os.path.join("experimentos", "ESTADO_VIVO.json")
 
     def log(texto):
         with open(ruta_log, "a", encoding="utf-8") as handle:
@@ -63,23 +77,19 @@ def ejecutar(base=".runs/colonizacion-viva", max_reinicios=MAX_REINICIOS_POR_DEF
     def _senal(_signum, _frame):
         detener["valor"] = True
 
-    try:
-        signal.signal(signal.SIGINT, _senal)
-        signal.signal(signal.SIGTERM, _senal)
-    except (ValueError, OSError):  # plataformas sin esas señales
-        pass
+    for nombre in ("SIGINT", "SIGTERM"):
+        try:
+            signal.signal(getattr(signal, nombre), _senal)
+        except (AttributeError, ValueError, OSError):
+            pass
 
-    comando = [sys.executable, "-u", "-m", "micelio.colonizacion",
-               "--reanudar", "--generaciones", "100000",
-               "--max-colonias", str(max_colonias), "--seed", str(seed),
-               "--base", base]
+    comando = _comando(base, max_colonias, seed, diversidad, capacidades)
     log("supervisor iniciado: %s" % " ".join(comando))
 
     reinicios = 0
     espera = espera_inicial
     while reinicios <= max_reinicios and not detener["valor"]:
         inicio = time.time()
-        proceso = None
         try:
             proceso = subprocess.Popen(comando, cwd=os.getcwd())
         except Exception as error:  # noqa: BLE001
@@ -97,15 +107,13 @@ def ejecutar(base=".runs/colonizacion-viva", max_reinicios=MAX_REINICIOS_POR_DEF
             ahora = time.time()
             if ahora - ultimo_latido >= heartbeat_segundos:
                 estado = _leer_estado(base)
-                # Instantánea versionable: si esta sesión muere, el estado queda
-                # en el repositorio para que otra instancia reanude sin reconstruir.
                 try:
-                    instantanea = os.path.join("experimentos", "ESTADO_VIVO.json")
-                    os.makedirs(os.path.dirname(instantanea), exist_ok=True)
-                    atomic_write_json(instantanea, read_json(
-                        os.path.join(base, "estado.json"), {}) or {})
-                except Exception:  # noqa: BLE001 - la instantánea no debe matar al supervisor
-                    pass
+                    os.makedirs(os.path.dirname(ruta_instantanea), exist_ok=True)
+                    crudo = read_json(os.path.join(base, "estado.json"), None)
+                    if crudo:
+                        atomic_write_json(ruta_instantanea, crudo)
+                except Exception as error:  # noqa: BLE001
+                    log("instantanea fallida: %s" % error)
                 atomic_write_json(ruta_latido, {
                     "latido": _ahora(),
                     "pid": proceso.pid,
@@ -113,6 +121,7 @@ def ejecutar(base=".runs/colonizacion-viva", max_reinicios=MAX_REINICIOS_POR_DEF
                     "hijo_vivo": True,
                     "estado": estado,
                     "uptime_s": round(ahora - inicio, 1),
+                    "mecanismos": {"diversidad": diversidad, "capacidades": capacidades},
                 })
                 ultimo_latido = ahora
             time.sleep(0.2)
@@ -156,14 +165,22 @@ def main(argv=None):
     parser.add_argument("--espera-inicial", type=float, default=1.0)
     parser.add_argument("--espera-maxima", type=float, default=30.0)
     parser.add_argument("--heartbeat", type=float, default=5.0)
-    parser.add_argument("--max-colonias", type=int, default=200)
+    parser.add_argument("--max-colonias", type=int, default=400)
     parser.add_argument("--seed", type=int, default=2026)
+    parser.add_argument("--diversidad", type=float, default=0.6)
+    parser.add_argument("--sin-capacidades", action="store_true")
     args = parser.parse_args(argv)
-    resultado = ejecutar(base=args.base, max_reinicios=args.max_reinicios,
-                         espera_inicial=args.espera_inicial,
-                         espera_maxima=args.espera_maxima,
-                         heartbeat_segundos=args.heartbeat,
-                         max_colonias=args.max_colonias, seed=args.seed)
+    resultado = ejecutar(
+        base=args.base,
+        max_reinicios=args.max_reinicios,
+        espera_inicial=args.espera_inicial,
+        espera_maxima=args.espera_maxima,
+        heartbeat_segundos=args.heartbeat,
+        max_colonias=args.max_colonias,
+        seed=args.seed,
+        diversidad=args.diversidad,
+        capacidades=not args.sin_capacidades,
+    )
     print(json.dumps(resultado, indent=2, ensure_ascii=False))
     return 0
 
