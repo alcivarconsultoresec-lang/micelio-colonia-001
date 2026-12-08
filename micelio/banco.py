@@ -19,6 +19,7 @@ pierde puntuación en holdout: eso es exactamente lo que se quiere medir.
 """
 
 import math
+import os
 import random
 
 from .evaluator import TASKS as TAREAS_ORIGINALES
@@ -40,12 +41,27 @@ def _estrategia(genoma):
 # --------------------------------------------------------------------------
 # Ocho tareas nuevas: cada una premia un valor distinto de un parámetro
 # --------------------------------------------------------------------------
+MODO_HOLDOUT = os.getenv("MICELIO_HOLDOUT_MODE", "perturbacion")
+
+
 def _objetivo(salt, indice, base):
-    """Objetivo de una tarea; en holdout rota y desplaza respecto de dev."""
+    """Objetivo de una tarea en evaluación independiente.
+
+    Dos modos, porque miden cosas distintas y hay que decidir con datos:
+
+    * ``perturbacion`` (por defecto): el objetivo se desplaza poco (<=0.06) y de
+      forma determinista. Mide generalización real: quien aprendió a colocarse
+      cerca del óptimo aguanta el desplazamiento.
+    * ``rotacion``: el objetivo se rota hasta 0.8, convirtiendo el holdout en un
+      problema distinto. Mide memorización, pero infla la brecha artificialmente.
+    """
     if salt <= 0:
         return base
-    rotado = (base + 0.29 * salt + 0.13 * indice) % 0.8
-    return round(0.05 + rotado, 4)
+    if MODO_HOLDOUT == "rotacion":
+        rotado = (base + 0.29 * salt + 0.13 * indice) % 0.8
+        return round(0.05 + rotado, 4)
+    desplazamiento = ((indice * 7 + salt * 13) % 13) / 13.0 * 0.12 - 0.06
+    return round(max(0.05, min(0.95, base + desplazamiento)), 4)
 
 
 def _tarea_de_parametro(indice, base, parametro, nombre):

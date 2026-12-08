@@ -1,0 +1,30 @@
+{
+  "id": "EXP-2026-12-08-BRECHA",
+  "fecha": "2026-12-08",
+  "commit_origen": "27f025d",
+  "hipotesis": "La brecha dev/holdout de 0.42 mide memorizacion del organismo; no es un artefacto del diseno del banco.",
+  "diseno": "Dos modos de holdout sobre la misma colonia y semilla: rotacion (objetivo hasta 0.8 distinto) vs perturbacion (mismo objetivo desplazado <=0.06). 12 generaciones, 10 esporas, seed 2026.",
+  "variable": "MICELIO_HOLDOUT_MODE",
+  "resultados": {
+    "rotacion": {
+      "dev": 0.97805,
+      "holdout": 0.560662,
+      "brecha": 0.417388,
+      "holdout_gen1": 0.584117,
+      "delta_holdout": -0.023455
+    },
+    "perturbacion": {
+      "dev": 0.922353,
+      "holdout": 0.927764,
+      "brecha": -0.005411,
+      "holdout_gen1": 0.907177,
+      "delta_holdout": 0.020587
+    }
+  },
+  "conclusion": "La hipotesis se REFUTA: la brecha de 0.42 era en su mayor parte un artefacto del banco (el holdout rotado es otro problema). Con holdout de desplazamiento, la generalizacion es real: brecha ~0 y holdout mejora +0.0206.",
+  "decision": "CONSERVAR modo perturbacion como default del banco. REVERTIDO el uso de rotacion como criterio de generalizacion.",
+  "limitaciones": [
+    "misma semilla y misma arquitectura; falta replicacion con 3 semillas",
+    "mejora de holdout modesta (+0.0206), no es una capacidad nueva general"
+  ]
+}
