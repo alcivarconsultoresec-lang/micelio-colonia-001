@@ -125,6 +125,15 @@ def guardar(destino=PUBLICACION):
                    compresslevel=9) as salida:
         salida.writelines(lineas)
 
+    # La evidencia de cognición externa nace en el runner efímero: se copia para
+    # publicarla en la rama estado, de modo que un tercero pueda auditarla.
+    raiz_externos = os.path.join("experimentos", "externos")
+    if os.path.isdir(raiz_externos):
+        destino_externos = os.path.join(destino, "externos")
+        shutil.rmtree(destino_externos, ignore_errors=True)
+        shutil.copytree(raiz_externos, destino_externos)
+        _log("evidencia externa adjunta: %s carpetas" % len(os.listdir(destino_externos)))
+
     estado = json.load(open(RUTA_ESTADO, encoding="utf-8"))
     resumen = {
         "generacion": estado.get("generacion"),
@@ -193,6 +202,10 @@ def _publicar(destino=PUBLICACION, mensaje=None):
             shutil.copy2(origen, os.path.join(trabajo, nombre))
     if os.path.exists(os.path.join(destino, "index.html")):
         shutil.copy2(os.path.join(destino, "index.html"), os.path.join(trabajo, "index.html"))
+    origen_externos = os.path.join(destino, "externos")
+    if os.path.isdir(origen_externos):
+        shutil.rmtree(os.path.join(trabajo, "externos"), ignore_errors=True)
+        shutil.copytree(origen_externos, os.path.join(trabajo, "externos"))
 
     with open(os.path.join(trabajo, "LEEME.md"), "w", encoding="utf-8") as handle:
         handle.write(
