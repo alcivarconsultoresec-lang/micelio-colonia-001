@@ -1,0 +1,73 @@
+{
+  "id": "EXP-EVOLUCION-200",
+  "fecha": "2026-12-08",
+  "commit": "57e7839",
+  "configuracion": {
+    "generaciones": 200,
+    "seed": 2026,
+    "max_colonias": 80,
+    "capacidades": true,
+    "diversidad": 0.6,
+    "dispersion": "aleatoria"
+  },
+  "hipotesis": "La colonizacion sostenida mantiene crecimiento de aptitud, especializacion y diversidad de linajes sin colapsar.",
+  "resultados": [
+    {
+      "gen": 1,
+      "colonias": 2,
+      "aptitud": 0.481273,
+      "distancia": 0.028,
+      "linajes": 2,
+      "cobertura": 0.75,
+      "extinciones": 0
+    },
+    {
+      "gen": 25,
+      "colonias": 4,
+      "aptitud": 0.470262,
+      "distancia": 0.3752,
+      "linajes": 3,
+      "cobertura": 0.938,
+      "extinciones": 0
+    },
+    {
+      "gen": 50,
+      "colonias": 18,
+      "aptitud": 0.694185,
+      "distancia": 0.4689,
+      "linajes": 10,
+      "cobertura": 0.972,
+      "extinciones": 0
+    },
+    {
+      "gen": 100,
+      "colonias": 67,
+      "aptitud": 0.771125,
+      "distancia": 0.5191,
+      "linajes": 30,
+      "cobertura": 0.996,
+      "extinciones": 0
+    },
+    {
+      "gen": 150,
+      "colonias": 80,
+      "aptitud": 0.821887,
+      "distancia": 0.527,
+      "linajes": 39,
+      "cobertura": 1.0,
+      "extinciones": 0
+    },
+    {
+      "gen": 200,
+      "colonias": 80,
+      "aptitud": 0.823958,
+      "distancia": 0.5346,
+      "linajes": 39,
+      "cobertura": 1.0,
+      "extinciones": 0
+    }
+  ],
+  "conclusion": "Confirmada: 2 -> 80 colonias, aptitud 0.4813 -> 0.8240 (+71.2%), distancia 0.028 -> 0.5346, linajes 2 -> 39, cobertura 0.75 -> 1.00, 0 extinciones.",
+  "decision": "CONSERVAR configuracion actual (capacidades + diversidad 0.6 + dispersion aleatoria).",
+  "revertidas": []
+}
