@@ -94,6 +94,7 @@ def nueva_espora(rng, generacion=1, padre=None, tareas=None, usar_capacidades=Fa
         "id": identificador,
         "generacion": generacion,
         "linaje": linaje,
+        "linaje_id": (padre.get("linaje_id") if padre else None) or identificador,
         "genoma": {"id": "g_%06x" % rng.getrandbits(24), "estrategia": estrategia},
     }
     if usar_capacidades and tareas:
@@ -138,15 +139,18 @@ def aptitud_colonia(colonia, salt=banco.SALT_DEV):
 
 
 def colonia_fundadora(rng, habitat, tamano=6):
-    return {
+    colonia = {
         "id": "c_%06x" % rng.getrandbits(24),
         "habitat": habitat,
         "fundada_en": 1,
         "origen": "fundadora",
+        "linaje_id": None,
         "esporas": [nueva_espora(rng, 1) for _ in range(tamano)],
         "sin_vitalidad": 0,
         "historia": [],
     }
+    colonia["linaje_id"] = colonia["esporas"][0].get("linaje_id") if colonia["esporas"] else None
+    return colonia
 
 
 def _distancia(a, b):
@@ -231,6 +235,7 @@ def paso(estado, rng, config):
     extinciones = []
     fundaciones = []
     expansiones = []
+    dispersiones_descartadas = 0
     registro = []
 
     # Expansión del universo: si todo está ocupado, aparece un espacio nuevo.
@@ -292,31 +297,51 @@ def paso(estado, rng, config):
         if aptitud_holdout >= UMBRAL_COLONIZACION:
             vecinos = [h for h in estado["adyacencia"][colonia["habitat"]]
                        if not any(c["habitat"] == h for c in estado["colonias"])]
+            descartes = 0
             if vecinos and len(estado["colonias"]) < config["max_colonias"]:
-                destino = rng.choice(vecinos)
-                tareas_hija_prev = estado["espacios"][destino]["tareas"]
-                hija = {
-                    "id": "c_%06x" % rng.getrandbits(24),
-                    "habitat": destino,
-                    "fundada_en": generacion,
-                    "origen": "dispersión desde %s" % colonia["id"],
-                    "esporas": [nueva_espora(rng, generacion, mejor, tareas_hija_prev,
-                                          config.get("capacidades", False)) for _ in range(4)],
-                    "sin_vitalidad": 0,
-                    "historia": [],
-                }
-                tareas_hija = estado["espacios"][destino]["tareas"]
-                for espora in hija["esporas"]:
-                    espora["aptitud"] = _aptitud(espora, tareas_hija, banco.SALT_DEV, config.get("capacidades", False))[0]
-                    espora["aptitud_holdout"] = _aptitud(espora, tareas_hija, banco.SALT_HOLDOUT, config.get("capacidades", False))[0]
-                hija["aptitud"] = round(
-                    sum(e["aptitud"] for e in hija["esporas"]) / len(hija["esporas"]), 6)
-                hija["aptitud_holdout"] = round(
-                    sum(e["aptitud_holdout"] for e in hija["esporas"]) / len(hija["esporas"]), 6)
-                estado["colonias"].append(hija)
-                fundaciones.append({"generacion": generacion, "habitat": destino,
-                                    "padre": colonia["id"], "hija": hija["id"],
-                                    "aptitud_padre_holdout": aptitud_holdout})
+                predictiva = bool(config.get("dispersion_predictiva", False))
+                umbral = float(config.get("umbral_dispersion", 0.45))
+                if predictiva:
+                    candidatos = []
+                    for vecino in vecinos:
+                        tareas_vecino = estado["espacios"][vecino]["tareas"]
+                        esperado, _ = _aptitud(mejor, tareas_vecino, banco.SALT_DEV,
+                                               config.get("capacidades", False))
+                        candidatos.append((esperado, vecino))
+                    candidatos.sort(reverse=True)
+                    esperado, destino = candidatos[0]
+                    if esperado < umbral:
+                        dispersiones_descartadas += 1
+                        destino = None
+                else:
+                    destino = rng.choice(vecinos)
+                if destino is None:
+                    pass
+                else:
+                    tareas_hija_prev = estado["espacios"][destino]["tareas"]
+                    hija = {
+                        "id": "c_%06x" % rng.getrandbits(24),
+                        "habitat": destino,
+                        "fundada_en": generacion,
+                        "origen": "dispersión desde %s" % colonia["id"],
+                        "linaje_id": mejor.get("linaje_id"),
+                        "esporas": [nueva_espora(rng, generacion, mejor, tareas_hija_prev,
+                                              config.get("capacidades", False)) for _ in range(4)],
+                        "sin_vitalidad": 0,
+                        "historia": [],
+                    }
+                    tareas_hija = estado["espacios"][destino]["tareas"]
+                    for espora in hija["esporas"]:
+                        espora["aptitud"] = _aptitud(espora, tareas_hija, banco.SALT_DEV, config.get("capacidades", False))[0]
+                        espora["aptitud_holdout"] = _aptitud(espora, tareas_hija, banco.SALT_HOLDOUT, config.get("capacidades", False))[0]
+                    hija["aptitud"] = round(
+                        sum(e["aptitud"] for e in hija["esporas"]) / len(hija["esporas"]), 6)
+                    hija["aptitud_holdout"] = round(
+                        sum(e["aptitud_holdout"] for e in hija["esporas"]) / len(hija["esporas"]), 6)
+                    estado["colonias"].append(hija)
+                    fundaciones.append({"generacion": generacion, "habitat": destino,
+                                        "padre": colonia["id"], "hija": hija["id"],
+                                        "aptitud_padre_holdout": aptitud_holdout})
 
         # 5. flujo génico con una colonia vecina ocupada
         vecinas_ocupadas = [c for c in estado["colonias"]
@@ -354,6 +379,10 @@ def paso(estado, rng, config):
         "extinciones": len(extinciones),
         "migraciones": len(migraciones),
         "especializacion": _especializacion(estado),
+        "dispersiones_descartadas": dispersiones_descartadas,
+        "linaje_max_espacios": max(
+            [sum(1 for c in estado["colonias"] if c.get("linaje_id") == l)
+             for l in {c.get("linaje_id") for c in estado["colonias"]}] or [0]),
         "cobertura_capacidades": round(
             sum(_cobertura(c, estado["espacios"][c["habitat"]]["tareas"])
                 for c in estado["colonias"]) / max(1, len(estado["colonias"])), 3),
@@ -437,6 +466,9 @@ def main(argv=None):
     parser.add_argument("--habitat-inicial", default="cuenca")
     parser.add_argument("--seed", type=int, default=2026)
     parser.add_argument("--reanudar", action="store_true")
+    parser.add_argument("--dispersion-predictiva", action="store_true",
+                        help="solo funda colonias si el candidato supera el umbral (refutado: frena la expansion)")
+    parser.add_argument("--umbral-dispersion", type=float, default=0.45)
     parser.add_argument("--diversidad", type=float, default=0.6,
                         help="bonus por distancia al campeon local")
     parser.add_argument("--capacidades", action="store_true",
@@ -452,6 +484,8 @@ def main(argv=None):
         "reanudar": args.reanudar,
         "capacidades": args.capacidades,
         "diversidad": args.diversidad,
+        "dispersion_predictiva": args.dispersion_predictiva,
+        "umbral_dispersion": args.umbral_dispersion,
     }
     resumen = ejecutar(config, base=args.base)
     print(json.dumps(resumen, indent=2, ensure_ascii=False))

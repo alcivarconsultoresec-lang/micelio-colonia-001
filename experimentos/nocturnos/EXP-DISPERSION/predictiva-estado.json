@@ -1,0 +1,3933 @@
+{
+  "version": "6.0",
+  "creado": "2026-12-08T09:05:06Z",
+  "generacion": 60,
+  "colonias": [
+    {
+      "id": "c_1e7ea4",
+      "habitat": "cuenca",
+      "fundada_en": 1,
+      "origen": "fundadora",
+      "linaje_id": "e_f3f492",
+      "esporas": [
+        {
+          "id": "e_7dabe9",
+          "generacion": 1,
+          "linaje": "fundadora",
+          "linaje_id": "e_7dabe9",
+          "genoma": {
+            "id": "g_c0433c",
+            "estrategia": {
+              "temperatura": 0.673,
+              "exploracion": 0.766,
+              "tasa_mutacion": 0.354
+            }
+          },
+          "aptitud": 0.776765,
+          "aptitud_holdout": 0.749588
+        },
+        {
+          "id": "e_58afbc",
+          "generacion": 14,
+          "linaje": "e_099630",
+          "linaje_id": "e_59001a",
+          "genoma": {
+            "id": "g_3c981c",
+            "estrategia": {
+              "temperatura": 0.848,
+              "exploracion": 0.379,
+              "tasa_mutacion": 0.255
+            }
+          },
+          "aptitud": 0.737353,
+          "aptitud_holdout": 0.731941
+        },
+        {
+          "id": "e_59001a",
+          "generacion": 1,
+          "linaje": "fundadora",
+          "linaje_id": "e_59001a",
+          "genoma": {
+            "id": "g_fadb89",
+            "estrategia": {
+              "temperatura": 0.59,
+              "exploracion": 0.317,
+              "tasa_mutacion": 0.191
+            }
+          },
+          "aptitud": 0.794412,
+          "aptitud_holdout": 0.789
+        },
+        {
+          "id": "e_219763",
+          "generacion": 2,
+          "linaje": "e_8bae8e",
+          "linaje_id": "e_59001a",
+          "genoma": {
+            "id": "g_f551ab",
+            "estrategia": {
+              "temperatura": 0.581,
+              "exploracion": 0.317,
+              "tasa_mutacion": 0.188
+            }
+          },
+          "aptitud": 0.796177,
+          "aptitud_holdout": 0.790765
+        },
+        {
+          "id": "e_b8ea0b",
+          "generacion": 60,
+          "linaje": "e_7dabe9",
+          "linaje_id": "e_7dabe9",
+          "genoma": {
+            "id": "g_893873",
+            "estrategia": {
+              "temperatura": 0.668,
+              "exploracion": 0.833,
+              "tasa_mutacion": 0.387
+            }
+          },
+          "capacidades": [
+            "estimacion",
+            "ordenamiento"
+          ],
+          "aptitud": 0.454412,
+          "aptitud_holdout": 0.440824
+        },
+        {
+          "id": "e_f1f823",
+          "generacion": 60,
+          "linaje": "e_7dabe9",
+          "linaje_id": "e_7dabe9",
+          "genoma": {
+            "id": "g_23fa05",
+            "estrategia": {
+              "temperatura": 0.741,
+              "exploracion": 0.766,
+              "tasa_mutacion": 0.354
+            }
+          },
+          "capacidades": [
+            "agrupamiento",
+            "ordenamiento"
+          ],
+          "aptitud": 0.424412,
+          "aptitud_holdout": 0.429824
+        },
+        {
+          "id": "e_28fd96",
+          "generacion": 60,
+          "linaje": "e_58afbc",
+          "linaje_id": "e_59001a",
+          "genoma": {
+            "id": "g_28098c",
+            "estrategia": {
+              "temperatura": 0.881,
+              "exploracion": 0.377,
+              "tasa_mutacion": 0.255
+            }
+          },
+          "capacidades": [
+            "agrupamiento",
+            "ordenamiento"
+          ],
+          "aptitud": 0.307647,
+          "aptitud_holdout": 0.304941
+        },
+        {
+          "id": "e_84dcfd",
+          "generacion": 60,
+          "linaje": "e_59001a",
+          "linaje_id": "e_59001a",
+          "genoma": {
+            "id": "g_ee1d36",
+            "estrategia": {
+              "temperatura": 0.715,
+              "exploracion": 0.432,
+              "tasa_mutacion": 0.231
+            }
+          },
+          "capacidades": [
+            "agrupamiento",
+            "clasificacion"
+          ],
+          "aptitud": 0.352941,
+          "aptitud_holdout": 0.331236
+        }
+      ],
+      "sin_vitalidad": 0,
+      "historia": [
+        {
+          "generacion": 1,
+          "aptitud": 0.700441,
+          "aptitud_holdout": 0.698074,
+          "esporas": 8
+        },
+        {
+          "generacion": 2,
+          "aptitud": 0.555184,
+          "aptitud_holdout": 0.550434,
+          "esporas": 9
+        },
+        {
+          "generacion": 3,
+          "aptitud": 0.590392,
+          "aptitud_holdout": 0.585876,
+          "esporas": 8
+        },
+        {
+          "generacion": 4,
+          "aptitud": 0.555111,
+          "aptitud_holdout": 0.546294,
+          "esporas": 8
+        },
+        {
+          "generacion": 5,
+          "aptitud": 0.603419,
+          "aptitud_holdout": 0.603426,
+          "esporas": 8
+        },
+        {
+          "generacion": 6,
+          "aptitud": 0.564081,
+          "aptitud_holdout": 0.557846,
+          "esporas": 8
+        },
+        {
+          "generacion": 7,
+          "aptitud": 0.580735,
+          "aptitud_holdout": 0.56886,
+          "esporas": 8
+        },
+        {
+          "generacion": 8,
+          "aptitud": 0.586765,
+          "aptitud_holdout": 0.583375,
+          "esporas": 8
+        },
+        {
+          "generacion": 9,
+          "aptitud": 0.570368,
+          "aptitud_holdout": 0.566978,
+          "esporas": 8
+        },
+        {
+          "generacion": 10,
+          "aptitud": 0.570515,
+          "aptitud_holdout": 0.562375,
+          "esporas": 8
+        },
+        {
+          "generacion": 11,
+          "aptitud": 0.57375,
+          "aptitud_holdout": 0.571382,
+          "esporas": 8
+        },
+        {
+          "generacion": 12,
+          "aptitud": 0.568787,
+          "aptitud_holdout": 0.559971,
+          "esporas": 8
+        },
+        {
+          "generacion": 13,
+          "aptitud": 0.582721,
+          "aptitud_holdout": 0.584088,
+          "esporas": 8
+        },
+        {
+          "generacion": 14,
+          "aptitud": 0.600184,
+          "aptitud_holdout": 0.599169,
+          "esporas": 9
+        },
+        {
+          "generacion": 15,
+          "aptitud": 0.604412,
+          "aptitud_holdout": 0.595974,
+          "esporas": 8
+        },
+        {
+          "generacion": 16,
+          "aptitud": 0.597978,
+          "aptitud_holdout": 0.592213,
+          "esporas": 8
+        },
+        {
+          "generacion": 17,
+          "aptitud": 0.586177,
+          "aptitud_holdout": 0.581507,
+          "esporas": 8
+        },
+        {
+          "generacion": 18,
+          "aptitud": 0.568088,
+          "aptitud_holdout": 0.558588,
+          "esporas": 8
+        },
+        {
+          "generacion": 19,
+          "aptitud": 0.594044,
+          "aptitud_holdout": 0.588794,
+          "esporas": 8
+        },
+        {
+          "generacion": 20,
+          "aptitud": 0.598346,
+          "aptitud_holdout": 0.587485,
+          "esporas": 8
+        },
+        {
+          "generacion": 21,
+          "aptitud": 0.585993,
+          "aptitud_holdout": 0.57939,
+          "esporas": 8
+        },
+        {
+          "generacion": 22,
+          "aptitud": 0.571986,
+          "aptitud_holdout": 0.562228,
+          "esporas": 8
+        },
+        {
+          "generacion": 23,
+          "aptitud": 0.569743,
+          "aptitud_holdout": 0.558551,
+          "esporas": 8
+        },
+        {
+          "generacion": 24,
+          "aptitud": 0.547721,
+          "aptitud_holdout": 0.533125,
+          "esporas": 8
+        },
+        {
+          "generacion": 25,
+          "aptitud": 0.613199,
+          "aptitud_holdout": 0.605684,
+          "esporas": 8
+        },
+        {
+          "generacion": 26,
+          "aptitud": 0.552059,
+          "aptitud_holdout": 0.541544,
+          "esporas": 8
+        },
+        {
+          "generacion": 27,
+          "aptitud": 0.601691,
+          "aptitud_holdout": 0.595588,
+          "esporas": 8
+        },
+        {
+          "generacion": 28,
+          "aptitud": 0.585552,
+          "aptitud_holdout": 0.575037,
+          "esporas": 8
+        },
+        {
+          "generacion": 29,
+          "aptitud": 0.592022,
+          "aptitud_holdout": 0.589934,
+          "esporas": 8
+        },
+        {
+          "generacion": 30,
+          "aptitud": 0.593236,
+          "aptitud_holdout": 0.583132,
+          "esporas": 8
+        },
+        {
+          "generacion": 31,
+          "aptitud": 0.580662,
+          "aptitud_holdout": 0.575919,
+          "esporas": 9
+        },
+        {
+          "generacion": 32,
+          "aptitud": 0.583236,
+          "aptitud_holdout": 0.575098,
+          "esporas": 8
+        },
+        {
+          "generacion": 33,
+          "aptitud": 0.590147,
+          "aptitud_holdout": 0.573522,
+          "esporas": 8
+        },
+        {
+          "generacion": 34,
+          "aptitud": 0.577243,
+          "aptitud_holdout": 0.571478,
+          "esporas": 8
+        },
+        {
+          "generacion": 35,
+          "aptitud": 0.594338,
+          "aptitud_holdout": 0.582801,
+          "esporas": 8
+        },
+        {
+          "generacion": 36,
+          "aptitud": 0.596397,
+          "aptitud_holdout": 0.593691,
+          "esporas": 9
+        },
+        {
+          "generacion": 37,
+          "aptitud": 0.610066,
+          "aptitud_holdout": 0.602523,
+          "esporas": 8
+        },
+        {
+          "generacion": 38,
+          "aptitud": 0.573125,
+          "aptitud_holdout": 0.569537,
+          "esporas": 8
+        },
+        {
+          "generacion": 39,
+          "aptitud": 0.586066,
+          "aptitud_holdout": 0.577926,
+          "esporas": 8
+        },
+        {
+          "generacion": 40,
+          "aptitud": 0.589265,
+          "aptitud_holdout": 0.58011,
+          "esporas": 8
+        },
+        {
+          "generacion": 41,
+          "aptitud": 0.573787,
+          "aptitud_holdout": 0.559882,
+          "esporas": 8
+        },
+        {
+          "generacion": 42,
+          "aptitud": 0.585515,
+          "aptitud_holdout": 0.574316,
+          "esporas": 8
+        },
+        {
+          "generacion": 43,
+          "aptitud": 0.582243,
+          "aptitud_holdout": 0.572287,
+          "esporas": 8
+        },
+        {
+          "generacion": 44,
+          "aptitud": 0.584853,
+          "aptitud_holdout": 0.574,
+          "esporas": 9
+        },
+        {
+          "generacion": 45,
+          "aptitud": 0.597092,
+          "aptitud_holdout": 0.585327,
+          "esporas": 8
+        },
+        {
+          "generacion": 46,
+          "aptitud": 0.562721,
+          "aptitud_holdout": 0.546772,
+          "esporas": 8
+        },
+        {
+          "generacion": 47,
+          "aptitud": 0.559449,
+          "aptitud_holdout": 0.545199,
+          "esporas": 8
+        },
+        {
+          "generacion": 48,
+          "aptitud": 0.562169,
+          "aptitud_holdout": 0.551316,
+          "esporas": 8
+        },
+        {
+          "generacion": 49,
+          "aptitud": 0.591029,
+          "aptitud_holdout": 0.581529,
+          "esporas": 8
+        },
+        {
+          "generacion": 50,
+          "aptitud": 0.583346,
+          "aptitud_holdout": 0.580301,
+          "esporas": 8
+        },
+        {
+          "generacion": 51,
+          "aptitud": 0.56739,
+          "aptitud_holdout": 0.553485,
+          "esporas": 8
+        },
+        {
+          "generacion": 52,
+          "aptitud": 0.56853,
+          "aptitud_holdout": 0.562427,
+          "esporas": 8
+        },
+        {
+          "generacion": 53,
+          "aptitud": 0.571213,
+          "aptitud_holdout": 0.563757,
+          "esporas": 8
+        },
+        {
+          "generacion": 54,
+          "aptitud": 0.575699,
+          "aptitud_holdout": 0.565184,
+          "esporas": 8
+        },
+        {
+          "generacion": 55,
+          "aptitud": 0.580625,
+          "aptitud_holdout": 0.570787,
+          "esporas": 8
+        },
+        {
+          "generacion": 56,
+          "aptitud": 0.584816,
+          "aptitud_holdout": 0.577699,
+          "esporas": 8
+        },
+        {
+          "generacion": 57,
+          "aptitud": 0.578125,
+          "aptitud_holdout": 0.573044,
+          "esporas": 8
+        },
+        {
+          "generacion": 58,
+          "aptitud": 0.599853,
+          "aptitud_holdout": 0.594559,
+          "esporas": 8
+        },
+        {
+          "generacion": 59,
+          "aptitud": 0.564559,
+          "aptitud_holdout": 0.562868,
+          "esporas": 8
+        },
+        {
+          "generacion": 60,
+          "aptitud": 0.578861,
+          "aptitud_holdout": 0.569243,
+          "esporas": 8
+        }
+      ],
+      "aptitud": 0.578861,
+      "aptitud_holdout": 0.569243
+    },
+    {
+      "id": "c_b3618e",
+      "habitat": "cruce",
+      "fundada_en": 1,
+      "origen": "dispersión desde c_1e7ea4",
+      "linaje_id": "e_59001a",
+      "esporas": [
+        {
+          "id": "e_cef34a",
+          "generacion": 57,
+          "linaje": "e_13ae27",
+          "linaje_id": "e_59001a",
+          "genoma": {
+            "id": "g_ca71c7",
+            "estrategia": {
+              "temperatura": 0.855,
+              "exploracion": 0.18,
+              "tasa_mutacion": 0.106
+            }
+          },
+          "capacidades": [
+            "bandido",
+            "clasificacion",
+            "optimizacion",
+            "presupuesto"
+          ],
+          "aptitud": 0.669771,
+          "aptitud_holdout": 0.646179
+        },
+        {
+          "id": "e_31580c",
+          "generacion": 60,
+          "linaje": "e_cef34a",
+          "linaje_id": "e_59001a",
+          "genoma": {
+            "id": "g_15f3ca",
+            "estrategia": {
+              "temperatura": 0.855,
+              "exploracion": 0.18,
+              "tasa_mutacion": 0.106
+            }
+          },
+          "capacidades": [
+            "bandido",
+            "clasificacion",
+            "optimizacion",
+            "presupuesto"
+          ],
+          "aptitud": 0.669771,
+          "aptitud_holdout": 0.646179
+        },
+        {
+          "id": "e_a11e4e",
+          "generacion": 58,
+          "linaje": "e_cef34a",
+          "linaje_id": "e_59001a",
+          "genoma": {
+            "id": "g_0eea0b",
+            "estrategia": {
+              "temperatura": 0.855,
+              "exploracion": 0.18,
+              "tasa_mutacion": 0.134
+            }
+          },
+          "capacidades": [
+            "bandido",
+            "clasificacion",
+            "optimizacion",
+            "presupuesto"
+          ],
+          "aptitud": 0.669771,
+          "aptitud_holdout": 0.646179
+        },
+        {
+          "id": "e_1ea2e1",
+          "generacion": 60,
+          "linaje": "e_a11e4e",
+          "linaje_id": "e_59001a",
+          "genoma": {
+            "id": "g_3d76b7",
+            "estrategia": {
+              "temperatura": 0.859,
+              "exploracion": 0.234,
+              "tasa_mutacion": 0.116
+            }
+          },
+          "capacidades": [
+            "bandido",
+            "clasificacion",
+            "optimizacion",
+            "presupuesto"
+          ],
+          "aptitud": 0.657211,
+          "aptitud_holdout": 0.621855
+        },
+        {
+          "id": "e_3434ea",
+          "generacion": 60,
+          "linaje": "e_cef34a",
+          "linaje_id": "e_59001a",
+          "genoma": {
+            "id": "g_2acda4",
+            "estrategia": {
+              "temperatura": 0.855,
+              "exploracion": 0.128,
+              "tasa_mutacion": 0.151
+            }
+          },
+          "capacidades": [
+            "bandido",
+            "clasificacion",
+            "optimizacion",
+            "presupuesto"
+          ],
+          "aptitud": 0.627609,
+          "aptitud_holdout": 0.627546
+        },
+        {
+          "id": "e_291977",
+          "generacion": 30,
+          "linaje": "e_37c6ea",
+          "linaje_id": "e_7dabe9",
+          "genoma": {
+            "id": "g_694bef",
+            "estrategia": {
+              "temperatura": 0.912,
+              "exploracion": 0.712,
+              "tasa_mutacion": 0.468
+            }
+          },
+          "aptitud": 0.676907,
+          "aptitud_holdout": 0.635845
+        },
+        {
+          "id": "e_273c99",
+          "generacion": 24,
+          "linaje": "e_7dabe9",
+          "linaje_id": "e_7dabe9",
+          "genoma": {
+            "id": "g_46ca3a",
+            "estrategia": {
+              "temperatura": 0.82,
+              "exploracion": 0.658,
+              "tasa_mutacion": 0.411
+            }
+          },
+          "aptitud": 0.679648,
+          "aptitud_holdout": 0.658194
+        },
+        {
+          "id": "e_d85c7e",
+          "generacion": 60,
+          "linaje": "e_273c99",
+          "linaje_id": "e_7dabe9",
+          "genoma": {
+            "id": "g_ad6fc9",
+            "estrategia": {
+              "temperatura": 0.861,
+              "exploracion": 0.658,
+              "tasa_mutacion": 0.411
+            }
+          },
+          "capacidades": [
+            "bandido",
+            "optimizacion"
+          ],
+          "aptitud": 0.37408,
+          "aptitud_holdout": 0.36587
+        }
+      ],
+      "sin_vitalidad": 0,
+      "historia": [
+        {
+          "generacion": 2,
+          "aptitud": 0.27006,
+          "aptitud_holdout": 0.268676,
+          "esporas": 8
+        },
+        {
+          "generacion": 3,
+          "aptitud": 0.374354,
+          "aptitud_holdout": 0.372111,
+          "esporas": 8
+        },
+        {
+          "generacion": 4,
+          "aptitud": 0.470425,
+          "aptitud_holdout": 0.460545,
+          "esporas": 8
+        },
+        {
+          "generacion": 5,
+          "aptitud": 0.51686,
+          "aptitud_holdout": 0.505604,
+          "esporas": 8
+        },
+        {
+          "generacion": 6,
+          "aptitud": 0.568114,
+          "aptitud_holdout": 0.557168,
+          "esporas": 8
+        },
+        {
+          "generacion": 7,
+          "aptitud": 0.593751,
+          "aptitud_holdout": 0.582806,
+          "esporas": 8
+        },
+        {
+          "generacion": 8,
+          "aptitud": 0.610019,
+          "aptitud_holdout": 0.599074,
+          "esporas": 9
+        },
+        {
+          "generacion": 9,
+          "aptitud": 0.611368,
+          "aptitud_holdout": 0.604012,
+          "esporas": 8
+        },
+        {
+          "generacion": 10,
+          "aptitud": 0.612387,
+          "aptitud_holdout": 0.598164,
+          "esporas": 8
+        },
+        {
+          "generacion": 11,
+          "aptitud": 0.589526,
+          "aptitud_holdout": 0.574042,
+          "esporas": 8
+        },
+        {
+          "generacion": 12,
+          "aptitud": 0.64429,
+          "aptitud_holdout": 0.62742,
+          "esporas": 8
+        },
+        {
+          "generacion": 13,
+          "aptitud": 0.648706,
+          "aptitud_holdout": 0.623165,
+          "esporas": 8
+        },
+        {
+          "generacion": 14,
+          "aptitud": 0.650494,
+          "aptitud_holdout": 0.618373,
+          "esporas": 8
+        },
+        {
+          "generacion": 15,
+          "aptitud": 0.653868,
+          "aptitud_holdout": 0.623217,
+          "esporas": 9
+        },
+        {
+          "generacion": 16,
+          "aptitud": 0.650092,
+          "aptitud_holdout": 0.625024,
+          "esporas": 8
+        },
+        {
+          "generacion": 17,
+          "aptitud": 0.648721,
+          "aptitud_holdout": 0.616011,
+          "esporas": 8
+        },
+        {
+          "generacion": 18,
+          "aptitud": 0.649458,
+          "aptitud_holdout": 0.619947,
+          "esporas": 9
+        },
+        {
+          "generacion": 19,
+          "aptitud": 0.652619,
+          "aptitud_holdout": 0.625296,
+          "esporas": 8
+        },
+        {
+          "generacion": 20,
+          "aptitud": 0.650427,
+          "aptitud_holdout": 0.628122,
+          "esporas": 8
+        },
+        {
+          "generacion": 21,
+          "aptitud": 0.6531,
+          "aptitud_holdout": 0.629618,
+          "esporas": 8
+        },
+        {
+          "generacion": 22,
+          "aptitud": 0.653747,
+          "aptitud_holdout": 0.630338,
+          "esporas": 8
+        },
+        {
+          "generacion": 23,
+          "aptitud": 0.649369,
+          "aptitud_holdout": 0.619454,
+          "esporas": 9
+        },
+        {
+          "generacion": 24,
+          "aptitud": 0.65167,
+          "aptitud_holdout": 0.631938,
+          "esporas": 9
+        },
+        {
+          "generacion": 25,
+          "aptitud": 0.658716,
+          "aptitud_holdout": 0.63327,
+          "esporas": 8
+        },
+        {
+          "generacion": 26,
+          "aptitud": 0.608366,
+          "aptitud_holdout": 0.590427,
+          "esporas": 8
+        },
+        {
+          "generacion": 27,
+          "aptitud": 0.631724,
+          "aptitud_holdout": 0.606057,
+          "esporas": 8
+        },
+        {
+          "generacion": 28,
+          "aptitud": 0.665597,
+          "aptitud_holdout": 0.640471,
+          "esporas": 8
+        },
+        {
+          "generacion": 29,
+          "aptitud": 0.661969,
+          "aptitud_holdout": 0.633203,
+          "esporas": 9
+        },
+        {
+          "generacion": 30,
+          "aptitud": 0.625115,
+          "aptitud_holdout": 0.601993,
+          "esporas": 9
+        },
+        {
+          "generacion": 31,
+          "aptitud": 0.665385,
+          "aptitud_holdout": 0.640351,
+          "esporas": 8
+        },
+        {
+          "generacion": 32,
+          "aptitud": 0.475493,
+          "aptitud_holdout": 0.454286,
+          "esporas": 8
+        },
+        {
+          "generacion": 33,
+          "aptitud": 0.649705,
+          "aptitud_holdout": 0.629171,
+          "esporas": 8
+        },
+        {
+          "generacion": 34,
+          "aptitud": 0.606489,
+          "aptitud_holdout": 0.583242,
+          "esporas": 8
+        },
+        {
+          "generacion": 35,
+          "aptitud": 0.578774,
+          "aptitud_holdout": 0.556324,
+          "esporas": 8
+        },
+        {
+          "generacion": 36,
+          "aptitud": 0.571651,
+          "aptitud_holdout": 0.559672,
+          "esporas": 8
+        },
+        {
+          "generacion": 37,
+          "aptitud": 0.581047,
+          "aptitud_holdout": 0.557804,
+          "esporas": 8
+        },
+        {
+          "generacion": 38,
+          "aptitud": 0.582181,
+          "aptitud_holdout": 0.566003,
+          "esporas": 8
+        },
+        {
+          "generacion": 39,
+          "aptitud": 0.616606,
+          "aptitud_holdout": 0.59594,
+          "esporas": 8
+        },
+        {
+          "generacion": 40,
+          "aptitud": 0.594353,
+          "aptitud_holdout": 0.574135,
+          "esporas": 9
+        },
+        {
+          "generacion": 41,
+          "aptitud": 0.552683,
+          "aptitud_holdout": 0.538411,
+          "esporas": 8
+        },
+        {
+          "generacion": 42,
+          "aptitud": 0.626373,
+          "aptitud_holdout": 0.606074,
+          "esporas": 8
+        },
+        {
+          "generacion": 43,
+          "aptitud": 0.588453,
+          "aptitud_holdout": 0.567863,
+          "esporas": 8
+        },
+        {
+          "generacion": 44,
+          "aptitud": 0.611154,
+          "aptitud_holdout": 0.591304,
+          "esporas": 8
+        },
+        {
+          "generacion": 45,
+          "aptitud": 0.586565,
+          "aptitud_holdout": 0.569909,
+          "esporas": 8
+        },
+        {
+          "generacion": 46,
+          "aptitud": 0.521909,
+          "aptitud_holdout": 0.49799,
+          "esporas": 8
+        },
+        {
+          "generacion": 47,
+          "aptitud": 0.59383,
+          "aptitud_holdout": 0.575422,
+          "esporas": 8
+        },
+        {
+          "generacion": 48,
+          "aptitud": 0.588697,
+          "aptitud_holdout": 0.570821,
+          "esporas": 9
+        },
+        {
+          "generacion": 49,
+          "aptitud": 0.546561,
+          "aptitud_holdout": 0.529181,
+          "esporas": 8
+        },
+        {
+          "generacion": 50,
+          "aptitud": 0.626731,
+          "aptitud_holdout": 0.614285,
+          "esporas": 8
+        },
+        {
+          "generacion": 51,
+          "aptitud": 0.575467,
+          "aptitud_holdout": 0.553017,
+          "esporas": 8
+        },
+        {
+          "generacion": 52,
+          "aptitud": 0.533809,
+          "aptitud_holdout": 0.508349,
+          "esporas": 8
+        },
+        {
+          "generacion": 53,
+          "aptitud": 0.502607,
+          "aptitud_holdout": 0.489367,
+          "esporas": 8
+        },
+        {
+          "generacion": 54,
+          "aptitud": 0.527722,
+          "aptitud_holdout": 0.508942,
+          "esporas": 8
+        },
+        {
+          "generacion": 55,
+          "aptitud": 0.530251,
+          "aptitud_holdout": 0.50781,
+          "esporas": 8
+        },
+        {
+          "generacion": 56,
+          "aptitud": 0.536924,
+          "aptitud_holdout": 0.519449,
+          "esporas": 8
+        },
+        {
+          "generacion": 57,
+          "aptitud": 0.58655,
+          "aptitud_holdout": 0.559624,
+          "esporas": 9
+        },
+        {
+          "generacion": 58,
+          "aptitud": 0.57186,
+          "aptitud_holdout": 0.553226,
+          "esporas": 8
+        },
+        {
+          "generacion": 59,
+          "aptitud": 0.579298,
+          "aptitud_holdout": 0.557974,
+          "esporas": 8
+        },
+        {
+          "generacion": 60,
+          "aptitud": 0.585949,
+          "aptitud_holdout": 0.565238,
+          "esporas": 8
+        }
+      ],
+      "aptitud": 0.585949,
+      "aptitud_holdout": 0.565238
+    },
+    {
+      "id": "c_423acf",
+      "habitat": "ladera",
+      "fundada_en": 25,
+      "origen": "dispersión desde c_b3618e",
+      "linaje_id": "e_7dabe9",
+      "esporas": [
+        {
+          "id": "e_791322",
+          "generacion": 60,
+          "linaje": "e_49004d",
+          "linaje_id": "e_7dabe9",
+          "genoma": {
+            "id": "g_8798fe",
+            "estrategia": {
+              "temperatura": 0.847,
+              "exploracion": 0.9,
+              "tasa_mutacion": 0.5
+            }
+          },
+          "capacidades": [
+            "deteccion_anomalias",
+            "optimizacion",
+            "presupuesto",
+            "secuenciacion"
+          ],
+          "aptitud": 0.764706,
+          "aptitud_holdout": 0.728471
+        },
+        {
+          "id": "e_acc4b6",
+          "generacion": 49,
+          "linaje": "e_a46db3",
+          "linaje_id": "e_7dabe9",
+          "genoma": {
+            "id": "g_b63b0c",
+            "estrategia": {
+              "temperatura": 0.773,
+              "exploracion": 0.9,
+              "tasa_mutacion": 0.5
+            }
+          },
+          "capacidades": [
+            "deteccion_anomalias",
+            "optimizacion",
+            "presupuesto",
+            "secuenciacion"
+          ],
+          "aptitud": 0.764706,
+          "aptitud_holdout": 0.751117
+        },
+        {
+          "id": "e_49004d",
+          "generacion": 53,
+          "linaje": "e_acc4b6",
+          "linaje_id": "e_7dabe9",
+          "genoma": {
+            "id": "g_88947d",
+            "estrategia": {
+              "temperatura": 0.773,
+              "exploracion": 0.9,
+              "tasa_mutacion": 0.5
+            }
+          },
+          "capacidades": [
+            "deteccion_anomalias",
+            "optimizacion",
+            "presupuesto",
+            "secuenciacion"
+          ],
+          "aptitud": 0.764706,
+          "aptitud_holdout": 0.751117
+        },
+        {
+          "id": "e_2726f8",
+          "generacion": 60,
+          "linaje": "e_514def",
+          "linaje_id": "e_7dabe9",
+          "genoma": {
+            "id": "g_af37dc",
+            "estrategia": {
+              "temperatura": 0.76,
+              "exploracion": 0.89,
+              "tasa_mutacion": 0.5
+            }
+          },
+          "capacidades": [
+            "deteccion_anomalias",
+            "optimizacion",
+            "presupuesto",
+            "secuenciacion"
+          ],
+          "aptitud": 0.761765,
+          "aptitud_holdout": 0.748176
+        },
+        {
+          "id": "e_514def",
+          "generacion": 59,
+          "linaje": "e_664c10",
+          "linaje_id": "e_7dabe9",
+          "genoma": {
+            "id": "g_f491ea",
+            "estrategia": {
+              "temperatura": 0.748,
+              "exploracion": 0.9,
+              "tasa_mutacion": 0.5
+            }
+          },
+          "capacidades": [
+            "deteccion_anomalias",
+            "optimizacion",
+            "presupuesto",
+            "secuenciacion"
+          ],
+          "aptitud": 0.764706,
+          "aptitud_holdout": 0.751118
+        },
+        {
+          "id": "e_913d9a",
+          "generacion": 60,
+          "linaje": "e_5d9763",
+          "linaje_id": "e_7dabe9",
+          "genoma": {
+            "id": "g_a53f9a",
+            "estrategia": {
+              "temperatura": 0.662,
+              "exploracion": 0.9,
+              "tasa_mutacion": 0.5
+            }
+          },
+          "capacidades": [
+            "deteccion_anomalias",
+            "optimizacion",
+            "presupuesto",
+            "secuenciacion"
+          ],
+          "aptitud": 0.764706,
+          "aptitud_holdout": 0.751117
+        },
+        {
+          "id": "e_3834f1",
+          "generacion": 60,
+          "linaje": "e_5d9763",
+          "linaje_id": "e_7dabe9",
+          "genoma": {
+            "id": "g_27bbe2",
+            "estrategia": {
+              "temperatura": 0.686,
+              "exploracion": 0.818,
+              "tasa_mutacion": 0.5
+            }
+          },
+          "capacidades": [
+            "deteccion_anomalias",
+            "optimizacion",
+            "presupuesto",
+            "secuenciacion"
+          ],
+          "aptitud": 0.740588,
+          "aptitud_holdout": 0.727
+        },
+        {
+          "id": "e_5d9763",
+          "generacion": 59,
+          "linaje": "e_664c10",
+          "linaje_id": "e_7dabe9",
+          "genoma": {
+            "id": "g_4ebcf8",
+            "estrategia": {
+              "temperatura": 0.686,
+              "exploracion": 0.9,
+              "tasa_mutacion": 0.5
+            }
+          },
+          "capacidades": [
+            "deteccion_anomalias",
+            "optimizacion",
+            "presupuesto",
+            "secuenciacion"
+          ],
+          "aptitud": 0.764706,
+          "aptitud_holdout": 0.751117
+        }
+      ],
+      "sin_vitalidad": 0,
+      "historia": [
+        {
+          "generacion": 26,
+          "aptitud": 0.315882,
+          "aptitud_holdout": 0.302309,
+          "esporas": 8
+        },
+        {
+          "generacion": 27,
+          "aptitud": 0.433382,
+          "aptitud_holdout": 0.422059,
+          "esporas": 8
+        },
+        {
+          "generacion": 28,
+          "aptitud": 0.548529,
+          "aptitud_holdout": 0.528169,
+          "esporas": 9
+        },
+        {
+          "generacion": 29,
+          "aptitud": 0.626078,
+          "aptitud_holdout": 0.59818,
+          "esporas": 8
+        },
+        {
+          "generacion": 30,
+          "aptitud": 0.611507,
+          "aptitud_holdout": 0.589787,
+          "esporas": 8
+        },
+        {
+          "generacion": 31,
+          "aptitud": 0.646029,
+          "aptitud_holdout": 0.617695,
+          "esporas": 8
+        },
+        {
+          "generacion": 32,
+          "aptitud": 0.64625,
+          "aptitud_holdout": 0.619853,
+          "esporas": 9
+        },
+        {
+          "generacion": 33,
+          "aptitud": 0.614379,
+          "aptitud_holdout": 0.593395,
+          "esporas": 8
+        },
+        {
+          "generacion": 34,
+          "aptitud": 0.652794,
+          "aptitud_holdout": 0.631897,
+          "esporas": 8
+        },
+        {
+          "generacion": 35,
+          "aptitud": 0.658419,
+          "aptitud_holdout": 0.632394,
+          "esporas": 8
+        },
+        {
+          "generacion": 36,
+          "aptitud": 0.65772,
+          "aptitud_holdout": 0.628757,
+          "esporas": 8
+        },
+        {
+          "generacion": 37,
+          "aptitud": 0.684853,
+          "aptitud_holdout": 0.664294,
+          "esporas": 8
+        },
+        {
+          "generacion": 38,
+          "aptitud": 0.73114,
+          "aptitud_holdout": 0.7095,
+          "esporas": 8
+        },
+        {
+          "generacion": 39,
+          "aptitud": 0.734669,
+          "aptitud_holdout": 0.72136,
+          "esporas": 8
+        },
+        {
+          "generacion": 40,
+          "aptitud": 0.737794,
+          "aptitud_holdout": 0.720015,
+          "esporas": 8
+        },
+        {
+          "generacion": 41,
+          "aptitud": 0.744632,
+          "aptitud_holdout": 0.729096,
+          "esporas": 8
+        },
+        {
+          "generacion": 42,
+          "aptitud": 0.750514,
+          "aptitud_holdout": 0.736927,
+          "esporas": 9
+        },
+        {
+          "generacion": 43,
+          "aptitud": 0.741013,
+          "aptitud_holdout": 0.729026,
+          "esporas": 8
+        },
+        {
+          "generacion": 44,
+          "aptitud": 0.756324,
+          "aptitud_holdout": 0.747662,
+          "esporas": 8
+        },
+        {
+          "generacion": 45,
+          "aptitud": 0.75261,
+          "aptitud_holdout": 0.742059,
+          "esporas": 8
+        },
+        {
+          "generacion": 46,
+          "aptitud": 0.757721,
+          "aptitud_holdout": 0.749132,
+          "esporas": 8
+        },
+        {
+          "generacion": 47,
+          "aptitud": 0.749265,
+          "aptitud_holdout": 0.734868,
+          "esporas": 8
+        },
+        {
+          "generacion": 48,
+          "aptitud": 0.758272,
+          "aptitud_holdout": 0.750478,
+          "esporas": 8
+        },
+        {
+          "generacion": 49,
+          "aptitud": 0.748272,
+          "aptitud_holdout": 0.734816,
+          "esporas": 8
+        },
+        {
+          "generacion": 50,
+          "aptitud": 0.759118,
+          "aptitud_holdout": 0.745897,
+          "esporas": 9
+        },
+        {
+          "generacion": 51,
+          "aptitud": 0.749249,
+          "aptitud_holdout": 0.741614,
+          "esporas": 8
+        },
+        {
+          "generacion": 52,
+          "aptitud": 0.757868,
+          "aptitud_holdout": 0.746338,
+          "esporas": 8
+        },
+        {
+          "generacion": 53,
+          "aptitud": 0.758272,
+          "aptitud_holdout": 0.747294,
+          "esporas": 9
+        },
+        {
+          "generacion": 54,
+          "aptitud": 0.746601,
+          "aptitud_holdout": 0.736202,
+          "esporas": 8
+        },
+        {
+          "generacion": 55,
+          "aptitud": 0.757206,
+          "aptitud_holdout": 0.741853,
+          "esporas": 8
+        },
+        {
+          "generacion": 56,
+          "aptitud": 0.74728,
+          "aptitud_holdout": 0.72847,
+          "esporas": 8
+        },
+        {
+          "generacion": 57,
+          "aptitud": 0.757096,
+          "aptitud_holdout": 0.742316,
+          "esporas": 8
+        },
+        {
+          "generacion": 58,
+          "aptitud": 0.7575,
+          "aptitud_holdout": 0.740183,
+          "esporas": 9
+        },
+        {
+          "generacion": 59,
+          "aptitud": 0.75049,
+          "aptitud_holdout": 0.739013,
+          "esporas": 8
+        },
+        {
+          "generacion": 60,
+          "aptitud": 0.760809,
+          "aptitud_holdout": 0.74722,
+          "esporas": 8
+        }
+      ],
+      "aptitud": 0.760809,
+      "aptitud_holdout": 0.74722
+    },
+    {
+      "id": "c_22e08a",
+      "habitat": "profundo",
+      "fundada_en": 28,
+      "origen": "dispersión desde c_b3618e",
+      "linaje_id": "e_7dabe9",
+      "esporas": [
+        {
+          "id": "e_2a914c",
+          "generacion": 60,
+          "linaje": "e_a54274",
+          "linaje_id": "e_7dabe9",
+          "genoma": {
+            "id": "g_0cd798",
+            "estrategia": {
+              "temperatura": 0.216,
+              "exploracion": 0.339,
+              "tasa_mutacion": 0.393
+            }
+          },
+          "capacidades": [
+            "agrupamiento",
+            "cooperacion",
+            "estimacion",
+            "secuenciacion"
+          ],
+          "aptitud": 0.83728,
+          "aptitud_holdout": 0.803294
+        },
+        {
+          "id": "e_a54274",
+          "generacion": 56,
+          "linaje": "e_7ed0bd",
+          "linaje_id": "e_7dabe9",
+          "genoma": {
+            "id": "g_d6af61",
+            "estrategia": {
+              "temperatura": 0.216,
+              "exploracion": 0.354,
+              "tasa_mutacion": 0.342
+            }
+          },
+          "capacidades": [
+            "agrupamiento",
+            "cooperacion",
+            "estimacion",
+            "secuenciacion"
+          ],
+          "aptitud": 0.847371,
+          "aptitud_holdout": 0.81809
+        },
+        {
+          "id": "e_250aa8",
+          "generacion": 60,
+          "linaje": "e_a33ee1",
+          "linaje_id": "e_7dabe9",
+          "genoma": {
+            "id": "g_d5d1fe",
+            "estrategia": {
+              "temperatura": 0.05,
+              "exploracion": 0.488,
+              "tasa_mutacion": 0.337
+            }
+          },
+          "capacidades": [
+            "agrupamiento",
+            "cooperacion",
+            "estimacion",
+            "secuenciacion"
+          ],
+          "aptitud": 0.829931,
+          "aptitud_holdout": 0.822592
+        },
+        {
+          "id": "e_a33ee1",
+          "generacion": 59,
+          "linaje": "e_7ed0bd",
+          "linaje_id": "e_7dabe9",
+          "genoma": {
+            "id": "g_992ee9",
+            "estrategia": {
+              "temperatura": 0.105,
+              "exploracion": 0.488,
+              "tasa_mutacion": 0.337
+            }
+          },
+          "capacidades": [
+            "agrupamiento",
+            "cooperacion",
+            "estimacion",
+            "secuenciacion"
+          ],
+          "aptitud": 0.847483,
+          "aptitud_holdout": 0.840143
+        },
+        {
+          "id": "e_6868f0",
+          "generacion": 60,
+          "linaje": "e_edd51b",
+          "linaje_id": "e_7dabe9",
+          "genoma": {
+            "id": "g_e09f5c",
+            "estrategia": {
+              "temperatura": 0.162,
+              "exploracion": 0.414,
+              "tasa_mutacion": 0.432
+            }
+          },
+          "capacidades": [
+            "agrupamiento",
+            "cooperacion",
+            "estimacion",
+            "secuenciacion"
+          ],
+          "aptitud": 0.839324,
+          "aptitud_holdout": 0.805337
+        },
+        {
+          "id": "e_edd51b",
+          "generacion": 52,
+          "linaje": "e_651f8e",
+          "linaje_id": "e_7dabe9",
+          "genoma": {
+            "id": "g_35bf4a",
+            "estrategia": {
+              "temperatura": 0.127,
+              "exploracion": 0.44,
+              "tasa_mutacion": 0.397
+            }
+          },
+          "capacidades": [
+            "agrupamiento",
+            "cooperacion",
+            "estimacion",
+            "secuenciacion"
+          ],
+          "aptitud": 0.845155,
+          "aptitud_holdout": 0.824697
+        },
+        {
+          "id": "e_c60a77",
+          "generacion": 60,
+          "linaje": "e_edd51b",
+          "linaje_id": "e_7dabe9",
+          "genoma": {
+            "id": "g_9b943d",
+            "estrategia": {
+              "temperatura": 0.169,
+              "exploracion": 0.44,
+              "tasa_mutacion": 0.397
+            }
+          },
+          "capacidades": [
+            "agrupamiento",
+            "cooperacion",
+            "estimacion",
+            "secuenciacion"
+          ],
+          "aptitud": 0.847381,
+          "aptitud_holdout": 0.813395
+        },
+        {
+          "id": "e_7ed0bd",
+          "generacion": 52,
+          "linaje": "e_a89ea4",
+          "linaje_id": "e_7dabe9",
+          "genoma": {
+            "id": "g_22b4be",
+            "estrategia": {
+              "temperatura": 0.166,
+              "exploracion": 0.44,
+              "tasa_mutacion": 0.301
+            }
+          },
+          "capacidades": [
+            "agrupamiento",
+            "cooperacion",
+            "estimacion",
+            "secuenciacion"
+          ],
+          "aptitud": 0.8476,
+          "aptitud_holdout": 0.842437
+        }
+      ],
+      "sin_vitalidad": 0,
+      "historia": [
+        {
+          "generacion": 29,
+          "aptitud": 0.417781,
+          "aptitud_holdout": 0.399685,
+          "esporas": 9
+        },
+        {
+          "generacion": 30,
+          "aptitud": 0.51201,
+          "aptitud_holdout": 0.496096,
+          "esporas": 8
+        },
+        {
+          "generacion": 31,
+          "aptitud": 0.559821,
+          "aptitud_holdout": 0.54082,
+          "esporas": 8
+        },
+        {
+          "generacion": 32,
+          "aptitud": 0.601776,
+          "aptitud_holdout": 0.582542,
+          "esporas": 9
+        },
+        {
+          "generacion": 33,
+          "aptitud": 0.603074,
+          "aptitud_holdout": 0.580824,
+          "esporas": 8
+        },
+        {
+          "generacion": 34,
+          "aptitud": 0.621913,
+          "aptitud_holdout": 0.596375,
+          "esporas": 8
+        },
+        {
+          "generacion": 35,
+          "aptitud": 0.648095,
+          "aptitud_holdout": 0.619182,
+          "esporas": 8
+        },
+        {
+          "generacion": 36,
+          "aptitud": 0.652741,
+          "aptitud_holdout": 0.624902,
+          "esporas": 8
+        },
+        {
+          "generacion": 37,
+          "aptitud": 0.657854,
+          "aptitud_holdout": 0.626368,
+          "esporas": 8
+        },
+        {
+          "generacion": 38,
+          "aptitud": 0.670035,
+          "aptitud_holdout": 0.638387,
+          "esporas": 8
+        },
+        {
+          "generacion": 39,
+          "aptitud": 0.692961,
+          "aptitud_holdout": 0.662327,
+          "esporas": 8
+        },
+        {
+          "generacion": 40,
+          "aptitud": 0.698591,
+          "aptitud_holdout": 0.667296,
+          "esporas": 8
+        },
+        {
+          "generacion": 41,
+          "aptitud": 0.721631,
+          "aptitud_holdout": 0.689321,
+          "esporas": 8
+        },
+        {
+          "generacion": 42,
+          "aptitud": 0.729985,
+          "aptitud_holdout": 0.698484,
+          "esporas": 8
+        },
+        {
+          "generacion": 43,
+          "aptitud": 0.733309,
+          "aptitud_holdout": 0.70247,
+          "esporas": 8
+        },
+        {
+          "generacion": 44,
+          "aptitud": 0.74777,
+          "aptitud_holdout": 0.716724,
+          "esporas": 8
+        },
+        {
+          "generacion": 45,
+          "aptitud": 0.753383,
+          "aptitud_holdout": 0.72819,
+          "esporas": 8
+        },
+        {
+          "generacion": 46,
+          "aptitud": 0.760728,
+          "aptitud_holdout": 0.736285,
+          "esporas": 8
+        },
+        {
+          "generacion": 47,
+          "aptitud": 0.77707,
+          "aptitud_holdout": 0.75651,
+          "esporas": 8
+        },
+        {
+          "generacion": 48,
+          "aptitud": 0.791983,
+          "aptitud_holdout": 0.771952,
+          "esporas": 8
+        },
+        {
+          "generacion": 49,
+          "aptitud": 0.803614,
+          "aptitud_holdout": 0.788833,
+          "esporas": 9
+        },
+        {
+          "generacion": 50,
+          "aptitud": 0.768939,
+          "aptitud_holdout": 0.758555,
+          "esporas": 8
+        },
+        {
+          "generacion": 51,
+          "aptitud": 0.826104,
+          "aptitud_holdout": 0.813823,
+          "esporas": 8
+        },
+        {
+          "generacion": 52,
+          "aptitud": 0.834656,
+          "aptitud_holdout": 0.815773,
+          "esporas": 9
+        },
+        {
+          "generacion": 53,
+          "aptitud": 0.800995,
+          "aptitud_holdout": 0.784876,
+          "esporas": 8
+        },
+        {
+          "generacion": 54,
+          "aptitud": 0.839481,
+          "aptitud_holdout": 0.832222,
+          "esporas": 8
+        },
+        {
+          "generacion": 55,
+          "aptitud": 0.833226,
+          "aptitud_holdout": 0.823724,
+          "esporas": 8
+        },
+        {
+          "generacion": 56,
+          "aptitud": 0.83582,
+          "aptitud_holdout": 0.829664,
+          "esporas": 8
+        },
+        {
+          "generacion": 57,
+          "aptitud": 0.84291,
+          "aptitud_holdout": 0.831048,
+          "esporas": 8
+        },
+        {
+          "generacion": 58,
+          "aptitud": 0.833762,
+          "aptitud_holdout": 0.817687,
+          "esporas": 8
+        },
+        {
+          "generacion": 59,
+          "aptitud": 0.840512,
+          "aptitud_holdout": 0.819856,
+          "esporas": 8
+        },
+        {
+          "generacion": 60,
+          "aptitud": 0.834215,
+          "aptitud_holdout": 0.818802,
+          "esporas": 8
+        }
+      ],
+      "aptitud": 0.834215,
+      "aptitud_holdout": 0.818802
+    },
+    {
+      "id": "c_81f83e",
+      "habitat": "delta",
+      "fundada_en": 34,
+      "origen": "dispersión desde c_423acf",
+      "linaje_id": "e_7dabe9",
+      "esporas": [
+        {
+          "id": "e_721251",
+          "generacion": 60,
+          "linaje": "e_f3fe11",
+          "linaje_id": "e_7dabe9",
+          "genoma": {
+            "id": "g_b0eee5",
+            "estrategia": {
+              "temperatura": 0.66,
+              "exploracion": 0.579,
+              "tasa_mutacion": 0.322
+            }
+          },
+          "capacidades": [
+            "bandido",
+            "cooperacion",
+            "estabilidad",
+            "planificacion"
+          ],
+          "aptitud": 0.726518,
+          "aptitud_holdout": 0.705008
+        },
+        {
+          "id": "e_9c6699",
+          "generacion": 60,
+          "linaje": "e_482671",
+          "linaje_id": "e_7dabe9",
+          "genoma": {
+            "id": "g_26b447",
+            "estrategia": {
+              "temperatura": 0.716,
+              "exploracion": 0.621,
+              "tasa_mutacion": 0.313
+            }
+          },
+          "capacidades": [
+            "bandido",
+            "cooperacion",
+            "estabilidad",
+            "planificacion"
+          ],
+          "aptitud": 0.7145,
+          "aptitud_holdout": 0.69299
+        },
+        {
+          "id": "e_b09a01",
+          "generacion": 60,
+          "linaje": "e_dfcd28",
+          "linaje_id": "e_7dabe9",
+          "genoma": {
+            "id": "g_2348e9",
+            "estrategia": {
+              "temperatura": 0.498,
+              "exploracion": 0.68,
+              "tasa_mutacion": 0.269
+            }
+          },
+          "capacidades": [
+            "bandido",
+            "cooperacion",
+            "estabilidad",
+            "planificacion"
+          ],
+          "aptitud": 0.698876,
+          "aptitud_holdout": 0.677366
+        },
+        {
+          "id": "e_482671",
+          "generacion": 49,
+          "linaje": "e_99bece",
+          "linaje_id": "e_7dabe9",
+          "genoma": {
+            "id": "g_7b150b",
+            "estrategia": {
+              "temperatura": 0.615,
+              "exploracion": 0.69,
+              "tasa_mutacion": 0.322
+            }
+          },
+          "capacidades": [
+            "bandido",
+            "cooperacion",
+            "estabilidad",
+            "planificacion"
+          ],
+          "aptitud": 0.740745,
+          "aptitud_holdout": 0.719235
+        },
+        {
+          "id": "e_dfcd28",
+          "generacion": 57,
+          "linaje": "e_482671",
+          "linaje_id": "e_7dabe9",
+          "genoma": {
+            "id": "g_85be50",
+            "estrategia": {
+              "temperatura": 0.615,
+              "exploracion": 0.69,
+              "tasa_mutacion": 0.322
+            }
+          },
+          "capacidades": [
+            "bandido",
+            "cooperacion",
+            "estabilidad",
+            "planificacion"
+          ],
+          "aptitud": 0.740745,
+          "aptitud_holdout": 0.719235
+        },
+        {
+          "id": "e_f3fe11",
+          "generacion": 57,
+          "linaje": "e_482671",
+          "linaje_id": "e_7dabe9",
+          "genoma": {
+            "id": "g_9ca73f",
+            "estrategia": {
+              "temperatura": 0.615,
+              "exploracion": 0.69,
+              "tasa_mutacion": 0.322
+            }
+          },
+          "capacidades": [
+            "bandido",
+            "cooperacion",
+            "estabilidad",
+            "planificacion"
+          ],
+          "aptitud": 0.740745,
+          "aptitud_holdout": 0.719235
+        },
+        {
+          "id": "e_38500d",
+          "generacion": 57,
+          "linaje": "e_482671",
+          "linaje_id": "e_7dabe9",
+          "genoma": {
+            "id": "g_d8fdcd",
+            "estrategia": {
+              "temperatura": 0.598,
+              "exploracion": 0.69,
+              "tasa_mutacion": 0.322
+            }
+          },
+          "capacidades": [
+            "bandido",
+            "cooperacion",
+            "estabilidad",
+            "planificacion"
+          ],
+          "aptitud": 0.74107,
+          "aptitud_holdout": 0.71956
+        },
+        {
+          "id": "e_8a5242",
+          "generacion": 60,
+          "linaje": "e_38500d",
+          "linaje_id": "e_7dabe9",
+          "genoma": {
+            "id": "g_f3df04",
+            "estrategia": {
+              "temperatura": 0.633,
+              "exploracion": 0.799,
+              "tasa_mutacion": 0.322
+            }
+          },
+          "capacidades": [
+            "bandido",
+            "cooperacion",
+            "estabilidad",
+            "planificacion"
+          ],
+          "aptitud": 0.677915,
+          "aptitud_holdout": 0.656405
+        }
+      ],
+      "sin_vitalidad": 0,
+      "historia": [
+        {
+          "generacion": 35,
+          "aptitud": 0.28404,
+          "aptitud_holdout": 0.280288,
+          "esporas": 8
+        },
+        {
+          "generacion": 36,
+          "aptitud": 0.44485,
+          "aptitud_holdout": 0.434953,
+          "esporas": 8
+        },
+        {
+          "generacion": 37,
+          "aptitud": 0.51334,
+          "aptitud_holdout": 0.500245,
+          "esporas": 8
+        },
+        {
+          "generacion": 38,
+          "aptitud": 0.586089,
+          "aptitud_holdout": 0.569826,
+          "esporas": 8
+        },
+        {
+          "generacion": 39,
+          "aptitud": 0.691352,
+          "aptitud_holdout": 0.670528,
+          "esporas": 8
+        },
+        {
+          "generacion": 40,
+          "aptitud": 0.711452,
+          "aptitud_holdout": 0.689943,
+          "esporas": 8
+        },
+        {
+          "generacion": 41,
+          "aptitud": 0.705068,
+          "aptitud_holdout": 0.683558,
+          "esporas": 9
+        },
+        {
+          "generacion": 42,
+          "aptitud": 0.719742,
+          "aptitud_holdout": 0.698232,
+          "esporas": 9
+        },
+        {
+          "generacion": 43,
+          "aptitud": 0.719941,
+          "aptitud_holdout": 0.698431,
+          "esporas": 8
+        },
+        {
+          "generacion": 44,
+          "aptitud": 0.727305,
+          "aptitud_holdout": 0.705795,
+          "esporas": 8
+        },
+        {
+          "generacion": 45,
+          "aptitud": 0.732433,
+          "aptitud_holdout": 0.710923,
+          "esporas": 8
+        },
+        {
+          "generacion": 46,
+          "aptitud": 0.728811,
+          "aptitud_holdout": 0.707301,
+          "esporas": 8
+        },
+        {
+          "generacion": 47,
+          "aptitud": 0.731849,
+          "aptitud_holdout": 0.710339,
+          "esporas": 8
+        },
+        {
+          "generacion": 48,
+          "aptitud": 0.736667,
+          "aptitud_holdout": 0.715157,
+          "esporas": 8
+        },
+        {
+          "generacion": 49,
+          "aptitud": 0.732182,
+          "aptitud_holdout": 0.710672,
+          "esporas": 8
+        },
+        {
+          "generacion": 50,
+          "aptitud": 0.73761,
+          "aptitud_holdout": 0.7161,
+          "esporas": 8
+        },
+        {
+          "generacion": 51,
+          "aptitud": 0.731984,
+          "aptitud_holdout": 0.710474,
+          "esporas": 8
+        },
+        {
+          "generacion": 52,
+          "aptitud": 0.723123,
+          "aptitud_holdout": 0.701613,
+          "esporas": 8
+        },
+        {
+          "generacion": 53,
+          "aptitud": 0.726324,
+          "aptitud_holdout": 0.704814,
+          "esporas": 8
+        },
+        {
+          "generacion": 54,
+          "aptitud": 0.732079,
+          "aptitud_holdout": 0.710569,
+          "esporas": 9
+        },
+        {
+          "generacion": 55,
+          "aptitud": 0.733745,
+          "aptitud_holdout": 0.712235,
+          "esporas": 8
+        },
+        {
+          "generacion": 56,
+          "aptitud": 0.730914,
+          "aptitud_holdout": 0.709404,
+          "esporas": 8
+        },
+        {
+          "generacion": 57,
+          "aptitud": 0.731724,
+          "aptitud_holdout": 0.710214,
+          "esporas": 9
+        },
+        {
+          "generacion": 58,
+          "aptitud": 0.733715,
+          "aptitud_holdout": 0.712205,
+          "esporas": 8
+        },
+        {
+          "generacion": 59,
+          "aptitud": 0.734935,
+          "aptitud_holdout": 0.713425,
+          "esporas": 8
+        },
+        {
+          "generacion": 60,
+          "aptitud": 0.735348,
+          "aptitud_holdout": 0.713838,
+          "esporas": 8
+        }
+      ],
+      "aptitud": 0.735348,
+      "aptitud_holdout": 0.713838
+    }
+  ],
+  "espacios": {
+    "cuenca": {
+      "tareas": [
+        "clasificacion",
+        "ordenamiento",
+        "estimacion",
+        "agrupamiento"
+      ]
+    },
+    "ladera": {
+      "tareas": [
+        "optimizacion",
+        "deteccion_anomalias",
+        "secuenciacion",
+        "presupuesto"
+      ]
+    },
+    "delta": {
+      "tareas": [
+        "bandido",
+        "estabilidad",
+        "planificacion",
+        "cooperacion"
+      ]
+    },
+    "cruce": {
+      "tareas": [
+        "clasificacion",
+        "optimizacion",
+        "bandido",
+        "presupuesto"
+      ]
+    },
+    "profundo": {
+      "tareas": [
+        "agrupamiento",
+        "secuenciacion",
+        "cooperacion",
+        "estimacion"
+      ]
+    },
+    "espacio_01": {
+      "tareas": [
+        "agrupamiento",
+        "bandido",
+        "planificacion",
+        "presupuesto"
+      ]
+    }
+  },
+  "adyacencia": {
+    "cuenca": [
+      "ladera",
+      "cruce",
+      "espacio_01"
+    ],
+    "ladera": [
+      "cuenca",
+      "delta",
+      "cruce"
+    ],
+    "delta": [
+      "ladera",
+      "profundo",
+      "espacio_01"
+    ],
+    "cruce": [
+      "cuenca",
+      "ladera",
+      "profundo"
+    ],
+    "profundo": [
+      "delta",
+      "cruce"
+    ],
+    "espacio_01": [
+      "cuenca",
+      "delta"
+    ]
+  },
+  "historia": [
+    {
+      "generacion": 1,
+      "colonias": 2,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca"
+      ],
+      "fundaciones": 1,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.028,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.0015,
+          "tasa_mutacion": 0.0195
+        },
+        "linajes": 2,
+        "campeones": 2
+      },
+      "dispersiones_descartadas": 0,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 0.75,
+      "aptitud_media": 0.485251
+    },
+    {
+      "generacion": 2,
+      "colonias": 2,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 1,
+      "especializacion": {
+        "distancia_media": 0.0733,
+        "desviacion_parametros": {
+          "temperatura": 0.0,
+          "exploracion": 0.054,
+          "tasa_mutacion": 0.001
+        },
+        "linajes": 2,
+        "campeones": 2
+      },
+      "dispersiones_descartadas": 0,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 0.875,
+      "aptitud_media": 0.412622
+    },
+    {
+      "generacion": 3,
+      "colonias": 2,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.122,
+        "desviacion_parametros": {
+          "temperatura": 0.029,
+          "exploracion": 0.054,
+          "tasa_mutacion": 0.0085
+        },
+        "linajes": 2,
+        "campeones": 2
+      },
+      "dispersiones_descartadas": 0,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.482373
+    },
+    {
+      "generacion": 4,
+      "colonias": 2,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.08,
+        "desviacion_parametros": {
+          "temperatura": 0.037,
+          "exploracion": 0.0195,
+          "tasa_mutacion": 0.0035
+        },
+        "linajes": 2,
+        "campeones": 2
+      },
+      "dispersiones_descartadas": 0,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.512768
+    },
+    {
+      "generacion": 5,
+      "colonias": 2,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.222,
+        "desviacion_parametros": {
+          "temperatura": 0.073,
+          "exploracion": 0.073,
+          "tasa_mutacion": 0.0205
+        },
+        "linajes": 2,
+        "campeones": 2
+      },
+      "dispersiones_descartadas": 0,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.56014
+    },
+    {
+      "generacion": 6,
+      "colonias": 2,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.222,
+        "desviacion_parametros": {
+          "temperatura": 0.073,
+          "exploracion": 0.073,
+          "tasa_mutacion": 0.0205
+        },
+        "linajes": 2,
+        "campeones": 2
+      },
+      "dispersiones_descartadas": 0,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.566098
+    },
+    {
+      "generacion": 7,
+      "colonias": 2,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.222,
+        "desviacion_parametros": {
+          "temperatura": 0.073,
+          "exploracion": 0.073,
+          "tasa_mutacion": 0.0205
+        },
+        "linajes": 2,
+        "campeones": 2
+      },
+      "dispersiones_descartadas": 0,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.587243
+    },
+    {
+      "generacion": 8,
+      "colonias": 2,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 1,
+      "especializacion": {
+        "distancia_media": 0.222,
+        "desviacion_parametros": {
+          "temperatura": 0.073,
+          "exploracion": 0.073,
+          "tasa_mutacion": 0.0205
+        },
+        "linajes": 2,
+        "campeones": 2
+      },
+      "dispersiones_descartadas": 0,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.598392
+    },
+    {
+      "generacion": 9,
+      "colonias": 2,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.276,
+        "desviacion_parametros": {
+          "temperatura": 0.1335,
+          "exploracion": 0.018,
+          "tasa_mutacion": 0.0555
+        },
+        "linajes": 2,
+        "campeones": 2
+      },
+      "dispersiones_descartadas": 0,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.590868
+    },
+    {
+      "generacion": 10,
+      "colonias": 2,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.276,
+        "desviacion_parametros": {
+          "temperatura": 0.1335,
+          "exploracion": 0.018,
+          "tasa_mutacion": 0.0555
+        },
+        "linajes": 2,
+        "campeones": 2
+      },
+      "dispersiones_descartadas": 0,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.591451
+    },
+    {
+      "generacion": 11,
+      "colonias": 2,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.35,
+        "desviacion_parametros": {
+          "temperatura": 0.1335,
+          "exploracion": 0.0735,
+          "tasa_mutacion": 0.0555
+        },
+        "linajes": 2,
+        "campeones": 2
+      },
+      "dispersiones_descartadas": 0,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.581638
+    },
+    {
+      "generacion": 12,
+      "colonias": 2,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.35,
+        "desviacion_parametros": {
+          "temperatura": 0.1335,
+          "exploracion": 0.0735,
+          "tasa_mutacion": 0.0555
+        },
+        "linajes": 2,
+        "campeones": 2
+      },
+      "dispersiones_descartadas": 1,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.606539
+    },
+    {
+      "generacion": 13,
+      "colonias": 2,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.35,
+        "desviacion_parametros": {
+          "temperatura": 0.1335,
+          "exploracion": 0.0735,
+          "tasa_mutacion": 0.0555
+        },
+        "linajes": 2,
+        "campeones": 2
+      },
+      "dispersiones_descartadas": 1,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.615714
+    },
+    {
+      "generacion": 14,
+      "colonias": 2,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 1,
+      "especializacion": {
+        "distancia_media": 0.3767,
+        "desviacion_parametros": {
+          "temperatura": 0.1615,
+          "exploracion": 0.0915,
+          "tasa_mutacion": 0.0295
+        },
+        "linajes": 2,
+        "campeones": 2
+      },
+      "dispersiones_descartadas": 0,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.625339
+    },
+    {
+      "generacion": 15,
+      "colonias": 2,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 1,
+      "especializacion": {
+        "distancia_media": 0.3767,
+        "desviacion_parametros": {
+          "temperatura": 0.1615,
+          "exploracion": 0.0915,
+          "tasa_mutacion": 0.0295
+        },
+        "linajes": 2,
+        "campeones": 2
+      },
+      "dispersiones_descartadas": 1,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.62914
+    },
+    {
+      "generacion": 16,
+      "colonias": 2,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.3767,
+        "desviacion_parametros": {
+          "temperatura": 0.1615,
+          "exploracion": 0.0915,
+          "tasa_mutacion": 0.0295
+        },
+        "linajes": 2,
+        "campeones": 2
+      },
+      "dispersiones_descartadas": 1,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.624035
+    },
+    {
+      "generacion": 17,
+      "colonias": 2,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.3767,
+        "desviacion_parametros": {
+          "temperatura": 0.1615,
+          "exploracion": 0.0915,
+          "tasa_mutacion": 0.0295
+        },
+        "linajes": 2,
+        "campeones": 2
+      },
+      "dispersiones_descartadas": 0,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.617449
+    },
+    {
+      "generacion": 18,
+      "colonias": 2,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 1,
+      "especializacion": {
+        "distancia_media": 0.3233,
+        "desviacion_parametros": {
+          "temperatura": 0.1335,
+          "exploracion": 0.061,
+          "tasa_mutacion": 0.048
+        },
+        "linajes": 2,
+        "campeones": 2
+      },
+      "dispersiones_descartadas": 0,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.608773
+    },
+    {
+      "generacion": 19,
+      "colonias": 2,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.2893,
+        "desviacion_parametros": {
+          "temperatura": 0.1335,
+          "exploracion": 0.061,
+          "tasa_mutacion": 0.0225
+        },
+        "linajes": 2,
+        "campeones": 2
+      },
+      "dispersiones_descartadas": 1,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.623331
+    },
+    {
+      "generacion": 20,
+      "colonias": 2,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.2647,
+        "desviacion_parametros": {
+          "temperatura": 0.1335,
+          "exploracion": 0.061,
+          "tasa_mutacion": 0.004
+        },
+        "linajes": 2,
+        "campeones": 2
+      },
+      "dispersiones_descartadas": 1,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.624386
+    },
+    {
+      "generacion": 21,
+      "colonias": 2,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.3233,
+        "desviacion_parametros": {
+          "temperatura": 0.1335,
+          "exploracion": 0.061,
+          "tasa_mutacion": 0.048
+        },
+        "linajes": 2,
+        "campeones": 2
+      },
+      "dispersiones_descartadas": 1,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.619546
+    },
+    {
+      "generacion": 22,
+      "colonias": 2,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.2647,
+        "desviacion_parametros": {
+          "temperatura": 0.1335,
+          "exploracion": 0.061,
+          "tasa_mutacion": 0.004
+        },
+        "linajes": 2,
+        "campeones": 2
+      },
+      "dispersiones_descartadas": 1,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.612866
+    },
+    {
+      "generacion": 23,
+      "colonias": 2,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 1,
+      "especializacion": {
+        "distancia_media": 0.3233,
+        "desviacion_parametros": {
+          "temperatura": 0.1335,
+          "exploracion": 0.061,
+          "tasa_mutacion": 0.048
+        },
+        "linajes": 2,
+        "campeones": 2
+      },
+      "dispersiones_descartadas": 0,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.609556
+    },
+    {
+      "generacion": 24,
+      "colonias": 2,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 1,
+      "especializacion": {
+        "distancia_media": 0.2647,
+        "desviacion_parametros": {
+          "temperatura": 0.1335,
+          "exploracion": 0.061,
+          "tasa_mutacion": 0.004
+        },
+        "linajes": 2,
+        "campeones": 2
+      },
+      "dispersiones_descartadas": 1,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.599695
+    },
+    {
+      "generacion": 25,
+      "colonias": 3,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "ladera"
+      ],
+      "fundaciones": 1,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.3569,
+        "desviacion_parametros": {
+          "temperatura": 0.0986,
+          "exploracion": 0.1481,
+          "tasa_mutacion": 0.1051
+        },
+        "linajes": 3,
+        "campeones": 3
+      },
+      "dispersiones_descartadas": 0,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 0.833,
+      "aptitud_media": 0.529266
+    },
+    {
+      "generacion": 26,
+      "colonias": 3,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "ladera"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.4538,
+        "desviacion_parametros": {
+          "temperatura": 0.1598,
+          "exploracion": 0.1792,
+          "tasa_mutacion": 0.1051
+        },
+        "linajes": 3,
+        "campeones": 3
+      },
+      "dispersiones_descartadas": 0,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 0.917,
+      "aptitud_media": 0.492102
+    },
+    {
+      "generacion": 27,
+      "colonias": 3,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "ladera"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.4098,
+        "desviacion_parametros": {
+          "temperatura": 0.1304,
+          "exploracion": 0.1685,
+          "tasa_mutacion": 0.1112
+        },
+        "linajes": 3,
+        "campeones": 3
+      },
+      "dispersiones_descartadas": 0,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 0.917,
+      "aptitud_media": 0.555599
+    },
+    {
+      "generacion": 28,
+      "colonias": 4,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "ladera",
+        "profundo"
+      ],
+      "fundaciones": 1,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 1,
+      "especializacion": {
+        "distancia_media": 0.382,
+        "desviacion_parametros": {
+          "temperatura": 0.154,
+          "exploracion": 0.1715,
+          "tasa_mutacion": 0.0991
+        },
+        "linajes": 3,
+        "campeones": 4
+      },
+      "dispersiones_descartadas": 0,
+      "linaje_max_espacios": 2,
+      "cobertura_capacidades": 0.875,
+      "aptitud_media": 0.554365
+    },
+    {
+      "generacion": 29,
+      "colonias": 4,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "ladera",
+        "profundo"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 2,
+      "especializacion": {
+        "distancia_media": 0.4068,
+        "desviacion_parametros": {
+          "temperatura": 0.146,
+          "exploracion": 0.1977,
+          "tasa_mutacion": 0.089
+        },
+        "linajes": 3,
+        "campeones": 4
+      },
+      "dispersiones_descartadas": 0,
+      "linaje_max_espacios": 2,
+      "cobertura_capacidades": 0.938,
+      "aptitud_media": 0.574462
+    },
+    {
+      "generacion": 30,
+      "colonias": 4,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "ladera",
+        "profundo"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 1,
+      "especializacion": {
+        "distancia_media": 0.4486,
+        "desviacion_parametros": {
+          "temperatura": 0.197,
+          "exploracion": 0.1954,
+          "tasa_mutacion": 0.0896
+        },
+        "linajes": 3,
+        "campeones": 4
+      },
+      "dispersiones_descartadas": 0,
+      "linaje_max_espacios": 2,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.585467
+    },
+    {
+      "generacion": 31,
+      "colonias": 4,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "ladera",
+        "profundo"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 1,
+      "especializacion": {
+        "distancia_media": 0.3652,
+        "desviacion_parametros": {
+          "temperatura": 0.1015,
+          "exploracion": 0.1978,
+          "tasa_mutacion": 0.0979
+        },
+        "linajes": 3,
+        "campeones": 4
+      },
+      "dispersiones_descartadas": 0,
+      "linaje_max_espacios": 2,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.612974
+    },
+    {
+      "generacion": 32,
+      "colonias": 4,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "ladera",
+        "profundo"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 2,
+      "especializacion": {
+        "distancia_media": 0.357,
+        "desviacion_parametros": {
+          "temperatura": 0.1015,
+          "exploracion": 0.1978,
+          "tasa_mutacion": 0.0923
+        },
+        "linajes": 3,
+        "campeones": 4
+      },
+      "dispersiones_descartadas": 0,
+      "linaje_max_espacios": 2,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.576689
+    },
+    {
+      "generacion": 33,
+      "colonias": 4,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "ladera",
+        "profundo"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.3561,
+        "desviacion_parametros": {
+          "temperatura": 0.1004,
+          "exploracion": 0.1975,
+          "tasa_mutacion": 0.0923
+        },
+        "linajes": 3,
+        "campeones": 4
+      },
+      "dispersiones_descartadas": 0,
+      "linaje_max_espacios": 2,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.614326
+    },
+    {
+      "generacion": 34,
+      "colonias": 5,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "delta",
+        "ladera",
+        "profundo"
+      ],
+      "fundaciones": 1,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.3243,
+        "desviacion_parametros": {
+          "temperatura": 0.0974,
+          "exploracion": 0.195,
+          "tasa_mutacion": 0.0852
+        },
+        "linajes": 4,
+        "campeones": 5
+      },
+      "dispersiones_descartadas": 0,
+      "linaje_max_espacios": 3,
+      "cobertura_capacidades": 0.9,
+      "aptitud_media": 0.548496
+    },
+    {
+      "generacion": 35,
+      "colonias": 5,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "delta",
+        "ladera",
+        "profundo"
+      ],
+      "fundaciones": 0,
+      "expansiones": 1,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.322,
+        "desviacion_parametros": {
+          "temperatura": 0.1041,
+          "exploracion": 0.1846,
+          "tasa_mutacion": 0.085
+        },
+        "linajes": 4,
+        "campeones": 5
+      },
+      "dispersiones_descartadas": 0,
+      "linaje_max_espacios": 3,
+      "cobertura_capacidades": 0.95,
+      "aptitud_media": 0.552733
+    },
+    {
+      "generacion": 36,
+      "colonias": 5,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "delta",
+        "ladera",
+        "profundo"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 1,
+      "especializacion": {
+        "distancia_media": 0.3396,
+        "desviacion_parametros": {
+          "temperatura": 0.0997,
+          "exploracion": 0.195,
+          "tasa_mutacion": 0.0923
+        },
+        "linajes": 4,
+        "campeones": 5
+      },
+      "dispersiones_descartadas": 0,
+      "linaje_max_espacios": 3,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.584672
+    },
+    {
+      "generacion": 37,
+      "colonias": 5,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "delta",
+        "ladera",
+        "profundo"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.3164,
+        "desviacion_parametros": {
+          "temperatura": 0.0855,
+          "exploracion": 0.1846,
+          "tasa_mutacion": 0.0994
+        },
+        "linajes": 4,
+        "campeones": 5
+      },
+      "dispersiones_descartadas": 0,
+      "linaje_max_espacios": 3,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.609432
+    },
+    {
+      "generacion": 38,
+      "colonias": 5,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "delta",
+        "ladera",
+        "profundo"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.3437,
+        "desviacion_parametros": {
+          "temperatura": 0.1075,
+          "exploracion": 0.1869,
+          "tasa_mutacion": 0.0981
+        },
+        "linajes": 4,
+        "campeones": 5
+      },
+      "dispersiones_descartadas": 0,
+      "linaje_max_espacios": 3,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.628514
+    },
+    {
+      "generacion": 39,
+      "colonias": 5,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "delta",
+        "ladera",
+        "profundo"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.3437,
+        "desviacion_parametros": {
+          "temperatura": 0.1075,
+          "exploracion": 0.1869,
+          "tasa_mutacion": 0.0981
+        },
+        "linajes": 4,
+        "campeones": 5
+      },
+      "dispersiones_descartadas": 1,
+      "linaje_max_espacios": 3,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.664331
+    },
+    {
+      "generacion": 40,
+      "colonias": 5,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "delta",
+        "ladera",
+        "profundo"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 1,
+      "especializacion": {
+        "distancia_media": 0.3636,
+        "desviacion_parametros": {
+          "temperatura": 0.1124,
+          "exploracion": 0.1919,
+          "tasa_mutacion": 0.1061
+        },
+        "linajes": 4,
+        "campeones": 5
+      },
+      "dispersiones_descartadas": 1,
+      "linaje_max_espacios": 3,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.666291
+    },
+    {
+      "generacion": 41,
+      "colonias": 5,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "delta",
+        "ladera",
+        "profundo"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 1,
+      "especializacion": {
+        "distancia_media": 0.3561,
+        "desviacion_parametros": {
+          "temperatura": 0.1101,
+          "exploracion": 0.1923,
+          "tasa_mutacion": 0.102
+        },
+        "linajes": 4,
+        "campeones": 5
+      },
+      "dispersiones_descartadas": 1,
+      "linaje_max_espacios": 3,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.65956
+    },
+    {
+      "generacion": 42,
+      "colonias": 5,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "delta",
+        "ladera",
+        "profundo"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 2,
+      "especializacion": {
+        "distancia_media": 0.3559,
+        "desviacion_parametros": {
+          "temperatura": 0.1075,
+          "exploracion": 0.1901,
+          "tasa_mutacion": 0.102
+        },
+        "linajes": 4,
+        "campeones": 5
+      },
+      "dispersiones_descartadas": 1,
+      "linaje_max_espacios": 3,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.682426
+    },
+    {
+      "generacion": 43,
+      "colonias": 5,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "delta",
+        "ladera",
+        "profundo"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.4048,
+        "desviacion_parametros": {
+          "temperatura": 0.1385,
+          "exploracion": 0.1965,
+          "tasa_mutacion": 0.1028
+        },
+        "linajes": 4,
+        "campeones": 5
+      },
+      "dispersiones_descartadas": 1,
+      "linaje_max_espacios": 3,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.672992
+    },
+    {
+      "generacion": 44,
+      "colonias": 5,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "delta",
+        "ladera",
+        "profundo"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 1,
+      "especializacion": {
+        "distancia_media": 0.4048,
+        "desviacion_parametros": {
+          "temperatura": 0.1385,
+          "exploracion": 0.1965,
+          "tasa_mutacion": 0.1028
+        },
+        "linajes": 4,
+        "campeones": 5
+      },
+      "dispersiones_descartadas": 1,
+      "linaje_max_espacios": 3,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.685481
+    },
+    {
+      "generacion": 45,
+      "colonias": 5,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "delta",
+        "ladera",
+        "profundo"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.4048,
+        "desviacion_parametros": {
+          "temperatura": 0.1385,
+          "exploracion": 0.1965,
+          "tasa_mutacion": 0.1028
+        },
+        "linajes": 4,
+        "campeones": 5
+      },
+      "dispersiones_descartadas": 1,
+      "linaje_max_espacios": 3,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.684417
+    },
+    {
+      "generacion": 46,
+      "colonias": 5,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "delta",
+        "ladera",
+        "profundo"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.4009,
+        "desviacion_parametros": {
+          "temperatura": 0.1563,
+          "exploracion": 0.1902,
+          "tasa_mutacion": 0.1018
+        },
+        "linajes": 4,
+        "campeones": 5
+      },
+      "dispersiones_descartadas": 1,
+      "linaje_max_espacios": 3,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.666378
+    },
+    {
+      "generacion": 47,
+      "colonias": 5,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "delta",
+        "ladera",
+        "profundo"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.4636,
+        "desviacion_parametros": {
+          "temperatura": 0.2182,
+          "exploracion": 0.1922,
+          "tasa_mutacion": 0.1055
+        },
+        "linajes": 4,
+        "campeones": 5
+      },
+      "dispersiones_descartadas": 1,
+      "linaje_max_espacios": 3,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.682293
+    },
+    {
+      "generacion": 48,
+      "colonias": 5,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "delta",
+        "ladera",
+        "profundo"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 1,
+      "especializacion": {
+        "distancia_media": 0.4568,
+        "desviacion_parametros": {
+          "temperatura": 0.209,
+          "exploracion": 0.1922,
+          "tasa_mutacion": 0.1055
+        },
+        "linajes": 4,
+        "campeones": 5
+      },
+      "dispersiones_descartadas": 1,
+      "linaje_max_espacios": 3,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.687558
+    },
+    {
+      "generacion": 49,
+      "colonias": 5,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "delta",
+        "ladera",
+        "profundo"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 1,
+      "especializacion": {
+        "distancia_media": 0.4503,
+        "desviacion_parametros": {
+          "temperatura": 0.2084,
+          "exploracion": 0.1888,
+          "tasa_mutacion": 0.1043
+        },
+        "linajes": 4,
+        "campeones": 5
+      },
+      "dispersiones_descartadas": 1,
+      "linaje_max_espacios": 3,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.684332
+    },
+    {
+      "generacion": 50,
+      "colonias": 5,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "delta",
+        "ladera",
+        "profundo"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 1,
+      "especializacion": {
+        "distancia_media": 0.4673,
+        "desviacion_parametros": {
+          "temperatura": 0.2084,
+          "exploracion": 0.2035,
+          "tasa_mutacion": 0.1035
+        },
+        "linajes": 4,
+        "campeones": 5
+      },
+      "dispersiones_descartadas": 1,
+      "linaje_max_espacios": 3,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.695149
+    },
+    {
+      "generacion": 51,
+      "colonias": 5,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "delta",
+        "ladera",
+        "profundo"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.4853,
+        "desviacion_parametros": {
+          "temperatura": 0.2347,
+          "exploracion": 0.1967,
+          "tasa_mutacion": 0.1071
+        },
+        "linajes": 4,
+        "campeones": 5
+      },
+      "dispersiones_descartadas": 1,
+      "linaje_max_espacios": 3,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.690039
+    },
+    {
+      "generacion": 52,
+      "colonias": 5,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "delta",
+        "ladera",
+        "profundo"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 1,
+      "especializacion": {
+        "distancia_media": 0.4815,
+        "desviacion_parametros": {
+          "temperatura": 0.2253,
+          "exploracion": 0.2035,
+          "tasa_mutacion": 0.1054
+        },
+        "linajes": 4,
+        "campeones": 5
+      },
+      "dispersiones_descartadas": 1,
+      "linaje_max_espacios": 3,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.683597
+    },
+    {
+      "generacion": 53,
+      "colonias": 5,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "delta",
+        "ladera",
+        "profundo"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 1,
+      "especializacion": {
+        "distancia_media": 0.4867,
+        "desviacion_parametros": {
+          "temperatura": 0.231,
+          "exploracion": 0.2035,
+          "tasa_mutacion": 0.1054
+        },
+        "linajes": 4,
+        "campeones": 5
+      },
+      "dispersiones_descartadas": 1,
+      "linaje_max_espacios": 3,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.671882
+    },
+    {
+      "generacion": 54,
+      "colonias": 5,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "delta",
+        "ladera",
+        "profundo"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 1,
+      "especializacion": {
+        "distancia_media": 0.4815,
+        "desviacion_parametros": {
+          "temperatura": 0.2253,
+          "exploracion": 0.2035,
+          "tasa_mutacion": 0.1054
+        },
+        "linajes": 4,
+        "campeones": 5
+      },
+      "dispersiones_descartadas": 1,
+      "linaje_max_espacios": 3,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.684316
+    },
+    {
+      "generacion": 55,
+      "colonias": 5,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "delta",
+        "ladera",
+        "profundo"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.4867,
+        "desviacion_parametros": {
+          "temperatura": 0.231,
+          "exploracion": 0.2035,
+          "tasa_mutacion": 0.1054
+        },
+        "linajes": 4,
+        "campeones": 5
+      },
+      "dispersiones_descartadas": 1,
+      "linaje_max_espacios": 3,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.687011
+    },
+    {
+      "generacion": 56,
+      "colonias": 5,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "delta",
+        "ladera",
+        "profundo"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.4815,
+        "desviacion_parametros": {
+          "temperatura": 0.2253,
+          "exploracion": 0.2035,
+          "tasa_mutacion": 0.1054
+        },
+        "linajes": 4,
+        "campeones": 5
+      },
+      "dispersiones_descartadas": 1,
+      "linaje_max_espacios": 3,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.687151
+    },
+    {
+      "generacion": 57,
+      "colonias": 5,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "delta",
+        "ladera",
+        "profundo"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 2,
+      "especializacion": {
+        "distancia_media": 0.4657,
+        "desviacion_parametros": {
+          "temperatura": 0.2134,
+          "exploracion": 0.2035,
+          "tasa_mutacion": 0.1054
+        },
+        "linajes": 4,
+        "campeones": 5
+      },
+      "dispersiones_descartadas": 1,
+      "linaje_max_espacios": 3,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.699281
+    },
+    {
+      "generacion": 58,
+      "colonias": 5,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "delta",
+        "ladera",
+        "profundo"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 1,
+      "especializacion": {
+        "distancia_media": 0.4867,
+        "desviacion_parametros": {
+          "temperatura": 0.2308,
+          "exploracion": 0.2035,
+          "tasa_mutacion": 0.1054
+        },
+        "linajes": 4,
+        "campeones": 5
+      },
+      "dispersiones_descartadas": 1,
+      "linaje_max_espacios": 3,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.699338
+    },
+    {
+      "generacion": 59,
+      "colonias": 5,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "delta",
+        "ladera",
+        "profundo"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.4751,
+        "desviacion_parametros": {
+          "temperatura": 0.2191,
+          "exploracion": 0.2035,
+          "tasa_mutacion": 0.1054
+        },
+        "linajes": 4,
+        "campeones": 5
+      },
+      "dispersiones_descartadas": 1,
+      "linaje_max_espacios": 3,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.693959
+    },
+    {
+      "generacion": 60,
+      "colonias": 5,
+      "habitats_ocupados": [
+        "cruce",
+        "cuenca",
+        "delta",
+        "ladera",
+        "profundo"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.5001,
+        "desviacion_parametros": {
+          "temperatura": 0.2442,
+          "exploracion": 0.2035,
+          "tasa_mutacion": 0.1054
+        },
+        "linajes": 4,
+        "campeones": 5
+      },
+      "dispersiones_descartadas": 1,
+      "linaje_max_espacios": 3,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.699036
+    }
+  ],
+  "config": {
+    "generaciones": 60,
+    "tamano_colonia": 8,
+    "max_colonias": 30,
+    "habitat_inicial": "cuenca",
+    "seed": 2026,
+    "capacidades": true,
+    "diversidad": 0.6,
+    "dispersion_predictiva": true,
+    "umbral_dispersion": 0.45
+  },
+  "actualizado": "2026-12-08T09:05:11Z"
+}

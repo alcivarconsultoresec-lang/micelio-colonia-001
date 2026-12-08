@@ -1,0 +1,35 @@
+{
+  "id": "EXP-DISPERSION",
+  "fecha": "2026-12-08",
+  "commit": "076e37d",
+  "hipotesis": "Fundar colonias solo si el candidato supera un umbral de aptitud esperada mejora la expansion.",
+  "diseno": "60 generaciones, seed 2026, max 30 colonias, capacidades activas. A: aleatoria. B: predictiva umbral 0.45.",
+  "resultados": {
+    "aleatoria": {
+      "colonias": 30,
+      "espacios": 30,
+      "aptitud": 0.728431,
+      "distancia": 0.3881,
+      "linajes": 14,
+      "descartes": 0
+    },
+    "predictiva": {
+      "colonias": 5,
+      "espacios": 6,
+      "aptitud": 0.699036,
+      "distancia": 0.5001,
+      "linajes": 4,
+      "descartes": 31
+    },
+    "default_revertido": {
+      "colonias": 18,
+      "espacios": 18,
+      "aptitud": 0.699534,
+      "distancia": 0.4336,
+      "linajes": 10,
+      "descartes": 0
+    }
+  },
+  "conclusion": "REFUTADA: la predictiva estanca la expansion (30 -> 5 colonias, 31 descartes). Fundar con candidatos debiles es necesario: el espacio se conquista adquiriendo capacidades.",
+  "decision": "REVERTIR: dispersion predictiva desactivada por defecto; queda como opcion con evidencia en contra."
+}
