@@ -455,5 +455,66 @@ class TestAdquisicionExterna(unittest.TestCase):
         self.assertTrue(registro["condiciones"]["8_transferida_y_ejecutada"])
 
 
+class TestChronosV0(unittest.TestCase):
+    def setUp(self):
+        from micelio.habitat import chronos
+        self.ch = chronos
+        self.raiz = os.path.join(BASE, "chronos")
+        import shutil
+        shutil.rmtree(self.raiz, ignore_errors=True)
+        os.makedirs(self.raiz, exist_ok=True)
+
+    def test_diario_reanuda_sin_repetir_pasos(self):
+        diario = self.ch.Diario(os.path.join(self.raiz, "diario.jsonl"))
+        efectos = []
+        entrada = {"cantidad": 2, "precio": 5.0}
+        self.assertFalse(self.ch._correr_mision_chronos(
+            diario, "m-1", entrada, efectos, caer_en="validar")["completada"])
+        reanudado = self.ch._correr_mision_chronos(diario, "m-1", entrada, efectos)
+        self.assertTrue(reanudado["completada"])
+        self.assertEqual(diario.repeticiones, 1)
+        # releer desde disco no repite nada
+        desde_disco = self.ch.Diario(os.path.join(self.raiz, "diario.jsonl"))
+        self.ch._correr_mision_chronos(desde_disco, "m-1", entrada, efectos)
+        self.assertEqual(desde_disco.repeticiones, 5)
+
+    def test_planificador_por_vencimiento_y_persistencia(self):
+        planificador = self.ch.Planificador(os.path.join(self.raiz, "prog.json"))
+        for indice in range(50):
+            planificador.programar("t-%02d" % indice, 1000.0 + (indice - 5))
+        vencidas = planificador.vencidas(1000.0)
+        self.assertEqual(len(vencidas), 6)
+        releido = self.ch.Planificador(os.path.join(self.raiz, "prog.json"))
+        self.assertEqual(len(releido.vencidas(1000.0)), 6)
+
+    def test_dueno_unico_y_supervisor_degrada(self):
+        ruta = os.path.join(self.raiz, "owner.json")
+        a = self.ch.Dueno(ruta, "a", ttl=5.0)
+        b = self.ch.Dueno(ruta, "b", ttl=5.0)
+        self.assertTrue(a.adquirir(ahora=1000.0))
+        self.assertFalse(b.adquirir(ahora=1001.0))
+        self.assertTrue(a.adquirir(ahora=1006.0))
+        supervisor = self.ch.Supervisor(max_reinicios=3, ventana_s=60.0)
+        estados = [supervisor.fallo("x", ahora=1000.0 + i) for i in range(5)]
+        self.assertTrue(estados[2]["reintentar"])
+        self.assertTrue(estados[3]["degradada"])
+
+    def test_subasta_contract_net(self):
+        subasta = self.ch.Subasta()
+        subasta.anunciar("leer", "lectura")
+        subasta.ofertar("leer", "lectora", 0.9, 1.0)
+        subasta.ofertar("leer", "archivadora", 0.6, 0.5)
+        self.assertEqual(subasta.adjudicar("leer")["colonia"], "lectora")
+        subasta.anunciar("guardar", "archivo")
+        subasta.ofertar("guardar", "lectora", 0.55, 1.0)
+        subasta.ofertar("guardar", "archivadora", 0.95, 2.0)
+        self.assertEqual(subasta.adjudicar("guardar")["colonia"], "archivadora")
+
+    def test_experimento_chronos(self):
+        registro = self.ch.ejecutar(os.path.join(self.raiz, "exp"))
+        self.assertGreaterEqual(registro["cumplidas"], 11, registro["condiciones"])
+        self.assertEqual(registro["veredicto"], "chronos_v0_funcional")
+
+
 if __name__ == "__main__":
     unittest.main()

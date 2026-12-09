@@ -158,6 +158,17 @@ jobs:
           cat .runs/adquisicion.log
           exit 0
 
+      - name: CHRONOS v0 (diario, vencimiento, supervision, subasta)
+        run: |
+          set +e
+          {
+            echo "fecha: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            python -m micelio.habitat.chronos
+            echo "chronos devolvio $?"
+          } > .runs/chronos.log 2>&1
+          cat .runs/chronos.log
+          exit 0
+
       - name: Publicar evidencia en la rama estado
         if: always()
         env:
@@ -239,6 +250,13 @@ jobs:
             cp -r "$ultimo_aq/habitat" .pub/estado/habitat/adquisicion/estado_runtime 2>/dev/null
           fi
           cp .runs/adquisicion.log .pub/estado/habitat/adquisicion.log 2>/dev/null
+          ultimo_ch=$(ls -d experimentos/habitat/EXP-CHRONOS-* 2>/dev/null | sort | tail -1)
+          if [ -n "$ultimo_ch" ]; then
+            mkdir -p .pub/estado/habitat/chronos
+            cp "$ultimo_ch/resultado.json" .pub/estado/habitat/chronos/resultado.json 2>/dev/null
+            cp -r "$ultimo_ch/misiones" .pub/estado/habitat/chronos/misiones 2>/dev/null
+          fi
+          cp .runs/chronos.log .pub/estado/habitat/chronos.log 2>/dev/null
           cp .runs/habitat.log .pub/estado/habitat.log 2>/dev/null
           cd .pub/estado
           git config user.name "MICELIO habitat"

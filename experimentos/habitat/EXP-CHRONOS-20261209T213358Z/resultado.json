@@ -1,0 +1,108 @@
+{
+  "id": "EXP-CHRONOS-20261209T213358Z",
+  "fecha": "2026-12-09T21:34:00Z",
+  "hipotesis": "Una capa mínima con historial/replay, planificación por vencimiento, supervisión limitada, idempotencia y subasta Contract Net recupera misiones y reduce trabajo repetido frente al planificador ingenuo.",
+  "mecanismos": [
+    "diario_replay",
+    "dueno_lease",
+    "planificador_vencimiento",
+    "supervision_intensidad",
+    "idempotencia",
+    "subasta_contract_net"
+  ],
+  "comparacion": {
+    "chronos": {
+      "efectos_totales": 5,
+      "repeticiones_reanudacion": 2,
+      "idempotencia_efectos_nuevos": 0
+    },
+    "ingenuo": {
+      "efectos_totales": 6,
+      "trabajo_repetido": 1
+    },
+    "planificador": {
+      "vencidas": 6,
+      "examinadas_ingenuo": 50,
+      "operaciones_v0": 1
+    },
+    "supervision": [
+      {
+        "reintentar": true,
+        "degradada": false,
+        "intentos": 1
+      },
+      {
+        "reintentar": true,
+        "degradada": false,
+        "intentos": 2
+      },
+      {
+        "reintentar": true,
+        "degradada": false,
+        "intentos": 3
+      },
+      {
+        "reintentar": false,
+        "degradada": true,
+        "intentos": 4
+      },
+      {
+        "reintentar": false,
+        "degradada": true,
+        "intentos": 5
+      }
+    ],
+    "subasta": {
+      "lectura": {
+        "colonia": "lectora",
+        "capacidad": 0.9,
+        "coste": 1.0,
+        "utilidad": 0.85
+      },
+      "archivo": {
+        "colonia": "archivadora",
+        "capacidad": 0.95,
+        "coste": 2.0,
+        "utilidad": 0.85
+      },
+      "reportes": [
+        {
+          "tarea": "leer-pedido",
+          "colonia": "lectora",
+          "exito": true,
+          "coste_real": 1.0,
+          "ts": "2026-12-09T21:34:00Z"
+        },
+        {
+          "tarea": "guardar-pedido",
+          "colonia": "archivadora",
+          "exito": true,
+          "coste_real": 2.0,
+          "ts": "2026-12-09T21:34:00Z"
+        }
+      ]
+    },
+    "lease": {
+      "a": true,
+      "b": false,
+      "a_tras_expirar": true
+    }
+  },
+  "condiciones": {
+    "1_reanuda_sin_repetir_pasos": false,
+    "2_persistencia_desde_disco": true,
+    "3_idempotencia_sin_efectos_nuevos": true,
+    "4_ingenuo_repite_trabajo": true,
+    "5_planificador_solo_vencidas": true,
+    "6_menos_examinadas": true,
+    "7_planificador_persistente": true,
+    "8_supervisor_degrada": true,
+    "9_limite_reinicios": true,
+    "10_subasta_elige_por_utilidad": true,
+    "11_subasta_reporta": true,
+    "12_dueno_unico_y_lease": true
+  },
+  "cumplidas": 11,
+  "total": 12,
+  "veredicto": "chronos_v0_funcional"
+}

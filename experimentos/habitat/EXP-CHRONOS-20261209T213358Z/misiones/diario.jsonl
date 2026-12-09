@@ -1,0 +1,5 @@
+{"mision": "m-1", "paso": "calcular", "salida": {"total": 10.0}, "ts": "2026-12-09T21:33:59Z"}
+{"mision": "m-1", "paso": "validar", "salida": {"valido": true}, "ts": "2026-12-09T21:33:59Z"}
+{"mision": "m-1", "paso": "formatear", "salida": {"texto": "total=10.00"}, "ts": "2026-12-09T21:33:59Z"}
+{"mision": "m-1", "paso": "persistir", "salida": {"guardado": true, "texto": {"texto": "total=10.00"}}, "ts": "2026-12-09T21:33:59Z"}
+{"mision": "m-1", "paso": "confirmar", "salida": {"confirmado": true}, "ts": "2026-12-09T21:33:59Z"}
