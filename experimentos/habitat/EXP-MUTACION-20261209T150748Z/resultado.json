@@ -1,0 +1,261 @@
+{
+  "id": "EXP-MUTACION-20261209T150748Z",
+  "fecha": "2026-12-09T15:08:43Z",
+  "hipotesis": "Mutando código real y conservando solo mejoras medidas se obtiene una capacidad que no existía, mejor que una caminata sin selección.",
+  "diseno": {
+    "base": "lector pedido+unidades",
+    "genes": [
+      "cliente",
+      "descuento",
+      "fecha_iso",
+      "precio_coma",
+      "precio_punto"
+    ],
+    "generaciones": 5,
+    "mutaciones_por_generacion": 4,
+    "semilla": 2026,
+    "desarrollo": 6,
+    "reservado": 4,
+    "nuevos": 3,
+    "criterio": "conservar si dev mejora estrictamente"
+  },
+  "historial": [
+    {
+      "generacion": 1,
+      "intentadas": 4,
+      "genes": [
+        [
+          "cliente"
+        ],
+        [
+          "fecha_iso"
+        ],
+        [
+          "precio_punto"
+        ],
+        [
+          "precio_punto"
+        ]
+      ],
+      "mejor_dev": 0.777778,
+      "previo": 0.666667,
+      "decision": "conservada",
+      "genes_conservados": [
+        "precio_punto"
+      ]
+    },
+    {
+      "generacion": 2,
+      "intentadas": 4,
+      "genes": [
+        [
+          "cliente",
+          "precio_punto"
+        ],
+        [
+          "descuento",
+          "precio_punto"
+        ],
+        [
+          "precio_coma",
+          "precio_punto"
+        ],
+        [
+          "precio_coma",
+          "precio_punto"
+        ]
+      ],
+      "mejor_dev": 0.833333,
+      "previo": 0.777778,
+      "decision": "conservada",
+      "genes_conservados": [
+        "cliente",
+        "precio_punto"
+      ]
+    },
+    {
+      "generacion": 3,
+      "intentadas": 4,
+      "genes": [
+        [
+          "cliente",
+          "precio_coma",
+          "precio_punto"
+        ],
+        [
+          "cliente",
+          "fecha_iso",
+          "precio_punto"
+        ],
+        [
+          "cliente",
+          "descuento",
+          "precio_punto"
+        ],
+        [
+          "cliente",
+          "descuento",
+          "precio_punto"
+        ]
+      ],
+      "mejor_dev": 0.888889,
+      "previo": 0.833333,
+      "decision": "conservada",
+      "genes_conservados": [
+        "cliente",
+        "fecha_iso",
+        "precio_punto"
+      ]
+    },
+    {
+      "generacion": 4,
+      "intentadas": 4,
+      "genes": [
+        [
+          "cliente",
+          "descuento",
+          "fecha_iso",
+          "precio_punto"
+        ],
+        [
+          "cliente",
+          "descuento",
+          "fecha_iso",
+          "precio_punto"
+        ],
+        [
+          "cliente",
+          "fecha_iso",
+          "precio_coma",
+          "precio_punto"
+        ],
+        [
+          "cliente",
+          "descuento",
+          "fecha_iso",
+          "precio_punto"
+        ]
+      ],
+      "mejor_dev": 0.944444,
+      "previo": 0.888889,
+      "decision": "conservada",
+      "genes_conservados": [
+        "cliente",
+        "descuento",
+        "fecha_iso",
+        "precio_punto"
+      ]
+    },
+    {
+      "generacion": 5,
+      "intentadas": 4,
+      "genes": [
+        [
+          "cliente",
+          "descuento",
+          "fecha_iso",
+          "precio_coma",
+          "precio_punto"
+        ],
+        [
+          "cliente",
+          "descuento",
+          "fecha_iso",
+          "precio_coma",
+          "precio_punto"
+        ],
+        [
+          "cliente",
+          "descuento",
+          "fecha_iso",
+          "precio_coma",
+          "precio_punto"
+        ],
+        [
+          "cliente",
+          "descuento",
+          "fecha_iso",
+          "precio_coma",
+          "precio_punto"
+        ]
+      ],
+      "mejor_dev": 0.944444,
+      "previo": 0.944444,
+      "decision": "descartada",
+      "genes_conservados": [
+        "cliente",
+        "descuento",
+        "fecha_iso",
+        "precio_punto"
+      ]
+    }
+  ],
+  "ganadora": {
+    "herramienta": "mutante-cruce-21c48b51",
+    "genes": [
+      "cliente",
+      "descuento",
+      "fecha_iso",
+      "precio_coma",
+      "precio_punto"
+    ],
+    "hash": "ed9c766e3a3d218a901344325bdc228a5ea421900d3c0c194791760b2bf73d07",
+    "dev": 0.944444,
+    "reservado": 1.0,
+    "nuevos": 0.909091
+  },
+  "base": {
+    "reservado": 0.615385
+  },
+  "control": {
+    "genes": [
+      "cliente",
+      "descuento",
+      "fecha_iso",
+      "precio_coma",
+      "precio_punto"
+    ],
+    "reservado": 0.923077
+  },
+  "recombinacion": {
+    "usada": true,
+    "mejoro": true,
+    "genes": [
+      "cliente",
+      "descuento",
+      "fecha_iso",
+      "precio_coma",
+      "precio_punto"
+    ]
+  },
+  "transferencia": {
+    "ok": true,
+    "ejecutada_en_destino": true,
+    "verificada": true,
+    "duracion_ms": 216
+  },
+  "checkpoint": {
+    "ciclo": 1,
+    "actualizado": "2026-12-09T15:08:43Z",
+    "ultimo_resultado": {
+      "herramientas": 1
+    }
+  },
+  "condiciones": {
+    "1_capacidad_inexistente_antes": true,
+    "2_codigo_generado_por_mutacion": true,
+    "3_mutantes_validados": true,
+    "4_conserva_solo_mejoras": true,
+    "5_mejora_sobre_base": true,
+    "6_supera_al_control": true,
+    "7_generaliza_a_nuevos": true,
+    "8_recombinacion_probada": true,
+    "9_transmitida_y_ejecutada": true,
+    "10_sin_api_comercial": true,
+    "11_persistencia": true,
+    "12_reproducible": true
+  },
+  "cumplidas": 12,
+  "total": 12,
+  "veredicto": "mutacion_y_recombinacion_funcional"
+}

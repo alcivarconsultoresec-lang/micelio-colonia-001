@@ -83,6 +83,17 @@ jobs:
           cat .runs/evolucion.log
           exit 0
 
+      - name: Mutacion y recombinacion de codigo
+        run: |
+          set +e
+          {
+            echo "fecha: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            python -m micelio.habitat.mutacion
+            echo "mutacion devolvio $?"
+          } > .runs/mutacion.log 2>&1
+          cat .runs/mutacion.log
+          exit 0
+
       - name: Publicar evidencia en la rama estado
         if: always()
         env:
@@ -126,6 +137,13 @@ jobs:
             cp -r "$ultimo_ev/habitat" .pub/estado/habitat/evolucion/estado_runtime 2>/dev/null
           fi
           cp .runs/evolucion.log .pub/estado/habitat/evolucion.log 2>/dev/null
+          ultimo_mu=$(ls -d experimentos/habitat/EXP-MUTACION-* 2>/dev/null | sort | tail -1)
+          if [ -n "$ultimo_mu" ]; then
+            mkdir -p .pub/estado/habitat/mutacion
+            cp "$ultimo_mu/resultado.json" .pub/estado/habitat/mutacion/resultado.json 2>/dev/null
+            cp -r "$ultimo_mu/habitat" .pub/estado/habitat/mutacion/estado_runtime 2>/dev/null
+          fi
+          cp .runs/mutacion.log .pub/estado/habitat/mutacion.log 2>/dev/null
           cp .runs/habitat.log .pub/estado/habitat.log 2>/dev/null
           cd .pub/estado
           git config user.name "MICELIO habitat"

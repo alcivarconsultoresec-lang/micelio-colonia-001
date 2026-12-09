@@ -270,5 +270,40 @@ class TestEvolucionAcumulativa(unittest.TestCase):
         self.assertTrue(registro["condiciones"]["9_combinable"])
 
 
+class TestMutacionYRecombinacion(unittest.TestCase):
+    def setUp(self):
+        from micelio.habitat import mutacion
+        self.m = mutacion
+
+    def test_mutar_inserta_gen_una_vez(self):
+        import random
+        codigo = self.m.mutar(self.m.BASE, random.Random(1))
+        self.assertIn("# gen:", codigo)
+        self.m.validar(codigo)
+        otra = self.m.mutar(codigo, random.Random(1))
+        if otra:
+            self.assertGreater(len(self.m._genes_presentes(otra)),
+                               len(self.m._genes_presentes(codigo)) - 1)
+
+    def test_recombinar_une_genes(self):
+        import random
+        a = self.m.mutar(self.m.BASE, random.Random(2))
+        b = self.m.mutar(self.m.BASE, random.Random(3))
+        cruce = self.m.recombinar(a, b)
+        self.assertTrue(self.m._genes_presentes(a) <= self.m._genes_presentes(cruce))
+        self.assertTrue(self.m._genes_presentes(b) <= self.m._genes_presentes(cruce))
+        self.m.validar(cruce)
+
+    def test_experimento_mutacion(self):
+        registro = self.m.ejecutar(os.path.join(BASE, "mutacion"))
+        self.assertGreaterEqual(registro["cumplidas"], 11, registro["condiciones"])
+        self.assertEqual(registro["veredicto"],
+                         "mutacion_y_recombinacion_funcional")
+        self.assertGreater(registro["ganadora"]["reservado"],
+                           registro["base"]["reservado"])
+        self.assertGreater(registro["ganadora"]["reservado"],
+                           registro["control"]["reservado"])
+
+
 if __name__ == "__main__":
     unittest.main()
