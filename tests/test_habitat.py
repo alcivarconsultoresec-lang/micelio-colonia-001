@@ -270,40 +270,53 @@ class TestEvolucionAcumulativa(unittest.TestCase):
         self.assertTrue(registro["condiciones"]["9_combinable"])
 
 
-class TestMutacionYRecombinacion(unittest.TestCase):
+class TestMutacionControlada(unittest.TestCase):
     def setUp(self):
         from micelio.habitat import mutacion
         self.m = mutacion
 
-    def test_mutar_inserta_gen_una_vez(self):
+    def test_mutar_usa_operadores_variados(self):
         import random
-        codigo = self.m.mutar(self.m.BASE, random.Random(1))
-        self.assertIn("# gen:", codigo)
+        rng = random.Random(5)
+        codigo = self.m.BASE
+        operadores = set()
+        for _ in range(40):
+            mutacion = self.m.mutar(codigo, rng)
+            if mutacion:
+                operadores.add(mutacion["operador"])
+                codigo = mutacion["codigo"]
+        self.assertTrue({"insertar", "eliminar"} <= operadores, operadores)
+
+    def test_eliminar_quita_el_gen(self):
+        codigo = self.m.insertar(self.m.BASE, "precio_punto")
+        self.assertIn("precio_punto", self.m.genes_presentes(codigo))
+        sin = self.m.eliminar(codigo, "precio_punto")
+        self.assertNotIn("precio_punto", self.m.genes_presentes(sin))
+        self.m.validar(sin)
+
+    def test_romper_debilita_el_lector(self):
+        codigo = self.m.romper(self.m.BASE, "unidades")
+        self.assertNotIn("unidades", codigo)
         self.m.validar(codigo)
-        otra = self.m.mutar(codigo, random.Random(1))
-        if otra:
-            self.assertGreater(len(self.m._genes_presentes(otra)),
-                               len(self.m._genes_presentes(codigo)) - 1)
 
     def test_recombinar_une_genes(self):
         import random
-        a = self.m.mutar(self.m.BASE, random.Random(2))
-        b = self.m.mutar(self.m.BASE, random.Random(3))
+        a = self.m.mutar(self.m.BASE, random.Random(2))["codigo"]
+        b = self.m.mutar(self.m.BASE, random.Random(3))["codigo"]
         cruce = self.m.recombinar(a, b)
-        self.assertTrue(self.m._genes_presentes(a) <= self.m._genes_presentes(cruce))
-        self.assertTrue(self.m._genes_presentes(b) <= self.m._genes_presentes(cruce))
+        self.assertTrue(self.m.genes_presentes(a) <= self.m.genes_presentes(cruce))
+        self.assertTrue(self.m.genes_presentes(b) <= self.m.genes_presentes(cruce))
         self.m.validar(cruce)
 
-    def test_experimento_mutacion(self):
+    def test_experimento_mutacion_controlada(self):
         registro = self.m.ejecutar(os.path.join(BASE, "mutacion"))
         self.assertGreaterEqual(registro["cumplidas"], 11, registro["condiciones"])
-        self.assertEqual(registro["veredicto"],
-                         "mutacion_y_recombinacion_funcional")
-        self.assertGreater(registro["ganadora"]["reservado"],
-                           registro["base"]["reservado"])
-        self.assertGreater(registro["ganadora"]["reservado"],
-                           registro["control"]["reservado"])
-
+        self.assertEqual(registro["veredicto"], "mutacion_controlada_funcional")
+        comparacion = registro["comparacion"]
+        self.assertGreater(comparacion["seleccion_media"],
+                           comparacion["control_media"])
+        self.assertGreaterEqual(comparacion["victorias_seleccion"], 2)
+        self.assertIn(registro["condiciones"]["2_mutaciones_no_solo_aditivas"], (True,))
 
 if __name__ == "__main__":
     unittest.main()
