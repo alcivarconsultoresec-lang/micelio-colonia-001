@@ -425,5 +425,35 @@ class TestAcumulacion(unittest.TestCase):
         self.assertIn("mejor_actual", releido)
 
 
+class TestAdquisicionExterna(unittest.TestCase):
+    PROGRAMA = """def resolver(entrada):
+    import re
+    m = re.search(r"convertir\\s+(\\d+(?:[.,]\\d+)?)", entrada, re.I)
+    t = re.search(r"tasa\\s*[:=]?\\s*(\\d+(?:[.,]\\d+)?)", entrada, re.I)
+    if not m or not t:
+        return {}
+    return {"importe": round(float(m.group(1).replace(",", ".")) * float(t.group(1).replace(",", ".")), 2)}
+"""
+
+    def test_repertorio_no_resuelve_la_familia(self):
+        from micelio.habitat import adquisicion
+        solo = adquisicion.evolucion_solo()
+        self.assertLess(solo["reservado"], adquisicion.UMBRAL)
+
+    def test_adquisicion_con_especialista_simulado(self):
+        from micelio.habitat import adquisicion
+        def consultor(prompt, preferido=None):
+            return {"texto": "```python\n" + self.PROGRAMA + "```",
+                    "modelo": "stub", "proveedor": "deepseek"}
+        registro = adquisicion.ejecutar(os.path.join(BASE, "adquisicion"),
+                                        consultar=consultor)
+        self.assertGreaterEqual(registro["cumplidas"], 11, registro["condiciones"])
+        self.assertEqual(registro["veredicto"],
+                         "adquisicion_externa_funcional")
+        self.assertTrue(registro["condiciones"]["1_repertorio_no_basta"])
+        self.assertTrue(registro["condiciones"]["7_registrada_con_procedencia"])
+        self.assertTrue(registro["condiciones"]["8_transferida_y_ejecutada"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -29,7 +29,7 @@ concurrency:
 jobs:
   habitat:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - name: Checkout del código
         uses: actions/checkout@v4
@@ -141,6 +141,23 @@ jobs:
           cat .runs/acumulacion.log
           exit 0
 
+      - name: Adquisicion externa de una capacidad ausente
+        env:
+          MICELIO_ALLOW_NETWORK: "1"
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY || secrets.DEEPSEEK_DESECHABLE || secrets.DEEPSEEK_KEY || secrets.DEEPSEEK_SECRET || secrets.DEEPSEEK }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_DESECHABLE || secrets.GEMINI_API_KEY }}
+        run: |
+          set +e
+          {
+            echo "fecha: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "claves -> deepseek: ${#DEEPSEEK_API_KEY} | openrouter: ${#OPENROUTER_API_KEY} | gemini: ${#GEMINI_API_KEY}"
+            python -m micelio.habitat.adquisicion
+            echo "adquisicion devolvio $?"
+          } > .runs/adquisicion.log 2>&1
+          cat .runs/adquisicion.log
+          exit 0
+
       - name: Publicar evidencia en la rama estado
         if: always()
         env:
@@ -215,6 +232,13 @@ jobs:
             cp "$ultimo_ac/resultado.json" .pub/estado/habitat/acumulacion/resultado.json 2>/dev/null
           fi
           cp .runs/acumulacion.log .pub/estado/habitat/acumulacion.log 2>/dev/null
+          ultimo_aq=$(ls -d experimentos/habitat/EXP-ADQUISICION-* 2>/dev/null | sort | tail -1)
+          if [ -n "$ultimo_aq" ]; then
+            mkdir -p .pub/estado/habitat/adquisicion
+            cp "$ultimo_aq/resultado.json" .pub/estado/habitat/adquisicion/resultado.json 2>/dev/null
+            cp -r "$ultimo_aq/habitat" .pub/estado/habitat/adquisicion/estado_runtime 2>/dev/null
+          fi
+          cp .runs/adquisicion.log .pub/estado/habitat/adquisicion.log 2>/dev/null
           cp .runs/habitat.log .pub/estado/habitat.log 2>/dev/null
           cd .pub/estado
           git config user.name "MICELIO habitat"
