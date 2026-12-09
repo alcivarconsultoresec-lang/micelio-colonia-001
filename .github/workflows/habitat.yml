@@ -17,6 +17,8 @@ on:
       - "tests/test_habitat.py"
       - ".github/workflows/habitat.yml"
 
+# segunda-corrida: verifica acumulacion entre ejecuciones
+
 permissions:
   contents: write
 
