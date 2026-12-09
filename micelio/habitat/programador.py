@@ -11,6 +11,7 @@ con documentos que no se usaron al programarlos.
 """
 
 import hashlib
+import json
 import time
 
 from .manifiesto import Herramienta
@@ -298,6 +299,148 @@ def verificar_pipeline(herramienta, a, b):
                                         "salida": salida})
     return {"ok": all(r["ok"] for r in resultados) and bool(resultados),
             "resultados": resultados}
+
+
+
+
+ARCHIVADOR_CODIGO = '''def main(entrada):
+    ficha = entrada.get("ficha") or ""
+    categoria = entrada.get("categoria") or "sin categoria"
+    clave = (categoria + ":" + ficha)[:80]
+    return {"registro": "ARCHIVO " + ficha, "clave": clave}
+'''
+
+ETIQUETADOR_CODIGO = '''def main(entrada):
+    categoria = (entrada.get("categoria") or "").strip().lower()
+    etiqueta = "etiqueta:" + (categoria or "desconocida")
+    return {"etiqueta": etiqueta}
+'''
+
+
+def programar_archivador(colonia_id, espec=None):
+    contrato = {"entrada": {"tipo": "dict", "campos": ["ficha"],
+                            "opcionales": ["categoria"]},
+                "salida": {"tipo": "dict", "campos": ["registro", "clave"]}}
+    pruebas = [
+        {"nombre": "archiva ficha",
+         "entrada": {"ficha": "[pedido] pedido=A-1", "categoria": "pedido"},
+         "salida": {"registro": "ARCHIVO [pedido] pedido=A-1",
+                    "clave": "pedido:[pedido] pedido=A-1"}},
+    ]
+    return Herramienta(_id("archivar", ARCHIVADOR_CODIGO), "archivador de fichas",
+                       "archivo", ARCHIVADOR_CODIGO, contrato,
+                       {"origen": "programacion-autonoma", "colonia": colonia_id,
+                        "fecha": _fecha(), "especificacion": espec or {},
+                        "consultas_externas": 0},
+                       pruebas=pruebas, etiquetas=["archivo", "documentos"])
+
+
+def programar_etiquetador(colonia_id, espec=None):
+    contrato = {"entrada": {"tipo": "dict", "campos": ["categoria"]},
+                "salida": {"tipo": "dict", "campos": ["etiqueta"]}}
+    pruebas = [
+        {"nombre": "etiqueta pedido",
+         "entrada": {"categoria": "pedido"}, "salida": {"etiqueta": "etiqueta:pedido"}},
+    ]
+    return Herramienta(_id("etiquetar", ETIQUETADOR_CODIGO), "etiquetador de categorias",
+                       "etiquetado", ETIQUETADOR_CODIGO, contrato,
+                       {"origen": "programacion-autonoma", "colonia": colonia_id,
+                        "fecha": _fecha(), "especificacion": espec or {},
+                        "consultas_externas": 0},
+                       pruebas=pruebas, etiquetas=["etiquetado"])
+
+
+def descubrir_caminos(herramientas, max_pasos=3):
+    """Todos los caminos simples donde los datos fluyen de un artefacto al siguiente."""
+    caminos = []
+    vistos = set()
+
+    def _dfs(camino):
+        if len(camino) >= 2:
+            clave = tuple(h.id for h in camino)
+            if clave not in vistos:
+                vistos.add(clave)
+                caminos.append(list(camino))
+        if len(camino) >= max_pasos:
+            return
+        for siguiente in herramientas:
+            if siguiente.id in {h.id for h in camino}:
+                continue
+            evaluacion = compatibilidad(camino[-1], siguiente)
+            if evaluacion["compatible"] and evaluacion["campos_compartidos"]:
+                _dfs(camino + [siguiente])
+
+    for herramienta in herramientas:
+        _dfs([herramienta])
+    return sorted(caminos, key=lambda c: (len(c), [h.id for h in c]))
+
+
+CADENA = '''def main(entrada):
+    actual = entrada
+%(pasos)s
+    return %(salida)s
+'''
+
+
+def sintetizar_cadena(colonia_id, herramientas):
+    """Pipeline de N pasos generado desde los contratos de la cadena."""
+    if len(herramientas) < 2:
+        raise ValueError("una cadena necesita al menos dos artefactos")
+    for a, b in zip(herramientas, herramientas[1:]):
+        if not compatibilidad(a, b)["compatible"]:
+            raise ValueError("cadena incompatible en %s -> %s" % (a.id, b.id))
+    lineas = []
+    nombres = []
+    for indice, herramienta in enumerate(herramientas):
+        nombre = "_p%d" % indice
+        nombres.append(nombre)
+        if indice == 0:
+            lineas.append("    r%d = %s(actual)" % (indice, nombre))
+        else:
+            previo = "r%d" % (indice - 1)
+            anterior = herramientas[indice - 1]
+            salida_prev = set((anterior.contrato.get("salida") or {}).get("campos") or [])
+            requeridos = (herramienta.contrato.get("entrada") or {}).get("campos") or []
+            opcionales = (herramienta.contrato.get("entrada") or {}).get("opcionales") or []
+            lineas.append("    e%d = {}" % indice)
+            for campo in requeridos:
+                if campo in salida_prev:
+                    lineas.append("    e%d[%r] = %s[%r]" % (indice, campo, previo, campo))
+                elif campo == "texto":
+                    lineas.append("    e%d['texto'] = entrada.get('texto')" % indice)
+                else:
+                    raise ValueError("sin fuente para %s" % campo)
+            for campo in opcionales:
+                if campo in salida_prev:
+                    lineas.append("    if %r in %s:" % (campo, previo))
+                    lineas.append("        e%d[%r] = %s[%r]" % (indice, campo, previo, campo))
+            lineas.append("    r%d = %s(e%d)" % (indice, nombre, indice))
+    salida = "{" + ", ".join("'paso%d': r%d" % (i, i) for i in range(len(herramientas))) + "}"
+    cuerpo = "\n".join(_renombrar(h.codigo, "_p%d" % i)
+                        for i, h in enumerate(herramientas))
+    codigo = cuerpo + "\n\n" + CADENA % {"pasos": "\n".join(lineas), "salida": salida}
+    contrato = {"entrada": {"tipo": "dict",
+                            "campos": list(herramientas[0].contrato["entrada"].get("campos") or [])},
+                "salida": {"tipo": "dict",
+                           "campos": ["paso%d" % i for i in range(len(herramientas))]}}
+    herramienta = Herramienta(
+        _id("cadena", codigo) + "-" + "".join(h.id[:4] for h in herramientas),
+        "cadena " + " -> ".join(h.nombre for h in herramientas),
+        "composicion_emergente", codigo, contrato,
+        {"origen": "seleccion-por-utilidad", "colonia": colonia_id, "fecha": _fecha(),
+         "sintesis": "contratos", "pasos": [h.id for h in herramientas],
+         "consultas_externas": 0},
+        dependencias=[h.id for h in herramientas], pruebas=[],
+        etiquetas=["composicion", "emergente"])
+    herramienta.descendencia = [h.id for h in herramientas]
+    return herramienta
+
+
+def puntuar_salida(salida, esperado):
+    """Puntuacion de una salida contra un esperado textual (utilidad medida)."""
+    texto = json.dumps(salida, ensure_ascii=False)
+    aciertos = sum(1 for valor in esperado.values() if str(valor) in texto)
+    return round(aciertos / max(1, len(esperado)), 6)
 
 
 def _renombrar(codigo, nombre):

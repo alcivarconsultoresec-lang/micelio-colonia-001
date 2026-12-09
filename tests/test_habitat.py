@@ -200,5 +200,47 @@ class TestComposicionEmergente(unittest.TestCase):
         self.assertEqual(len(registro["pares_descubiertos"]), 1)
 
 
+class TestSeleccionPorUtilidad(unittest.TestCase):
+    def setUp(self):
+        from micelio.habitat import programador
+        self.p = programador
+        self.herramientas = [
+            programador.programar_extractor("a"),
+            programador.programar_clasificador("b"),
+            programador.programar_formateador("c"),
+            programador.programar_archivador("d"),
+            programador.programar_etiquetador("e"),
+        ]
+
+    def test_descubre_varios_caminos(self):
+        caminos = self.p.descubrir_caminos(self.herramientas)
+        self.assertGreaterEqual(len(caminos), 4)
+        self.assertTrue(all(len(c) >= 2 for c in caminos))
+
+    def test_cadena_tres_pasos(self):
+        ext, _, for_, arch, _ = self.herramientas
+        cadena = self.p.sintetizar_cadena("f", [ext, for_, arch])
+        self.assertEqual(cadena.dependencias, [ext.id, for_.id, arch.id])
+        salida = cadena.ejecutar({"texto": "pedido: S-1 unidades: 2"}).salida
+        self.assertIn("S-1", json.dumps(salida))
+
+    def test_puntuar_salida(self):
+        self.assertEqual(self.p.puntuar_salida({"a": "X-1", "b": 2},
+                                               {"a": "X-1", "b": "2"}), 1.0)
+        self.assertEqual(self.p.puntuar_salida({"a": "otro"}, {"a": "X-1"}), 0.0)
+
+    def test_seleccion_elige_ganador_y_registra_razones(self):
+        from micelio.habitat import seleccion
+        registro = seleccion.ejecutar(os.path.join(BASE, "seleccion"))
+        self.assertGreaterEqual(registro["cumplidas"], 11, registro["condiciones"])
+        self.assertEqual(registro["veredicto"], "seleccion_por_utilidad_funcional")
+        self.assertGreaterEqual(len(registro["candidatos"]), 4)
+        self.assertTrue(all(d["razon"] for d in registro["descartados"]))
+        ganador = registro["ganador"]
+        self.assertEqual(ganador["tipos"][:2], ["extraccion", "formateo"])
+        self.assertEqual(len(registro["descartados"]),
+                         len(registro["candidatos"]) - 1)
+
+
 if __name__ == "__main__":
     unittest.main()

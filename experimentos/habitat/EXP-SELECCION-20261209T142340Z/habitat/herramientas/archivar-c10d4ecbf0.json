@@ -1,0 +1,75 @@
+{
+  "id": "archivar-c10d4ecbf0",
+  "nombre": "archivador de fichas",
+  "tipo": "archivo",
+  "version": 1,
+  "codigo": "def main(entrada):\n    ficha = entrada.get(\"ficha\") or \"\"\n    categoria = entrada.get(\"categoria\") or \"sin categoria\"\n    clave = (categoria + \":\" + ficha)[:80]\n    return {\"registro\": \"ARCHIVO \" + ficha, \"clave\": clave}\n",
+  "contrato": {
+    "entrada": {
+      "tipo": "dict",
+      "campos": [
+        "ficha"
+      ],
+      "opcionales": [
+        "categoria"
+      ]
+    },
+    "salida": {
+      "tipo": "dict",
+      "campos": [
+        "registro",
+        "clave"
+      ]
+    }
+  },
+  "procedencia": {
+    "origen": "programacion-autonoma",
+    "colonia": "col-ce28d4a7",
+    "fecha": "2026-12-09T14:23:44Z",
+    "especificacion": {},
+    "consultas_externas": 0
+  },
+  "dependencias": [],
+  "pruebas": [
+    {
+      "nombre": "archiva ficha",
+      "entrada": {
+        "ficha": "[pedido] pedido=A-1",
+        "categoria": "pedido"
+      },
+      "salida": {
+        "registro": "ARCHIVO [pedido] pedido=A-1",
+        "clave": "pedido:[pedido] pedido=A-1"
+      }
+    }
+  ],
+  "etiquetas": [
+    "archivo",
+    "documentos"
+  ],
+  "runtime": "python-sandbox",
+  "permisos": [
+    "sin-red",
+    "sin-sistema",
+    "solo-lectura-entrada"
+  ],
+  "limites": {
+    "timeout_s": 5.0,
+    "memoria": "no impuesta"
+  },
+  "coste_estimado": 0.0,
+  "consumo_real": {
+    "ejecuciones": 1,
+    "ms_ultima": 277,
+    "ms_total": 277
+  },
+  "historial": [
+    {
+      "evento": "creada",
+      "cuando": "2026-12-09T14:23:44Z",
+      "procedencia": "programacion-autonoma"
+    }
+  ],
+  "descendencia": [],
+  "hash": "b3fedaabfbfe0129975dc4368a02351f21f16cecc9bba449047f41dc63a538d1"
+}

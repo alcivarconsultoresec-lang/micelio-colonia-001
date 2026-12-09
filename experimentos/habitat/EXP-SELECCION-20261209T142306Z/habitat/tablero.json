@@ -1,0 +1,142 @@
+{
+  "publicaciones": [
+    {
+      "cuando": "2026-12-09T14:23:13Z",
+      "tipo": "oferta_capacidad",
+      "datos": {
+        "herramienta": "archivar-c10d4ecbf0",
+        "contrato": {
+          "entrada": {
+            "tipo": "dict",
+            "campos": [
+              "ficha"
+            ],
+            "opcionales": [
+              "categoria"
+            ]
+          },
+          "salida": {
+            "tipo": "dict",
+            "campos": [
+              "registro",
+              "clave"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "cuando": "2026-12-09T14:23:13Z",
+      "tipo": "oferta_capacidad",
+      "datos": {
+        "herramienta": "clasificar-5900cf4088",
+        "contrato": {
+          "entrada": {
+            "tipo": "dict",
+            "campos": [
+              "texto"
+            ]
+          },
+          "salida": {
+            "tipo": "dict",
+            "campos": [
+              "categoria",
+              "puntajes"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "cuando": "2026-12-09T14:23:13Z",
+      "tipo": "oferta_capacidad",
+      "datos": {
+        "herramienta": "etiquetar-95c03771ec",
+        "contrato": {
+          "entrada": {
+            "tipo": "dict",
+            "campos": [
+              "categoria"
+            ]
+          },
+          "salida": {
+            "tipo": "dict",
+            "campos": [
+              "etiqueta"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "cuando": "2026-12-09T14:23:13Z",
+      "tipo": "oferta_capacidad",
+      "datos": {
+        "herramienta": "extraer-fb00495de6",
+        "contrato": {
+          "entrada": {
+            "tipo": "dict",
+            "campos": [
+              "texto"
+            ]
+          },
+          "salida": {
+            "tipo": "dict",
+            "campos": [
+              "campos",
+              "campos_encontrados"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "cuando": "2026-12-09T14:23:13Z",
+      "tipo": "oferta_capacidad",
+      "datos": {
+        "herramienta": "formatear-1a6cb038eb",
+        "contrato": {
+          "entrada": {
+            "tipo": "dict",
+            "campos": [
+              "campos"
+            ],
+            "opcionales": [
+              "categoria"
+            ]
+          },
+          "salida": {
+            "tipo": "dict",
+            "campos": [
+              "ficha",
+              "categoria"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "cuando": "2026-12-09T14:23:21Z",
+      "tipo": "pipeline_seleccionado",
+      "datos": {
+        "herramienta": "cadena-f4479c4b4b-extrform",
+        "pasos": [
+          "extraer-fb00495de6",
+          "formatear-1a6cb038eb"
+        ],
+        "puntuacion": 1.0,
+        "descartados": 5
+      }
+    },
+    {
+      "cuando": "2026-12-09T14:23:22Z",
+      "tipo": "transferencia",
+      "datos": {
+        "herramienta": "cadena-f4479c4b4b-extrform",
+        "desde": "col-69e29a6c",
+        "hacia": "col-b975a7df",
+        "hash": "c9777b62810a98fe4c875a4fcd1e3e7630a9f23cb20a587487eaf08524474a7e"
+      }
+    }
+  ]
+}

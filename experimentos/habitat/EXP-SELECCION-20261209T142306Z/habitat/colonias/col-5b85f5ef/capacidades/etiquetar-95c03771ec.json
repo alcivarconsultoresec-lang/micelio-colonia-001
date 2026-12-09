@@ -1,0 +1,68 @@
+{
+  "id": "etiquetar-95c03771ec",
+  "nombre": "etiquetador de categorias",
+  "tipo": "etiquetado",
+  "version": 1,
+  "codigo": "def main(entrada):\n    categoria = (entrada.get(\"categoria\") or \"\").strip().lower()\n    etiqueta = \"etiqueta:\" + (categoria or \"desconocida\")\n    return {\"etiqueta\": etiqueta}\n",
+  "contrato": {
+    "entrada": {
+      "tipo": "dict",
+      "campos": [
+        "categoria"
+      ]
+    },
+    "salida": {
+      "tipo": "dict",
+      "campos": [
+        "etiqueta"
+      ]
+    }
+  },
+  "procedencia": {
+    "origen": "programacion-autonoma",
+    "colonia": "col-5b85f5ef",
+    "fecha": "2026-12-09T14:23:12Z",
+    "especificacion": {},
+    "consultas_externas": 0
+  },
+  "dependencias": [],
+  "pruebas": [
+    {
+      "nombre": "etiqueta pedido",
+      "entrada": {
+        "categoria": "pedido"
+      },
+      "salida": {
+        "etiqueta": "etiqueta:pedido"
+      }
+    }
+  ],
+  "etiquetas": [
+    "etiquetado"
+  ],
+  "runtime": "python-sandbox",
+  "permisos": [
+    "sin-red",
+    "sin-sistema",
+    "solo-lectura-entrada"
+  ],
+  "limites": {
+    "timeout_s": 5.0,
+    "memoria": "no impuesta"
+  },
+  "coste_estimado": 0.0,
+  "consumo_real": {
+    "ejecuciones": 2,
+    "ms_ultima": 392,
+    "ms_total": 683
+  },
+  "historial": [
+    {
+      "evento": "creada",
+      "cuando": "2026-12-09T14:23:12Z",
+      "procedencia": "programacion-autonoma"
+    }
+  ],
+  "descendencia": [],
+  "hash": "69cc26d8018ae73bae0255bd04642f6c6bfb5b3f0440c6e3f4d041d1118e0dfe"
+}

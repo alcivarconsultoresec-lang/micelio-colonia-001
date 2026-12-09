@@ -1,0 +1,265 @@
+{
+  "id": "EXP-SELECCION-20261209T142306Z",
+  "fecha": "2026-12-09T14:23:24Z",
+  "hipotesis": "Una colonia que descubre varios pipelines compatibles elige el de mayor utilidad medida en datos reservados y descarta el resto con razon.",
+  "diseno": {
+    "criterio_pre_registrado": "puntuacion media en reservado; empate -> menos pasos",
+    "reservados": [
+      "pedido: R-1 unidades: 4",
+      "pedido: R-2 precio: 7,5",
+      "pedido: R-3"
+    ],
+    "no_vistos": [
+      "pedido: V-1 unidades: 9",
+      "pedido: V-2 unidades: 1 precio: 2,25"
+    ],
+    "colonias": [
+      "archivadora",
+      "etiquetadora",
+      "descubridora",
+      "formateadora",
+      "clasificadora",
+      "consumidora",
+      "extractora"
+    ]
+  },
+  "candidatos": [
+    {
+      "pasos": [
+        "clasificar-5900cf4088",
+        "etiquetar-95c03771ec"
+      ],
+      "tipos": [
+        "clasificacion",
+        "etiquetado"
+      ],
+      "puntuacion": 0.0,
+      "puntajes": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "pasos": [
+        "extraer-fb00495de6",
+        "formatear-1a6cb038eb"
+      ],
+      "tipos": [
+        "extraccion",
+        "formateo"
+      ],
+      "puntuacion": 1.0,
+      "puntajes": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "pasos": [
+        "formatear-1a6cb038eb",
+        "archivar-c10d4ecbf0"
+      ],
+      "tipos": [
+        "formateo",
+        "archivo"
+      ],
+      "puntuacion": 0.0,
+      "puntajes": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "pasos": [
+        "formatear-1a6cb038eb",
+        "etiquetar-95c03771ec"
+      ],
+      "tipos": [
+        "formateo",
+        "etiquetado"
+      ],
+      "puntuacion": 0.0,
+      "puntajes": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "pasos": [
+        "extraer-fb00495de6",
+        "formatear-1a6cb038eb",
+        "archivar-c10d4ecbf0"
+      ],
+      "tipos": [
+        "extraccion",
+        "formateo",
+        "archivo"
+      ],
+      "puntuacion": 1.0,
+      "puntajes": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "pasos": [
+        "extraer-fb00495de6",
+        "formatear-1a6cb038eb",
+        "etiquetar-95c03771ec"
+      ],
+      "tipos": [
+        "extraccion",
+        "formateo",
+        "etiquetado"
+      ],
+      "puntuacion": 1.0,
+      "puntajes": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "ganador": {
+    "herramienta": "cadena-f4479c4b4b-extrform",
+    "pasos": [
+      "extraer-fb00495de6",
+      "formatear-1a6cb038eb"
+    ],
+    "tipos": [
+      "extraccion",
+      "formateo"
+    ],
+    "puntuacion": 1.0,
+    "hash": "c9777b62810a98fe4c875a4fcd1e3e7630a9f23cb20a587487eaf08524474a7e",
+    "dependencias": [
+      "extraer-fb00495de6",
+      "formatear-1a6cb038eb"
+    ]
+  },
+  "descartados": [
+    {
+      "pasos": [
+        "clasificar-5900cf4088",
+        "etiquetar-95c03771ec"
+      ],
+      "tipos": [
+        "clasificacion",
+        "etiquetado"
+      ],
+      "puntuacion": 0.0,
+      "razon": "puntuacion menor (0.000 < 1.000)"
+    },
+    {
+      "pasos": [
+        "formatear-1a6cb038eb",
+        "archivar-c10d4ecbf0"
+      ],
+      "tipos": [
+        "formateo",
+        "archivo"
+      ],
+      "puntuacion": 0.0,
+      "razon": "puntuacion menor (0.000 < 1.000)"
+    },
+    {
+      "pasos": [
+        "formatear-1a6cb038eb",
+        "etiquetar-95c03771ec"
+      ],
+      "tipos": [
+        "formateo",
+        "etiquetado"
+      ],
+      "puntuacion": 0.0,
+      "razon": "puntuacion menor (0.000 < 1.000)"
+    },
+    {
+      "pasos": [
+        "extraer-fb00495de6",
+        "formatear-1a6cb038eb",
+        "archivar-c10d4ecbf0"
+      ],
+      "tipos": [
+        "extraccion",
+        "formateo",
+        "archivo"
+      ],
+      "puntuacion": 1.0,
+      "razon": "empate con mas pasos (3 > 2)"
+    },
+    {
+      "pasos": [
+        "extraer-fb00495de6",
+        "formatear-1a6cb038eb",
+        "etiquetar-95c03771ec"
+      ],
+      "tipos": [
+        "extraccion",
+        "formateo",
+        "etiquetado"
+      ],
+      "puntuacion": 1.0,
+      "razon": "empate con mas pasos (3 > 2)"
+    }
+  ],
+  "verificacion": {
+    "ok": false,
+    "resultados": [
+      {
+        "caso": "extrae campos simples",
+        "ok": false,
+        "comun": false,
+        "paso_b": {},
+        "error": null
+      },
+      {
+        "caso": "texto sin campos",
+        "ok": false,
+        "comun": false,
+        "paso_b": {},
+        "error": null
+      }
+    ]
+  },
+  "transferencia": {
+    "ok": true,
+    "ejecutada_en_destino": true,
+    "verificada": false,
+    "duracion_ms": 320
+  },
+  "usos_no_vistos": [
+    {
+      "texto": "pedido: V-1 unidades: 9",
+      "esperado": "V-1",
+      "aciertos": 1
+    },
+    {
+      "texto": "pedido: V-2 unidades: 1 precio: 2,25",
+      "esperado": "V-2",
+      "aciertos": 1
+    }
+  ],
+  "condiciones": {
+    "1_descubre_sin_poseer": true,
+    "2_candidatos_multiples": true,
+    "3_medido_en_reservado": true,
+    "4_mejor_por_puntuacion": true,
+    "5_desempate_por_simplicidad": true,
+    "6_descartados_con_razon": true,
+    "7_registra_solo_ganador": true,
+    "8_ganadora_con_dependencias": true,
+    "9_transferida_y_verificada": false,
+    "10_uso_en_no_vistos": true,
+    "11_sin_api_comercial": true,
+    "12_persistencia": true
+  },
+  "cumplidas": 11,
+  "total": 12,
+  "veredicto": "seleccion_por_utilidad_funcional"
+}

@@ -101,6 +101,22 @@ class Planificador:
             self.habitat.aprender(colonia, "herramienta de formateo programada")
             return {"ok": verificacion["ok"], "herramienta": herramienta.id,
                     "verificacion": verificacion, "hash": herramienta.hash}
+        if tipo == "programar_archivo":
+            herramienta = programador.programar_archivador(
+                colonia, parametros.get("espec"))
+            verificacion = herramienta.verificar()
+            self.habitat.registrar_herramienta(herramienta, colonia)
+            self.habitat.aprender(colonia, "herramienta de archivo programada")
+            return {"ok": verificacion["ok"], "herramienta": herramienta.id,
+                    "verificacion": verificacion, "hash": herramienta.hash}
+        if tipo == "programar_etiquetado":
+            herramienta = programador.programar_etiquetador(
+                colonia, parametros.get("espec"))
+            verificacion = herramienta.verificar()
+            self.habitat.registrar_herramienta(herramienta, colonia)
+            self.habitat.aprender(colonia, "herramienta de etiquetado programada")
+            return {"ok": verificacion["ok"], "herramienta": herramienta.id,
+                    "verificacion": verificacion, "hash": herramienta.hash}
         if tipo == "transferir":
             resultado = self.habitat.transferir(parametros["origen"], colonia,
                                                 parametros["herramienta"])

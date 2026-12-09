@@ -1,0 +1,135 @@
+{
+  "id": "cadena-f4479c4b4b-extrform",
+  "nombre": "cadena extractor de campos -> formateador de fichas",
+  "tipo": "composicion_emergente",
+  "version": 1,
+  "codigo": "def _p0(entrada):\n    import re\n    texto = entrada.get(\"texto\") or \"\"\n    campos = {}\n    m = re.search(r\"pedido\\s*[:#]?\\s*([A-Za-z0-9\\-]+)\", texto, re.I)\n    if m:\n        campos[\"pedido\"] = m.group(1)\n    m = re.search(r\"unidades?\\s*[:=]?\\s*(\\d+)\", texto, re.I)\n    if m:\n        campos[\"unidades\"] = int(m.group(1))\n    m = re.search(r\"precio(?:\\s+unitario)?\\s*[:=]?\\s*([\\d.,]+)\", texto, re.I)\n    if m:\n        campos[\"precio\"] = float(m.group(1).replace(\",\", \".\"))\n    return {\"campos\": campos, \"campos_encontrados\": sorted(campos)}\n\ndef _p1(entrada):\n    campos = entrada.get(\"campos\") or {}\n    categoria = entrada.get(\"categoria\") or \"sin categoria\"\n    partes = []\n    for clave in sorted(campos):\n        partes.append(\"%s=%s\" % (clave, campos[clave]))\n    ficha = \"[%s] %s\" % (categoria, \", \".join(partes) if partes else \"sin campos\")\n    return {\"ficha\": ficha, \"categoria\": categoria}\n\n\ndef main(entrada):\n    actual = entrada\n    r0 = _p0(actual)\n    e1 = {}\n    e1['campos'] = r0['campos']\n    r1 = _p1(e1)\n    return {'paso0': r0, 'paso1': r1}\n",
+  "contrato": {
+    "entrada": {
+      "tipo": "dict",
+      "campos": [
+        "texto"
+      ]
+    },
+    "salida": {
+      "tipo": "dict",
+      "campos": [
+        "paso0",
+        "paso1"
+      ]
+    }
+  },
+  "procedencia": {
+    "origen": "seleccion-por-utilidad",
+    "colonia": "col-8d78bbbb",
+    "fecha": "2026-12-09T14:23:46Z",
+    "sintesis": "contratos",
+    "pasos": [
+      "extraer-fb00495de6",
+      "formatear-1a6cb038eb"
+    ],
+    "consultas_externas": 0
+  },
+  "dependencias": [
+    "extraer-fb00495de6",
+    "formatear-1a6cb038eb"
+  ],
+  "pruebas": [
+    {
+      "nombre": "regresion reservado: pedido: R-1 unidades: 4",
+      "entrada": {
+        "texto": "pedido: R-1 unidades: 4"
+      },
+      "salida": {
+        "paso0": {
+          "campos": {
+            "pedido": "R-1",
+            "unidades": 4
+          },
+          "campos_encontrados": [
+            "pedido",
+            "unidades"
+          ]
+        },
+        "paso1": {
+          "ficha": "[sin categoria] pedido=R-1, unidades=4",
+          "categoria": "sin categoria"
+        }
+      }
+    },
+    {
+      "nombre": "regresion reservado: pedido: R-2 precio: 7,5",
+      "entrada": {
+        "texto": "pedido: R-2 precio: 7,5"
+      },
+      "salida": {
+        "paso0": {
+          "campos": {
+            "pedido": "R-2",
+            "precio": 7.5
+          },
+          "campos_encontrados": [
+            "pedido",
+            "precio"
+          ]
+        },
+        "paso1": {
+          "ficha": "[sin categoria] pedido=R-2, precio=7.5",
+          "categoria": "sin categoria"
+        }
+      }
+    },
+    {
+      "nombre": "regresion reservado: pedido: R-3",
+      "entrada": {
+        "texto": "pedido: R-3"
+      },
+      "salida": {
+        "paso0": {
+          "campos": {
+            "pedido": "R-3"
+          },
+          "campos_encontrados": [
+            "pedido"
+          ]
+        },
+        "paso1": {
+          "ficha": "[sin categoria] pedido=R-3",
+          "categoria": "sin categoria"
+        }
+      }
+    }
+  ],
+  "etiquetas": [
+    "composicion",
+    "emergente"
+  ],
+  "runtime": "python-sandbox",
+  "permisos": [
+    "sin-red",
+    "sin-sistema",
+    "solo-lectura-entrada"
+  ],
+  "limites": {
+    "timeout_s": 5.0,
+    "memoria": "no impuesta"
+  },
+  "coste_estimado": 0.0,
+  "consumo_real": {
+    "ejecuciones": 13,
+    "ms_ultima": 274,
+    "ms_total": 3643
+  },
+  "historial": [
+    {
+      "evento": "creada",
+      "cuando": "2026-12-09T14:23:46Z",
+      "procedencia": "seleccion-por-utilidad"
+    }
+  ],
+  "descendencia": [
+    "extraer-fb00495de6",
+    "formatear-1a6cb038eb"
+  ],
+  "hash": "c9777b62810a98fe4c875a4fcd1e3e7630a9f23cb20a587487eaf08524474a7e"
+}
