@@ -56,6 +56,7 @@ NODOS_PERMITIDOS = {
     ast.USub, ast.UAdd, ast.Eq, ast.NotEq, ast.Lt, ast.LtE, ast.Gt, ast.GtE,
     ast.In, ast.NotIn, ast.Is, ast.IsNot, ast.comprehension, ast.ListComp,
     ast.GeneratorExp, ast.Starred, ast.Import, ast.ImportFrom, ast.alias,
+    ast.Try, ast.ExceptHandler,
 }
 NOMBRES_PROHIBIDOS = {
     "import", "os", "sys", "open", "eval", "exec", "execfile", "compile",
