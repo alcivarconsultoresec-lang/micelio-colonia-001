@@ -197,10 +197,15 @@ def ejecutar(raiz=None, consultar=None):
 
     if consultar is None:
         try:
-            from . import externo
+            # el cliente de proveedores vive en el paquete padre (micelio.externo),
+            # no en micelio.habitat: importarlo mal dejaba el experimento sin especialista
+            from .. import externo
             consultar = externo._consultar
         except Exception as error:  # noqa: BLE001
-            consultar = lambda *a, **k: (_ for _ in ()).throw(error)  # noqa: E731
+            mensaje = "%s: %s" % (type(error).__name__, error)
+
+            def consultar(*args, **kwargs):
+                raise RuntimeError("especialista no disponible: %s" % mensaje)
     try:
         externo = adquirir_externo(consultar)
     except Exception as error:  # noqa: BLE001 - sin red o sin clave: fracaso registrado

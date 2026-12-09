@@ -1,0 +1,78 @@
+{
+  "id": "EXP-ADQUISICION-20261209T201118Z",
+  "fecha": "2026-12-09T20:11:53Z",
+  "hipotesis": "Hay familias que el repertorio de genes no puede resolver combinando; un especialista externo puede aportar la capacidad que falta, que solo se acepta si supera el reservado.",
+  "diseno": {
+    "familia": "conversion de moneda con tasa en el texto",
+    "repertorio": [
+      "tasa"
+    ],
+    "umbral": 0.9,
+    "ciclos_evolucion": 6,
+    "reservado": 2,
+    "nuevos": 1
+  },
+  "solo_evolucion": {
+    "dev": 0.0,
+    "reservado": 0.0,
+    "historial": [
+      {
+        "generacion": 1,
+        "dev": 0.0
+      },
+      {
+        "generacion": 2,
+        "dev": 0.0
+      },
+      {
+        "generacion": 3,
+        "dev": 0.0
+      },
+      {
+        "generacion": 4,
+        "dev": 0.0
+      },
+      {
+        "generacion": 5,
+        "dev": 0.0
+      },
+      {
+        "generacion": 6,
+        "dev": 0.0
+      }
+    ]
+  },
+  "especialista": {
+    "ok": false,
+    "motivo": "ProveedorError: sin proveedor disponible: "
+  },
+  "registro": {
+    "aceptada": false,
+    "motivo": "ProveedorError: sin proveedor disponible: "
+  },
+  "transferencia": null,
+  "checkpoint": {
+    "ciclo": 1,
+    "actualizado": "2026-12-09T20:11:53Z",
+    "ultimo_resultado": {
+      "herramientas": 0
+    }
+  },
+  "condiciones": {
+    "1_repertorio_no_basta": true,
+    "2_fracaso_registrado": true,
+    "3_especialista_consultado": false,
+    "4_programa_valido": false,
+    "5_supera_umbral": false,
+    "6_novedad_no_estructural": false,
+    "7_registrada_con_procedencia": false,
+    "8_transferida_y_ejecutada": false,
+    "9_persistencia": false,
+    "10_sin_pago": true,
+    "11_generaliza": false,
+    "12_reproducible": true
+  },
+  "cumplidas": 4,
+  "total": 12,
+  "veredicto": "no_demostrada"
+}
