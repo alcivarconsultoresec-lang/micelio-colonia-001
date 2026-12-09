@@ -191,7 +191,13 @@ class Habitat:
         herramienta = self.herramienta(herramienta_id)
         if herramienta is None:
             return {"ok": False, "motivo": "herramienta inexistente"}
-        ejecución = herramienta.ejecutar({"texto": "prueba de transferencia"})
+        # se prueba con el primer caso declarado por el propio artefacto: un texto
+        # generico puede no cumplir su contrato y rechazar una transferencia valida
+        if herramienta.pruebas:
+            entrada_prueba = herramienta.pruebas[0].get("entrada") or {}
+        else:
+            entrada_prueba = {"texto": "prueba de transferencia"}
+        ejecución = herramienta.ejecutar(entrada_prueba)
         if not ejecución.ok:
             return {"ok": False, "motivo": "el artefacto no ejecuta",
                     "error": ejecución.error}

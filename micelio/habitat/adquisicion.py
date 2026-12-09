@@ -76,7 +76,9 @@ PROMPT = """Escribe un programa Python que resuelva TODAS las entradas de esta f
 La entrada es una frase como: 'convertir 12 USD a EUR tasa 0,92'
 Debes devolver un diccionario con la clave 'importe' (la cantidad convertida,
 redondeada a 2 decimales). La tasa puede venir con coma o con punto decimal.
-No uses red ni ficheros. Devuelve SOLO codigo Python valido, sin explicaciones,
+Si la entrada no contiene los datos necesarios, devuelve un diccionario vacio
+en lugar de lanzar una excepcion. No uses red ni ficheros.
+Devuelve SOLO codigo Python valido, sin explicaciones,
 definiendo exactamente: def resolver(entrada):
 Ejemplos:
 convertir 12 USD a EUR tasa 0,92 -> {'importe': 11.04}
