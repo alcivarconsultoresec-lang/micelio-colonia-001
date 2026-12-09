@@ -383,7 +383,11 @@ def paso(estado, rng, config):
         supervivientes = colonia["esporas"][: max(2, len(colonia["esporas"]) // 2)]
         nuevas = []
         while len(supervivientes) + len(nuevas) < config["tamano_colonia"]:
-            padre = rng.choice(supervivientes)
+            if config.get("seleccion_intra"):
+                pesos = [max(0.01, float(e.get("aptitud") or 0.0)) for e in supervivientes]
+                padre = rng.choices(supervivientes, weights=pesos, k=1)[0]
+            else:
+                padre = rng.choice(supervivientes)
             nuevas.append(nueva_espora(
                 rng, generacion, padre, tareas, config.get("capacidades", False),
                 permitir_adquisicion=not any(str(x).startswith("cognitiva:") for x in tareas)))
@@ -774,6 +778,8 @@ def main(argv=None):
                         help="presupuesto de tiempo de pared (0 = sin limite)")
     parser.add_argument("--novedad-cada", type=int, default=0,
                         help="cada N generaciones nace una tarea nueva (mundo abierto)")
+    parser.add_argument("--seleccion-intra", action="store_true",
+                        help="la descendencia favorece a las esporas con mayor aptitud")
     parser.add_argument("--cognitivo", action="store_true",
                         help="añade un habitat cognitivo con tareas de capacidad")
     parser.add_argument("--cognitivo-familia", default="unidades")
@@ -808,6 +814,7 @@ def main(argv=None):
         "diversidad": args.diversidad,
         "mundo_abierto": args.mundo_abierto,
         "herramientas": args.herramientas,
+        "seleccion_intra": args.seleccion_intra,
         "cognitivo": args.cognitivo,
         "cognitivo_familia": args.cognitivo_familia,
         "capacidad": args.capacidad,

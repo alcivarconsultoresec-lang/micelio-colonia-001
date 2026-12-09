@@ -161,5 +161,61 @@ class TestCapacidad(unittest.TestCase):
             externo._consultar("hola", preferido="deepseek")
 
 
+class TestMotorCognitivo(unittest.TestCase):
+    """Integracion en el motor real: seleccion intra-colonia y fijacion."""
+
+    def _capacidad(self):
+        resolver = cognitivas.compilar(PROGRAMA)
+        holdout = cognitivas.puntuar("fechas", resolver, cognitivas.SEMILLAS_HOLDOUT)
+        return cognitivas.CapacidadCognitiva(
+            "fechas", PROGRAMA,
+            {"modelo": "stub", "proveedor": "stub", "consultas": 1},
+            {"holdout": holdout["score"], "utilidad": 1.0,
+             "umbral": 0.05, "seleccionada": True})
+
+    def _correr(self, base, **cambios):
+        from micelio import colonizacion
+        config = {
+            "generaciones": 5, "tamano_colonia": 8, "max_colonias": 20,
+            "habitat_inicial": "cruce", "seed": 5, "reanudar": False,
+            "dispersion_predictiva": False, "umbral_dispersion": 0.45,
+            "max_segundos": 0, "novedad_cada": 0, "cognitivo": True,
+            "cognitivo_familia": "fechas", "capacidad": None,
+            "inyectar_en": 1, "herramientas": False, "umbral_herramienta": 0.1,
+            "cuota_linaje": 0.0, "mundo_abierto": False, "perturbacion_cada": 0,
+            "perturbacion_tareas": 2, "diversidad": 0.6, "capacidades": True,
+            "usar_capacidades": True, "seleccion_intra": False,
+        }
+        config.update(cambios)
+        colonizacion.ejecutar(config, base=base)
+        with open(os.path.join(base, "estado.json"), encoding="utf-8") as handle:
+            return json.load(handle)
+
+    @staticmethod
+    def _fraccion(estado):
+        esporas = [e for c in estado.get("colonias") or []
+                   if c.get("habitat") == "cognitivo" for e in c.get("esporas") or []]
+        if not esporas:
+            return 0.0
+        portadoras = sum(1 for e in esporas
+                         if any(str(x).startswith("cognitiva:")
+                                for x in (e.get("capacidades") or [])))
+        return portadoras / len(esporas)
+
+    def test_ancestros_sin_capacidad_no_saben(self):
+        base = os.path.join(".test-tmp", "motor-sin-capacidad")
+        os.makedirs(base, exist_ok=True)
+        estado = self._correr(base)
+        self.assertEqual(self._fraccion(estado), 0.0)
+
+    def test_seleccion_intra_fija_la_capacidad(self):
+        from micelio import colonizacion
+        colonizacion._CACHE_CAPACIDADES["fechas"] = self._capacidad()
+        base = os.path.join(".test-tmp", "motor-con-seleccion")
+        os.makedirs(base, exist_ok=True)
+        estado = self._correr(base, capacidad="cog-fechas-stub", seleccion_intra=True)
+        self.assertGreaterEqual(self._fraccion(estado), 0.5)
+
+
 if __name__ == "__main__":
     unittest.main()

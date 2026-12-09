@@ -61,6 +61,7 @@ def _config(base, **cambios):
         "max_segundos": 0,
         "novedad_cada": 0,
         "cognitivo": True,
+        "seleccion_intra": True,
         "cognitivo_familia": "unidades",
         "capacidad": None,
         "inyectar_en": 2,
@@ -98,7 +99,19 @@ def _metricas(estado):
         "transferidas_a_vecinas": max(transferidas) if transferidas else 0,
         "capacidad_inyectada": estado.get("capacidad_inyectada"),
         "generaciones_con_capacidad": sum(1 for n in esporas if n > 0),
+        "fraccion_final_portadoras": _fraccion_final(estado),
     }
+
+
+def _fraccion_final(estado):
+    colonias = [c for c in estado.get("colonias") or []
+                if c.get("habitat") == "cognitivo"]
+    esporas = [e for c in colonias for e in c.get("esporas") or []]
+    if not esporas:
+        return 0.0
+    portadoras = sum(1 for e in esporas
+                     if any(str(x).startswith("cognitiva:") for x in (e.get("capacidades") or [])))
+    return round(portadoras / len(esporas), 6)
 
 
 def ejecutar(familia="unidades", capacidad=None, generaciones=10, inyectar_en=2,
@@ -123,7 +136,18 @@ def ejecutar(familia="unidades", capacidad=None, generaciones=10, inyectar_en=2,
     estado_anc = _estado(base_anc)
     met_anc = _metricas(estado_anc)
 
-    # 2) Descendientes: capacidad inyectada
+    # 2a) Control: capacidad inyectada SIN seleccion intra-colonia
+    base_control = os.path.join(raiz, "sin_seleccion")
+    if os.path.isdir(base_control):
+        for nombre in os.listdir(base_control):
+            if nombre.endswith(".json") or nombre.endswith(".log"):
+                os.unlink(os.path.join(base_control, nombre))
+    colonizacion.ejecutar(_config(base_control, generaciones=generaciones,
+                                  capacidad=capacidad, inyectar_en=inyectar_en,
+                                  seleccion_intra=False), base=base_control)
+    met_control = _metricas(_estado(base_control))
+
+    # 2b) Descendientes: capacidad inyectada CON seleccion intra-colonia
     colonizacion.ejecutar(_config(base_desc, generaciones=generaciones,
                                   capacidad=capacidad, inyectar_en=inyectar_en),
                           base=base_desc)
@@ -146,6 +170,8 @@ def ejecutar(familia="unidades", capacidad=None, generaciones=10, inyectar_en=2,
         "mejora_sobre_ancestros": (
             (met_desc["aptitud_cognitiva_maxima"] or 0.0)
             - (met_anc["aptitud_cognitiva_maxima"] or 0.0)),
+        "fijacion_con_seleccion": met_desc["fraccion_final_portadoras"],
+        "fijacion_sin_seleccion": met_control["fraccion_final_portadoras"],
         "transferencia_a_vecinas": met_desc["transferidas_a_vecinas"],
         "interrupcion_guardada": met_corte["generacion"] is not None,
         "capacidad_sobrevive_reinicio": (
@@ -155,7 +181,8 @@ def ejecutar(familia="unidades", capacidad=None, generaciones=10, inyectar_en=2,
     cumple = (condiciones["ancestros_sin_capacidad"]
               and condiciones["descendientes_con_capacidad"]
               and condiciones["mejora_sobre_ancestros"] > 0.5
-              and condiciones["transferencia_a_vecinas"] > 0
+              and condiciones["fijacion_con_seleccion"] >= 0.9
+              and condiciones["fijacion_con_seleccion"] > condiciones["fijacion_sin_seleccion"]
               and condiciones["capacidad_sobrevive_reinicio"])
 
     registro = {
@@ -167,12 +194,13 @@ def ejecutar(familia="unidades", capacidad=None, generaciones=10, inyectar_en=2,
         "diseno": {"familia": familia, "capacidad": capacidad,
                    "generaciones": generaciones, "inyectar_en": inyectar_en,
                    "motor": "micelio.colonizacion con habitat cognitivo"},
-        "fases": {"ancestros": met_anc, "descendientes": met_desc,
+        "fases": {"ancestros": met_anc, "sin_seleccion": met_control,
+                  "descendientes": met_desc,
                   "interrupcion": met_corte, "reanudado": met_reanudado},
         "condiciones": condiciones,
-        "veredicto": ("colonia_descendiente_mejora" if cumple else "no_demostrada"),
-        "decision": ("CONSERVAR: la capacidad heredada se usa en el motor real y "
-                     "sobrevive a la interrupcion." if cumple else
+        "veredicto": ("capacidad_fijada_por_seleccion" if cumple else "no_demostrada"),
+        "decision": ("CONSERVAR: la seleccion intra-colonia fija la capacidad heredada, "
+                     "que se usa en el motor real y sobrevive a la interrupcion." if cumple else
                      "NO CONSERVAR: alguna condicion no se cumple."),
     }
     destino = os.path.join(raiz, registro["id"])
