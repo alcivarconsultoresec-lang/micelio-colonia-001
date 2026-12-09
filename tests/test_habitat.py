@@ -385,5 +385,40 @@ class TestAdaptacion(unittest.TestCase):
         self.assertGreaterEqual(metricas["retencion_mundo_a"], 0.9)
 
 
+class TestAcumulacion(unittest.TestCase):
+    def setUp(self):
+        from micelio.habitat import acumulacion
+        self.ac = acumulacion
+        self.raiz = os.path.join(BASE, "acum")
+        import shutil
+        shutil.rmtree(self.raiz, ignore_errors=True)
+        os.makedirs(self.raiz, exist_ok=True)
+        self.registro = os.path.join(self.raiz, "registro.json")
+
+    def test_acumula_entre_corridas(self):
+        primero, resultado1 = self.ac.ejecutar(self.registro, self.raiz)
+        self.assertGreaterEqual(len(primero["capacidades"]), 2)
+        self.ac.guardar(primero, self.registro)
+        segundo, resultado2 = self.ac.ejecutar(self.registro, self.raiz)
+        self.assertGreaterEqual(len(segundo["capacidades"]),
+                                len(primero["capacidades"]))
+        eventos = [h["evento"] for h in segundo["historial"]]
+        self.assertIn("mejora", eventos)
+        # la aceptacion nunca puede empeorar el reservado
+        for resultado in (resultado1, resultado2):
+            if resultado["aceptada"]:
+                self.assertGreaterEqual(resultado["propuesta_reservado"],
+                                        resultado["reservado_antes"] - 1e-9)
+
+    def test_registro_persistente_y_versionado(self):
+        registro, _ = self.ac.ejecutar(self.registro, self.raiz)
+        self.ac.guardar(registro, self.registro)
+        releido = self.ac.cargar(self.registro)
+        versiones = [c["version"] for c in releido["capacidades"]]
+        self.assertEqual(versiones, sorted(versiones))
+        self.assertGreaterEqual(len(set(versiones)), 2)
+        self.assertIn("mejor_actual", releido)
+
+
 if __name__ == "__main__":
     unittest.main()

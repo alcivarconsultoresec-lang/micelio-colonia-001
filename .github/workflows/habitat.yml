@@ -120,6 +120,25 @@ jobs:
           cat .runs/adaptacion.log
           exit 0
 
+      - name: Checkout del registro persistente (rama estado)
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: estado
+          path: .state-repo
+          fetch-depth: 1
+
+      - name: Acumulacion de capacidades entre corridas
+        run: |
+          set +e
+          {
+            echo "fecha: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            python -m micelio.habitat.acumulacion               --registro .state-repo/capacidades/registro.json               --salida .runs/capacidades/registro.json               --evidencia experimentos/habitat
+            echo "acumulacion devolvio $?"
+          } > .runs/acumulacion.log 2>&1
+          cat .runs/acumulacion.log
+          exit 0
+
       - name: Publicar evidencia en la rama estado
         if: always()
         env:
@@ -184,6 +203,16 @@ jobs:
             cp -r "$ultimo_ad/habitat" .pub/estado/habitat/adaptacion/estado_runtime 2>/dev/null
           fi
           cp .runs/adaptacion.log .pub/estado/habitat/adaptacion.log 2>/dev/null
+          if [ -f .runs/capacidades/registro.json ]; then
+            mkdir -p .pub/estado/capacidades
+            cp .runs/capacidades/registro.json .pub/estado/capacidades/registro.json
+          fi
+          ultimo_ac=$(ls -d experimentos/habitat/EXP-ACUMULACION-* 2>/dev/null | sort | tail -1)
+          if [ -n "$ultimo_ac" ]; then
+            mkdir -p .pub/estado/habitat/acumulacion
+            cp "$ultimo_ac/resultado.json" .pub/estado/habitat/acumulacion/resultado.json 2>/dev/null
+          fi
+          cp .runs/acumulacion.log .pub/estado/habitat/acumulacion.log 2>/dev/null
           cp .runs/habitat.log .pub/estado/habitat.log 2>/dev/null
           cd .pub/estado
           git config user.name "MICELIO habitat"
