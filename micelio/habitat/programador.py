@@ -286,10 +286,17 @@ def verificar_pipeline(herramienta, a, b):
         salida = ejecucion.salida or {}
         comun = bool(salida.get("comunes"))
         paso_b = salida.get("paso_b") or {}
-        resultados.append({"caso": caso.get("nombre"), "ok": ejecucion.ok,
+        ok = ejecucion.ok and comun and bool(paso_b)
+        resultados.append({"caso": caso.get("nombre"), "ok": ok,
                            "comun": comun, "paso_b": paso_b,
                            "error": ejecucion.error})
-    return {"ok": all(r["ok"] and r["comun"] and r["paso_b"] for r in resultados),
+        if ok:
+            # prueba de regresion generada: fija la salida observada para que el
+            # artefacto sea verificable al transferirse (no viaja sin pruebas)
+            herramienta.pruebas.append({"nombre": "regresion: %s" % caso.get("nombre"),
+                                        "entrada": caso.get("entrada") or {},
+                                        "salida": salida})
+    return {"ok": all(r["ok"] for r in resultados) and bool(resultados),
             "resultados": resultados}
 
 

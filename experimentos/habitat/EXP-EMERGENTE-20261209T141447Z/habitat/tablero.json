@@ -1,0 +1,102 @@
+{
+  "publicaciones": [
+    {
+      "cuando": "2026-12-09T14:15:02Z",
+      "tipo": "oferta_capacidad",
+      "datos": {
+        "herramienta": "clasificar-5900cf4088",
+        "tipo": "clasificacion",
+        "contrato": {
+          "entrada": {
+            "tipo": "dict",
+            "campos": [
+              "texto"
+            ]
+          },
+          "salida": {
+            "tipo": "dict",
+            "campos": [
+              "categoria",
+              "puntajes"
+            ]
+          }
+        },
+        "colonia": "col-2b3ef45f"
+      }
+    },
+    {
+      "cuando": "2026-12-09T14:15:02Z",
+      "tipo": "oferta_capacidad",
+      "datos": {
+        "herramienta": "extraer-fb00495de6",
+        "tipo": "extraccion",
+        "contrato": {
+          "entrada": {
+            "tipo": "dict",
+            "campos": [
+              "texto"
+            ]
+          },
+          "salida": {
+            "tipo": "dict",
+            "campos": [
+              "campos",
+              "campos_encontrados"
+            ]
+          }
+        },
+        "colonia": "col-37adf63b"
+      }
+    },
+    {
+      "cuando": "2026-12-09T14:15:02Z",
+      "tipo": "oferta_capacidad",
+      "datos": {
+        "herramienta": "formatear-1a6cb038eb",
+        "tipo": "formateo",
+        "contrato": {
+          "entrada": {
+            "tipo": "dict",
+            "campos": [
+              "campos"
+            ],
+            "opcionales": [
+              "categoria"
+            ]
+          },
+          "salida": {
+            "tipo": "dict",
+            "campos": [
+              "ficha",
+              "categoria"
+            ]
+          }
+        },
+        "colonia": "col-26246c9f"
+      }
+    },
+    {
+      "cuando": "2026-12-09T14:15:04Z",
+      "tipo": "composicion_emergente",
+      "datos": {
+        "herramienta": "pipeline-fb49f64a73-extraeformat",
+        "dependencias": [
+          "extraer-fb00495de6",
+          "formatear-1a6cb038eb"
+        ],
+        "descubierta_por": "col-2e9c98bb",
+        "sintesis": "contratos"
+      }
+    },
+    {
+      "cuando": "2026-12-09T14:15:05Z",
+      "tipo": "transferencia",
+      "datos": {
+        "herramienta": "pipeline-fb49f64a73-extraeformat",
+        "desde": "col-2e9c98bb",
+        "hacia": "col-42f651cc",
+        "hash": "feec0ff4bde3a4f157c18d4b14c61f30f19bc746f9604c62bdce1163c259a6b4"
+      }
+    }
+  ]
+}
