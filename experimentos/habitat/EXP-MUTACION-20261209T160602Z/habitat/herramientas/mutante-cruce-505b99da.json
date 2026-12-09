@@ -1,0 +1,118 @@
+{
+  "id": "mutante-cruce-505b99da",
+  "nombre": "lector mutante cruce",
+  "tipo": "lectura",
+  "version": 1,
+  "codigo": "def main(entrada):\n    import re\n    texto = entrada.get(\"texto\") or \"\"\n    campos = {}\n    m = re.search(r\"pedido\\s*[:#]?\\s*([A-Za-z0-9\\-]+)\", texto, re.I)\n    if m:\n        campos[\"pedido\"] = m.group(1)\n    m = re.search(r\"unidades?\\s*[:=]?\\s*(\\d+)\", texto, re.I)\n    if m:\n        campos[\"unidades\"] = int(m.group(1))\n# gen:cliente\n    m = re.search(r\"cliente\\s*[:=]?\\s*([A-Za-zÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑñ ]{1,30})\", texto, re.I)\n    if m:\n        campos[\"cliente\"] = m.group(1).strip()\n# gen:descuento\n    m = re.search(r\"descuento\\s*[:=]?\\s*(\\d+(?:[.,]\\d+)?)\\s*%?\", texto, re.I)\n    if m:\n        campos[\"descuento\"] = float(m.group(1).replace(\",\", \".\"))\n# gen:fecha_iso\n    m = re.search(r\"fecha\\s*[:=]?\\s*(\\d{4}-\\d{2}-\\d{2})\", texto, re.I)\n    if m:\n        campos[\"fecha\"] = m.group(1)\n# gen:precio_punto\n    m = re.search(r\"precio(?:\\s+unitario)?\\s*[:=]?\\s*(\\d+(?:\\.\\d+)?)\", texto, re.I)\n    if m and \"precio\" not in campos:\n        campos[\"precio\"] = float(m.group(1))\n    return {\"campos\": campos}\n",
+  "contrato": {
+    "entrada": {
+      "tipo": "dict",
+      "campos": [
+        "texto"
+      ]
+    },
+    "salida": {
+      "tipo": "dict",
+      "campos": [
+        "campos"
+      ]
+    }
+  },
+  "procedencia": {
+    "origen": "mutacion",
+    "colonia": "col-2da61665",
+    "fecha": "2026-12-09T16:06:55Z",
+    "genes": [
+      "cliente",
+      "descuento",
+      "fecha_iso",
+      "precio_punto"
+    ],
+    "consultas_externas": 0
+  },
+  "dependencias": [],
+  "pruebas": [
+    {
+      "nombre": "regresion: pedido: B-1 unidades",
+      "entrada": {
+        "texto": "pedido: B-1 unidades: 7 precio: 2,25"
+      },
+      "salida": {
+        "campos": {
+          "pedido": "B-1",
+          "unidades": 7,
+          "precio": 2.0
+        }
+      }
+    },
+    {
+      "nombre": "regresion: pedido: B-2 unidades",
+      "entrada": {
+        "texto": "pedido: B-2 unidades: 8 precio: 9.5 fecha: 2025-12-31"
+      },
+      "salida": {
+        "campos": {
+          "pedido": "B-2",
+          "unidades": 8,
+          "fecha": "2025-12-31",
+          "precio": 9.5
+        }
+      }
+    },
+    {
+      "nombre": "regresion: pedido: B-3 unidades",
+      "entrada": {
+        "texto": "pedido: B-3 unidades: 9 descuento: 5"
+      },
+      "salida": {
+        "campos": {
+          "pedido": "B-3",
+          "unidades": 9,
+          "descuento": 5.0
+        }
+      }
+    },
+    {
+      "nombre": "regresion: pedido: B-4 unidades",
+      "entrada": {
+        "texto": "pedido: B-4 unidades: 2 cliente: Ana Perez"
+      },
+      "salida": {
+        "campos": {
+          "pedido": "B-4",
+          "unidades": 2,
+          "cliente": "Ana Perez"
+        }
+      }
+    }
+  ],
+  "etiquetas": [
+    "lectura",
+    "mutacion"
+  ],
+  "runtime": "python-sandbox",
+  "permisos": [
+    "sin-red",
+    "sin-sistema",
+    "solo-lectura-entrada"
+  ],
+  "limites": {
+    "timeout_s": 5.0,
+    "memoria": "no impuesta"
+  },
+  "coste_estimado": 0.0,
+  "consumo_real": {
+    "ejecuciones": 17,
+    "ms_ultima": 188,
+    "ms_total": 1980
+  },
+  "historial": [
+    {
+      "evento": "creada",
+      "cuando": "2026-12-09T16:06:55Z",
+      "procedencia": "mutacion"
+    }
+  ],
+  "descendencia": [],
+  "hash": "e3174d3725469e68c23ee4cc626c8a5965deba0f5e689211774f4ea586d41756"
+}

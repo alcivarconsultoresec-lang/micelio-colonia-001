@@ -240,10 +240,11 @@ def _linaje_seleccion(colonia, semilla):
 
 
 def _linaje_control(colonia, semilla):
+    """Control justo: MISMO presupuesto de mutaciones que la seleccion intenta."""
     rng = random.Random(semilla + 1000)
     codigo = BASE
     aplicadas = []
-    for _ in range(GENERACIONES):
+    for _ in range(GENERACIONES * MUTANTES):
         mutacion = mutar(codigo, rng)
         if mutacion is None:
             continue
@@ -355,7 +356,9 @@ def ejecutar(raiz=None):
                    "generaciones": GENERACIONES, "mutantes_por_generacion": MUTANTES,
                    "semillas": list(SEMILLAS), "desarrollo": len(DESARROLLO),
                    "reservado": len(RESERVADO), "nuevos": len(NUEVOS),
-                   "criterio": "media en reservado por semilla; control = caminata aleatoria"},
+                   "criterio": ("media en reservado por semilla; control = caminata aleatoria "
+                                "con el mismo numero de mutaciones intentadas (presupuesto igualado)"),
+                   "presupuesto_igualado": GENERACIONES * MUTANTES},
         "seleccion": [{k: v for k, v in s.items() if not k.startswith("_")} for s in seleccion],
         "control": controles,
         "comparacion": {"seleccion_media": _media(sel_scores),
