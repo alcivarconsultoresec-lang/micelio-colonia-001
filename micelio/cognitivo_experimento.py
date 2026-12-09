@@ -26,6 +26,28 @@ from . import colonizacion
 BASE = os.path.join("experimentos", "cognitivo")
 
 
+def _capacidad_seleccionada(familia, raiz=os.path.join("experimentos", "cognitivas")):
+    """Id de la ultima capacidad seleccionada de la familia (o None)."""
+    if not os.path.isdir(raiz):
+        return None
+    candidatos = []
+    for nombre in os.listdir(raiz):
+        archivo = os.path.join(raiz, nombre, "capacidad.json")
+        if not os.path.exists(archivo):
+            continue
+        try:
+            with open(archivo, "r", encoding="utf-8") as handle:
+                datos = json.load(handle)
+        except (OSError, json.JSONDecodeError):
+            continue
+        if datos.get("familia") != familia:
+            continue
+        if not (datos.get("utilidad") or {}).get("seleccionada"):
+            continue
+        candidatos.append((datos.get("procedencia", {}).get("fecha") or "", datos.get("id")))
+    return sorted(candidatos)[-1][1] if candidatos else None
+
+
 def _config(base, **cambios):
     config = {
         "generaciones": 10,
@@ -83,6 +105,10 @@ def ejecutar(familia="unidades", capacidad=None, generaciones=10, inyectar_en=2,
              raiz=BASE):
     """Corre las tres fases y devuelve el registro con veredicto."""
     os.makedirs(raiz, exist_ok=True)
+    if capacidad is None:
+        capacidad = _capacidad_seleccionada(familia)
+        if capacidad:
+            print("capacidad seleccionada automaticamente: %s" % capacidad, flush=True)
     base_anc = os.path.join(raiz, "ancestros")
     base_desc = os.path.join(raiz, "descendientes")
     base_corte = os.path.join(raiz, "interrupcion")
