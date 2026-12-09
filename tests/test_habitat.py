@@ -1,111 +1,162 @@
-"""Pruebas de hábitat y continuidad (Objetivos 3 y 4 de la orden nocturna)."""
+"""Pruebas del ecosistema/hábitat (MICELIO arquitectura C)."""
 
 import json
 import os
 import unittest
 
-from micelio import continuidad, habitat
+from micelio.habitat import Habitat, Herramienta, Planificador
+from micelio.habitat import programador, sandbox
 
-try:
-    from .helpers import fresh_dir
-except ImportError:  # discover -s tests
-    from helpers import fresh_dir
+BASE = os.path.join(".test-tmp", "habitat")
+
+
+def _limpiar(nombre):
+    import shutil
+    ruta = os.path.join(BASE, nombre)
+    shutil.rmtree(ruta, ignore_errors=True)
+    return ruta
+
+
+class TestSandbox(unittest.TestCase):
+    def test_bloquea_red_subproceso_escritura_y_os(self):
+        salida = sandbox.verificar_aislamiento(os.path.join(BASE, "sandbox"))
+        self.assertTrue(salida["aislado"], salida)
+        for clave in ("red", "subproceso", "escritura", "import_os"):
+            self.assertFalse(salida[clave]["ok"], clave)
+
+    def test_ejecuta_codigo_permitido(self):
+        resultado = sandbox.ejecutar(
+            "def main(e):\n    return {'doble': e['x'] * 2}",
+            {"x": 21}, raiz=os.path.join(BASE, "sandbox"))
+        self.assertTrue(resultado.ok)
+        self.assertEqual(resultado.salida, {"doble": 42})
+
+    def test_corta_por_tiempo(self):
+        resultado = sandbox.ejecutar(
+            "def main(e):\n    while True:\n        pass",
+            {}, timeout=0.5, raiz=os.path.join(BASE, "sandbox"))
+        self.assertFalse(resultado.ok)
+        self.assertIn("tiempo", resultado.error or "")
+
+
+class TestHerramientas(unittest.TestCase):
+    def test_extractor_se_verifica(self):
+        herramienta = programador.programar_extractor("col-a")
+        self.assertTrue(herramienta.verificar()["ok"])
+        ejecucion = herramienta.ejecutar({"texto": "pedido: X-1 unidades: 2 precio: 9,5"})
+        self.assertTrue(ejecucion.ok)
+        self.assertEqual(ejecucion.salida["campos"]["pedido"], "X-1")
+
+    def test_clasificador_se_verifica(self):
+        herramienta = programador.programar_clasificador("col-b")
+        self.assertTrue(herramienta.verificar()["ok"])
+
+    def test_manifiesto_tiene_contrato_hash_y_procedencia(self):
+        herramienta = programador.programar_extractor("col-a")
+        datos = herramienta.a_json()
+        for clave in ("id", "contrato", "hash", "procedencia", "pruebas", "permisos",
+                      "limites", "historial", "descendencia", "dependencias"):
+            self.assertIn(clave, datos)
+        self.assertEqual(len(herramienta.hash), 64)
+
+    def test_persistencia_de_artefacto(self):
+        herramienta = programador.programar_clasificador("col-b")
+        ruta = herramienta.guardar(_limpiar("herramientas"))
+        recargada = Herramienta.cargar(ruta)
+        self.assertEqual(recargada.hash, herramienta.hash)
+        self.assertTrue(recargada.verificar()["ok"])
+
+
+class TestComposicion(unittest.TestCase):
+    def test_compuesta_depende_de_ambas(self):
+        extraer = programador.programar_extractor("col-a")
+        clasificar = programador.programar_clasificador("col-b")
+        compuesta = programador.componer("col-c", extraer, clasificar)
+        self.assertEqual(set(compuesta.dependencias), {extraer.id, clasificar.id})
+        self.assertTrue(compuesta.verificar()["ok"], compuesta.verificar())
+        ejecucion = compuesta.ejecutar({"texto": "Factura pedido: C-3 unidades: 5"})
+        self.assertTrue(ejecucion.ok)
+        self.assertEqual(ejecucion.salida["campos"]["pedido"], "C-3")
+        self.assertEqual(ejecucion.salida["categoria"], "factura")
 
 
 class TestHabitat(unittest.TestCase):
-    def test_detecta_sin_red_y_sigue_viable(self):
-        base = fresh_dir("hab-")
-        informe = habitat.detectar(base=base, probar_red=False)
-        self.assertTrue(informe["escritura"]["ok"])
-        self.assertFalse(informe["red"]["ok"])
-        self.assertTrue(informe["viable"])
-        self.assertGreaterEqual(informe["presupuesto_recomendado"]["generaciones"], 1)
-        self.assertIn("deterministic", informe["proveedores_disponibles"])
+    def setUp(self):
+        self.base = _limpiar("nucleo")
+        self.habitat = Habitat(self.base, "habitat-test")
+        self.plan = Planificador(self.habitat)
 
-    def test_seleccionar_apaga_consultas_sin_red(self):
-        base = fresh_dir("hab-sel-")
-        informe = habitat.detectar(base=base, probar_red=False)
-        config = {"poblacion": 99, "generaciones": 99, "consultar": True}
-        ajustada = habitat.seleccionar(config, informe)
-        self.assertFalse(ajustada["consultar"])
-        self.assertLessEqual(ajustada["poblacion"], 12)
-        self.assertIn("motivo_ajuste", ajustada)
+    def test_identidad_y_recursos(self):
+        estado = self.habitat.estado()
+        self.assertTrue(estado["habitat"]["id"].startswith("hab-"))
+        self.assertGreaterEqual(estado["recursos"]["cpu"], 1)
 
-    def test_seleccionar_sin_escritura_detiene(self):
-        config = {"poblacion": 8, "generaciones": 8, "consultar": False}
-        informe = {"presupuesto_recomendado": {"generaciones": 8, "poblacion": 8},
-                   "red": {"ok": False}, "escritura": {"ok": False}, "viable": False}
-        self.assertEqual(habitat.seleccionar(config, informe)["generaciones"], 0)
+    def test_colonias_especializadas(self):
+        a = self.habitat.crear_colonia("a", ["extraccion"])
+        b = self.habitat.crear_colonia("b", ["clasificacion"])
+        self.assertNotEqual(a["id"], b["id"])
+        self.assertEqual(len(self.habitat.colonias()), 2)
 
-    def test_vigilar_detecta_perdida_de_red(self):
-        previo = {"red": {"ok": True}, "escritura": {"ok": True},
-                  "proveedores_disponibles": ["deterministic", "openrouter"], "viable": True}
-        actual = {"red": {"ok": False}, "escritura": {"ok": True},
-                  "proveedores_disponibles": ["deterministic"], "viable": True}
-        informe = habitat.vigilar(previo, actual)
-        self.assertTrue(informe["degradado"])
-        self.assertIn("perdida de red", informe["cambios"])
-        self.assertIn("proveedores perdidos", " ".join(informe["cambios"]))
-
-    def test_vigilar_sin_cambios(self):
-        igual = {"red": {"ok": True}, "escritura": {"ok": True},
-                 "proveedores_disponibles": ["deterministic"], "viable": True}
-        self.assertFalse(habitat.vigilar(igual, dict(igual))["degradado"])
-
-
-class TestContinuidad(unittest.TestCase):
-    def _estado(self, directorio, generacion=4):
-        os.makedirs(directorio, exist_ok=True)
-        ruta = os.path.join(directorio, "estado.json")
-        with open(ruta, "w", encoding="utf-8") as handle:
-            json.dump({"version": "5.0", "generacion": generacion,
-                       "poblacion": [{"id": "e_1", "capacidades": ["clasificacion"]}]}, handle)
-        return ruta
-
-    def test_exportar_e_importar_conserva_estado(self):
-        origen = fresh_dir("cont-a-")
-        destino = fresh_dir("cont-b-")
-        estado = self._estado(origen, generacion=7)
-        paquete = continuidad.exportar(estado, destino, origen="test", commit="abc123")
-        self.assertTrue(paquete["ok"])
-        self.assertEqual(paquete["generacion"], 7)
-
-        restaurado = os.path.join(origen, "restaurado.json")
-        resultado = continuidad.importar(paquete["paquete"], restaurado)
+    def test_transferencia_ejecuta_en_destino(self):
+        a = self.habitat.crear_colonia("a", ["extraccion"])
+        b = self.habitat.crear_colonia("b", ["uso"])
+        herramienta = programador.programar_extractor(a["id"])
+        self.habitat.registrar_herramienta(herramienta, a["id"])
+        resultado = self.habitat.transferir(a["id"], b["id"], herramienta.id)
         self.assertTrue(resultado["ok"])
-        self.assertEqual(resultado["generacion"], 7)
-        with open(restaurado, encoding="utf-8") as handle:
-            self.assertEqual(json.load(handle)["generacion"], 7)
+        self.assertTrue(resultado["ejecutada_en_destino"])
+        ids = [c["id"] for c in self.habitat.capacidades_de(b["id"])]
+        self.assertIn(herramienta.id, ids)
 
-    def test_paquete_corrupto_se_rechaza(self):
-        origen = fresh_dir("cont-c-")
-        destino = fresh_dir("cont-d-")
-        estado = self._estado(origen)
-        paquete = continuidad.exportar(estado, destino)
-        ruta = paquete["paquete"]
-        with open(ruta, encoding="utf-8") as handle:
-            datos = json.load(handle)
-        datos["estado"]["generacion"] = 999  # manipulado sin actualizar el hash
-        with open(ruta, "w", encoding="utf-8") as handle:
-            json.dump(datos, handle)
-        resultado = continuidad.importar(ruta, os.path.join(origen, "restaurado.json"))
-        self.assertFalse(resultado["ok"])
-        self.assertIn("hash", resultado["motivo"])
+    def test_descubrimiento_en_tablero(self):
+        a = self.habitat.crear_colonia("a", ["extraccion"])
+        herramienta = programador.programar_extractor(a["id"])
+        self.habitat.registrar_herramienta(herramienta, a["id"])
+        self.habitat.tablero.publicar("oferta", {"herramienta": herramienta.id})
+        encontrados = self.habitat.tablero.buscar(herramienta.id)
+        self.assertTrue(encontrados)
 
-    def test_reanudar_sin_nada_informa(self):
-        base = fresh_dir("cont-e-")
-        resultado = continuidad.reanudar(base=base, candidatos=())
-        self.assertFalse(resultado["ok"])
-        self.assertIn("motivo", resultado)
+    def test_interrupcion_y_reanudacion(self):
+        a = self.habitat.crear_colonia("a", ["extraccion"])
+        self.plan.encolar("programar_extraccion", a["id"])
+        self.plan.encolar("programar_clasificacion", a["id"])
+        self.plan.procesar(limite=1)
+        pendientes = len(self.plan.pendientes())
+        self.assertEqual(pendientes, 1)
+        # proceso nuevo sobre el mismo disco
+        otro = Habitat(self.base, "habitat-test")
+        plan2 = Planificador(otro)
+        self.assertEqual(len(plan2.pendientes()), 1)
+        plan2.procesar()
+        self.assertEqual(len(plan2.pendientes()), 0)
+        self.assertEqual(len(otro.estado()["herramientas"]), 2)
 
-    def test_historial_lista_paquetes(self):
-        directorio = fresh_dir("cont-h-")
-        origen = fresh_dir("cont-i-")
-        estado = self._estado(origen, generacion=3)
-        continuidad.exportar(estado, directorio)
-        lista = continuidad.historial(directorio)
-        self.assertGreaterEqual(len(lista), 1)
-        self.assertEqual(lista[0]["generacion"], 3)
+    def test_observatorio_con_datos_reales(self):
+        from micelio.habitat import observatorio
+        a = self.habitat.crear_colonia("a", ["extraccion"])
+        herramienta = programador.programar_extractor(a["id"])
+        self.habitat.registrar_herramienta(herramienta, a["id"])
+        destino = os.path.join(self.base, "obs.html")
+        observatorio.generar(self.habitat.estado(), destino,
+                             sandbox.verificar_aislamiento(os.path.join(self.base, "sb")))
+        with open(destino, encoding="utf-8") as handle:
+            html = handle.read()
+        self.assertIn("MICELIO · Hábitat", html)
+        self.assertIn(herramienta.id[:18], html)
+
+
+class TestPruebaDeFuego(unittest.TestCase):
+    def test_experimento_completo(self):
+        from micelio.habitat import experimento
+        registro = experimento.ejecutar(os.path.join(BASE, "fuego"))
+        self.assertIn(registro["veredicto"], ("habitat_funcional", "habitat_parcial"))
+        self.assertGreaterEqual(registro["cumplidas"], 13, registro["condiciones"])
+        self.assertTrue(registro["condiciones"]["1_runtime_operativo"])
+        self.assertTrue(registro["condiciones"]["2_sandbox_aislado"])
+        self.assertTrue(registro["condiciones"]["10_nueva_herramienta_cooperativa"])
+        self.assertTrue(registro["condiciones"]["11_herencia_y_uso"])
+        self.assertTrue(registro["condiciones"]["12_recuperacion_tras_interrupcion"])
+        self.assertTrue(os.path.exists(os.path.join(BASE, "fuego", "resultado.json")))
 
 
 if __name__ == "__main__":

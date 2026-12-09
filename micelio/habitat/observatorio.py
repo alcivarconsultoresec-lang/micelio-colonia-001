@@ -1,0 +1,149 @@
+"""Observatorio del hábitat: cada indicador sale del estado real."""
+
+import html
+import json
+import os
+import shutil
+
+_CSS = """
+:root{--fondo:#0d1117;--panel:#161b22;--borde:#30363d;--texto:#e6edf3;--tenue:#8b949e;
+--verde:#3fb950;--ambar:#d29922;--rojo:#f85149;--azul:#58a6ff}
+*{box-sizing:border-box}body{margin:0;background:var(--fondo);color:var(--texto);
+font:14px/1.5 ui-monospace,Consolas,monospace}header{padding:20px 28px;
+border-bottom:1px solid var(--borde)}h1{font-size:20px;margin:0 0 4px}
+h2{font-size:15px;color:var(--azul);margin:0 0 10px}
+main{padding:20px 28px;display:grid;gap:18px}
+section{background:var(--panel);border:1px solid var(--borde);border-radius:8px;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{border:1px solid var(--borde);border-radius:6px;padding:10px}
+.kpi .v{font-size:20px;font-weight:700}.kpi .l{color:var(--tenue);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--borde);vertical-align:top}
+th{color:var(--tenue)}.origen{color:var(--tenue);font-size:11px;word-break:break-all}
+.ok{color:var(--verde)}.alerta{color:var(--ambar)}.mal{color:var(--rojo)}.sin{color:var(--tenue)}
+"""
+
+
+def _cuenta(valor):
+    return valor if isinstance(valor, int) else len(valor or [])
+
+
+def _e(valor):
+    return html.escape(str(valor if valor is not None else "sin datos"))
+
+
+def _tabla(cabeceras, filas, vacio="sin datos"):
+    if not filas:
+        return '<div class="sin">%s</div>' % vacio
+    cabecera = "".join("<th>%s</th>" % _e(c) for c in cabeceras)
+    cuerpo = "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % _e(c) for c in fila)
+                     for fila in filas)
+    return "<table><thead><tr>%s</tr></thead><tbody>%s</tbody></table>" % (cabecera, cuerpo)
+
+
+def generar(estado, destino, aislamiento=None, extra=None):
+    habitat = estado.get("habitat") or {}
+    recursos = estado.get("recursos") or {}
+    totales = estado.get("totales") or {}
+    extra = extra or {}
+
+    colonias = [(c.get("nombre"), ", ".join(c.get("especialidades") or []),
+                 len(c.get("capacidades") or []), c.get("memoria"))
+                for c in estado.get("colonias") or []]
+    herramientas = [(h.get("nombre"), h.get("tipo"), h.get("version"),
+                     (h.get("hash") or "")[:12], _cuenta(h.get("dependencias")),
+                     _cuenta(h.get("pruebas")))
+                    for h in estado.get("herramientas") or []]
+    transferencias = [(e.get("datos", {}).get("herramienta"), e.get("datos", {}).get("desde"),
+                       e.get("datos", {}).get("hacia"), e.get("cuando"))
+                      for e in estado.get("transferencias") or []]
+    composiciones = [(h.get("nombre"), h.get("dependencias"))
+                     for h in estado.get("herramientas") or []
+                     if h.get("tipo") == "composicion"]
+    eventos = [(e.get("cuando"), e.get("tipo")) for e in (estado.get("eventos") or [])[-20:]]
+
+    bloque_aislamiento = ""
+    if aislamiento:
+        filas = [(k, "bloqueado" if not v.get("ok") else "permitido",
+                  (v.get("error") or "")[:60]) for k, v in aislamiento.items()
+                 if isinstance(v, dict)]
+        bloque_aislamiento = """
+<section><h2>6 · Sandbox (pruebas de aislamiento ejecutadas)</h2>
+%s
+<div class="origen">origen: micelio/habitat/sandbox.py · pruebas de red, subproceso,
+escritura e import de os</div></section>""" % _tabla(
+            ["prueba", "resultado", "detalle"], filas)
+
+    documento = """<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MICELIO · Hábitat</title><style>%s</style></head><body>
+<header><h1>MICELIO · Hábitat %s</h1>
+<div class="origen">%s · versión %s · runtime %s · sandbox %s</div></header>
+<main>
+<section><h2>1 · Identidad y recursos</h2>
+<div class="grid">
+<div class="kpi"><div class="v">%s</div><div class="l">colonias</div></div>
+<div class="kpi"><div class="v">%s</div><div class="l">herramientas</div></div>
+<div class="kpi"><div class="v">%s</div><div class="l">eventos</div></div>
+<div class="kpi"><div class="v">%s</div><div class="l">ciclos</div></div>
+<div class="kpi"><div class="v">%s</div><div class="l">CPUs</div></div>
+<div class="kpi"><div class="v">%s</div><div class="l">red</div></div>
+<div class="kpi"><div class="v">%s</div><div class="l">coste USD</div></div>
+</div>
+<div class="origen">origen: identidad.json + recursos.json + checkpoint.json</div></section>
+
+<section><h2>2 · Colonias y especialización</h2>
+%s
+<div class="origen">origen: colonias/&lt;id&gt;/identidad.json + capacidades</div></section>
+
+<section><h2>3 · Herramientas registradas</h2>
+%s
+<div class="origen">origen: herramientas/&lt;id&gt;.json (código, contrato, hash, pruebas)</div></section>
+
+<section><h2>4 · Transferencias y composiciones</h2>
+<h3>transferencias</h3>%s
+<h3>composiciones</h3>%s
+<div class="origen">origen: eventos.jsonl (tipo capacidad_instalada / composicion)</div></section>
+
+<section><h2>5 · Últimos acontecimientos</h2>
+%s
+<div class="origen">origen: eventos.jsonl · append-only</div></section>
+%s
+%s
+</main>
+<footer>Observatorio generado desde el estado real del hábitat. Cada bloque indica su
+archivo de origen. Los valores ausentes se muestran como «sin datos».</footer>
+</body></html>""" % (
+        _CSS, _e(habitat.get("nombre")), _e(habitat.get("creado")),
+        _e(habitat.get("version")), _e(habitat.get("runtime")),
+        _e(habitat.get("sandbox")),
+        _e(totales.get("colonias")), _e(totales.get("herramientas")),
+        _e(totales.get("eventos")), _e((estado.get("checkpoint") or {}).get("ciclo")),
+        _e(recursos.get("cpu")), _e("sí" if recursos.get("red") else "no"),
+        _e(recursos.get("coste_usd")),
+        _tabla(["colonia", "especialidades", "capacidades", "lecciones"], colonias),
+        _tabla(["herramienta", "tipo", "versión", "hash", "dependencias", "pruebas"],
+               herramientas),
+        _tabla(["herramienta", "desde", "hacia", "cuando"], transferencias),
+        _tabla(["herramienta compuesta", "dependencias"], composiciones),
+        _tabla(["cuando", "tipo"], eventos),
+        bloque_aislamiento,
+        _bloque_extra(extra))
+
+    os.makedirs(os.path.dirname(destino) or ".", exist_ok=True)
+    with open(destino, "w", encoding="utf-8") as handle:
+        handle.write(documento)
+    return destino
+
+
+def _bloque_extra(extra):
+    if not extra:
+        return ""
+    filas = [(k, v) for k, v in extra.items()]
+    return """
+<section><h2>7 · Evidencia del experimento</h2>
+%s
+<div class="origen">origen: %s</div></section>""" % (
+        _tabla(["condición", "valor"], filas),
+        _e(extra.get("_origen") or "experimentos/habitat"))

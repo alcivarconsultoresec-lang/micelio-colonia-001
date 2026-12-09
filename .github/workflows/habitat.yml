@@ -1,0 +1,88 @@
+name: Habitat ecosistema
+
+# Prueba de fuego del hábitat MICELIO (arquitectura C):
+# colonias especializadas, programación de herramientas, transferencia real,
+# composición cooperativa, uso con datos no vistos e interrupción/reanudación.
+# Publica el resultado y el observatorio en la rama `estado`.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "micelio/habitat/**"
+      - "tests/test_habitat.py"
+      - ".github/workflows/habitat.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: micelio-habitat
+  cancel-in-progress: false
+
+jobs:
+  habitat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pruebas del hábitat
+        run: python -m unittest tests.test_habitat -v
+
+      - name: Prueba de fuego del ecosistema
+        run: |
+          set +e
+          mkdir -p .runs
+          {
+            echo "fecha: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            python -m micelio.habitat.experimento
+            echo "experimento devolvio $?"
+          } > .runs/habitat.log 2>&1
+          cat .runs/habitat.log
+          exit 0
+
+      - name: Publicar evidencia en la rama estado
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          rm -rf .pub
+          mkdir -p .pub
+          git clone --depth 1 --branch estado "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .pub/estado
+          if [ ! -d .pub/estado ]; then
+            echo "no se pudo clonar la rama estado"
+            exit 0
+          fi
+          rm -rf .pub/estado/habitat
+          mkdir -p .pub/estado/habitat
+          ultimo=$(ls -d experimentos/habitat/EXP-HABITAT-* 2>/dev/null | sort | tail -1)
+          if [ -n "$ultimo" ]; then
+            cp "$ultimo/resultado.json" .pub/estado/habitat/resultado.json 2>/dev/null
+            cp "$ultimo/observatorio.html" .pub/estado/habitat/observatorio.html 2>/dev/null
+            cp -r "$ultimo/habitat" .pub/estado/habitat/estado_runtime 2>/dev/null
+            echo "$ultimo" > .pub/estado/habitat/ULTIMO.txt
+          fi
+          cp .runs/habitat.log .pub/estado/habitat.log 2>/dev/null
+          cd .pub/estado
+          git config user.name "MICELIO habitat"
+          git config user.email "habitat@micelio.invalid"
+          git add -A
+          git commit --amend -m "estado: habitat ecosistema ${GITHUB_RUN_ID}"
+          git push --force origin HEAD:estado
+          echo "evidencia publicada"
+
+      - name: Resumen
+        if: always()
+        run: |
+          echo "## Hábitat MICELIO" >> "$GITHUB_STEP_SUMMARY"
+          tail -n 30 .runs/habitat.log >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "- sin registro" >> "$GITHUB_STEP_SUMMARY"
