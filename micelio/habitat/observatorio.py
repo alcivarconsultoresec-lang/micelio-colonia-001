@@ -57,9 +57,9 @@ def generar(estado, destino, aislamiento=None, extra=None):
     vistos = {}
     for e in estado.get("transferencias") or []:
         datos = e.get("datos") or {}
-        origen = datos.get("origen") or datos.get("desde") or "sin datos"
-        destino = datos.get("colonia") or datos.get("hacia") or "sin datos"
-        clave = (datos.get("herramienta"), origen, destino)
+        colonia_origen = datos.get("origen") or datos.get("desde") or "sin datos"
+        colonia_destino = datos.get("colonia") or datos.get("hacia") or "sin datos"
+        clave = (datos.get("herramienta"), colonia_origen, colonia_destino)
         vistos[clave] = e.get("cuando")
     transferencias = [(h, o, d, c) for (h, o, d), c in vistos.items()]
     composiciones = [(h.get("nombre"), h.get("dependencias"))
