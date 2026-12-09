@@ -356,5 +356,34 @@ class TestParametrosYReparacion(unittest.TestCase):
         self.assertIn("parametrizar", registro["operadores_vistos"])
 
 
+class TestAdaptacion(unittest.TestCase):
+    def setUp(self):
+        from micelio.habitat import adaptacion
+        self.ad = adaptacion
+
+    def test_mutar_genera_codigo_valido(self):
+        import random
+        codigo = self.ad.BASE_A
+        rng = random.Random(3)
+        cambios = 0
+        for _ in range(20):
+            mutacion = self.ad.mutar(codigo, rng)
+            if mutacion:
+                cambios += 1
+                self.ad.ast.parse(mutacion["codigo"])
+                codigo = mutacion["codigo"]
+        self.assertGreater(cambios, 5)
+
+    def test_experimento_adaptacion(self):
+        registro = self.ad.ejecutar(os.path.join(BASE, "adaptacion"))
+        self.assertGreaterEqual(registro["cumplidas"], 10, registro["condiciones"])
+        self.assertEqual(registro["veredicto"], "adaptacion_funcional")
+        metricas = registro["metricas"]
+        self.assertGreater(metricas["despues_mundo_b"], metricas["antes_mundo_b"])
+        self.assertGreater(metricas["despues_mundo_b"],
+                           metricas["control_aleatorio_b"])
+        self.assertGreaterEqual(metricas["retencion_mundo_a"], 0.9)
+
+
 if __name__ == "__main__":
     unittest.main()

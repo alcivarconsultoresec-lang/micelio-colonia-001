@@ -6,6 +6,10 @@ name: Habitat ecosistema
 # Publica el resultado y el observatorio en la rama `estado`.
 
 on:
+  # Operacion continua: el habitat avanza sin intervencion (requiere que
+  # esta rama sea la predeterminada del repositorio para que GitHub la ejecute).
+  schedule:
+    - cron: "0 */4 * * *"
   workflow_dispatch:
   push:
     paths:
@@ -105,6 +109,17 @@ jobs:
           cat .runs/familias.log
           exit 0
 
+      - name: Adaptacion al cambio de entorno
+        run: |
+          set +e
+          {
+            echo "fecha: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            python -m micelio.habitat.adaptacion
+            echo "adaptacion devolvio $?"
+          } > .runs/adaptacion.log 2>&1
+          cat .runs/adaptacion.log
+          exit 0
+
       - name: Publicar evidencia en la rama estado
         if: always()
         env:
@@ -162,6 +177,13 @@ jobs:
             cp -r "$ultimo_fa/habitat" .pub/estado/habitat/familias/estado_runtime 2>/dev/null
           fi
           cp .runs/familias.log .pub/estado/habitat/familias.log 2>/dev/null
+          ultimo_ad=$(ls -d experimentos/habitat/EXP-ADAPTACION-* 2>/dev/null | sort | tail -1)
+          if [ -n "$ultimo_ad" ]; then
+            mkdir -p .pub/estado/habitat/adaptacion
+            cp "$ultimo_ad/resultado.json" .pub/estado/habitat/adaptacion/resultado.json 2>/dev/null
+            cp -r "$ultimo_ad/habitat" .pub/estado/habitat/adaptacion/estado_runtime 2>/dev/null
+          fi
+          cp .runs/adaptacion.log .pub/estado/habitat/adaptacion.log 2>/dev/null
           cp .runs/habitat.log .pub/estado/habitat.log 2>/dev/null
           cd .pub/estado
           git config user.name "MICELIO habitat"

@@ -1,0 +1,17 @@
+{
+  "id": "hab-c72b42c3b3",
+  "nombre": "habitat-adaptacion",
+  "version": "1.0",
+  "creado": "2026-12-09T19:11:12Z",
+  "runtime": "python-3.12",
+  "sandbox": "proceso-aislado",
+  "permisos": [
+    "sin-red",
+    "sin-sistema"
+  ],
+  "limites": {
+    "max_colonias": 64,
+    "max_herramientas": 512,
+    "timeout_ejecucion_s": 5.0
+  }
+}
