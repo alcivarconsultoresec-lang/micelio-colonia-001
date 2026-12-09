@@ -1,0 +1,6 @@
+{"cuando": "2026-12-09T16:20:36Z", "tipo": "colonia_creada", "datos": {"colonia": "col-86766228", "nombre": "lectora", "especialidades": ["lectura"]}}
+{"cuando": "2026-12-09T16:20:36Z", "tipo": "colonia_creada", "datos": {"colonia": "col-902a36ba", "nombre": "receptora", "especialidades": ["uso"]}}
+{"cuando": "2026-12-09T16:22:44Z", "tipo": "herramienta_registrada", "datos": {"herramienta": "familia-contactos", "tipo": "lectura", "hash": "63f940f0ab5c8734b8623b1e8e84897fb1619876ccd565b4e75ff138316a2695", "colonia": "col-86766228"}}
+{"cuando": "2026-12-09T16:22:44Z", "tipo": "capacidad_instalada", "datos": {"colonia": "col-86766228", "herramienta": "familia-contactos", "origen": "registro", "verificada": true}}
+{"cuando": "2026-12-09T16:22:45Z", "tipo": "capacidad_instalada", "datos": {"colonia": "col-902a36ba", "herramienta": "familia-contactos", "origen": "col-86766228", "verificada": true}}
+{"cuando": "2026-12-09T16:22:46Z", "tipo": "ciclo", "datos": {"ciclo": 1, "resultado": {"herramientas": 1}}}

@@ -318,5 +318,43 @@ class TestMutacionControlada(unittest.TestCase):
         self.assertGreaterEqual(comparacion["victorias_seleccion"], 2)
         self.assertIn(registro["condiciones"]["2_mutaciones_no_solo_aditivas"], (True,))
 
+class TestParametrosYReparacion(unittest.TestCase):
+    def setUp(self):
+        from micelio.habitat import evolucion_familias as ef
+        self.ef = ef
+
+    def test_parametrizar_cambia_y_valida(self):
+        import random
+        base = self.ef.FAMILIAS["pedidos"]["base"]
+        cambios = []
+        for semilla in range(30):
+            nuevo = self.ef.parametrizar(base, random.Random(semilla))
+            if nuevo:
+                cambios.append(nuevo)
+                self.assertNotEqual(nuevo, base)
+                self.ef.ast.parse(nuevo)
+        self.assertTrue(cambios, "ninguna parametrizacion valida")
+
+    def test_reparar_restaura_bloque(self):
+        base = self.ef.FAMILIAS["pedidos"]["base"]
+        roto = self.ef.romper(base, "pedidos")["codigo"]
+        self.assertNotIn("pedido", roto)
+        reparado = self.ef.reparar(roto, "pedidos")["codigo"]
+        self.assertIn("pedido", reparado)
+
+    def test_experimento_dos_familias(self):
+        registro = self.ef.ejecutar(os.path.join(BASE, "familias"))
+        self.assertGreaterEqual(registro["cumplidas"], 10, registro["condiciones"])
+        self.assertEqual(registro["veredicto"],
+                         "parametros_y_reparacion_funcional")
+        resumen = registro["resumen"]
+        for familia in ("pedidos", "contactos"):
+            self.assertGreater(resumen[familia]["seleccion_media"],
+                               resumen[familia]["aleatorio_media"])
+            self.assertGreaterEqual(resumen[familia]["seleccion_media"],
+                                    resumen[familia]["reparacion_media"])
+        self.assertIn("parametrizar", registro["operadores_vistos"])
+
+
 if __name__ == "__main__":
     unittest.main()

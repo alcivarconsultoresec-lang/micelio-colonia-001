@@ -1,0 +1,90 @@
+{
+  "id": "familia-contactos",
+  "nombre": "lector contactos evolucionado",
+  "tipo": "lectura",
+  "version": 1,
+  "codigo": "def main(entrada):\n    import re\n    texto = entrada.get(\"texto\") or \"\"\n    campos = {}\n    m = re.search(r\"nombre\\s*[:=]?\\s*([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)\", texto, re.I)\n    if m:\n        campos[\"nombre\"] = m.group(1)\n# gen:telefono\n    m = re.search(r\"telefono\\s*[:=]?\\s*(\\d{9})\", texto, re.I)\n    if m:\n        campos[\"telefono\"] = m.group(1)\n# gen:email\n    m = re.search(r\"([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,})\", texto)\n    if m:\n        campos[\"email\"] = m.group(1)\n# gen:empresa\n    m = re.search(r\"empresa\\s*[:=]?\\s*([A-Z][A-Za-z0-9 ]{2,30})\", texto, re.I)\n    if m:\n        campos[\"empresa\"] = m.group(1).strip()\n    return {\"campos\": campos}\n",
+  "contrato": {
+    "entrada": {
+      "tipo": "dict",
+      "campos": [
+        "texto"
+      ]
+    },
+    "salida": {
+      "tipo": "dict",
+      "campos": [
+        "campos"
+      ]
+    }
+  },
+  "procedencia": {
+    "origen": "mutacion-parametros",
+    "colonia": "col-86766228",
+    "familia": "contactos",
+    "fecha": "2026-12-09T16:22:43Z",
+    "operadores": [
+      "eliminar",
+      "insertar",
+      "parametrizar",
+      "romper"
+    ],
+    "consultas_externas": 0
+  },
+  "dependencias": [],
+  "pruebas": [
+    {
+      "nombre": "regresion",
+      "entrada": {
+        "texto": "nombre: Elena telefono: 699887766"
+      },
+      "salida": {
+        "campos": {
+          "nombre": "Elena",
+          "telefono": "699887766"
+        }
+      }
+    },
+    {
+      "nombre": "regresion",
+      "entrada": {
+        "texto": "nombre: Raul email: raul@test.org"
+      },
+      "salida": {
+        "campos": {
+          "nombre": "Raul",
+          "email": "raul@test.org"
+        }
+      }
+    }
+  ],
+  "etiquetas": [
+    "lectura",
+    "mutacion"
+  ],
+  "runtime": "python-sandbox",
+  "permisos": [
+    "sin-red",
+    "sin-sistema",
+    "solo-lectura-entrada"
+  ],
+  "limites": {
+    "timeout_s": 5.0,
+    "memoria": "no impuesta"
+  },
+  "coste_estimado": 0.0,
+  "consumo_real": {
+    "ejecuciones": 0,
+    "ms_ultima": null,
+    "ms_total": 0
+  },
+  "historial": [
+    {
+      "evento": "creada",
+      "cuando": "2026-12-09T16:22:43Z",
+      "procedencia": "mutacion-parametros"
+    }
+  ],
+  "descendencia": [],
+  "hash": "63f940f0ab5c8734b8623b1e8e84897fb1619876ccd565b4e75ff138316a2695"
+}

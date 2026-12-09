@@ -94,6 +94,17 @@ jobs:
           cat .runs/mutacion.log
           exit 0
 
+      - name: Parametros, reparacion y dos familias
+        run: |
+          set +e
+          {
+            echo "fecha: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            python -m micelio.habitat.evolucion_familias
+            echo "familias devolvio $?"
+          } > .runs/familias.log 2>&1
+          cat .runs/familias.log
+          exit 0
+
       - name: Publicar evidencia en la rama estado
         if: always()
         env:
@@ -144,6 +155,13 @@ jobs:
             cp -r "$ultimo_mu/habitat" .pub/estado/habitat/mutacion/estado_runtime 2>/dev/null
           fi
           cp .runs/mutacion.log .pub/estado/habitat/mutacion.log 2>/dev/null
+          ultimo_fa=$(ls -d experimentos/habitat/EXP-FAMILIAS-* 2>/dev/null | sort | tail -1)
+          if [ -n "$ultimo_fa" ]; then
+            mkdir -p .pub/estado/habitat/familias
+            cp "$ultimo_fa/resultado.json" .pub/estado/habitat/familias/resultado.json 2>/dev/null
+            cp -r "$ultimo_fa/habitat" .pub/estado/habitat/familias/estado_runtime 2>/dev/null
+          fi
+          cp .runs/familias.log .pub/estado/habitat/familias.log 2>/dev/null
           cp .runs/habitat.log .pub/estado/habitat.log 2>/dev/null
           cd .pub/estado
           git config user.name "MICELIO habitat"
