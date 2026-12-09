@@ -1,0 +1,13 @@
+{"cuando": "2026-12-09T15:00:26Z", "tipo": "colonia_creada", "datos": {"colonia": "col-27bf1bbc", "nombre": "lectora", "especialidades": ["lectura", "pedidos"]}}
+{"cuando": "2026-12-09T15:00:26Z", "tipo": "colonia_creada", "datos": {"colonia": "col-e468b504", "nombre": "receptora", "especialidades": ["uso"]}}
+{"cuando": "2026-12-09T15:00:26Z", "tipo": "colonia_creada", "datos": {"colonia": "col-8a0d0951", "nombre": "formateadora", "especialidades": ["formateo"]}}
+{"cuando": "2026-12-09T15:00:34Z", "tipo": "herramienta_registrada", "datos": {"herramienta": "lector-v2-840b0124", "tipo": "lectura", "hash": "c6b8121741d30d3227a68a1ddc51e1383b65783afba6004de613ffb4b15e45dc", "colonia": "col-27bf1bbc"}}
+{"cuando": "2026-12-09T15:00:34Z", "tipo": "capacidad_instalada", "datos": {"colonia": "col-27bf1bbc", "herramienta": "lector-v2-840b0124", "origen": "registro", "verificada": true}}
+{"cuando": "2026-12-09T15:00:35Z", "tipo": "capacidad_instalada", "datos": {"colonia": "col-e468b504", "herramienta": "lector-v2-840b0124", "origen": "col-27bf1bbc", "verificada": true}}
+{"cuando": "2026-12-09T15:00:36Z", "tipo": "mision_encolada", "datos": {"mision": "mis-1", "tipo": "programar_formateo"}}
+{"cuando": "2026-12-09T15:00:36Z", "tipo": "herramienta_registrada", "datos": {"herramienta": "formatear-1a6cb038eb", "tipo": "formateo", "hash": "c62e891fcf0d58d846bde6b8e23cd1961f019ed12b69003e9d6cd2e8873e2f4e", "colonia": "col-8a0d0951"}}
+{"cuando": "2026-12-09T15:00:36Z", "tipo": "capacidad_instalada", "datos": {"colonia": "col-8a0d0951", "herramienta": "formatear-1a6cb038eb", "origen": "registro", "verificada": true}}
+{"cuando": "2026-12-09T15:00:36Z", "tipo": "mision_ejecutada", "datos": {"mision": "mis-1", "tipo": "programar_formateo", "estado": "completada"}}
+{"cuando": "2026-12-09T15:00:37Z", "tipo": "herramienta_registrada", "datos": {"herramienta": "cadena-80eb4b5dda-lectform", "tipo": "composicion_emergente", "hash": "c05e25435966e779c532fb5eba75d0c3ec5d75e1a201c2c39d2e54693edbd748", "colonia": "col-27bf1bbc"}}
+{"cuando": "2026-12-09T15:00:37Z", "tipo": "capacidad_instalada", "datos": {"colonia": "col-27bf1bbc", "herramienta": "cadena-80eb4b5dda-lectform", "origen": "registro", "verificada": false}}
+{"cuando": "2026-12-09T15:00:37Z", "tipo": "ciclo", "datos": {"ciclo": 1, "resultado": {"herramientas": 3}}}

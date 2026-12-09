@@ -1,0 +1,117 @@
+{
+  "id": "EXP-EVOLUCION-20261209T145959Z",
+  "fecha": "2026-12-09T15:00:10Z",
+  "hipotesis": "Generar variantes de una capacidad, medirlas en desarrollo y conservar solo las mejoras produce una capacidad nueva que no existía, reproducible, transmisible y combinable, mejor que un control sin selección.",
+  "diseno": {
+    "familia": "lectura de pedidos con tres formatos de precio",
+    "generaciones": 3,
+    "desarrollo": 5,
+    "reservado": 4,
+    "nuevos": 3,
+    "criterio": "se conserva si dev > mejor_previo; reservado nunca se usa para elegir",
+    "control": "misma variedad sin seleccion: se queda la primera (v0)"
+  },
+  "rondas": [
+    {
+      "generacion": 1,
+      "herramienta": "lector-v0-e310c542",
+      "variante": "v0",
+      "dev": 0.714286,
+      "reservado": 0.727273,
+      "mejor_previo": -1.0,
+      "decision": "conservada"
+    },
+    {
+      "generacion": 2,
+      "herramienta": "lector-v1-978401d7",
+      "variante": "v1",
+      "dev": 0.928571,
+      "reservado": 0.909091,
+      "mejor_previo": 0.714286,
+      "decision": "conservada"
+    },
+    {
+      "generacion": 3,
+      "herramienta": "lector-v2-840b0124",
+      "variante": "v2",
+      "dev": 1.0,
+      "reservado": 1.0,
+      "mejor_previo": 0.928571,
+      "decision": "conservada"
+    }
+  ],
+  "ganadora": {
+    "herramienta": "lector-v2-840b0124",
+    "variante": "v2",
+    "hash": "c6b8121741d30d3227a68a1ddc51e1383b65783afba6004de613ffb4b15e45dc",
+    "linea": [
+      "v0",
+      "v1",
+      "v2"
+    ],
+    "dev": 1.0,
+    "reservado": 1.0,
+    "nuevos": 1.0
+  },
+  "control": {
+    "variante": "v0",
+    "reservado": 0.727273
+  },
+  "transferencia": {
+    "ok": true,
+    "ejecutada_en_destino": true,
+    "verificada": false,
+    "duracion_ms": 149
+  },
+  "uso_receptora": {
+    "ok": true,
+    "salida": {
+      "campos": {
+        "pedido": "C-1",
+        "unidades": 11,
+        "precio": 7.5
+      }
+    }
+  },
+  "combinacion": {
+    "ok": true,
+    "salida": {
+      "paso0": {
+        "campos": {
+          "pedido": "C-1",
+          "unidades": 11,
+          "precio": 7.5
+        }
+      },
+      "paso1": {
+        "ficha": "[sin categoria] pedido=C-1, precio=7.5, unidades=11",
+        "categoria": "sin categoria"
+      }
+    },
+    "contiene_pedido": true
+  },
+  "checkpoint": {
+    "ciclo": 1,
+    "actualizado": "2026-12-09T15:00:09Z",
+    "ultimo_resultado": {
+      "herramientas": 3
+    }
+  },
+  "condiciones": {
+    "1_capacidad_inexistente_antes": true,
+    "2_proceso_identificable": true,
+    "3_conserva_solo_mejoras": true,
+    "4_holdout_no_usado_en_seleccion": true,
+    "5_mejora_en_reservado": true,
+    "6_supera_al_control": true,
+    "7_generaliza_a_nuevos": true,
+    "8_transmitida_y_ejecutada": false,
+    "9_combinable": true,
+    "10_sin_api_comercial": true,
+    "11_persistencia": true,
+    "12_reproducible": true
+  },
+  "cumplidas": 11,
+  "total": 12,
+  "veredicto": "evolucion_acumulativa_funcional"
+}

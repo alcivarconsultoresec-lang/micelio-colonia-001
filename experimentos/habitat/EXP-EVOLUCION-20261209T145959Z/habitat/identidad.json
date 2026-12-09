@@ -1,0 +1,17 @@
+{
+  "id": "hab-ab1593947d",
+  "nombre": "habitat-evolucion",
+  "version": "1.0",
+  "creado": "2026-12-09T14:59:59Z",
+  "runtime": "python-3.12",
+  "sandbox": "proceso-aislado",
+  "permisos": [
+    "sin-red",
+    "sin-sistema"
+  ],
+  "limites": {
+    "max_colonias": 64,
+    "max_herramientas": 512,
+    "timeout_ejecucion_s": 5.0
+  }
+}

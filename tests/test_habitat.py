@@ -242,5 +242,33 @@ class TestSeleccionPorUtilidad(unittest.TestCase):
                          len(registro["candidatos"]) - 1)
 
 
+class TestEvolucionAcumulativa(unittest.TestCase):
+    def setUp(self):
+        from micelio.habitat import evolucion
+        self.evo = evolucion
+
+    def test_variantes_deterministas(self):
+        a = [h.id for h in self.evo.variantes("col")]
+        b = [h.id for h in self.evo.variantes("col")]
+        self.assertEqual(a, b)
+        self.assertEqual(len(a), 3)
+
+    def test_la_mejor_variante_extrae_mas_campos(self):
+        v0, v1, v2 = self.evo.variantes("col")
+        p0 = self.evo.puntuar(v0, self.evo.RESERVADO)["score"]
+        p2 = self.evo.puntuar(v2, self.evo.RESERVADO)["score"]
+        self.assertGreater(p2, p0)
+        self.assertGreaterEqual(p2, 0.9)
+
+    def test_experimento_evolucion(self):
+        registro = self.evo.ejecutar(os.path.join(BASE, "evolucion"))
+        self.assertGreaterEqual(registro["cumplidas"], 11, registro["condiciones"])
+        self.assertEqual(registro["veredicto"], "evolucion_acumulativa_funcional")
+        self.assertGreater(registro["ganadora"]["reservado"],
+                           registro["control"]["reservado"])
+        self.assertTrue(registro["condiciones"]["8_transmitida_y_ejecutada"])
+        self.assertTrue(registro["condiciones"]["9_combinable"])
+
+
 if __name__ == "__main__":
     unittest.main()

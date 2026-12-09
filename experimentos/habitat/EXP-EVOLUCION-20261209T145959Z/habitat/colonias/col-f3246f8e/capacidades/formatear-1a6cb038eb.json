@@ -1,0 +1,85 @@
+{
+  "id": "formatear-1a6cb038eb",
+  "nombre": "formateador de fichas",
+  "tipo": "formateo",
+  "version": 1,
+  "codigo": "def main(entrada):\n    campos = entrada.get(\"campos\") or {}\n    categoria = entrada.get(\"categoria\") or \"sin categoria\"\n    partes = []\n    for clave in sorted(campos):\n        partes.append(\"%s=%s\" % (clave, campos[clave]))\n    ficha = \"[%s] %s\" % (categoria, \", \".join(partes) if partes else \"sin campos\")\n    return {\"ficha\": ficha, \"categoria\": categoria}\n",
+  "contrato": {
+    "entrada": {
+      "tipo": "dict",
+      "campos": [
+        "campos"
+      ],
+      "opcionales": [
+        "categoria"
+      ]
+    },
+    "salida": {
+      "tipo": "dict",
+      "campos": [
+        "ficha",
+        "categoria"
+      ]
+    }
+  },
+  "procedencia": {
+    "origen": "programacion-autonoma",
+    "colonia": "col-f3246f8e",
+    "fecha": "2026-12-09T15:00:08Z",
+    "especificacion": {},
+    "consultas_externas": 0
+  },
+  "dependencias": [],
+  "pruebas": [
+    {
+      "nombre": "ficha con campos",
+      "entrada": {
+        "campos": {
+          "pedido": "A-1",
+          "unidades": 2
+        }
+      },
+      "salida": {
+        "ficha": "[sin categoria] pedido=A-1, unidades=2",
+        "categoria": "sin categoria"
+      }
+    },
+    {
+      "nombre": "ficha vacia",
+      "entrada": {},
+      "salida": {
+        "ficha": "[sin categoria] sin campos",
+        "categoria": "sin categoria"
+      }
+    }
+  ],
+  "etiquetas": [
+    "formateo",
+    "documentos"
+  ],
+  "runtime": "python-sandbox",
+  "permisos": [
+    "sin-red",
+    "sin-sistema",
+    "solo-lectura-entrada"
+  ],
+  "limites": {
+    "timeout_s": 5.0,
+    "memoria": "no impuesta"
+  },
+  "coste_estimado": 0.0,
+  "consumo_real": {
+    "ejecuciones": 4,
+    "ms_ultima": 146,
+    "ms_total": 681
+  },
+  "historial": [
+    {
+      "evento": "creada",
+      "cuando": "2026-12-09T15:00:08Z",
+      "procedencia": "programacion-autonoma"
+    }
+  ],
+  "descendencia": [],
+  "hash": "c62e891fcf0d58d846bde6b8e23cd1961f019ed12b69003e9d6cd2e8873e2f4e"
+}

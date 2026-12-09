@@ -72,6 +72,17 @@ jobs:
           cat .runs/seleccion.log
           exit 0
 
+      - name: Evolucion acumulativa de una capacidad
+        run: |
+          set +e
+          {
+            echo "fecha: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            python -m micelio.habitat.evolucion
+            echo "evolucion devolvio $?"
+          } > .runs/evolucion.log 2>&1
+          cat .runs/evolucion.log
+          exit 0
+
       - name: Publicar evidencia en la rama estado
         if: always()
         env:
@@ -108,6 +119,13 @@ jobs:
             cp -r "$ultimo_sel/habitat" .pub/estado/habitat/seleccion/estado_runtime 2>/dev/null
           fi
           cp .runs/seleccion.log .pub/estado/habitat/seleccion.log 2>/dev/null
+          ultimo_ev=$(ls -d experimentos/habitat/EXP-EVOLUCION-* 2>/dev/null | sort | tail -1)
+          if [ -n "$ultimo_ev" ]; then
+            mkdir -p .pub/estado/habitat/evolucion
+            cp "$ultimo_ev/resultado.json" .pub/estado/habitat/evolucion/resultado.json 2>/dev/null
+            cp -r "$ultimo_ev/habitat" .pub/estado/habitat/evolucion/estado_runtime 2>/dev/null
+          fi
+          cp .runs/evolucion.log .pub/estado/habitat/evolucion.log 2>/dev/null
           cp .runs/habitat.log .pub/estado/habitat.log 2>/dev/null
           cd .pub/estado
           git config user.name "MICELIO habitat"

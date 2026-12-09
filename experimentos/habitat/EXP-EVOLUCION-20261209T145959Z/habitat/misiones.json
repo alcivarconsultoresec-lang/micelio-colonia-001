@@ -1,0 +1,42 @@
+{
+  "misiones": [
+    {
+      "id": "mis-1",
+      "tipo": "programar_formateo",
+      "colonia": "col-f3246f8e",
+      "parametros": {},
+      "estado": "completada",
+      "creada": "2026-12-09T15:00:08Z",
+      "intentos": 1,
+      "resultado": {
+        "ok": true,
+        "herramienta": "formatear-1a6cb038eb",
+        "verificacion": {
+          "ok": true,
+          "resultados": [
+            {
+              "caso": "ficha con campos",
+              "ok": true,
+              "obtenido": {
+                "ficha": "[sin categoria] pedido=A-1, unidades=2",
+                "categoria": "sin categoria"
+              },
+              "error": null
+            },
+            {
+              "caso": "ficha vacia",
+              "ok": true,
+              "obtenido": {
+                "ficha": "[sin categoria] sin campos",
+                "categoria": "sin categoria"
+              },
+              "error": null
+            }
+          ]
+        },
+        "hash": "c62e891fcf0d58d846bde6b8e23cd1961f019ed12b69003e9d6cd2e8873e2f4e"
+      },
+      "completada": "2026-12-09T15:00:09Z"
+    }
+  ]
+}
