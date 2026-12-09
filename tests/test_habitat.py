@@ -388,35 +388,40 @@ class TestAdaptacion(unittest.TestCase):
 class TestAcumulacion(unittest.TestCase):
     def setUp(self):
         from micelio.habitat import acumulacion
+        import shutil
         self.ac = acumulacion
         self.raiz = os.path.join(BASE, "acum")
-        import shutil
         shutil.rmtree(self.raiz, ignore_errors=True)
         os.makedirs(self.raiz, exist_ok=True)
         self.registro = os.path.join(self.raiz, "registro.json")
 
-    def test_acumula_entre_corridas(self):
-        primero, resultado1 = self.ac.ejecutar(self.registro, self.raiz)
-        self.assertGreaterEqual(len(primero["capacidades"]), 2)
-        self.ac.guardar(primero, self.registro)
-        segundo, resultado2 = self.ac.ejecutar(self.registro, self.raiz)
-        self.assertGreaterEqual(len(segundo["capacidades"]),
-                                len(primero["capacidades"]))
-        eventos = [h["evento"] for h in segundo["historial"]]
-        self.assertIn("mejora", eventos)
-        # la aceptacion nunca puede empeorar el reservado
-        for resultado in (resultado1, resultado2):
-            if resultado["aceptada"]:
-                self.assertGreaterEqual(resultado["propuesta_reservado"],
-                                        resultado["reservado_antes"] - 1e-9)
+    def test_convergencia_multifamilia_y_novedad(self):
+        registro, resumen = self.ac.ejecutar(self.registro, self.raiz)
+        self.assertEqual(set(resumen), {"pedidos", "contactos"})
+        self.ac.guardar(registro, self.registro)
+        for familia, datos in resumen.items():
+            self.assertGreaterEqual(datos["aceptadas"], 1, familia)
+            self.assertTrue(datos["ciclos"], familia)
+            if datos["rechazadas"] >= self.ac.MAX_RECHAZOS:
+                self.assertTrue(datos["convergida"], familia)
+        aceptadas = [c for c in registro["capacidades"] if c.get("padre")]
+        self.assertTrue(aceptadas)
+        for capacidad in aceptadas:
+            self.assertIn("novedad", capacidad)
+            self.assertIn("estructural", capacidad["novedad"])
+            self.assertIn("jaccard", capacidad["novedad"])
 
-    def test_registro_persistente_y_versionado(self):
+    def test_registro_releible_y_versionado(self):
         registro, _ = self.ac.ejecutar(self.registro, self.raiz)
         self.ac.guardar(registro, self.registro)
         releido = self.ac.cargar(self.registro)
-        versiones = [c["version"] for c in releido["capacidades"]]
-        self.assertEqual(versiones, sorted(versiones))
-        self.assertGreaterEqual(len(set(versiones)), 2)
+        por_familia = {}
+        for capacidad in releido["capacidades"]:
+            por_familia.setdefault(capacidad["familia"], []).append(capacidad["version"])
+        self.assertIn("pedidos", por_familia)
+        self.assertIn("contactos", por_familia)
+        for versiones in por_familia.values():
+            self.assertEqual(versiones, sorted(versiones))
         self.assertIn("mejor_actual", releido)
 
 
