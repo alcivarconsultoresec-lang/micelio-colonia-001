@@ -16,6 +16,8 @@ on:
       - ".github/workflows/cognitivas.yml"
       - "micelio/cognitivas.py"
       - "tests/test_cognitivas.py"
+      - "micelio/cognitivo_experimento.py"
+      - "micelio/colonizacion.py"
 
 permissions:
   contents: write
