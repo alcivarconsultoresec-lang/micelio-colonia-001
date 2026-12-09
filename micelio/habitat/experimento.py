@@ -137,6 +137,9 @@ def ejecutar(raiz=None):
     observatorio.generar(estado, destino_obs, aislamiento,
                          dict(condiciones, _origen="experimentos/habitat"))
     condiciones["15_observatorio_real"] = os.path.exists(destino_obs)
+    # se regenera con la condición ya evaluada: el HTML y el JSON deben coincidir
+    observatorio.generar(estado, destino_obs, aislamiento,
+                         dict(condiciones, _origen="experimentos/habitat"))
 
     cumple = sum(1 for v in condiciones.values() if v)
     registro = {

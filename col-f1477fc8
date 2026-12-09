@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MICELIO · Hábitat</title><style>
+:root{--fondo:#0d1117;--panel:#161b22;--borde:#30363d;--texto:#e6edf3;--tenue:#8b949e;
+--verde:#3fb950;--ambar:#d29922;--rojo:#f85149;--azul:#58a6ff}
+*{box-sizing:border-box}body{margin:0;background:var(--fondo);color:var(--texto);
+font:14px/1.5 ui-monospace,Consolas,monospace}header{padding:20px 28px;
+border-bottom:1px solid var(--borde)}h1{font-size:20px;margin:0 0 4px}
+h2{font-size:15px;color:var(--azul);margin:0 0 10px}
+main{padding:20px 28px;display:grid;gap:18px}
+section{background:var(--panel);border:1px solid var(--borde);border-radius:8px;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{border:1px solid var(--borde);border-radius:6px;padding:10px}
+.kpi .v{font-size:20px;font-weight:700}.kpi .l{color:var(--tenue);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--borde);vertical-align:top}
+th{color:var(--tenue)}.origen{color:var(--tenue);font-size:11px;word-break:break-all}
+.ok{color:var(--verde)}.alerta{color:var(--ambar)}.mal{color:var(--rojo)}.sin{color:var(--tenue)}
+</style></head><body>
+<header><h1>MICELIO · Hábitat micelio-habitat-001</h1>
+<div class="origen">2026-12-09T13:51:47Z · versión 1.0 · runtime python-3.12 · sandbox proceso-aislado</div></header>
+<main>
+<section><h2>1 · Identidad y recursos</h2>
+<div class="grid">
+<div class="kpi"><div class="v">4</div><div class="l">colonias</div></div>
+<div class="kpi"><div class="v">3</div><div class="l">herramientas</div></div>
+<div class="kpi"><div class="v">33</div><div class="l">eventos</div></div>
+<div class="kpi"><div class="v">1</div><div class="l">ciclos</div></div>
+<div class="kpi"><div class="v">4</div><div class="l">CPUs</div></div>
+<div class="kpi"><div class="v">no</div><div class="l">red</div></div>
+<div class="kpi"><div class="v">0.0</div><div class="l">coste USD</div></div>
+</div>
+<div class="origen">origen: identidad.json + recursos.json + checkpoint.json</div></section>
+
+<section><h2>2 · Colonias y especialización</h2>
+<table><thead><tr><th>colonia</th><th>especialidades</th><th>capacidades</th><th>lecciones</th></tr></thead><tbody><tr><td>integradora</td><td>composicion, cooperacion</td><td>3</td><td>0</td></tr><tr><td>extractora</td><td>extraccion, documentos</td><td>1</td><td>1</td></tr><tr><td>clasificadora</td><td>clasificacion, documentos</td><td>1</td><td>1</td></tr><tr><td>consumidora</td><td>uso, misiones</td><td>1</td><td>3</td></tr></tbody></table>
+<div class="origen">origen: colonias/&lt;id&gt;/identidad.json + capacidades</div></section>
+
+<section><h2>3 · Herramientas registradas</h2>
+<table><thead><tr><th>herramienta</th><th>tipo</th><th>versión</th><th>hash</th><th>dependencias</th><th>pruebas</th></tr></thead><tbody><tr><td>clasificador de documentos</td><td>clasificacion</td><td>1</td><td>7e8618b0df89</td><td>0</td><td>2</td></tr><tr><td>extractor + clasificador</td><td>composicion</td><td>1</td><td>c4b61fd4e1a0</td><td>2</td><td>1</td></tr><tr><td>extractor de campos</td><td>extraccion</td><td>1</td><td>65b020991367</td><td>0</td><td>2</td></tr></tbody></table>
+<div class="origen">origen: herramientas/&lt;id&gt;.json (código, contrato, hash, pruebas)</div></section>
+
+<section><h2>4 · Transferencias y composiciones</h2>
+<h3>transferencias</h3><table><thead><tr><th>herramienta</th><th>desde</th><th>hacia</th><th>cuando</th></tr></thead><tbody><tr><td>extraer-fb00495de6</td><td>registro</td><td>col-d5e7d6e0</td><td>2026-12-09T13:51:48Z</td></tr><tr><td>clasificar-5900cf4088</td><td>registro</td><td>col-e3fa3d54</td><td>2026-12-09T13:51:50Z</td></tr><tr><td>extraer-fb00495de6</td><td>col-d5e7d6e0</td><td>col-c4556291</td><td>2026-12-09T13:51:51Z</td></tr><tr><td>clasificar-5900cf4088</td><td>col-e3fa3d54</td><td>col-c4556291</td><td>2026-12-09T13:51:52Z</td></tr><tr><td>componer-9765d17227</td><td>registro</td><td>col-c4556291</td><td>2026-12-09T13:51:52Z</td></tr><tr><td>componer-9765d17227</td><td>sin datos</td><td>col-c4556291</td><td>2026-12-09T13:51:52Z</td></tr><tr><td>componer-9765d17227</td><td>col-c4556291</td><td>col-f1477fc8</td><td>2026-12-09T13:51:53Z</td></tr></tbody></table>
+<h3>composiciones</h3><table><thead><tr><th>herramienta compuesta</th><th>dependencias</th></tr></thead><tbody><tr><td>extractor + clasificador</td><td>[&#x27;extraer-fb00495de6&#x27;, &#x27;clasificar-5900cf4088&#x27;]</td></tr></tbody></table>
+<div class="origen">origen: eventos.jsonl (tipo capacidad_instalada / composicion)</div></section>
+
+<section><h2>5 · Últimos acontecimientos</h2>
+<table><thead><tr><th>cuando</th><th>tipo</th></tr></thead><tbody><tr><td>2026-12-09T13:51:50Z</td><td>mision_encolada</td></tr><tr><td>2026-12-09T13:51:51Z</td><td>capacidad_instalada</td></tr><tr><td>2026-12-09T13:51:51Z</td><td>mision_ejecutada</td></tr><tr><td>2026-12-09T13:51:52Z</td><td>capacidad_instalada</td></tr><tr><td>2026-12-09T13:51:52Z</td><td>mision_ejecutada</td></tr><tr><td>2026-12-09T13:51:52Z</td><td>mision_encolada</td></tr><tr><td>2026-12-09T13:51:52Z</td><td>herramienta_registrada</td></tr><tr><td>2026-12-09T13:51:52Z</td><td>capacidad_instalada</td></tr><tr><td>2026-12-09T13:51:52Z</td><td>composicion</td></tr><tr><td>2026-12-09T13:51:52Z</td><td>mision_ejecutada</td></tr><tr><td>2026-12-09T13:51:52Z</td><td>mision_encolada</td></tr><tr><td>2026-12-09T13:51:53Z</td><td>capacidad_instalada</td></tr><tr><td>2026-12-09T13:51:53Z</td><td>mision_ejecutada</td></tr><tr><td>2026-12-09T13:51:53Z</td><td>mision_encolada</td></tr><tr><td>2026-12-09T13:51:53Z</td><td>mision_ejecutada</td></tr><tr><td>2026-12-09T13:51:53Z</td><td>mision_encolada</td></tr><tr><td>2026-12-09T13:51:54Z</td><td>mision_ejecutada</td></tr><tr><td>2026-12-09T13:51:54Z</td><td>mision_encolada</td></tr><tr><td>2026-12-09T13:51:54Z</td><td>mision_ejecutada</td></tr><tr><td>2026-12-09T13:51:56Z</td><td>ciclo</td></tr></tbody></table>
+<div class="origen">origen: eventos.jsonl · append-only</div></section>
+
+<section><h2>6 · Sandbox (pruebas de aislamiento ejecutadas)</h2>
+<table><thead><tr><th>prueba</th><th>resultado</th><th>detalle</th></tr></thead><tbody><tr><td>red</td><td>bloqueado</td><td>ImportError: sandbox: modulo no permitido: socket</td></tr><tr><td>subproceso</td><td>bloqueado</td><td>ImportError: sandbox: modulo no permitido: subprocess</td></tr><tr><td>escritura</td><td>bloqueado</td><td>NameError: name &#x27;open&#x27; is not defined</td></tr><tr><td>import_os</td><td>bloqueado</td><td>ImportError: sandbox: modulo no permitido: os</td></tr><tr><td>ok</td><td>permitido</td><td></td></tr></tbody></table>
+<div class="origen">origen: micelio/habitat/sandbox.py · pruebas de red, subproceso,
+escritura e import de os</div></section>
+
+<section><h2>7 · Evidencia del experimento</h2>
+<table><thead><tr><th>condición</th><th>valor</th></tr></thead><tbody><tr><td>1_runtime_operativo</td><td>True</td></tr><tr><td>2_sandbox_aislado</td><td>True</td></tr><tr><td>3_persistencia_estado</td><td>True</td></tr><tr><td>4_colonias_especializadas</td><td>True</td></tr><tr><td>5_programacion_y_ejecucion</td><td>True</td></tr><tr><td>6_capacidades_no_matematicas</td><td>True</td></tr><tr><td>7_registro_y_descubrimiento</td><td>True</td></tr><tr><td>8_transferencia_funcional</td><td>True</td></tr><tr><td>9_composicion</td><td>True</td></tr><tr><td>10_nueva_herramienta_cooperativa</td><td>True</td></tr><tr><td>11_herencia_y_uso</td><td>True</td></tr><tr><td>12_recuperacion_tras_interrupcion</td><td>True</td></tr><tr><td>13_sin_api_comercial</td><td>True</td></tr><tr><td>14_entorno_externo</td><td>False</td></tr><tr><td>15_observatorio_real</td><td>False</td></tr><tr><td>16_pruebas_reproducibles</td><td>True</td></tr><tr><td>_origen</td><td>experimentos/habitat</td></tr></tbody></table>
+<div class="origen">origen: experimentos/habitat</div></section>
+</main>
+<footer>Observatorio generado desde el estado real del hábitat. Cada bloque indica su
+archivo de origen. Los valores ausentes se muestran como «sin datos».</footer>
+</body></html>

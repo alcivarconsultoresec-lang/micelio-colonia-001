@@ -54,9 +54,14 @@ def generar(estado, destino, aislamiento=None, extra=None):
                      (h.get("hash") or "")[:12], _cuenta(h.get("dependencias")),
                      _cuenta(h.get("pruebas")))
                     for h in estado.get("herramientas") or []]
-    transferencias = [(e.get("datos", {}).get("herramienta"), e.get("datos", {}).get("desde"),
-                       e.get("datos", {}).get("hacia"), e.get("cuando"))
-                      for e in estado.get("transferencias") or []]
+    vistos = {}
+    for e in estado.get("transferencias") or []:
+        datos = e.get("datos") or {}
+        origen = datos.get("origen") or datos.get("desde") or "sin datos"
+        destino = datos.get("colonia") or datos.get("hacia") or "sin datos"
+        clave = (datos.get("herramienta"), origen, destino)
+        vistos[clave] = e.get("cuando")
+    transferencias = [(h, o, d, c) for (h, o, d), c in vistos.items()]
     composiciones = [(h.get("nombre"), h.get("dependencias"))
                      for h in estado.get("herramientas") or []
                      if h.get("tipo") == "composicion"]
