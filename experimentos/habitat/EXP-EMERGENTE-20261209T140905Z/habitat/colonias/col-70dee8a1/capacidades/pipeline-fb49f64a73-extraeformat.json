@@ -1,0 +1,71 @@
+{
+  "id": "pipeline-fb49f64a73-extraeformat",
+  "nombre": "pipeline extractor de campos -> formateador de fichas",
+  "tipo": "composicion_emergente",
+  "version": 1,
+  "codigo": "def _a(entrada):\n    import re\n    texto = entrada.get(\"texto\") or \"\"\n    campos = {}\n    m = re.search(r\"pedido\\s*[:#]?\\s*([A-Za-z0-9\\-]+)\", texto, re.I)\n    if m:\n        campos[\"pedido\"] = m.group(1)\n    m = re.search(r\"unidades?\\s*[:=]?\\s*(\\d+)\", texto, re.I)\n    if m:\n        campos[\"unidades\"] = int(m.group(1))\n    m = re.search(r\"precio(?:\\s+unitario)?\\s*[:=]?\\s*([\\d.,]+)\", texto, re.I)\n    if m:\n        campos[\"precio\"] = float(m.group(1).replace(\",\", \".\"))\n    return {\"campos\": campos, \"campos_encontrados\": sorted(campos)}\n\ndef _b(entrada):\n    campos = entrada.get(\"campos\") or {}\n    categoria = entrada.get(\"categoria\") or \"sin categoria\"\n    partes = []\n    for clave in sorted(campos):\n        partes.append(\"%s=%s\" % (clave, campos[clave]))\n    ficha = \"[%s] %s\" % (categoria, \", \".join(partes) if partes else \"sin campos\")\n    return {\"ficha\": ficha, \"categoria\": categoria}\n\ndef main(entrada):\n    resultado_a = _a(entrada)\n    entrada_b = {}\n    entrada_b['campos'] = resultado_a['campos']\n    resultado_b = _b(entrada_b)\n    return {\"paso_a\": resultado_a, \"paso_b\": resultado_b, \"comunes\": ['campos']}\n",
+  "contrato": {
+    "entrada": {
+      "tipo": "dict",
+      "campos": [
+        "texto"
+      ]
+    },
+    "salida": {
+      "tipo": "dict",
+      "campos": [
+        "paso_a",
+        "paso_b",
+        "comunes"
+      ]
+    }
+  },
+  "procedencia": {
+    "origen": "composicion-emergente",
+    "colonia": "col-99174dda",
+    "fecha": "2026-12-09T14:09:14Z",
+    "sintesis": "contratos",
+    "descubierto_en": "tablero",
+    "campos_compartidos": [
+      "campos"
+    ],
+    "consultas_externas": 0
+  },
+  "dependencias": [
+    "extraer-fb00495de6",
+    "formatear-1a6cb038eb"
+  ],
+  "pruebas": [],
+  "etiquetas": [
+    "composicion",
+    "emergente"
+  ],
+  "runtime": "python-sandbox",
+  "permisos": [
+    "sin-red",
+    "sin-sistema",
+    "solo-lectura-entrada"
+  ],
+  "limites": {
+    "timeout_s": 5.0,
+    "memoria": "no impuesta"
+  },
+  "coste_estimado": 0.0,
+  "consumo_real": {
+    "ejecuciones": 3,
+    "ms_ultima": 253,
+    "ms_total": 699
+  },
+  "historial": [
+    {
+      "evento": "creada",
+      "cuando": "2026-12-09T14:09:14Z",
+      "procedencia": "composicion-emergente"
+    }
+  ],
+  "descendencia": [
+    "extraer-fb00495de6",
+    "formatear-1a6cb038eb"
+  ],
+  "hash": "feec0ff4bde3a4f157c18d4b14c61f30f19bc746f9604c62bdce1163c259a6b4"
+}

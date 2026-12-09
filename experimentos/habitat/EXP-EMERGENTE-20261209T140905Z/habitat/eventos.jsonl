@@ -1,0 +1,25 @@
+{"cuando": "2026-12-09T14:09:06Z", "tipo": "colonia_creada", "datos": {"colonia": "col-deb0f8b7", "nombre": "extractora", "especialidades": ["extraccion"]}}
+{"cuando": "2026-12-09T14:09:06Z", "tipo": "colonia_creada", "datos": {"colonia": "col-b801ee01", "nombre": "formateadora", "especialidades": ["formateo"]}}
+{"cuando": "2026-12-09T14:09:06Z", "tipo": "colonia_creada", "datos": {"colonia": "col-99174dda", "nombre": "descubridora", "especialidades": ["descubrimiento", "composicion"]}}
+{"cuando": "2026-12-09T14:09:06Z", "tipo": "colonia_creada", "datos": {"colonia": "col-51aaaeea", "nombre": "clasificadora", "especialidades": ["clasificacion"]}}
+{"cuando": "2026-12-09T14:09:06Z", "tipo": "colonia_creada", "datos": {"colonia": "col-70dee8a1", "nombre": "consumidora", "especialidades": ["uso"]}}
+{"cuando": "2026-12-09T14:09:06Z", "tipo": "mision_encolada", "datos": {"mision": "mis-1", "tipo": "programar_extraccion"}}
+{"cuando": "2026-12-09T14:09:06Z", "tipo": "mision_encolada", "datos": {"mision": "mis-2", "tipo": "programar_formateo"}}
+{"cuando": "2026-12-09T14:09:06Z", "tipo": "mision_encolada", "datos": {"mision": "mis-3", "tipo": "programar_clasificacion"}}
+{"cuando": "2026-12-09T14:09:06Z", "tipo": "herramienta_registrada", "datos": {"herramienta": "extraer-fb00495de6", "tipo": "extraccion", "hash": "65b020991367f4a98d2b7ed52772d0ea516d29f8e856e05a72c77d3480e59d95", "colonia": "col-deb0f8b7"}}
+{"cuando": "2026-12-09T14:09:07Z", "tipo": "capacidad_instalada", "datos": {"colonia": "col-deb0f8b7", "herramienta": "extraer-fb00495de6", "origen": "registro", "verificada": true}}
+{"cuando": "2026-12-09T14:09:07Z", "tipo": "mision_ejecutada", "datos": {"mision": "mis-1", "tipo": "programar_extraccion", "estado": "completada"}}
+{"cuando": "2026-12-09T14:09:08Z", "tipo": "herramienta_registrada", "datos": {"herramienta": "formatear-1a6cb038eb", "tipo": "formateo", "hash": "c62e891fcf0d58d846bde6b8e23cd1961f019ed12b69003e9d6cd2e8873e2f4e", "colonia": "col-b801ee01"}}
+{"cuando": "2026-12-09T14:09:08Z", "tipo": "capacidad_instalada", "datos": {"colonia": "col-b801ee01", "herramienta": "formatear-1a6cb038eb", "origen": "registro", "verificada": true}}
+{"cuando": "2026-12-09T14:09:08Z", "tipo": "mision_ejecutada", "datos": {"mision": "mis-2", "tipo": "programar_formateo", "estado": "completada"}}
+{"cuando": "2026-12-09T14:09:09Z", "tipo": "herramienta_registrada", "datos": {"herramienta": "clasificar-5900cf4088", "tipo": "clasificacion", "hash": "7e8618b0df89e3db738a53427308573e343a532ebee9dbc127f86d0beb4b35a6", "colonia": "col-51aaaeea"}}
+{"cuando": "2026-12-09T14:09:14Z", "tipo": "capacidad_instalada", "datos": {"colonia": "col-51aaaeea", "herramienta": "clasificar-5900cf4088", "origen": "registro", "verificada": true}}
+{"cuando": "2026-12-09T14:09:14Z", "tipo": "mision_ejecutada", "datos": {"mision": "mis-3", "tipo": "programar_clasificacion", "estado": "completada"}}
+{"cuando": "2026-12-09T14:09:15Z", "tipo": "herramienta_registrada", "datos": {"herramienta": "pipeline-fb49f64a73-extraeformat", "tipo": "composicion_emergente", "hash": "feec0ff4bde3a4f157c18d4b14c61f30f19bc746f9604c62bdce1163c259a6b4", "colonia": "col-99174dda"}}
+{"cuando": "2026-12-09T14:09:15Z", "tipo": "capacidad_instalada", "datos": {"colonia": "col-99174dda", "herramienta": "pipeline-fb49f64a73-extraeformat", "origen": "registro", "verificada": false}}
+{"cuando": "2026-12-09T14:09:15Z", "tipo": "capacidad_instalada", "datos": {"colonia": "col-70dee8a1", "herramienta": "pipeline-fb49f64a73-extraeformat", "origen": "col-99174dda", "verificada": false}}
+{"cuando": "2026-12-09T14:09:15Z", "tipo": "mision_encolada", "datos": {"mision": "mis-4", "tipo": "usar"}}
+{"cuando": "2026-12-09T14:09:16Z", "tipo": "mision_ejecutada", "datos": {"mision": "mis-4", "tipo": "usar", "estado": "completada"}}
+{"cuando": "2026-12-09T14:09:16Z", "tipo": "mision_encolada", "datos": {"mision": "mis-5", "tipo": "usar"}}
+{"cuando": "2026-12-09T14:09:16Z", "tipo": "mision_ejecutada", "datos": {"mision": "mis-5", "tipo": "usar", "estado": "completada"}}
+{"cuando": "2026-12-09T14:09:19Z", "tipo": "ciclo", "datos": {"ciclo": 1, "resultado": {"herramientas": 4}}}

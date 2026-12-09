@@ -1,0 +1,214 @@
+{
+  "misiones": [
+    {
+      "id": "mis-1",
+      "tipo": "programar_extraccion",
+      "colonia": "col-deb0f8b7",
+      "parametros": {},
+      "estado": "completada",
+      "creada": "2026-12-09T14:09:06Z",
+      "intentos": 1,
+      "resultado": {
+        "ok": true,
+        "herramienta": "extraer-fb00495de6",
+        "verificacion": {
+          "ok": true,
+          "resultados": [
+            {
+              "caso": "extrae campos simples",
+              "ok": true,
+              "obtenido": {
+                "campos": {
+                  "pedido": "A-17",
+                  "unidades": 3,
+                  "precio": 12.5
+                },
+                "campos_encontrados": [
+                  "pedido",
+                  "precio",
+                  "unidades"
+                ]
+              },
+              "error": null
+            },
+            {
+              "caso": "texto sin campos",
+              "ok": true,
+              "obtenido": {
+                "campos": {},
+                "campos_encontrados": []
+              },
+              "error": null
+            }
+          ]
+        },
+        "hash": "65b020991367f4a98d2b7ed52772d0ea516d29f8e856e05a72c77d3480e59d95"
+      },
+      "completada": "2026-12-09T14:09:07Z"
+    },
+    {
+      "id": "mis-2",
+      "tipo": "programar_formateo",
+      "colonia": "col-b801ee01",
+      "parametros": {},
+      "estado": "completada",
+      "creada": "2026-12-09T14:09:06Z",
+      "intentos": 1,
+      "resultado": {
+        "ok": true,
+        "herramienta": "formatear-1a6cb038eb",
+        "verificacion": {
+          "ok": true,
+          "resultados": [
+            {
+              "caso": "ficha con campos",
+              "ok": true,
+              "obtenido": {
+                "ficha": "[sin categoria] pedido=A-1, unidades=2",
+                "categoria": "sin categoria"
+              },
+              "error": null
+            },
+            {
+              "caso": "ficha vacia",
+              "ok": true,
+              "obtenido": {
+                "ficha": "[sin categoria] sin campos",
+                "categoria": "sin categoria"
+              },
+              "error": null
+            }
+          ]
+        },
+        "hash": "c62e891fcf0d58d846bde6b8e23cd1961f019ed12b69003e9d6cd2e8873e2f4e"
+      },
+      "completada": "2026-12-09T14:09:08Z"
+    },
+    {
+      "id": "mis-3",
+      "tipo": "programar_clasificacion",
+      "colonia": "col-51aaaeea",
+      "parametros": {},
+      "estado": "completada",
+      "creada": "2026-12-09T14:09:06Z",
+      "intentos": 1,
+      "resultado": {
+        "ok": true,
+        "herramienta": "clasificar-5900cf4088",
+        "verificacion": {
+          "ok": true,
+          "resultados": [
+            {
+              "caso": "clasifica factura",
+              "ok": true,
+              "obtenido": {
+                "categoria": "factura",
+                "puntajes": {
+                  "factura": 3,
+                  "pedido": 0,
+                  "incidencia": 0
+                }
+              },
+              "error": null
+            },
+            {
+              "caso": "clasifica incidencia",
+              "ok": true,
+              "obtenido": {
+                "categoria": "incidencia",
+                "puntajes": {
+                  "factura": 0,
+                  "pedido": 1,
+                  "incidencia": 2
+                }
+              },
+              "error": null
+            }
+          ]
+        },
+        "hash": "7e8618b0df89e3db738a53427308573e343a532ebee9dbc127f86d0beb4b35a6"
+      },
+      "completada": "2026-12-09T14:09:14Z"
+    },
+    {
+      "id": "mis-4",
+      "tipo": "usar",
+      "colonia": "col-70dee8a1",
+      "parametros": {
+        "herramienta": "pipeline-fb49f64a73-extraeformat",
+        "entrada": {
+          "texto": "pedido: E-9 unidades: 12 precio: 8,25"
+        }
+      },
+      "estado": "completada",
+      "creada": "2026-12-09T14:09:15Z",
+      "intentos": 1,
+      "resultado": {
+        "ok": true,
+        "salida": {
+          "paso_a": {
+            "campos": {
+              "pedido": "E-9",
+              "unidades": 12,
+              "precio": 8.25
+            },
+            "campos_encontrados": [
+              "pedido",
+              "precio",
+              "unidades"
+            ]
+          },
+          "paso_b": {
+            "ficha": "[sin categoria] pedido=E-9, precio=8.25, unidades=12",
+            "categoria": "sin categoria"
+          },
+          "comunes": [
+            "campos"
+          ]
+        },
+        "error": null,
+        "ms": 167
+      },
+      "completada": "2026-12-09T14:09:16Z"
+    },
+    {
+      "id": "mis-5",
+      "tipo": "usar",
+      "colonia": "col-70dee8a1",
+      "parametros": {
+        "herramienta": "pipeline-fb49f64a73-extraeformat",
+        "entrada": {
+          "texto": "pedido: H-3 unidades: 1"
+        }
+      },
+      "estado": "completada",
+      "creada": "2026-12-09T14:09:16Z",
+      "intentos": 1,
+      "resultado": {
+        "ok": true,
+        "salida": {
+          "paso_a": {
+            "campos": {
+              "pedido": "H-3",
+              "unidades": 1
+            },
+            "campos_encontrados": [
+              "pedido",
+              "unidades"
+            ]
+          },
+          "paso_b": {
+            "ficha": "[sin categoria] pedido=H-3, unidades=1",
+            "categoria": "sin categoria"
+          },
+          "comunes": [
+            "campos"
+          ]
+        },
+        "error": null,
+        "ms": 212
+      },
+      "completada": "2026-12-09T14:09:16Z"
+    }
+  ]
+}

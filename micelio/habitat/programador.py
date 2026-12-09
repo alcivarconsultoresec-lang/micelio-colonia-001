@@ -103,6 +103,42 @@ def programar_clasificador(colonia_id, espec=None):
                        pruebas=pruebas, etiquetas=["clasificacion", "documentos"])
 
 
+
+
+FORMEADOR_CODIGO = '''def main(entrada):
+    campos = entrada.get("campos") or {}
+    categoria = entrada.get("categoria") or "sin categoria"
+    partes = []
+    for clave in sorted(campos):
+        partes.append("%s=%s" % (clave, campos[clave]))
+    ficha = "[%s] %s" % (categoria, ", ".join(partes) if partes else "sin campos")
+    return {"ficha": ficha, "categoria": categoria}
+'''
+
+
+def programar_formateador(colonia_id, espec=None):
+    """Herramienta que compone una ficha legible a partir de campos."""
+    codigo = FORMEADOR_CODIGO
+    contrato = {"entrada": {"tipo": "dict", "campos": ["campos"],
+                            "opcionales": ["categoria"]},
+                "salida": {"tipo": "dict", "campos": ["ficha", "categoria"]}}
+    pruebas = [
+        {"nombre": "ficha con campos",
+         "entrada": {"campos": {"pedido": "A-1", "unidades": 2}},
+         "salida": {"ficha": "[sin categoria] pedido=A-1, unidades=2",
+                    "categoria": "sin categoria"}},
+        {"nombre": "ficha vacia",
+         "entrada": {},
+         "salida": {"ficha": "[sin categoria] sin campos", "categoria": "sin categoria"}},
+    ]
+    return Herramienta(_id("formatear", codigo), "formateador de fichas",
+                       "formateo", codigo, contrato,
+                       {"origen": "programacion-autonoma", "colonia": colonia_id,
+                        "fecha": _fecha(), "especificacion": espec or {},
+                        "consultas_externas": 0},
+                       pruebas=pruebas, etiquetas=["formateo", "documentos"])
+
+
 COMPUESTO = '''def main(entrada):
     texto = entrada.get("texto") or ""
 %(extraer)s
@@ -114,6 +150,42 @@ COMPUESTO = '''def main(entrada):
             "estructura": {"documento": campos.get("pedido") or campos.get("unidades"),
                            "campos": len(campos)}}
 '''
+
+
+
+
+def compatibilidad(a, b):
+    """¿La salida de a satisface la entrada requerida de b? (desde contratos)"""
+    salida = set((a.contrato.get("salida") or {}).get("campos") or [])
+    entrada_b = b.contrato.get("entrada") or {}
+    requeridos = set(entrada_b.get("campos") or [])
+    opcionales = set(entrada_b.get("opcionales") or [])
+    aporta_texto = {"texto"} if "texto" in requeridos else set()
+    disponibles = salida | aporta_texto
+    faltan = sorted(requeridos - disponibles)
+    return {"compatible": not faltan,
+            "campos_compartidos": sorted(salida & requeridos),
+            "faltan": faltan,
+            "opcionales_aprovechables": sorted(salida & opcionales)}
+
+
+def descubrir_pares(herramientas):
+    """Pares (a, b) componibles descubiertos solo con los manifiestos."""
+    pares = []
+    for a in herramientas:
+        for b in herramientas:
+            if a.id == b.id:
+                continue
+            if a.id in (b.dependencias or []) or b.id in (a.dependencias or []):
+                continue
+            evaluacion = compatibilidad(a, b)
+            # un pipeline debe transportar datos reales, no solo el texto original
+            if evaluacion["compatible"] and evaluacion["campos_compartidos"]:
+                pares.append({"a": a.id, "b": b.id,
+                              "campos_compartidos": evaluacion["campos_compartidos"],
+                              "opcionales": evaluacion["opcionales_aprovechables"],
+                              "puntuacion": len(evaluacion["campos_compartidos"])})
+    return sorted(pares, key=lambda p: (-p["puntuacion"], p["a"], p["b"]))
 
 
 def componer(colonia_id, extraer, clasificar):
@@ -147,6 +219,78 @@ def componer(colonia_id, extraer, clasificar):
     extraer.descendencia = sorted(set(list(extraer.descendencia or []) + [herramienta.id]))
     clasificar.descendencia = sorted(set(list(clasificar.descendencia or []) + [herramienta.id]))
     return herramienta
+
+
+
+
+PLANTILLA_PIPELINE = '''def main(entrada):
+    resultado_a = _a(entrada)
+    entrada_b = {}
+%(asignaciones)s
+    resultado_b = _b(entrada_b)
+    return {"paso_a": resultado_a, "paso_b": resultado_b, "comunes": %(comunes)r}
+'''
+
+
+def sintetizar_pipeline(colonia_id, a, b):
+    """Construye un pipeline NUEVO a partir de los contratos de a y b.
+
+    No hay plantilla para este par: las asignaciones se derivan campo a campo de
+    los manifiestos, y las pruebas se generan con las entradas de a.
+    """
+    evaluacion = compatibilidad(a, b)
+    if not evaluacion["compatible"]:
+        raise ValueError("incompatibles: faltan %s" % evaluacion["faltan"])
+    salida_a = set((a.contrato.get("salida") or {}).get("campos") or [])
+    entrada_b = b.contrato.get("entrada") or {}
+    asignaciones = []
+    for campo in entrada_b.get("campos") or []:
+        if campo in salida_a:
+            asignaciones.append("    entrada_b[%r] = resultado_a[%r]" % (campo, campo))
+        elif campo == "texto":
+            asignaciones.append("    entrada_b['texto'] = entrada.get('texto')")
+        else:
+            raise ValueError("sin fuente para el campo requerido %s" % campo)
+    for campo in entrada_b.get("opcionales") or []:
+        if campo in salida_a:
+            asignaciones.append("    if %r in resultado_a:\n        entrada_b[%r] = resultado_a[%r]"
+                                % (campo, campo, campo))
+    codigo = (_renombrar(a.codigo, "_a") + "\n" + _renombrar(b.codigo, "_b") + "\n"
+              + PLANTILLA_PIPELINE % {"asignaciones": "\n".join(asignaciones),
+                                      "comunes": evaluacion["campos_compartidos"]})
+    contrato = {"entrada": {"tipo": "dict", "campos": list(a.contrato["entrada"].get("campos") or [])},
+                "salida": {"tipo": "dict", "campos": ["paso_a", "paso_b", "comunes"]}}
+    pruebas = []
+    for caso in (a.pruebas or [])[:2]:
+        pruebas.append({"nombre": "auto: %s" % caso.get("nombre"),
+                        "entrada": caso.get("entrada") or {},
+                        "salida": None})
+    herramienta = Herramienta(
+        _id("pipeline", codigo) + "-" + a.id[:6] + b.id[:6],
+        "pipeline %s -> %s" % (a.nombre, b.nombre), "composicion_emergente",
+        codigo, contrato,
+        {"origen": "composicion-emergente", "colonia": colonia_id, "fecha": _fecha(),
+         "sintesis": "contratos", "descubierto_en": "tablero",
+         "campos_compartidos": evaluacion["campos_compartidos"],
+         "consultas_externas": 0},
+        dependencias=[a.id, b.id], pruebas=[], etiquetas=["composicion", "emergente"])
+    herramienta.descendencia = [a.id, b.id]
+    return herramienta
+
+
+def verificar_pipeline(herramienta, a, b):
+    """Pruebas generadas: ejecuta el pipeline con las entradas de a."""
+    resultados = []
+    for caso in (a.pruebas or [])[:3]:
+        ejecucion = herramienta.ejecutar(caso.get("entrada") or {})
+        salida = ejecucion.salida or {}
+        comun = bool(salida.get("comunes"))
+        paso_b = salida.get("paso_b") or {}
+        resultados.append({"caso": caso.get("nombre"), "ok": ejecucion.ok,
+                           "comun": comun, "paso_b": paso_b,
+                           "error": ejecucion.error})
+    return {"ok": all(r["ok"] and r["comun"] and r["paso_b"] for r in resultados),
+            "resultados": resultados}
 
 
 def _renombrar(codigo, nombre):

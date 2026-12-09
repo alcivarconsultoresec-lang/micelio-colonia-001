@@ -50,6 +50,17 @@ jobs:
           cat .runs/habitat.log
           exit 0
 
+      - name: Composicion emergente entre colonias
+        run: |
+          set +e
+          {
+            echo "fecha: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            python -m micelio.habitat.emergente
+            echo "emergente devolvio $?"
+          } > .runs/emergente.log 2>&1
+          cat .runs/emergente.log
+          exit 0
+
       - name: Publicar evidencia en la rama estado
         if: always()
         env:
@@ -72,6 +83,13 @@ jobs:
             cp -r "$ultimo/habitat" .pub/estado/habitat/estado_runtime 2>/dev/null
             echo "$ultimo" > .pub/estado/habitat/ULTIMO.txt
           fi
+          ultimo_em=$(ls -d experimentos/habitat/EXP-EMERGENTE-* 2>/dev/null | sort | tail -1)
+          if [ -n "$ultimo_em" ]; then
+            mkdir -p .pub/estado/habitat/emergente
+            cp "$ultimo_em/resultado.json" .pub/estado/habitat/emergente/resultado.json 2>/dev/null
+            cp -r "$ultimo_em/habitat" .pub/estado/habitat/emergente/estado_runtime 2>/dev/null
+          fi
+          cp .runs/emergente.log .pub/estado/habitat/emergente.log 2>/dev/null
           cp .runs/habitat.log .pub/estado/habitat.log 2>/dev/null
           cd .pub/estado
           git config user.name "MICELIO habitat"

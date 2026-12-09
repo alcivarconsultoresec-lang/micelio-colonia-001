@@ -1,0 +1,20 @@
+{"cuando": "2026-12-09T14:07:53Z", "tipo": "colonia_creada", "datos": {"colonia": "col-f2c161a6", "nombre": "extractora", "especialidades": ["extraccion"]}}
+{"cuando": "2026-12-09T14:07:53Z", "tipo": "colonia_creada", "datos": {"colonia": "col-5e2cd72f", "nombre": "formateadora", "especialidades": ["formateo"]}}
+{"cuando": "2026-12-09T14:07:53Z", "tipo": "colonia_creada", "datos": {"colonia": "col-d6284fe2", "nombre": "descubridora", "especialidades": ["descubrimiento", "composicion"]}}
+{"cuando": "2026-12-09T14:07:53Z", "tipo": "colonia_creada", "datos": {"colonia": "col-75cc3d9b", "nombre": "consumidora", "especialidades": ["uso"]}}
+{"cuando": "2026-12-09T14:07:53Z", "tipo": "mision_encolada", "datos": {"mision": "mis-1", "tipo": "programar_extraccion"}}
+{"cuando": "2026-12-09T14:07:53Z", "tipo": "mision_encolada", "datos": {"mision": "mis-2", "tipo": "programar_formateo"}}
+{"cuando": "2026-12-09T14:07:55Z", "tipo": "herramienta_registrada", "datos": {"herramienta": "extraer-fb00495de6", "tipo": "extraccion", "hash": "65b020991367f4a98d2b7ed52772d0ea516d29f8e856e05a72c77d3480e59d95", "colonia": "col-f2c161a6"}}
+{"cuando": "2026-12-09T14:07:55Z", "tipo": "capacidad_instalada", "datos": {"colonia": "col-f2c161a6", "herramienta": "extraer-fb00495de6", "origen": "registro", "verificada": true}}
+{"cuando": "2026-12-09T14:07:56Z", "tipo": "mision_ejecutada", "datos": {"mision": "mis-1", "tipo": "programar_extraccion", "estado": "completada"}}
+{"cuando": "2026-12-09T14:07:57Z", "tipo": "herramienta_registrada", "datos": {"herramienta": "formatear-1a6cb038eb", "tipo": "formateo", "hash": "c62e891fcf0d58d846bde6b8e23cd1961f019ed12b69003e9d6cd2e8873e2f4e", "colonia": "col-5e2cd72f"}}
+{"cuando": "2026-12-09T14:07:57Z", "tipo": "capacidad_instalada", "datos": {"colonia": "col-5e2cd72f", "herramienta": "formatear-1a6cb038eb", "origen": "registro", "verificada": true}}
+{"cuando": "2026-12-09T14:07:57Z", "tipo": "mision_ejecutada", "datos": {"mision": "mis-2", "tipo": "programar_formateo", "estado": "completada"}}
+{"cuando": "2026-12-09T14:08:00Z", "tipo": "herramienta_registrada", "datos": {"herramienta": "pipeline-fb49f64a73-extraeformat", "tipo": "composicion_emergente", "hash": "feec0ff4bde3a4f157c18d4b14c61f30f19bc746f9604c62bdce1163c259a6b4", "colonia": "col-d6284fe2"}}
+{"cuando": "2026-12-09T14:08:00Z", "tipo": "capacidad_instalada", "datos": {"colonia": "col-d6284fe2", "herramienta": "pipeline-fb49f64a73-extraeformat", "origen": "registro", "verificada": false}}
+{"cuando": "2026-12-09T14:08:00Z", "tipo": "capacidad_instalada", "datos": {"colonia": "col-75cc3d9b", "herramienta": "pipeline-fb49f64a73-extraeformat", "origen": "col-d6284fe2", "verificada": false}}
+{"cuando": "2026-12-09T14:08:00Z", "tipo": "mision_encolada", "datos": {"mision": "mis-3", "tipo": "usar"}}
+{"cuando": "2026-12-09T14:08:01Z", "tipo": "mision_ejecutada", "datos": {"mision": "mis-3", "tipo": "usar", "estado": "completada"}}
+{"cuando": "2026-12-09T14:08:01Z", "tipo": "mision_encolada", "datos": {"mision": "mis-4", "tipo": "usar"}}
+{"cuando": "2026-12-09T14:08:02Z", "tipo": "mision_ejecutada", "datos": {"mision": "mis-4", "tipo": "usar", "estado": "completada"}}
+{"cuando": "2026-12-09T14:08:07Z", "tipo": "ciclo", "datos": {"ciclo": 1, "resultado": {"herramientas": 3}}}

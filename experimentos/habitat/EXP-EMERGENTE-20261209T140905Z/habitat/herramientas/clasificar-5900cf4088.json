@@ -1,0 +1,89 @@
+{
+  "id": "clasificar-5900cf4088",
+  "nombre": "clasificador de documentos",
+  "tipo": "clasificacion",
+  "version": 1,
+  "codigo": "def main(entrada):\n    texto = (entrada.get(\"texto\") or \"\").lower()\n    reglas = {\"factura\": [\"factura\", \"iva\", \"importe total\"],\n              \"pedido\": [\"pedido\", \"envio\", \"entrega\"],\n              \"incidencia\": [\"error\", \"fallo\", \"devolucion\", \"averia\"]}\n    puntajes = {}\n    for categoria, palabras in reglas.items():\n        puntajes[categoria] = sum(1 for p in palabras if p in texto)\n    mejor = \"otro\"\n    maximo = 0\n    for categoria in sorted(puntajes):\n        if puntajes[categoria] > maximo:\n            mejor, maximo = categoria, puntajes[categoria]\n    return {\"categoria\": mejor, \"puntajes\": puntajes}\n",
+  "contrato": {
+    "entrada": {
+      "tipo": "dict",
+      "campos": [
+        "texto"
+      ]
+    },
+    "salida": {
+      "tipo": "dict",
+      "campos": [
+        "categoria",
+        "puntajes"
+      ]
+    }
+  },
+  "procedencia": {
+    "origen": "programacion-autonoma",
+    "colonia": "col-51aaaeea",
+    "fecha": "2026-12-09T14:09:08Z",
+    "especificacion": {},
+    "consultas_externas": 0
+  },
+  "dependencias": [],
+  "pruebas": [
+    {
+      "nombre": "clasifica factura",
+      "entrada": {
+        "texto": "Factura con IVA e importe total de 100"
+      },
+      "salida": {
+        "categoria": "factura",
+        "puntajes": {
+          "factura": 3,
+          "incidencia": 0,
+          "pedido": 0
+        }
+      }
+    },
+    {
+      "nombre": "clasifica incidencia",
+      "entrada": {
+        "texto": "fallo en la entrega, solicito devolucion"
+      },
+      "salida": {
+        "categoria": "incidencia",
+        "puntajes": {
+          "factura": 0,
+          "incidencia": 2,
+          "pedido": 1
+        }
+      }
+    }
+  ],
+  "etiquetas": [
+    "clasificacion",
+    "documentos"
+  ],
+  "runtime": "python-sandbox",
+  "permisos": [
+    "sin-red",
+    "sin-sistema",
+    "solo-lectura-entrada"
+  ],
+  "limites": {
+    "timeout_s": 5.0,
+    "memoria": "no impuesta"
+  },
+  "coste_estimado": 0.0,
+  "consumo_real": {
+    "ejecuciones": 2,
+    "ms_ultima": 198,
+    "ms_total": 317
+  },
+  "historial": [
+    {
+      "evento": "creada",
+      "cuando": "2026-12-09T14:09:08Z",
+      "procedencia": "programacion-autonoma"
+    }
+  ],
+  "descendencia": [],
+  "hash": "7e8618b0df89e3db738a53427308573e343a532ebee9dbc127f86d0beb4b35a6"
+}

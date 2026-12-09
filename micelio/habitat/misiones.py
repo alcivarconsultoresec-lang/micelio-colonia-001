@@ -93,6 +93,14 @@ class Planificador:
             self.habitat.aprender(colonia, "herramienta de clasificacion programada")
             return {"ok": verificacion["ok"], "herramienta": herramienta.id,
                     "verificacion": verificacion, "hash": herramienta.hash}
+        if tipo == "programar_formateo":
+            herramienta = programador.programar_formateador(
+                colonia, parametros.get("espec"))
+            verificacion = herramienta.verificar()
+            self.habitat.registrar_herramienta(herramienta, colonia)
+            self.habitat.aprender(colonia, "herramienta de formateo programada")
+            return {"ok": verificacion["ok"], "herramienta": herramienta.id,
+                    "verificacion": verificacion, "hash": herramienta.hash}
         if tipo == "transferir":
             resultado = self.habitat.transferir(parametros["origen"], colonia,
                                                 parametros["herramienta"])

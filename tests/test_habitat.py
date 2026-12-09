@@ -159,5 +159,46 @@ class TestPruebaDeFuego(unittest.TestCase):
         self.assertTrue(os.path.exists(os.path.join(BASE, "fuego", "resultado.json")))
 
 
+class TestComposicionEmergente(unittest.TestCase):
+    def setUp(self):
+        from micelio.habitat import programador
+        self.p = programador
+        self.ext = programador.programar_extractor("col-a")
+        self.cla = programador.programar_clasificador("col-b")
+        self.for_ = programador.programar_formateador("col-c")
+
+    def test_compatibilidad_por_contrato(self):
+        self.assertTrue(self.p.compatibilidad(self.ext, self.for_)["compatible"])
+        rechazo = self.p.compatibilidad(self.cla, self.for_)
+        self.assertFalse(rechazo["compatible"])
+        self.assertIn("campos", rechazo["faltan"])
+
+    def test_descubre_solo_pares_con_datos(self):
+        pares = self.p.descubrir_pares([self.ext, self.cla, self.for_])
+        self.assertEqual(len(pares), 1)
+        self.assertEqual(pares[0]["campos_compartidos"], ["campos"])
+
+    def test_sintesis_rechaza_incompatible(self):
+        with self.assertRaises(ValueError):
+            self.p.sintetizar_pipeline("col-c", self.cla, self.for_)
+
+    def test_pipeline_generico_ejecuta(self):
+        pipe = self.p.sintetizar_pipeline("col-c", self.ext, self.for_)
+        self.assertEqual(set(pipe.dependencias), {self.ext.id, self.for_.id})
+        verificacion = self.p.verificar_pipeline(pipe, self.ext, self.for_)
+        self.assertTrue(verificacion["ok"], verificacion)
+        salida = pipe.ejecutar({"texto": "pedido: T-1 unidades: 2"}).salida
+        self.assertIn("T-1", salida["paso_b"]["ficha"])
+
+    def test_experimento_emergente_completo(self):
+        from micelio.habitat import emergente
+        registro = emergente.ejecutar(os.path.join(BASE, "emergente"))
+        self.assertGreaterEqual(registro["cumplidas"], 11,
+                                registro["condiciones"])
+        self.assertIn(registro["veredicto"], ("composicion_emergente_funcional",
+                                              "composicion_emergente_parcial"))
+        self.assertEqual(len(registro["pares_descubiertos"]), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
