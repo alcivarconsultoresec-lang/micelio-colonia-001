@@ -26,10 +26,6 @@ concurrency:
   group: micelio-habitat
   cancel-in-progress: false
 
-concurrency:
-  group: micelio-estado-publicacion
-  cancel-in-progress: false
-
 jobs:
   habitat:
     runs-on: ubuntu-latest

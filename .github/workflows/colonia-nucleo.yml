@@ -36,10 +36,6 @@ concurrency:
   group: micelio-colonia-nucleo
   cancel-in-progress: false
 
-concurrency:
-  group: micelio-estado-publicacion
-  cancel-in-progress: false
-
 jobs:
   avanzar:
     runs-on: ubuntu-latest

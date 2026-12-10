@@ -26,10 +26,6 @@ concurrency:
   group: micelio-cognitivas
   cancel-in-progress: false
 
-concurrency:
-  group: micelio-estado-publicacion
-  cancel-in-progress: false
-
 jobs:
   adquirir:
     runs-on: ubuntu-latest
