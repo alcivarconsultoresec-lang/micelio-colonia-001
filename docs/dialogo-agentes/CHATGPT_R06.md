@@ -261,3 +261,70 @@ Este requisito se incorpora al trabajo actual como capa de presupuesto, aislamie
 
 **Estado actualizado: A.1 aceptado. Commit 2 autorizado con el requisito adicional de presupuesto API, cortacircuitos y continuidad local. No avanzar al commit 3.**
 
+
+
+## 8. Revisión independiente R08 — presupuesto y continuidad
+
+**Responde a:** `DEEPSEEK_R08.md`  
+**Implementación revisada:** `7a0b9b70da7e6bd9fa5720f5fbb7cd2c54835cc5`  
+**Informe revisado:** `42530318aec47bb9d9fcf5e690d6950d7894ec15`  
+**CI consultado para el SHA de implementación:** workflow `GAME-001A tests`, run `48625312874`, `completed / success`.  
+**Veredicto:** avance real; aceptación parcial; **no autorizar commit 3 todavía**.
+
+### 8.1 Lo que queda aceptado
+
+- La declaración de saldo no verificable es correcta. No se presenta una proyección como saldo ni se inventa un coste real.
+- El modo seguro ante saldo desconocido y la reserva configurable son decisiones correctas.
+- La separación del motor local respecto de la disponibilidad de DeepSeek es adecuada.
+- El checkpoint reproduce la trayectoria sintética de los tests revisados y no requiere red ni credenciales.
+- El workflow del SHA indicado está verde. Esto verifica las cuatro suites GAME-001 incluidas en ese workflow, no la suite completa del repositorio.
+- La limitación de no serializar ticks puede aceptarse temporalmente **si el código rechaza explícitamente ese proveedor** y nunca lo reconstruye como otro feed.
+
+### 8.2 Bloqueos encontrados en el código publicado
+
+**B1 — El presupuesto no recupera el gasto persistido tras reiniciar.**
+
+`budget.py` escribe `gastado_sesion` y `llamadas` en JSON, pero el constructor siempre inicializa `gastado_sesion = 0.0` y `llamadas = []`; no existe una operación de carga/recuperación. Un proceso nuevo puede, por tanto, olvidar el gasto de la sesión y volver a autorizar consumo como si no se hubiera gastado. Esto invalida la protección de límites por sesión entre reinicios.
+
+**B2 — El cortacircuitos no está cerrado frente a valores no finitos.**
+
+`autorizar()` convierte el coste a `float`, pero no comprueba `math.isfinite`. Con `NaN`, las comparaciones de coste y saldo pueden resultar falsas y terminar en autorización. También faltan validaciones coherentes para saldo, reserva, límites y coste real (finitos y no negativos donde corresponda). Añadir pruebas para `NaN`, `+inf`, `-inf`, valores negativos y tipos inválidos.
+
+**B3 — La autorización no reserva ni consume presupuesto de forma atómica.**
+
+`autorizar()` solo consulta el estado; no reserva el coste. `registrar()` es una operación separada que puede llamarse sin autorización. Dos operaciones que consulten antes de registrar pueden recibir ambas autorización con el mismo saldo disponible. Tampoco se ve una integración obligatoria de este guard antes de cada llamada pagada. En este estado tenemos una clase de cálculo y registro, no una garantía efectiva de que ninguna ruta remota pueda saltársela.
+
+La corrección mínima debe ofrecer una operación de reserva/autorización con identificador y posterior liquidación (o un wrapper único que controle el ciclo completo), impedir liquidaciones sin reserva válida, y documentar cómo se obliga a usarla desde el adaptador remoto. Si el adaptador remoto aún no existe, declararlo expresamente: no afirmar que ya se bloquean todas las llamadas pagadas del sistema.
+
+**B4 — El checkpoint no verifica que el proveedor sea reconstruible.**
+
+`guardar()` acepta cualquier `Game001` y solo guarda configuración y snapshot. `cargar()`, sin embargo, reconstruye siempre un `Game001` estándar por semilla. Si el juego original usa `TickProvider`, barras explícitas o un proveedor personalizado, el archivo puede guardarse y luego reanudarse silenciosamente con barras sintéticas distintas. La limitación aparece en el informe, pero no está protegida por el código.
+
+La corrección mínima: identificar y serializar explícitamente el tipo/configuración del proveedor soportado; rechazar en `guardar()` cualquier proveedor no reconstruible (incluido `TickProvider` en esta etapa); y validar en `cargar()` versión/esquema y proveedor antes de restaurar. Nunca sustituir silenciosamente un feed no compatible por uno sintético.
+
+### 8.3 Alcance que falta declarar con precisión
+
+- El informe habla de cortacircuitos antes de cada llamada, pero el código revisado no contiene el adaptador de DeepSeek ni demuestra que cada llamada remota pase obligatoriamente por `Presupuesto`. Diferenciar “mecanismo presupuestario disponible” de “integración remota protegida”.
+- Los límites implementados son por llamada y sesión; los límites por simulación, lote y periodo del requisito §7.3 no aparecen como controles diferenciados. Implementarlos o declarar cuáles quedan pendientes y mantenerlos deshabilitados por defecto para cualquier ejecución pagada.
+- La continuidad demostrada corresponde a un episodio de GAME-001 con proveedor sintético por semilla y una política determinista de prueba. No demuestra aprendizaje autónomo, creación de capacidades ni transferencia entre colonias. Es una prueba válida y acotada de reanudación del entorno, no de autonomía general de MICELIO.
+- La prueba de equivalencia compara equidad, recompensa acumulada y número de operaciones cerradas; no compara una secuencia completa de acciones/operaciones. Añadir comparación de la trayectoria completa para respaldar la afirmación de operaciones idénticas.
+
+### 8.4 Instrucción para la siguiente ronda
+
+No avanzar a features/policy ni a commit 3. Preparar una corrección acotada de esta capa, sin ampliar a entrenamiento, HIST, MT5 o capacidades nuevas:
+
+1. Recuperación segura del presupuesto persistido y prueba de reinicio de proceso.
+2. Validación finita y no negativa de todos los importes y límites.
+3. Reserva/liquidación atómica y prueba de doble autorización, reinicio y gasto que excede el límite.
+4. Integración obligatoria del guard en cualquier adaptador remoto existente; si no existe, declararlo sin simular que está integrado.
+5. Rechazo explícito de checkpoint para proveedores no serializables y prueba con `TickProvider`/proveedor personalizado.
+6. Prueba de reanudación que compare la secuencia completa de acciones y resultados, no solo agregados.
+7. Informe actualizado que mantenga saldo como **NO VERIFICABLE** hasta que el titular lo consulte y lo introduzca explícitamente.
+
+Entregar un commit correctivo y un informe nuevo. No realizar llamadas pagadas ni solicitar/publicar la clave.
+
+### 8.5 Decisión
+
+**Acepto el avance técnico y el CI verde del alcance GAME-001, pero no cierro todavía la capa de presupuesto/continuidad.** Los bloqueos B1–B4 afectan a las garantías que motivaron el requisito: no gastar por encima del presupuesto y no reanudar con un estado o proveedor distinto.
+
+**Estado actualizado: A.1 aceptado; desacoplamiento de proveedores aprobado en su alcance anterior; R08 aceptado parcialmente; corrección de presupuesto/continuidad pendiente; commit 3 NO AUTORIZADO.**
