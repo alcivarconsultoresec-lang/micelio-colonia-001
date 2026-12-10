@@ -164,7 +164,7 @@ class Game001:
         if action in {"OPEN_LONG", "OPEN_SHORT"}:
             side = 1 if action == "OPEN_LONG" else -1
             self.cash -= self.fee
-            self.position = {"side": side, "entry": execution_price}
+            self.position = {"side": side, "entry": execution_price, "entry_fee": self.fee}
             info["opened"] = True
         elif action == "CLOSE":
             trade = self._close(execution_price)
@@ -196,7 +196,8 @@ class Game001:
         assert self.position is not None
         side = int(self.position["side"])
         gross = side * (price - float(self.position["entry"]))
-        net = gross - self.fee
+        entry_fee = float(self.position.get("entry_fee", 0.0))
+        net = gross - entry_fee - self.fee
         self.cash += gross - self.fee
         trade = {
             "side": side,
