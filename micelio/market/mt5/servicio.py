@@ -6,8 +6,10 @@ observación + señales + registro. Cualquier ejecución requiere otra capa.
 
 import argparse
 import html
+import datetime
 import json
 import os
+import statistics
 import time
 
 from .adaptador import AdaptadorMT5, ErrorMT5
@@ -22,6 +24,7 @@ class AgenteDecision:
         self.ventana = ventana
         self.umbral = umbral
         self.precios = []
+        self.difs = []
 
     def observar(self, precio):
         self.precios.append(float(precio))
@@ -29,12 +32,16 @@ class AgenteDecision:
         if len(self.precios) < self.ventana + 1:
             return {"decision": "WAIT", "razon": "historico insuficiente",
                     "agente": self.identidad, "version": self.version}
+        self.difs.append(self.precios[-1] - self.precios[-2])
+        self.difs = self.difs[-50:]
+        vol = statistics.pstdev(self.difs) if len(self.difs) > 3 else 0.0
+        umbral = max(1e-7, 0.8 * vol)
         cambio = self.precios[-1] - self.precios[0]
-        razon = "cambio=%+.6f en %d observaciones" % (cambio, self.ventana)
-        if cambio > self.umbral:
+        razon = "cambio=%+.6f umbral=%.6f en %d obs" % (cambio, umbral, self.ventana)
+        if cambio > umbral:
             return {"decision": "BUY", "razon": razon, "agente": self.identidad,
                     "version": self.version}
-        if cambio < -self.umbral:
+        if cambio < -umbral:
             return {"decision": "SELL", "razon": razon, "agente": self.identidad,
                     "version": self.version}
         return {"decision": "WAIT", "razon": razon, "agente": self.identidad,
@@ -71,7 +78,7 @@ table{border-collapse:collapse}td,th{border:1px solid #444;padding:4px}</style><
 
 
 def ejecutar(modo="mock", simbolo="EURUSD", ticks=200, salida=".runs/mt5",
-             ruta_terminal=None, deps=None, pausa=0.0):
+             ruta_terminal=None, deps=None, pausa=0.0, horas=3, proveedor=None):
     os.makedirs(salida, exist_ok=True)
     ruta_jsonl = os.path.join(salida, "observaciones.jsonl")
     ruta_html = os.path.join(salida, "tablero.html")
@@ -94,22 +101,44 @@ def ejecutar(modo="mock", simbolo="EURUSD", ticks=200, salida=".runs/mt5",
                 json.dump(estado, fh, ensure_ascii=False, indent=2)
             _dashboard(ruta_html, estado, filas)
             return {"estado": estado, "filas": len(filas), "bloqueo": str(error)}
-    else:
-        proveedor = ProveedorMock()
-        estado.update({"conectado": True, "detalle": "datos sintéticos (mock)"})
+    elif modo == "dukascopy":
+        from ..dukascopy import ProveedorDukascopy, descargar_ticks
+        if proveedor is None:
+            lista, procedencia = [], {}
+            try:
+                lista, procedencia = descargar_ticks(simbolo, horas=horas)
+            except Exception as error:  # noqa: BLE001
+                estado["detalle"] = "sin datos frescos: %s" % error
+            if not lista:
+                from ...game001.hist import cargar_ticks
+                lista = cargar_ticks(simbolo, max_ticks=max(500, int(ticks) + 200))
+                procedencia = {"fuente": "dukascopy_cache", "simbolo": simbolo,
+                               "ticks": len(lista)}
+            proveedor = ProveedorDukascopy(lista, procedencia)
+        estado.update({"conectado": True, "modo": "DUKASCOPY",
+                       "detalle": "datos reales (dukascopy)"})
+        estado.update({"conectado": True, "modo": "DUKASCOPY",
+                       "detalle": "datos reales de %s ticks" % procedencia["ticks"]})
     agente = AgenteDecision()
     with open(ruta_jsonl, "a", encoding="utf-8") as fh:
         for i in range(int(ticks)):
             if os.path.exists(os.path.join(salida, "STOP")):
                 estado["detalle"] = "detenido por archivo STOP"
                 break
-            tick = proveedor.tick(simbolo)
+            try:
+                tick = proveedor.tick(simbolo)
+            except StopIteration:
+                estado["detalle"] = "fin del flujo de datos"
+                break
             precio = (tick.bid + tick.ask) / 2.0
             decision = agente.observar(precio)
-            fila = {"ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            sello = (datetime.datetime.fromtimestamp(tick.ts, datetime.timezone.utc)
+                     .strftime("%Y-%m-%dT%H:%M:%SZ") if tick.ts > 0
+                     else time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+            fila = {"ts": sello,
                     "simbolo": simbolo, "precio": round(precio, 6),
-                    "bid": tick.bid, "ask": tick.ask, "mock": modo != "mt5",
-                    **decision}
+                    "bid": tick.bid, "ask": tick.ask, "mock": modo == "mock",
+                    "fuente": modo, **decision}
             fh.write(json.dumps(fila, ensure_ascii=False) + "\n")
             fh.flush()
             filas.append(fila)
@@ -126,14 +155,15 @@ def ejecutar(modo="mock", simbolo="EURUSD", ticks=200, salida=".runs/mt5",
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--modo", choices=["mock", "mt5"], default="mock")
+    parser.add_argument("--modo", choices=["mock", "mt5", "dukascopy"], default="mock")
     parser.add_argument("--simbolo", default="EURUSD")
     parser.add_argument("--ticks", type=int, default=200)
     parser.add_argument("--salida", default=".runs/mt5")
     parser.add_argument("--ruta-terminal", default=None)
     parser.add_argument("--deps", default=None)
     parser.add_argument("--pausa", type=float, default=0.0)
+    parser.add_argument("--horas", type=int, default=3)
     args = parser.parse_args()
     resultado = ejecutar(args.modo, args.simbolo, args.ticks, args.salida,
-                         args.ruta_terminal, args.deps, args.pausa)
+                         args.ruta_terminal, args.deps, args.pausa, args.horas)
     print(json.dumps(resultado, ensure_ascii=False, indent=2))

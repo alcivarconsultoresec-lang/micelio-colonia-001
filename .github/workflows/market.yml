@@ -8,6 +8,8 @@ on:
       - "micelio/market/**"
       - "tests/test_market_mt5.py"
       - "tests/test_mt5_servicio.py"
+      - "tests/test_dukascopy.py"
+      - "micelio/market/dukascopy.py"
       - "micelio/market/mt5/servicio.py"
 
 permissions:
@@ -23,4 +25,4 @@ jobs:
         with:
           python-version: "3.12"
       - name: Test adaptador mock y contratos
-        run: python -m unittest tests.test_market_mt5 tests.test_mt5_servicio -v
+        run: python -m unittest tests.test_market_mt5 tests.test_mt5_servicio tests.test_dukascopy -v
