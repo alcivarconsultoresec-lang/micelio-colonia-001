@@ -25,10 +25,13 @@ class Motor:
                 for linea in fh:
                     linea = linea.strip()
                     if linea:
-                        hechas.add(json.loads(linea)["id"])
+                        datos = json.loads(linea)
+                        if datos.get("estado") == "ok":
+                            hechas.add(datos["id"])
         return hechas
 
     def ejecutar(self, tareas, limite_segundos=None, max_tareas=None):
+        """Solo los resultados 'ok' cuentan como completados; los fallos se reintentan."""
         """tareas: dict id -> funcion(). Devuelve resumen y nunca duplica ids."""
         hechas = self.completadas()
         inicio = time.time()
@@ -57,10 +60,20 @@ class Motor:
                                                          time.gmtime())},
                                     ensure_ascii=False, sort_keys=True) + "\n")
             ejecutadas += 1
+        fallidas = 0
+        if os.path.exists(self.ruta):
+            with open(self.ruta, "r", encoding="utf-8") as fh:
+                ultimo = {}
+                for linea in fh:
+                    datos = json.loads(linea)
+                    ultimo[datos["id"]] = datos.get("estado")
+                fallidas = sum(1 for e in ultimo.values() if e == "fallo")
         pendientes = len(tareas) - len(hechas) - ejecutadas
         resumen = {"experimento": self.id, "tareas": len(tareas),
                    "ejecutadas": ejecutadas, "saltadas": saltadas,
-                   "pendientes": max(0, pendientes), "motivo": motivo,
+                   "pendientes": max(0, pendientes), "fallidas": fallidas,
+                   "estado_global": ("incompleto" if (fallidas or max(0, pendientes))
+                                     else "completo"), "motivo": motivo,
                    "segundos": round(time.time() - inicio, 2)}
         self.evidencia.evento("lote", resumen)
         self.evidencia.guardar("resumen_lote.json", resumen)

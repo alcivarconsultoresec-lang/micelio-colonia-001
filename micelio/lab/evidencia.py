@@ -47,7 +47,20 @@ class Evidencia:
         return {"archivo": nombre, "sha256": sha256_archivo(ruta)}
 
     def manifiesto(self, config, semillas, comando):
+        import glob, platform
+        try:
+            rama = subprocess.check_output(["git", "rev-parse", "--abbrev-ref", "HEAD"],
+                                           text=True).strip()
+            dirty = bool(subprocess.check_output(["git", "status", "--porcelain"],
+                                                 text=True).strip())
+        except Exception:  # noqa: BLE001
+            rama, dirty = "desconocida", True
+        codigo = {}
+        for ruta in sorted(glob.glob("micelio/lab/*.py") + glob.glob("micelio/game001/*.py")):
+            codigo[ruta] = sha256_archivo(ruta)
         datos = {"experimento": self.id, "version_codigo": version_codigo(),
+                 "rama": rama, "dirty": dirty, "reproducible_desde_commit": not dirty,
+                 "python": platform.python_version(), "hashes_codigo": codigo,
                  "fecha": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                  "config": config, "semillas": semillas,
                  "config_sha256": sha256_texto(json.dumps(config, sort_keys=True)),

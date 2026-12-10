@@ -6,8 +6,14 @@ from ..game001.environment import Bar
 
 
 def _reconstruir(ohlc):
-    return [Bar(round(o, 5), round(h, 5), round(l, 5), round(c, 5), 1.0)
-            for (o, h, l, c) in ohlc]
+    salida = []
+    for (o, h, l, c) in ohlc:
+        alto = max(o, h, c)
+        bajo = min(o, l, c)
+        if bajo <= 0:
+            bajo = 0.01
+        salida.append(Bar(round(o, 5), round(alto, 5), round(bajo, 5), round(c, 5), 1.0))
+    return salida
 
 
 def aplicar(bars, tipo, semilla=1):

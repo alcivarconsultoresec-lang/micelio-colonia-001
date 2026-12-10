@@ -72,3 +72,31 @@ class LabTests(unittest.TestCase):
         self.assertIn("pilot", campana.PERFILES)
         self.assertIn("full", campana.PERFILES)
         self.assertEqual(len(campana.ESTRATEGIAS), 4)
+
+    def test_h5_fallo_no_cuenta_como_completado_y_reintenta(self):
+        m = motor.Motor(self.raiz, "reintento", {}, "cmd")
+        estado = {"falla": True}
+
+        def tarea():
+            if estado["falla"]:
+                estado["falla"] = False
+                raise ValueError("fallo temporal")
+            return {"ok": True}
+
+        m.ejecutar({"x": tarea})
+        r = m.ejecutar({"x": tarea})
+        self.assertEqual(r["ejecutadas"], 1)
+        self.assertEqual(r["saltadas"], 0)
+        self.assertEqual(r["estado_global"], "completo")
+
+    def test_h6_manifiesto_incluye_codigo_y_estado(self):
+        m = motor.Motor(self.raiz, "manifiesto", {"semillas": [1]}, "cmd")
+        man = json.load(open(os.path.join(m.evidencia.raiz, "manifiesto.json"), encoding="utf-8"))
+        for clave in ("rama", "dirty", "hashes_codigo", "python", "reproducible_desde_commit"):
+            self.assertIn(clave, man)
+
+    def test_h7_perturbaciones_respetan_ohlc(self):
+        for tipo in ("ruido", "huecos", "regimen_abrupto", "adversario"):
+            for b in perturbaciones.aplicar(self.barras, tipo, 5):
+                self.assertGreaterEqual(b.high, max(b.open, b.close))
+                self.assertLessEqual(b.low, min(b.open, b.close))
