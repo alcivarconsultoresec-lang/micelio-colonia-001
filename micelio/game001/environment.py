@@ -1,4 +1,4 @@
-"""GAME-001A.1: deterministic, dependency-free toy market game.
+"""GAME-001A.1/B: deterministic toy market game decoupled from its data source.
 
 Contract (A.1):
 - reward per transition is exactly the change in equity, unrounded;
@@ -7,10 +7,11 @@ Contract (A.1):
 - legal actions are state-dependent and enforced by the environment;
 - opening is forbidden when no decision point remains to close by action;
 - terminal liquidation is mandatory and pays the exit fee;
-- HOLD is removed: WAIT is contextual (advance without changing position).
+- HOLD is removed: WAIT is contextual.
 
-This is a game environment, not a market simulator calibrated for trading.
-No indicators, labels, strategies or future bars are exposed to the learner.
+Commit 2 adds a provider contract: the environment no longer knows whether the
+bars come from a synthetic generator or a tick feed; it only asks the provider
+for marks and execution prices.
 """
 from __future__ import annotations
 
@@ -62,13 +63,7 @@ def synthetic_bars(seed: int, count: int = 512) -> list[Bar]:
 
 
 class Game001:
-    """One-position episodic environment with explicit, reproducible accounting.
-
-    A decision is made from the observation at bar (t) and executed at the
-    Open of bar (t+1). Equity at bar (t) marks the position with the price
-    available at that bar and reserves the exit fee, so closing does not create
-    an artificial jump in equity.
-    """
+    """Episodic environment with explicit accounting and pluggable providers."""
 
     def __init__(
         self,
@@ -79,8 +74,10 @@ class Game001:
         window: int = 32,
         initial_cash: float = 10_000.0,
         fee: float = 0.02,
+        provider: Any = None,
     ):
         self._provided_bars = bars
+        self._provided_provider = provider
         self.seed = seed
         self.episode_length = episode_length
         self.window = window
@@ -93,15 +90,21 @@ class Game001:
         self.reset(seed)
 
     # ---------------------------------------------------------------- lifecycle
+    def _make_provider(self, seed: int):
+        from .providers import BarProvider
+        if self._provided_provider is not None:
+            return self._provided_provider
+        if self._provided_bars is not None:
+            return BarProvider(self._provided_bars)
+        return BarProvider.synthetic(seed, self.episode_length + self.window + 2)
+
     def reset(self, seed: int | None = None) -> dict[str, Any]:
         if seed is not None:
             self.seed = seed
-        source = self._provided_bars or synthetic_bars(
-            self.seed, self.episode_length + self.window + 2
-        )
-        if len(source) < self.window + self.episode_length:
+        self.provider = self._make_provider(self.seed)
+        self.bars = list(self.provider.bars)
+        if len(self.bars) < self.window + self.episode_length:
             raise ValueError("not enough bars for the requested window and episode")
-        self.bars = list(source)
         self.start = self.window - 1
         self.index = self.start
         self.end = min(self.start + self.episode_length, len(self.bars) - 1)
@@ -113,6 +116,9 @@ class Game001:
         return self.observe()
 
     # ------------------------------------------------------------------ pricing
+    def _side(self) -> int:
+        return int(self.position["side"]) if self.position else 0
+
     def _unrealized(self, mark: float) -> float:
         """Liquidation value of the open position, net of the exit fee."""
         if self.position is None:
@@ -122,17 +128,16 @@ class Game001:
         return gross - self.fee
 
     def equity(self, mark: float | None = None) -> float:
-        price = self.bars[self.index].close if mark is None else mark
+        price = self.provider.mark(self.index, self._side()) if mark is None else mark
         return self.cash + self._unrealized(price)
 
     # -------------------------------------------------------------- observation
     def legal_actions(self) -> tuple[str, ...]:
-        """State-dependent legal actions. The learner must respect this mask."""
         actions = ["WAIT"]
         maybe_open = (
             self.position is None
             and not self.done
-            and self.index + 2 <= self.end  # a decision point remains to close
+            and self.index + 2 <= self.end
         )
         if maybe_open:
             actions += ["OPEN_LONG", "OPEN_SHORT"]
@@ -152,7 +157,8 @@ class Game001:
             "position": None if self.position is None else {
                 "side": int(self.position["side"]),
                 "entry": float(self.position["entry"]),
-                "unrealized": self._unrealized(current.close),
+                "unrealized": self._unrealized(self.provider.mark(
+                    self.index, self._side())),
             },
             "actions": list(self.legal_actions()),
         }
@@ -179,10 +185,10 @@ class Game001:
         if action not in self.legal_actions():
             raise ValueError(f"illegal action in current state: {action}")
 
+        from .execution import ExecutionModel
+
         old_equity = self.equity()
-        next_index = min(self.index + 1, self.end)
-        next_bar = self.bars[next_index]
-        execution_price = next_bar.open
+        execution_price = ExecutionModel.fill(self.provider, self.index, action, self._side())
         info: dict[str, Any] = {"action": action, "execution_price": execution_price}
 
         if action in {"OPEN_LONG", "OPEN_SHORT"}:
@@ -196,14 +202,15 @@ class Game001:
             info["positive_close"] = bool(trade["net"] > 0)
         # WAIT advances without changing the position.
 
-        self.index = next_index
+        self.index = min(self.index + 1, self.end)
         terminated = self.index >= self.end
         if terminated and self.position is not None:
-            trade = self._close(next_bar.close)
+            precio_final = ExecutionModel.terminal(self.provider, self.index, int(self.position["side"]))
+            trade = self._close(precio_final)
             info["terminal_liquidation"] = trade
             info["positive_close"] = bool(trade["net"] > 0)
 
-        new_equity = self.equity(next_bar.close)
+        new_equity = self.equity(self.provider.mark(self.index, self._side()))
         reward = new_equity - old_equity  # raw: no bonus, no rounding
         self.total_reward += reward
         self.done = terminated

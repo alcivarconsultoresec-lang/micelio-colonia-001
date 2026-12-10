@@ -28,3 +28,19 @@ python -m unittest tests.test_game001 -v
 GAME-001A.1 ofrece un entorno determinista por semilla, una ventana de barras OHLCV, una posición a la vez, comisiones de entrada y salida, liquidación al final del episodio y registro de operaciones. Contrato A.1: la recompensa es exactamente el cambio de patrimonio (sin bono ni redondeo), la equidad abierta reserva la comisión de salida, las acciones legales dependen del estado y HOLD ya no existe (WAIT es contextual). Todavía no contiene un agente que aprenda; eso corresponde a GAME-001B.
 
 La observación no incluye indicadores ni etiquetas estratégicas. El simulador conoce el estado estructurado para ejecutar las reglas y calcular resultados; el aprendiz recibe únicamente la observación declarada.
+
+
+## Proveedores (commit 2)
+
+El motor ya no conoce el origen de los datos. Recibe un proveedor:
+
+- `BarProvider`: barras deterministas; la ejecución es el Open de la barra
+  siguiente, con Bid == Ask (fixture simplificado, no una propiedad de mercado).
+- `TickProvider`: ticks sintéticos con timestamp, Bid y Ask; la ejecución usa el
+  primer tick estrictamente posterior al instante de decisión. Abrir largo y
+  cerrar corto se pagan al Ask; abrir corto y cerrar largo, al Bid.
+
+Los feeds de ticks se validan en el borde: timestamps estrictamente crecientes,
+valores finitos y positivos, Bid <= Ask. No se ordenan ni se corrigen en
+silencio. Todavía no hay proveedor histórico real: este commit solo demuestra
+que el mismo motor funciona con dos fuentes distintas y sin mirar hacia delante.
