@@ -83,7 +83,7 @@ jobs:
           git config user.email "habitat@micelio.invalid"
           git add -A
           git commit --amend -m "estado: estres a escala ${GITHUB_RUN_ID}"
-          git push --force origin HEAD:estado
+          git push --force-with-lease origin HEAD:estado
           echo "datos publicados"
 
       - name: Resumen de la corrida

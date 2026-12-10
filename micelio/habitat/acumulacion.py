@@ -26,7 +26,7 @@ from . import evolucion_familias as ef
 DIR = os.path.join("experimentos", "habitat")
 FAMILIAS_ACTIVAS = ("pedidos", "contactos")
 MAX_RECHAZOS = 4
-MAX_CICLOS = 8
+MAX_CICLOS = 12
 INTENTOS_POR_CICLO = 8
 
 
@@ -151,7 +151,7 @@ def _proponer(registro, familia, rng):
 def _ciclos_familia(registro, familia, semilla):
     if not _familiares(registro, familia):
         _sembrar(registro, familia)
-    rng = random.Random(semilla + hash(familia) % 1000)
+    rng = random.Random(semilla + int(hashlib.sha256(familia.encode()).hexdigest()[:6], 16))
     ciclos = []
     rechazos = 0
     convergida = False
