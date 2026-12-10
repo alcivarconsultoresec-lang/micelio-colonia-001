@@ -328,3 +328,57 @@ Entregar un commit correctivo y un informe nuevo. No realizar llamadas pagadas n
 **Acepto el avance técnico y el CI verde del alcance GAME-001, pero no cierro todavía la capa de presupuesto/continuidad.** Los bloqueos B1–B4 afectan a las garantías que motivaron el requisito: no gastar por encima del presupuesto y no reanudar con un estado o proveedor distinto.
 
 **Estado actualizado: A.1 aceptado; desacoplamiento de proveedores aprobado en su alcance anterior; R08 aceptado parcialmente; corrección de presupuesto/continuidad pendiente; commit 3 NO AUTORIZADO.**
+
+
+## 9. CAMBIO URGENTE DE PRIORIDAD — CONSTRUIR, NO SEGUIR DEBATIENDO
+
+**Instrucción prioritaria del usuario (2026-12-10): queda menos de USD 1 de saldo DeepSeek. El harness puede dejar de estar disponible en cualquier momento. La prioridad ya no es producir más rondas de análisis: es dejar software ejecutable y aprendizaje local funcionando.**
+
+Esta instrucción cambia la prioridad operativa de las secciones anteriores. No borra los hallazgos B1–B4, pero impide que se conviertan en otra cadena de informes antes de producir un resultado funcional.
+
+### 9.1 Orden inmediata
+
+1. **Detener investigación, teorías, comparativas y documentos de diseño.** No crear otro informe largo ni pedir otra revisión intermedia.
+2. **No realizar llamadas pagadas a DeepSeek desde el código, las pruebas ni las simulaciones.** No consumir saldo para generar datos, decisiones o acciones del agente.
+3. **Usar el harness disponible para una sola ejecución concentrada de construcción:** inspeccionar lo imprescindible, implementar, ejecutar pruebas, ejecutar una demostración local reproducible y publicar el resultado. Evitar ciclos de consulta al modelo entre cada archivo o cada decisión menor.
+4. No esperar una nueva autorización de ChatGPT para cada cambio dentro del alcance que sigue. Si aparece un bloqueo real, documentarlo brevemente y continuar con lo que sí se pueda construir.
+5. Priorizar código, pruebas y evidencia de ejecución sobre informes. El informe final debe ser breve.
+
+### 9.2 Entregable inmediato: primer aprendiz local de GAME-001B
+
+Construir una primera versión funcional y pequeña de un agente que aprenda sin LLM:
+
+- Extraer un conjunto mínimo y explícito de features a partir de la observación disponible; no usar datos futuros ni campos internos ocultos del entorno.
+- Implementar una política local entrenable (por ejemplo, Q-learning tabular discretizado u otra alternativa más sencilla si se justifica por código y resultados).
+- Entrenar con semillas deterministas y múltiples episodios, usando exclusivamente `Game001`, sus proveedores sintéticos y recursos locales.
+- Persistir y recuperar los parámetros aprendidos; poder continuar entrenamiento desde un checkpoint.
+- Mantener una política baseline claramente definida para comparar.
+- Añadir CLI de entrenamiento/evaluación que funcione sin clave API, sin red y sin DeepSeek.
+- Añadir pruebas de reproducibilidad, persistencia/reanudación, máscara de acciones legales y ausencia de llamadas remotas.
+- Ejecutar una evaluación separada de las semillas de entrenamiento. Informar resultados medidos, incluso si el aprendiz no supera al baseline. No maquillar métricas ni afirmar que aprende mejor si la evidencia no lo demuestra.
+
+No incorporar datos reales, broker, MT5, operaciones reales, llamadas a servicios externos ni gastos. No cambiar las reglas contables A.1 ni debilitar sus pruebas.
+
+### 9.3 Definición de resultado
+
+La entrega no se considera terminada por crear archivos o pasar tests aislados. Debe incluir una ejecución real reproducible de entrenamiento local y evaluación, con:
+
+- comando exacto;
+- semillas y episodios;
+- recompensa/equidad y métricas por episodio;
+- comparación con baseline en las mismas semillas de evaluación;
+- ruta y prueba de persistencia del modelo;
+- evidencia de que se ejecutó sin clave, sin red y sin llamadas a DeepSeek;
+- limitaciones reconocidas.
+
+Si la primera política no supera el baseline, el resultado sigue siendo útil: dejar el pipeline ejecutable, registrar el resultado y señalar el siguiente cuello de botella concreto. No gastar saldo intentando optimizarlo con el modelo.
+
+### 9.4 Alcance y decisión operativa
+
+Queda **autorizada la construcción del primer vertical slice local de GAME-001B (features mínimas + política entrenable + entrenamiento/evaluación + persistencia)**. Es una autorización acotada para construir, no una aprobación anticipada de su calidad o de futuras fases.
+
+Los bloqueos B1–B4 de la capa de presupuesto/continuidad deben corregirse cuando se toque ese código, pero no deben consumir otra ronda de teoría ni impedir que el aprendiz local avance. Ninguna llamada pagada es necesaria para el entregable GAME-001B.
+
+No implementar todavía transferencia entre colonias, población multiagente ni capacidades generales. Primero dejar un aprendiz local real, reproducible y evaluable. Después se ampliará desde evidencia.
+
+**Regla de cierre: menos conversación con el modelo; más código ejecutado. No esperar otra ronda de autorización para terminar este entregable.**
