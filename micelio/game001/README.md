@@ -57,3 +57,14 @@ que el mismo motor funciona con dos fuentes distintas y sin mirar hacia delante.
 
 Ninguno de los dos requiere conexión: el simulador sigue aprendiendo y
 persistiendo aunque no exista saldo de un modelo externo.
+
+
+## Aprendiz local (GAME-001B)
+
+- `features.py`: vector causal (retornos, rangos, lado, restante) y estado
+  discretizado; no usa estado privado ni barras futuras.
+- `qlearning.py`: Q-learning tabular con máscara de acciones legales; guarda y
+  recupera el modelo en JSON.
+- `train.py`: entrenamiento/evaluación por CLI sin red y sin clave:
+  `python -m micelio.game001.train --episodios 200 --eval-semillas 30`.
+- `evaluate.py`: evaluación pareada contra baseline aleatorio con bootstrap.

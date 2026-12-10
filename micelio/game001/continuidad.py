@@ -13,8 +13,13 @@ CAMPOS_CONFIG = ("seed", "episode_length", "window", "initial_cash", "fee")
 
 
 def guardar(game, ruta):
+    spec = getattr(game, "provider_spec", None) or {}
+    if spec.get("tipo") != "barras_sinteticas":
+        raise ValueError("checkpoint solo soporta proveedor de barras sinteticas; "
+                         "proveedor no serializable: %r" % (spec.get("tipo"),))
     state = game.snapshot()
-    datos = {"config": {k: getattr(game, k) for k in CAMPOS_CONFIG},
+    datos = {"schema": 1, "provider": spec,
+             "config": {k: getattr(game, k) for k in CAMPOS_CONFIG},
              "state": state}
     os.makedirs(os.path.dirname(ruta) or ".", exist_ok=True)
     with open(ruta + ".tmp", "w", encoding="utf-8") as fh:

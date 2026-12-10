@@ -93,10 +93,14 @@ class Game001:
     def _make_provider(self, seed: int):
         from .providers import BarProvider
         if self._provided_provider is not None:
+            self.provider_spec = {"tipo": type(self._provided_provider).__name__}
             return self._provided_provider
         if self._provided_bars is not None:
+            self.provider_spec = {"tipo": "barras_explicitas"}
             return BarProvider(self._provided_bars)
-        return BarProvider.synthetic(seed, self.episode_length + self.window + 2)
+        self.provider_spec = {"tipo": "barras_sinteticas", "seed": seed,
+                              "count": self.episode_length + self.window + 2}
+        return BarProvider.synthetic(seed, self.provider_spec["count"])
 
     def reset(self, seed: int | None = None) -> dict[str, Any]:
         if seed is not None:
