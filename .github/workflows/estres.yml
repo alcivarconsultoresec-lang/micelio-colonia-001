@@ -24,10 +24,6 @@ concurrency:
   group: micelio-estres
   cancel-in-progress: false
 
-concurrency:
-  group: micelio-estado-publicacion
-  cancel-in-progress: false
-
 jobs:
   estres:
     runs-on: ubuntu-latest
