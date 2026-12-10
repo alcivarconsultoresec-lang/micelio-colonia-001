@@ -1,0 +1,17 @@
+{
+  "id": "hab-ba63f6db09",
+  "nombre": "cooperacion-mercados",
+  "version": "1.0",
+  "creado": "2026-12-10T13:58:02Z",
+  "runtime": "python-3.12",
+  "sandbox": "proceso-aislado",
+  "permisos": [
+    "sin-red",
+    "sin-sistema"
+  ],
+  "limites": {
+    "max_colonias": 64,
+    "max_herramientas": 512,
+    "timeout_ejecucion_s": 5.0
+  }
+}

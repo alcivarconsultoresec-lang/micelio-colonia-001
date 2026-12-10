@@ -1,0 +1,50 @@
+{
+  "id": "cooperacion-mercados",
+  "nombre": "analogia + explicacion compuestas",
+  "tipo": "analisis",
+  "version": 1,
+  "codigo": "def main(entrada):\n    return {'colonia': 'analogista'}\n",
+  "contrato": {
+    "entrada": {
+      "tipo": "dict"
+    },
+    "salida": {
+      "tipo": "dict"
+    }
+  },
+  "procedencia": {
+    "origen": "organismo",
+    "fecha": "20261210T135802Z",
+    "consultas_externas": 0
+  },
+  "dependencias": [],
+  "pruebas": [],
+  "etiquetas": [
+    "analogias"
+  ],
+  "runtime": "python-sandbox",
+  "permisos": [
+    "sin-red",
+    "sin-sistema",
+    "solo-lectura-entrada"
+  ],
+  "limites": {
+    "timeout_s": 5.0,
+    "memoria": "no impuesta"
+  },
+  "coste_estimado": 0.0,
+  "consumo_real": {
+    "ejecuciones": 0,
+    "ms_ultima": null,
+    "ms_total": 0
+  },
+  "historial": [
+    {
+      "evento": "creada",
+      "cuando": "20261210T135802Z",
+      "procedencia": "organismo"
+    }
+  ],
+  "descendencia": [],
+  "hash": "29fbb0da1f0276812baf487628e7b74d4e1d9c089e1b965c6cb55a9372f0885f"
+}

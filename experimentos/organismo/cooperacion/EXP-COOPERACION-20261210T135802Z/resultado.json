@@ -1,0 +1,67 @@
+{
+  "id": "EXP-COOPERACION-20261210T135802Z",
+  "fecha": "20261210T135802Z",
+  "hipotesis": "La mezcla analogia+explicacion supera a cada colonia sola en test.",
+  "resultados": {
+    "cacao": {
+      "meses": 418,
+      "mezcla_elegida": 0.0,
+      "entreno": {
+        "n": 119,
+        "analogia": 0.5042,
+        "explicacion": 0.4538,
+        "compuesta": 0.5042,
+        "azar": 0.0,
+        "mae_analogia": 0.039443,
+        "mae_explicacion": 0.038276,
+        "mae_compuesta": 0.999984,
+        "mae_azar": 0.037617
+      },
+      "test": {
+        "n": 59,
+        "analogia": 0.4915,
+        "explicacion": 0.4576,
+        "compuesta": 0.4915,
+        "azar": 0.0,
+        "mae_analogia": 0.082913,
+        "mae_explicacion": 0.088229,
+        "mae_compuesta": 1.000655,
+        "mae_azar": 0.085421
+      },
+      "fechas": [
+        "observation_date",
+        "2026-10-01"
+      ]
+    },
+    "cobre": {
+      "meses": 418,
+      "mezcla_elegida": 0.0,
+      "entreno": {
+        "n": 119,
+        "analogia": 0.5294,
+        "explicacion": 0.4538,
+        "compuesta": 0.5294,
+        "azar": 0.0,
+        "mae_analogia": 0.038022,
+        "mae_explicacion": 0.035098,
+        "mae_compuesta": 0.996613,
+        "mae_azar": 0.03301
+      },
+      "test": {
+        "n": 59,
+        "analogia": 0.5085,
+        "explicacion": 0.4068,
+        "compuesta": 0.5085,
+        "azar": 0.0,
+        "mae_analogia": 0.039845,
+        "mae_explicacion": 0.036473,
+        "mae_compuesta": 0.997658,
+        "mae_azar": 0.034988
+      },
+      "fechas": [
+        "observation_date",
+        "2026-10-01"
+      ]
+    }
+  }
+}
