@@ -163,25 +163,34 @@ def _rama_existe():
 
 
 def publicar(destino=PUBLICACION, mensaje=None):
-    """Publica los archivos en la rama de estado con un solo commit."""
-    try:
-        return _publicar(destino, mensaje)
-    except Exception as error:  # noqa: BLE001
-        import traceback
-        _log("ERROR publicando: %s" % error)
-        _log(traceback.format_exc()[-800:])
-        return 4
+    """Publica con transaccion: si otro proceso escribio antes, reintenta."""
+    for intento in range(1, 4):
+        try:
+            codigo = _publicar(destino, mensaje)
+        except Exception as error:  # noqa: BLE001
+            import traceback
+            _log("ERROR publicando (intento %d): %s" % (intento, error))
+            _log(traceback.format_exc()[-500:])
+            codigo = 4
+        if codigo == 0:
+            return 0
+        if codigo != 1:
+            return codigo
+        _log("reintento %d/3: otro proceso modifico la rama; se re-clona" % intento)
+        time.sleep(0.5 * intento)
+    _log("publicacion NO verificada tras 3 intentos")
+    return 1
 
 
-def _publicar(destino=PUBLICACION, mensaje=None):
+def _publicar(destino=PUBLICACION, mensaje=None, url_remoto=None, trabajo=None):
     repo = os.environ.get("GITHUB_REPOSITORY", "")
     token = os.environ.get("GITHUB_TOKEN", "")
     if not repo or not token:
         _log("faltan GITHUB_REPOSITORY o GITHUB_TOKEN")
         return 2
 
-    url = "https://x-access-token:%s@github.com/%s.git" % (token, repo)
-    trabajo = os.path.join(".runs", "worktree-estado")
+    url = url_remoto or "https://x-access-token:%s@github.com/%s.git" % (token, repo)
+    trabajo = trabajo or os.path.join(".runs", "worktree-estado")
     try:
         if os.path.isdir(trabajo):
             shutil.rmtree(trabajo, ignore_errors=True)
@@ -252,7 +261,13 @@ def _publicar(destino=PUBLICACION, mensaje=None):
     if codigo != 0:
         _log("push rechazado: %s" % error[:200])
         return 1
-    _log("rama %s actualizada" % RAMO_ESTADO)
+    _, local, _ = _git("-C", trabajo, "rev-parse", "HEAD")
+    _, salida, _ = _git("ls-remote", url, "refs/heads/%s" % RAMO_ESTADO)
+    remoto = (salida or "").split()[0] if (salida or "").strip() else ""
+    if local.strip() != remoto:
+        _log("PUBLICACION NO VERIFICADA: local=%s remoto=%s" % (local.strip()[:12], remoto[:12]))
+        return 1
+    _log("rama %s actualizada y verificada: %s" % (RAMO_ESTADO, remoto[:12]))
     return 0
 
 
