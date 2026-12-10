@@ -69,7 +69,7 @@ def _analizar(filas):
     for ctrl in CONTROLES:
         difs = por_contraste[ctrl]
         bs = bootstrap_diferencias(difs, semilla=11)
-        p = _p(bs)
+        p = bs.get("p_bilateral", _p(bs))
         pvals.append(p)
         # bootstrap agrupado: media por unidad (modelo, semilla), luego remuestreo de unidades
         medias_unidad = [sum(v) / len(v) for v in unidades[ctrl].values()]
@@ -81,7 +81,7 @@ def _analizar(filas):
             "ic95_iid": bs["ic95"],
             "ic95_agrupado": bs_agrupado["ic95"],
             "tamano_efecto": tamano_efecto(difs),
-            "p_bootstrap_una_cola": p,
+            "p_bootstrap_bilateral": p,
             "por_familia": {f: round(sum(v) / len(v), 4) for f, v in por_familia[ctrl].items()},
             "diferencia_con_operaciones_comparables": (
                 round(sum(diffs_ops_comparables[ctrl]) / len(diffs_ops_comparables[ctrl]), 4)
@@ -177,7 +177,7 @@ def ejecutar(perfil="pilot", salida=".runs/lab", max_segundos=None,
                 r["distribucion"]["media"], r["distribucion"]["mediana"], r["distribucion"]["sd"]))
             fh.write("- IC95 iid=%s, IC95 agrupado=%s\n" % (r["ic95_iid"], r["ic95_agrupado"]))
             fh.write("- efecto=%.3f, p(una cola)=%.4f, p_Holm=%.4f\n" % (
-                r["tamano_efecto"], r["p_bootstrap_una_cola"], r["p_holm"]))
+                r["tamano_efecto"], r["p_bootstrap_bilateral"], r["p_holm"]))
             fh.write("- con operaciones comparables=%s\n\n" % r["diferencia_con_operaciones_comparables"])
     print(json.dumps({"experimento": exp, "estado": final["estado"],
                       "lote": lote, "contrastes": {c: {

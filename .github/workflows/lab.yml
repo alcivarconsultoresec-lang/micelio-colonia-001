@@ -7,6 +7,9 @@ on:
     paths:
       - "micelio/lab/**"
       - "tests/test_lab.py"
+      - "tests/test_lab_audit.py"
+      - "tests/test_hist.py"
+      - "micelio/game001/hist.py"
 
 permissions:
   contents: read
@@ -21,4 +24,4 @@ jobs:
         with:
           python-version: "3.12"
       - name: Tests del laboratorio
-        run: python -m unittest tests.test_lab -v
+        run: python -m unittest tests.test_lab tests.test_lab_audit tests.test_hist -v

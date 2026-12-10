@@ -24,10 +24,13 @@ def bootstrap_diferencias(difs, remuestreos=4000, semilla=7):
                 "ic95": [None, None]}
     rng = random.Random(semilla)
     medias = sorted(media([rng.choice(difs) for _ in difs]) for _ in range(remuestreos))
+    cola_neg = sum(1 for m in medias if m <= 0) / len(medias)
+    cola_pos = sum(1 for m in medias if m >= 0) / len(medias)
+    p_bilateral = min(1.0, 2 * min(cola_neg, cola_pos))
     return {"n": len(difs), "media": media(difs),
             "ic95": [medias[int(0.025 * len(medias))],
                      medias[int(0.975 * len(medias)) - 1]],
-            "remuestreos": remuestreos}
+            "p_bilateral": p_bilateral, "remuestreos": remuestreos}
 
 
 def holm(p_valores):
