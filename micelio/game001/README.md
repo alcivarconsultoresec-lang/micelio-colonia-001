@@ -44,3 +44,16 @@ Los feeds de ticks se validan en el borde: timestamps estrictamente crecientes,
 valores finitos y positivos, Bid <= Ask. No se ordenan ni se corrigen en
 silencio. Todavía no hay proveedor histórico real: este commit solo demuestra
 que el mismo motor funciona con dos fuentes distintas y sin mirar hacia delante.
+
+
+## Presupuesto y continuidad
+
+- `budget.py`: cortacircuitos para llamadas externas de pago. Si el saldo no está
+  confirmado, opera en modo seguro y rechaza llamadas; protege una reserva y
+  aplica límites por llamada y sesión. No lee ni guarda claves.
+- `continuidad.py`: checkpoints locales de un episodio (config + estado) para
+  reanudar sin repetir pasos, sin red y sin DeepSeek. Solo serializa episodios
+  con proveedor de barras reconstruible por semilla.
+
+Ninguno de los dos requiere conexión: el simulador sigue aprendiendo y
+persistiendo aunque no exista saldo de un modelo externo.

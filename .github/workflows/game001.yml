@@ -8,6 +8,7 @@ on:
     paths:
       - "micelio/game001/**"
       - "tests/test_game001.py"
+      - "tests/test_game001_*.py"
       - ".github/workflows/game001.yml"
 
 permissions:
@@ -22,4 +23,4 @@ jobs:
         with:
           python-version: "3.11"
       - name: Run GAME-001A tests
-        run: python -m unittest tests.test_game001 -v
+        run: python -m unittest tests.test_game001 tests.test_game001_providers tests.test_game001_budget tests.test_game001_continuidad -v
