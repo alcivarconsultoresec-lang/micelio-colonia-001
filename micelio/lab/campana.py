@@ -69,11 +69,11 @@ def _analizar(filas):
     for ctrl in CONTROLES:
         difs = por_contraste[ctrl]
         bs = bootstrap_diferencias(difs, semilla=11)
-        p = bs.get("p_bilateral", _p(bs))
-        pvals.append(p)
         # bootstrap agrupado: media por unidad (modelo, semilla), luego remuestreo de unidades
         medias_unidad = [sum(v) / len(v) for v in unidades[ctrl].values()]
         bs_agrupado = bootstrap_diferencias(medias_unidad, semilla=13)
+        p = bs_agrupado.get("p_bilateral", _p(bs_agrupado)) if len(medias_unidad) >= 3 else 1.0
+        pvals.append(p)
         resultados[ctrl] = {
             "n_episodios": len(difs),
             "n_unidades": len(medias_unidad),

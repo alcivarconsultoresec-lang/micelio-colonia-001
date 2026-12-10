@@ -56,13 +56,15 @@ class Game001Sujeto(Sujeto):
             obs = obs2
         return {"equidad": game.equity(), "operaciones": len(game.closed_trades)}
 
-    def evaluar(self, agente, familia, seed, estrategia, perturbacion="ninguna"):
+    def evaluar(self, agente, familia, seed, estrategia, perturbacion="ninguna",
+                objetivo_ops=None):
         esc = generar(familia, seed)
         barras = aplicar(esc["bars"], perturbacion, seed) if perturbacion != "ninguna" else esc["bars"]
         game = Game001(provider=BarProvider(barras), episode_length=240,
                        window=8, fee=esc["fee"])
         obs = game.reset(seed=seed)
         rng = random.Random(seed)
+        abiertas = 0
         while not game.done:
             if estrategia == "agente":
                 accion = agente.elegir(obs, tuple(obs["actions"]))
@@ -70,6 +72,16 @@ class Game001Sujeto(Sujeto):
                 accion = rng.choice(list(obs["actions"]))
             elif estrategia == "wait":
                 accion = "WAIT"
+            elif estrategia == "frecuencia_igualada":
+                restantes = (objetivo_ops or 0) - abiertas
+                pasos = game.end - game.index
+                if obs["position"] is not None:
+                    accion = "CLOSE"
+                elif restantes > 0 and pasos > 1 and rng.random() < restantes / max(1, pasos):
+                    opciones = [a for a in ("OPEN_LONG", "OPEN_SHORT") if a in obs["actions"]]
+                    accion = rng.choice(opciones) if opciones else "WAIT"
+                else:
+                    accion = "WAIT"
             elif estrategia == "impulso":
                 if obs["position"] is not None:
                     accion = "CLOSE"
@@ -81,6 +93,8 @@ class Game001Sujeto(Sujeto):
                     accion = "WAIT"
             else:
                 raise ValueError("estrategia desconocida: %s" % estrategia)
+            if accion in ("OPEN_LONG", "OPEN_SHORT"):
+                abiertas += 1
             obs, _, done, _ = game.step(accion)
         return {"equidad": game.equity(), "operaciones": len(game.closed_trades)}
 
