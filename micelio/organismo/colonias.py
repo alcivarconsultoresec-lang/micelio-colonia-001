@@ -18,6 +18,7 @@ def _herramienta(nombre, tipo, codigo, pruebas):
     return Herramienta(nombre, "colonia especializada en %s" % nombre, tipo, codigo,
                        {"entrada": {"tipo": "dict"}, "salida": {"tipo": "dict"}},
                        {"origen": "especializacion-mercados",
+                        "clasificacion": "incompleto",
                         "fecha": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                         "consultas_externas": 0}, etiquetas=["mercados", tipo])
 
@@ -65,7 +66,8 @@ def ejecutar(raiz=None):
                                                               "id": c["id"]} for n, c in colonias.items()},
                "asignaciones": asignaciones,
                "herramientas_registradas": len(habitat.estado()["herramientas"]),
-               "veredicto": "especializaciones_registradas" if len(colonias) == 5 else "incompleto"}
+               "clasificacion": "incompleto",
+               "veredicto": "especializaciones_registradas_incompletas" if len(colonias) == 5 else "incompleto"}
     with open(os.path.join(base, "resultado.json"), "w", encoding="utf-8") as fh:
         json.dump(resumen, fh, indent=2, ensure_ascii=False)
     print("colonias: %d registradas, %d preguntas adjudicadas Â· %s" % (

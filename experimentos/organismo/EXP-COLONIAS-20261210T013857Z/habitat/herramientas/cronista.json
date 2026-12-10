@@ -1,0 +1,52 @@
+{
+  "id": "cronista",
+  "nombre": "colonia especializada en cronista",
+  "tipo": "episodios",
+  "version": 1,
+  "codigo": "def main(entrada):\n    return {'colonia': 'cronista', 'tipo': 'episodios'}\n",
+  "contrato": {
+    "entrada": {
+      "tipo": "dict"
+    },
+    "salida": {
+      "tipo": "dict"
+    }
+  },
+  "procedencia": {
+    "origen": "especializacion-mercados",
+    "clasificacion": "incompleto",
+    "fecha": "2026-12-10T01:38:57Z",
+    "consultas_externas": 0
+  },
+  "dependencias": [],
+  "pruebas": [],
+  "etiquetas": [
+    "mercados",
+    "episodios"
+  ],
+  "runtime": "python-sandbox",
+  "permisos": [
+    "sin-red",
+    "sin-sistema",
+    "solo-lectura-entrada"
+  ],
+  "limites": {
+    "timeout_s": 5.0,
+    "memoria": "no impuesta"
+  },
+  "coste_estimado": 0.0,
+  "consumo_real": {
+    "ejecuciones": 0,
+    "ms_ultima": null,
+    "ms_total": 0
+  },
+  "historial": [
+    {
+      "evento": "creada",
+      "cuando": "2026-12-10T01:38:57Z",
+      "procedencia": "especializacion-mercados"
+    }
+  ],
+  "descendencia": [],
+  "hash": "a9492045a1e537f2676cde2625c6aa3e65feb9763ac8ae451836577d6ea540de"
+}

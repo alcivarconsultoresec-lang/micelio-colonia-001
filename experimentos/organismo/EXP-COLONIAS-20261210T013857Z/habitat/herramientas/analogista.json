@@ -1,0 +1,52 @@
+{
+  "id": "analogista",
+  "nombre": "colonia especializada en analogista",
+  "tipo": "analogias",
+  "version": 1,
+  "codigo": "def main(entrada):\n    return {'colonia': 'analogista', 'tipo': 'analogias'}\n",
+  "contrato": {
+    "entrada": {
+      "tipo": "dict"
+    },
+    "salida": {
+      "tipo": "dict"
+    }
+  },
+  "procedencia": {
+    "origen": "especializacion-mercados",
+    "clasificacion": "incompleto",
+    "fecha": "2026-12-10T01:38:57Z",
+    "consultas_externas": 0
+  },
+  "dependencias": [],
+  "pruebas": [],
+  "etiquetas": [
+    "mercados",
+    "analogias"
+  ],
+  "runtime": "python-sandbox",
+  "permisos": [
+    "sin-red",
+    "sin-sistema",
+    "solo-lectura-entrada"
+  ],
+  "limites": {
+    "timeout_s": 5.0,
+    "memoria": "no impuesta"
+  },
+  "coste_estimado": 0.0,
+  "consumo_real": {
+    "ejecuciones": 0,
+    "ms_ultima": null,
+    "ms_total": 0
+  },
+  "historial": [
+    {
+      "evento": "creada",
+      "cuando": "2026-12-10T01:38:57Z",
+      "procedencia": "especializacion-mercados"
+    }
+  ],
+  "descendencia": [],
+  "hash": "d4463f4e05d493979a503442d1ae88af120593a28a882fe0be19f8f3afa316d9"
+}

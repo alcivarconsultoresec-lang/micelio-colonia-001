@@ -1,0 +1,52 @@
+{
+  "id": "detector",
+  "nombre": "colonia especializada en detector",
+  "tipo": "patrones",
+  "version": 1,
+  "codigo": "def main(entrada):\n    return {'colonia': 'detector', 'tipo': 'patrones'}\n",
+  "contrato": {
+    "entrada": {
+      "tipo": "dict"
+    },
+    "salida": {
+      "tipo": "dict"
+    }
+  },
+  "procedencia": {
+    "origen": "especializacion-mercados",
+    "clasificacion": "incompleto",
+    "fecha": "2026-12-10T01:38:58Z",
+    "consultas_externas": 0
+  },
+  "dependencias": [],
+  "pruebas": [],
+  "etiquetas": [
+    "mercados",
+    "patrones"
+  ],
+  "runtime": "python-sandbox",
+  "permisos": [
+    "sin-red",
+    "sin-sistema",
+    "solo-lectura-entrada"
+  ],
+  "limites": {
+    "timeout_s": 5.0,
+    "memoria": "no impuesta"
+  },
+  "coste_estimado": 0.0,
+  "consumo_real": {
+    "ejecuciones": 0,
+    "ms_ultima": null,
+    "ms_total": 0
+  },
+  "historial": [
+    {
+      "evento": "creada",
+      "cuando": "2026-12-10T01:38:58Z",
+      "procedencia": "especializacion-mercados"
+    }
+  ],
+  "descendencia": [],
+  "hash": "a900d18ad0781ea07ee8c107c77ed57fba2bca7a5f08a57492b9e47f9b21b10a"
+}
