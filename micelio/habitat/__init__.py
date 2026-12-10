@@ -15,4 +15,32 @@ from .manifiesto import Herramienta
 from .misiones import Planificador
 from .nucleo import Habitat
 
-__all__ = ["Habitat", "Herramienta", "Planificador"]
+__all__ = ["Habitat", "Herramienta", "Planificador", "detectar"]
+
+
+def detectar():
+    """Descubrimiento real del habitat: modulos, familias y registro accesible.
+
+    No inventa: comprueba importabilidad y existencia de archivos.
+    """
+    import importlib.util
+    import os
+    modulos = {}
+    for nombre in ("nucleo", "sandbox", "manifiesto", "programador", "comunicacion",
+                   "misiones", "observatorio", "experimento", "evolucion_familias",
+                   "mutacion", "adaptacion", "adquisicion", "chronos", "acumulacion"):
+        modulos[nombre] = importlib.util.find_spec("micelio.habitat." + nombre) is not None
+    familias = []
+    try:
+        from . import evolucion_familias as ef
+        familias = sorted(ef.FAMILIAS)
+    except Exception:
+        pass
+    registro = os.path.join("estado", "capacidades", "registro.json")
+    return {
+        "arquitectura": "C (ecosistema de colonias)",
+        "modulos": modulos,
+        "familias_de_capacidades": familias,
+        "registro_local": os.path.exists(registro),
+        "registro_remoto": "rama estado: capacidades/registro.json",
+    }
