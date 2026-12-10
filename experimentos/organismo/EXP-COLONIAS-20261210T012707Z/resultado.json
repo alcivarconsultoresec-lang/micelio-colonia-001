@@ -1,0 +1,69 @@
+{
+  "id": "EXP-COLONIAS-20261210T012707Z",
+  "colonias": {
+    "cronista": {
+      "capacidades": [
+        "episodios"
+      ],
+      "id": "col-6f3082f2"
+    },
+    "analogista": {
+      "capacidades": [
+        "analogias"
+      ],
+      "id": "col-56b78117"
+    },
+    "explicador": {
+      "capacidades": [
+        "atribucion"
+      ],
+      "id": "col-70e1614e"
+    },
+    "detector": {
+      "capacidades": [
+        "patrones"
+      ],
+      "id": "col-ffe31b18"
+    },
+    "corresponsal": {
+      "capacidades": [
+        "noticias"
+      ],
+      "id": "col-0d09bfbe"
+    }
+  },
+  "asignaciones": [
+    {
+      "pregunta": "por que subio el cacao",
+      "mercado": "cacao",
+      "adjudicada": "explicador",
+      "capacidad": 0.9
+    },
+    {
+      "pregunta": "a que se parece el cobre de hoy",
+      "mercado": "cobre",
+      "adjudicada": "analogista",
+      "capacidad": 0.9
+    },
+    {
+      "pregunta": "que se repite antes de un despegue",
+      "mercado": "cacao",
+      "adjudicada": "detector",
+      "capacidad": 0.9
+    },
+    {
+      "pregunta": "que noticias preceden caidas",
+      "mercado": "cobre",
+      "adjudicada": "corresponsal",
+      "capacidad": 0.9
+    },
+    {
+      "pregunta": "como se movio el cacao por episodios",
+      "mercado": "cacao",
+      "adjudicada": "cronista",
+      "capacidad": 0.9
+    }
+  ],
+  "herramientas_registradas": 5,
+  "veredicto": "especializaciones_registradas"
+}

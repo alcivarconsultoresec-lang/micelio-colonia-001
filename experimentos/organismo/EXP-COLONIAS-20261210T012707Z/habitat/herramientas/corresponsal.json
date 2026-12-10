@@ -1,0 +1,51 @@
+{
+  "id": "corresponsal",
+  "nombre": "colonia especializada en corresponsal",
+  "tipo": "noticias",
+  "version": 1,
+  "codigo": "def main(entrada):\n    return {'colonia': 'corresponsal', 'tipo': 'noticias'}\n",
+  "contrato": {
+    "entrada": {
+      "tipo": "dict"
+    },
+    "salida": {
+      "tipo": "dict"
+    }
+  },
+  "procedencia": {
+    "origen": "especializacion-mercados",
+    "fecha": "2026-12-10T01:27:07Z",
+    "consultas_externas": 0
+  },
+  "dependencias": [],
+  "pruebas": [],
+  "etiquetas": [
+    "mercados",
+    "noticias"
+  ],
+  "runtime": "python-sandbox",
+  "permisos": [
+    "sin-red",
+    "sin-sistema",
+    "solo-lectura-entrada"
+  ],
+  "limites": {
+    "timeout_s": 5.0,
+    "memoria": "no impuesta"
+  },
+  "coste_estimado": 0.0,
+  "consumo_real": {
+    "ejecuciones": 0,
+    "ms_ultima": null,
+    "ms_total": 0
+  },
+  "historial": [
+    {
+      "evento": "creada",
+      "cuando": "2026-12-10T01:27:07Z",
+      "procedencia": "especializacion-mercados"
+    }
+  ],
+  "descendencia": [],
+  "hash": "1cb808d4a1e7cec17e6a8ce9e49dbc6092c436d5d11aff552d3ce07d4f8abd68"
+}
