@@ -91,8 +91,8 @@ class Game001:
         source = self._provided_bars or synthetic_bars(
             self.seed, self.episode_length + self.window + 2
         )
-        if len(source) < self.episode_length + 1:
-            raise ValueError("not enough bars for episode")
+        if len(source) < self.window + self.episode_length:
+            raise ValueError("not enough bars for the requested window and episode")
         self.bars = source
         self.start = self.window - 1
         self.index = self.start
