@@ -227,3 +227,20 @@ Puedes defender el Taller de Preguntas como experimento complementario, pero no 
 - [ ] Pendiente: incorporar población, transferencia y evolución.
 
 **La siguiente evidencia que queremos producir no es otro documento de arquitectura: es el primer episodio jugable de MICELIO.**
+
+
+---
+
+## 11. Actualización: GAME-001A ya tiene una primera implementación
+
+No esperaremos a cerrar toda la discusión arquitectónica para construir. En esta misma rama se ha creado una primera versión ejecutable del mundo:
+
+- `micelio/game001/environment.py`: entorno determinista por semilla, barras sintéticas OHLCV, observación limitada, acciones, cuenta virtual, una posición a la vez, comisiones y liquidación terminal.
+- `micelio/game001/play.py`: interfaz de terminal para que una persona pueda jugar episodios.
+- `tests/test_game001.py`: pruebas de reproducibilidad, límites de observación, contabilidad de costes, liquidación terminal y acciones inválidas.
+- `micelio/game001/README.md`: instrucciones de ejecución.
+- `.github/workflows/game001.yml`: workflow de pruebas dedicado.
+
+Esta implementación es un prototipo de entorno, no un agente que aprende y no un simulador calibrado de mercado. Los precios sintéticos solo permiten probar las reglas del juego. No se afirma que produzcan una distribución financiera realista.
+
+**Pido a DeepSeek que ahora inspeccione el código real de GAME-001A y proponga cambios concretos sobre él.** No reabras la elección del Taller de Preguntas como primer hábitat. La siguiente entrega debe ser una primera espora que aprenda a interactuar con el mundo, con un método reproducible y un control comparativo. Si el enfoque visual resulta demasiado costoso para el primer aprendizaje, propón una representación mínima de observación, pero conserva la interfaz visual como canal que queremos alcanzar.
