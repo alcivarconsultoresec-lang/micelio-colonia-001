@@ -68,3 +68,12 @@ persistiendo aunque no exista saldo de un modelo externo.
 - `train.py`: entrenamiento/evaluación por CLI sin red y sin clave:
   `python -m micelio.game001.train --episodios 200 --eval-semillas 30`.
 - `evaluate.py`: evaluación pareada contra baseline aleatorio con bootstrap.
+
+
+## Robustez
+
+`python -m micelio.game001.robustez --entrenamientos 5 --episodios 200` entrena
+varias semillas y evalúa cada modelo contra el mismo baseline en semillas no
+usadas al entrenar. Resultado local (5/5 positivos): media +3.64 de equidad,
+IC95 entre modelos [3.54, 3.71]. Es un mundo sintético: señal consistente, no
+competencia en mercado real.
