@@ -29,6 +29,10 @@ concurrency:
   group: micelio-mega-cognicion
   cancel-in-progress: false
 
+concurrency:
+  group: micelio-estado-publicacion
+  cancel-in-progress: false
+
 jobs:
   mega:
     runs-on: ubuntu-latest
