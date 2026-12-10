@@ -29,6 +29,10 @@ concurrency:
   group: micelio-mega-cognicion
   cancel-in-progress: false
 
+concurrency:
+  group: micelio-estado-publicacion
+  cancel-in-progress: false
+
 jobs:
   mega:
     runs-on: ubuntu-latest
@@ -102,8 +106,18 @@ jobs:
           git config user.email "colonia@micelio.invalid"
           git add -A
           git commit --amend -m "estado: mega cognicion ${GITHUB_RUN_ID}"
-          git push --force origin HEAD:estado
+          git push --force-with-lease origin HEAD:estado
           echo "evidencia publicada"
+
+          # verificacion exigida por la Directiva II: la publicacion se comprueba,
+          # no se asume. Si el remoto no coincide, el paso falla.
+          cabecera=$(git rev-parse HEAD)
+          remoto=$(git ls-remote origin refs/heads/estado | cut -f1)
+          if [ "$cabecera" != "$remoto" ]; then
+            echo "PUBLICACION NO VERIFICADA: local=$cabecera remoto=$remoto"
+            exit 1
+          fi
+          echo "publicacion verificada: $remoto"
 
       - name: Resumen
         if: always()
