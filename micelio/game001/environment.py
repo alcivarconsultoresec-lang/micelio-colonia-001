@@ -1,8 +1,16 @@
-"""GAME-001A: deterministic, dependency-free toy market game.
+"""GAME-001A.1: deterministic, dependency-free toy market game.
 
-The learner receives only a rolling window of raw bars and account state.
-No indicators, labels, financial strategies, or future bars are exposed.
+Contract (A.1):
+- reward per transition is exactly the change in equity, unrounded;
+- equity of an open position reserves the exit fee (liquidation value);
+- one position at a time, fixed size, no leverage;
+- legal actions are state-dependent and enforced by the environment;
+- opening is forbidden when no decision point remains to close by action;
+- terminal liquidation is mandatory and pays the exit fee;
+- HOLD is removed: WAIT is contextual (advance without changing position).
+
 This is a game environment, not a market simulator calibrated for trading.
+No indicators, labels, strategies or future bars are exposed to the learner.
 """
 from __future__ import annotations
 
@@ -11,7 +19,7 @@ import random
 from typing import Any
 
 
-ACTIONS = {"WAIT", "HOLD", "OPEN_LONG", "OPEN_SHORT", "CLOSE"}
+ACTIONS = ("WAIT", "OPEN_LONG", "OPEN_SHORT", "CLOSE")
 
 
 @dataclass(frozen=True)
@@ -56,9 +64,10 @@ def synthetic_bars(seed: int, count: int = 512) -> list[Bar]:
 class Game001:
     """One-position episodic environment with explicit, reproducible accounting.
 
-    An action is selected from the current observation and executed at the
-    *next* bar's open. The next bar's close becomes the new mark. One unit,
-    no leverage, fixed per-side fee. Terminal positions are liquidated.
+    A decision is made from the observation at bar (t) and executed at the
+    Open of bar (t+1). Equity at bar (t) marks the position with the price
+    available at that bar and reserves the exit fee, so closing does not create
+    an artificial jump in equity.
     """
 
     def __init__(
@@ -70,7 +79,6 @@ class Game001:
         window: int = 32,
         initial_cash: float = 10_000.0,
         fee: float = 0.02,
-        positive_close_bonus: float = 0.10,
     ):
         self._provided_bars = bars
         self.seed = seed
@@ -78,13 +86,13 @@ class Game001:
         self.window = window
         self.initial_cash = initial_cash
         self.fee = fee
-        self.positive_close_bonus = positive_close_bonus
         if episode_length < 2 or window < 1:
             raise ValueError("episode_length >= 2 and window >= 1 required")
         if initial_cash <= 0 or fee < 0:
             raise ValueError("initial_cash must be positive and fee nonnegative")
         self.reset(seed)
 
+    # ---------------------------------------------------------------- lifecycle
     def reset(self, seed: int | None = None) -> dict[str, Any]:
         if seed is not None:
             self.seed = seed
@@ -93,10 +101,10 @@ class Game001:
         )
         if len(source) < self.window + self.episode_length:
             raise ValueError("not enough bars for the requested window and episode")
-        self.bars = source
+        self.bars = list(source)
         self.start = self.window - 1
         self.index = self.start
-        self.end = min(self.start + self.episode_length, len(source) - 1)
+        self.end = min(self.start + self.episode_length, len(self.bars) - 1)
         self.cash = float(self.initial_cash)
         self.position: dict[str, float | int] | None = None
         self.closed_trades: list[dict[str, float | int | bool]] = []
@@ -104,16 +112,33 @@ class Game001:
         self.total_reward = 0.0
         return self.observe()
 
+    # ------------------------------------------------------------------ pricing
     def _unrealized(self, mark: float) -> float:
+        """Liquidation value of the open position, net of the exit fee."""
         if self.position is None:
             return 0.0
-        return int(self.position["side"]) * (
-            mark - float(self.position["entry"])
-        )
+        side = int(self.position["side"])
+        gross = side * (mark - float(self.position["entry"]))
+        return gross - self.fee
 
     def equity(self, mark: float | None = None) -> float:
         price = self.bars[self.index].close if mark is None else mark
         return self.cash + self._unrealized(price)
+
+    # -------------------------------------------------------------- observation
+    def legal_actions(self) -> tuple[str, ...]:
+        """State-dependent legal actions. The learner must respect this mask."""
+        actions = ["WAIT"]
+        maybe_open = (
+            self.position is None
+            and not self.done
+            and self.index + 2 <= self.end  # a decision point remains to close
+        )
+        if maybe_open:
+            actions += ["OPEN_LONG", "OPEN_SHORT"]
+        if self.position is not None and not self.done:
+            actions.append("CLOSE")
+        return tuple(actions)
 
     def observe(self) -> dict[str, Any]:
         current = self.bars[self.index]
@@ -122,14 +147,14 @@ class Game001:
             "bars": [asdict(bar) for bar in self.bars[start:self.index + 1]],
             "bar_index": self.index,
             "bars_remaining": self.end - self.index,
-            "cash": round(self.cash, 5),
-            "equity": round(self.equity(current.close), 5),
+            "cash": self.cash,
+            "equity": self.equity(current.close),
             "position": None if self.position is None else {
                 "side": int(self.position["side"]),
                 "entry": float(self.position["entry"]),
-                "unrealized": round(self._unrealized(current.close), 5),
+                "unrealized": self._unrealized(current.close),
             },
-            "actions": sorted(ACTIONS),
+            "actions": list(self.legal_actions()),
         }
 
     def snapshot(self) -> dict[str, Any]:
@@ -144,16 +169,15 @@ class Game001:
             "total_reward": self.total_reward,
         }
 
+    # ------------------------------------------------------------------ stepping
     def step(self, action: str) -> tuple[dict[str, Any], float, bool, dict[str, Any]]:
         if self.done:
             raise RuntimeError("episode already terminated; call reset()")
         action = action.upper()
         if action not in ACTIONS:
             raise ValueError(f"unknown action: {action}")
-        if action in {"OPEN_LONG", "OPEN_SHORT"} and self.position is not None:
-            raise ValueError("close the current position before opening another")
-        if action == "CLOSE" and self.position is None:
-            raise ValueError("there is no open position to close")
+        if action not in self.legal_actions():
+            raise ValueError(f"illegal action in current state: {action}")
 
         old_equity = self.equity()
         next_index = min(self.index + 1, self.end)
@@ -169,19 +193,18 @@ class Game001:
         elif action == "CLOSE":
             trade = self._close(execution_price)
             info["closed_trade"] = trade
-        # WAIT and HOLD both advance the world without changing the position.
+            info["positive_close"] = bool(trade["net"] > 0)
+        # WAIT advances without changing the position.
 
         self.index = next_index
         terminated = self.index >= self.end
         if terminated and self.position is not None:
             trade = self._close(next_bar.close)
             info["terminal_liquidation"] = trade
+            info["positive_close"] = bool(trade["net"] > 0)
 
         new_equity = self.equity(next_bar.close)
-        reward = new_equity - old_equity
-        closed = info.get("closed_trade") or info.get("terminal_liquidation")
-        if closed and closed["net"] > 0:
-            reward += self.positive_close_bonus
+        reward = new_equity - old_equity  # raw: no bonus, no rounding
         self.total_reward += reward
         self.done = terminated
         info.update({
@@ -190,7 +213,7 @@ class Game001:
             "closed_trades": len(self.closed_trades),
             "realized_net": round(sum(t["net"] for t in self.closed_trades), 5),
         })
-        return self.observe(), round(reward, 8), self.done, info
+        return self.observe(), reward, self.done, info
 
     def _close(self, price: float) -> dict[str, float | int | bool]:
         assert self.position is not None

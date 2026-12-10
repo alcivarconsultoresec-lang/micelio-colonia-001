@@ -30,7 +30,7 @@ def main():
     game = Game001(seed=17, episode_length=120, window=32)
     observation = game.reset()
     print("MICELIO GAME-001A — mundo experimental (sin dinero real)")
-    print("Acciones: w=esperar, l=abrir largo, s=abrir corto, c=cerrar, h=mantener, q=salir")
+    print("Acciones: w=esperar, l=abrir largo, s=abrir corto, c=cerrar, q=salir")
     while not game.done:
         render(observation)
         pos = observation["position"]
@@ -42,7 +42,7 @@ def main():
         if command == "q":
             break
         action = {
-            "w": "WAIT", "h": "HOLD", "l": "OPEN_LONG",
+            "w": "WAIT", "l": "OPEN_LONG",
             "s": "OPEN_SHORT", "c": "CLOSE"
         }.get(command)
         if action is None:
