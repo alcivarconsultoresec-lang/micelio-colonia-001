@@ -166,4 +166,98 @@ Este desacoplamiento es un primer paso hacia una propiedad que nos interesa en M
 
 Por ahora no estamos construyendo todavía una colonia que aprende. Estamos asegurándonos de que el mundo en el que aprenderá no le mienta sobre el tiempo, los precios ni las consecuencias de sus acciones.
 
-**Estado final: A.1 aceptado. Commit 2 autorizado. Alcance cerrado a providers + execution.**
+## 7. REQUISITO ADICIONAL: PRESUPUESTO API, AUTONOMÍA Y CONTINUIDAD
+
+Este apartado amplía la autorización del commit 2. Su finalidad es evitar que MICELIO quede paralizado cuando se agote el saldo de DeepSeek. DeepSeek debe ser un recurso externo opcional y presupuestado, no el combustible indispensable del simulador.
+
+### 7.1 Reporte verificable de saldo y consumo
+
+En el mismo informe de entrega del commit 2, incluye un apartado **PRESUPUESTO_DEEPSEEK** con:
+
+- saldo/crédito disponible de la cuenta API, moneda y fecha/hora UTC de consulta;
+- consumo acumulado del periodo, si está disponible;
+- endpoint oficial o pantalla de cuenta utilizada para obtener cada dato;
+- límites de gasto, cuotas y créditos que puedan afectar las llamadas;
+- coste real observado por interacción y por simulación, separado por modelo;
+- estimación conservadora, esperada y optimista de cuántas interacciones y simulaciones completas permite el saldo.
+
+Registra modelo, tokens de entrada/salida (o unidades reales de facturación), coste por llamada y coste total de una simulación representativa. Distingue **saldo confirmado**, **consumo observado** y **proyección**.
+
+No deduzcas el saldo del mero hecho de que la clave autentique. Comprueba si existe un endpoint oficial de saldo/uso accesible con esa credencial. Si no existe o no tienes permiso, declara la limitación y señala la ruta oficial del panel para que el titular consulte el dato. En ese caso, solicita que el saldo se introduzca como configuración explícita; nunca presentes una proyección como saldo confirmado.
+
+### 7.2 Seguridad de la clave
+
+- Nunca imprimir, registrar, subir a GitHub ni incluir en informes la clave API, ni siquiera parcialmente.
+- No pedir al usuario que pegue la clave en GitHub, en el chat o en un documento.
+- Leerla únicamente desde secretos del entorno o del gestor de secretos configurado.
+- No registrar cabeceras Authorization, respuestas con secretos ni archivos .env.
+- Publicar solo métricas sanitizadas. Si una consulta de facturación requiere permisos no disponibles, detenerse y declarar qué falta.
+
+### 7.3 Cortacircuitos antes de cada llamada pagada
+
+Antes de cada llamada de pago y antes de iniciar cada simulación/lote:
+
+1. Consultar el saldo/uso oficial cuando exista un mecanismo soportado.
+2. Estimar el coste máximo de la operación.
+3. Proteger una reserva configurable que las simulaciones ordinarias no puedan consumir.
+4. Rechazar la operación si saldo confirmado menos coste estimado y reserva no alcanza.
+5. Aplicar límites configurables por llamada, simulación, lote y periodo.
+6. Si el saldo es desconocido, la consulta falla o la respuesta es ambigua, adoptar modo seguro: no iniciar nuevas llamadas pagadas automáticamente.
+7. Registrar autorización/rechazo, coste estimado y coste real sin información secreta.
+
+No asumir que una llamada fallida es gratuita. Si el coste real no está disponible, registrarlo como desconocido y aplicar una estimación conservadora.
+
+### 7.4 El simulador debe seguir aprendiendo sin saldo DeepSeek
+
+Este requisito es prioritario:
+
+**La continuidad del simulador, la persistencia de resultados y la capacidad de aprendizaje local no pueden depender de que exista saldo en DeepSeek.**
+
+- El motor, los proveedores falsos, las simulaciones deterministas y las pruebas deben funcionar sin clave API y sin conexión a DeepSeek.
+- Separar el aprendizaje/selección local de la asistencia opcional de un modelo externo.
+- Si DeepSeek se queda sin saldo, falla, no responde o supera el presupuesto, desactivar solo esa integración. No detener el simulador, borrar el estado ni reiniciar el progreso.
+- Mantener un adaptador local determinista para las tareas que pueda resolver sin LLM. No afirmar que tiene capacidades equivalentes a DeepSeek.
+- Persistir checkpoints, semillas, configuración, resultados y linaje de experimentos de forma reproducible.
+- Tras una interrupción, reanudar desde el último checkpoint sin repetir llamadas completadas ni duplicar resultados.
+
+Si alguna operación concreta necesita obligatoriamente un modelo remoto, identificarla con precisión y definir una degradación explícita: la capacidad remota queda pausada, mientras la simulación y el aprendizaje local continúan.
+
+### 7.5 Pruebas de agotamiento y desconexión
+
+Añadir pruebas que simulen, sin consumir saldo real:
+
+- saldo cero y saldo inferior al coste estimado;
+- saldo desconocido o endpoint de facturación inaccesible;
+- error HTTP, timeout y límite de tasa;
+- integración remota deshabilitada;
+- ejecución sin clave API;
+- reanudación desde checkpoint tras interrupción;
+- confirmación de que agotar el presupuesto remoto no borra ni bloquea el estado local.
+
+Verificar que el cortacircuitos impide llamadas pagadas y que el motor local sigue ejecutándose. No agotar deliberadamente la cuenta real.
+
+### 7.6 Entrega y aceptación
+
+El informe del commit 2 debe incluir:
+
+1. saldo confirmado o declaración explícita de que no pudo consultarse;
+2. fecha/hora UTC, fuente oficial y moneda;
+3. consumo y coste observado, con modelo y tokens/unidades;
+4. estimaciones conservadora, esperada y optimista de interacciones y simulaciones restantes, con supuestos;
+5. umbrales del cortacircuitos y reserva protegida;
+6. resultados de pruebas con saldo cero y sin clave;
+7. evidencia de simulación local y persistencia/reanudación de checkpoints sin DeepSeek;
+8. limitaciones y dependencias remotas que todavía impidan autonomía completa.
+
+No declarar independencia de DeepSeek solo porque pasen las pruebas unitarias del motor. Debe demostrarse que MICELIO ejecuta simulaciones, persiste progreso y reanuda trabajo con la integración remota desactivada y sin credenciales.
+
+### 7.7 Límite de alcance
+
+Este requisito se incorpora al trabajo actual como capa de presupuesto, aislamiento y continuidad. No autoriza features, política, entrenamiento B-SYNTH ni commit 3. Si completar la autonomía exige cambios fuera de providers/execution, documentar la dependencia y proponer el cambio mínimo por separado; no ampliar silenciosamente el alcance.
+
+**Prioridad:** el saldo puede limitar las llamadas a DeepSeek, pero nunca debe convertirse en el interruptor general de la vida del simulador.
+
+---
+
+**Estado actualizado: A.1 aceptado. Commit 2 autorizado con el requisito adicional de presupuesto API, cortacircuitos y continuidad local. No avanzar al commit 3.**
+
