@@ -9,6 +9,9 @@ sistemas reales, medida contra el planificador actual antes de adoptarla.
 4. Supervisión con límite de reinicios por ventana (Erlang/OTP).
 5. Idempotencia por id de misión y paso (BullMQ).
 6. Subasta Contract Net: anuncio, oferta, adjudicación y reporte.
+7. Recurso compartido con dueño/lease: varias colonias solicitan lo mismo sin
+   duplicarlo, y la propiedad puede transferirse de colonia (cambio de dueño).
+8. Reintento acotado de errores de comunicación recuperables.
 
 El experimento compara estos mecanismos con el planificador ingenuo (reintenta
 desde cero, recorre todas las tareas, no deduplica, no limita reinicios).
@@ -105,6 +108,126 @@ class Dueno:
             os.remove(self.ruta)
 
 
+class Recurso:
+    """Dueño único de un recurso compartido, con lease y transferencia.
+
+    Varias colonias pueden solicitar el mismo recurso: mientras el lease esté
+    vigente solo la dueña lo conserva y las demás reciben ``False``. La
+    propiedad se persiste para sobrevivir a un reinicio y puede transferirse
+    de forma explícita, registrando el cambio de dueño. Renovar el lease de la
+    misma colonia no crea un otorgamiento nuevo (no duplica la propiedad).
+    """
+
+    def __init__(self, ruta, nombre="recurso", ttl=30.0):
+        self.ruta = ruta
+        self.nombre = nombre
+        self.ttl = ttl
+
+    def _leer(self):
+        if not os.path.exists(self.ruta):
+            return {}
+        try:
+            with open(self.ruta, "r", encoding="utf-8") as handle:
+                datos = json.load(handle)
+        except (OSError, json.JSONDecodeError):
+            return {}
+        return datos if isinstance(datos, dict) else {}
+
+    def _guardar(self, datos):
+        os.makedirs(os.path.dirname(self.ruta) or ".", exist_ok=True)
+        temporal = self.ruta + ".tmp"
+        with open(temporal, "w", encoding="utf-8") as handle:
+            json.dump(datos, handle, indent=2, ensure_ascii=False)
+        os.replace(temporal, self.ruta)
+
+    def estado(self):
+        """Estado persistido del recurso (dueño, misión, lease e historial)."""
+        return self._leer()
+
+    def historial(self):
+        """Eventos de adquisición, transferencia y liberación, en orden."""
+        return list(self._leer().get("historial", []))
+
+    def propietario(self, ahora=None):
+        """Colonia dueña vigente, o ``None`` si no hay dueño o el lease expiró."""
+        datos = self._leer()
+        if not datos.get("colonia"):
+            return None
+        ahora = time.time() if ahora is None else ahora
+        if datos.get("expira", 0) <= ahora:
+            return None
+        return datos.get("colonia")
+
+    def adquirir(self, colonia, mision=None, ahora=None):
+        """Solicita el recurso; solo una colonia lo obtiene si está vigente."""
+        ahora = time.time() if ahora is None else ahora
+        datos = self._leer()
+        actual = datos.get("colonia")
+        vigente = bool(actual) and datos.get("expira", 0) > ahora
+        if vigente and actual != colonia:
+            return False
+        if vigente and actual == colonia:
+            # Renovación idempotente: mismo dueño, sin otorgamiento nuevo.
+            datos["expira"] = ahora + self.ttl
+            if mision is not None:
+                datos["mision"] = mision
+            self._guardar(datos)
+            return True
+        historial = datos.get("historial", [])
+        historial.append({"evento": "adquisicion", "colonia": colonia,
+                          "mision": mision, "ts": _ahora()})
+        self._guardar({
+            "recurso": self.nombre,
+            "colonia": colonia,
+            "mision": mision,
+            "expira": ahora + self.ttl,
+            "desde": _ahora(),
+            "otorgamientos": int(datos.get("otorgamientos", 0)) + 1,
+            "historial": historial,
+        })
+        return True
+
+    def renovar(self, colonia, mision=None, ahora=None):
+        return self.adquirir(colonia, mision=mision, ahora=ahora)
+
+    def transferir(self, nueva_colonia, mision=None, ahora=None):
+        """Cambia la propiedad vigente a otra colonia; ``False`` si no hay dueño."""
+        ahora = time.time() if ahora is None else ahora
+        datos = self._leer()
+        actual = datos.get("colonia")
+        if not actual or datos.get("expira", 0) <= ahora:
+            return False
+        if actual == nueva_colonia:
+            return self.adquirir(nueva_colonia, mision=mision, ahora=ahora)
+        historial = datos.get("historial", [])
+        historial.append({"evento": "transferencia", "colonia": nueva_colonia,
+                          "desde": actual, "mision": mision, "ts": _ahora()})
+        datos.update({
+            "colonia": nueva_colonia,
+            "mision": mision if mision is not None else datos.get("mision"),
+            "expira": ahora + self.ttl,
+            "desde": _ahora(),
+            "historial": historial,
+        })
+        self._guardar(datos)
+        return True
+
+    def liberar(self, colonia=None, ahora=None):
+        """Suelta el recurso; solo la dueña (o cualquiera sin ``colonia``) puede."""
+        datos = self._leer()
+        if not datos.get("colonia"):
+            return False
+        if colonia is not None and datos.get("colonia") != colonia:
+            return False
+        historial = datos.get("historial", [])
+        historial.append({"evento": "liberacion", "colonia": datos.get("colonia"),
+                          "ts": _ahora()})
+        datos.update({"colonia": None, "mision": None, "expira": 0,
+                      "historial": historial})
+        self._guardar(datos)
+        return True
+
+
 class Planificador:
     """Índice persistido por vencimiento: despierta solo lo que toca."""
 
@@ -163,6 +286,34 @@ class Supervisor:
         return {"reintentar": len(historial) <= self.max_reinicios,
                 "degradada": len(historial) > self.max_reinicios,
                 "intentos": len(historial)}
+
+
+class ErrorComunicacion(OSError):
+    """Fallo temporal de comunicación que admite reintento."""
+
+
+def reintentar_comunicacion(funcion, intentos=3, espera=0.0, errores=None,
+                            dormir=None):
+    """Ejecuta ``funcion`` reintentando errores de comunicación recuperables.
+
+    Devuelve ``{"ok": True, "valor": ..., "intentos": n}`` si alguna llamada
+    funciona, o ``{"ok": False, "error": ..., "intentos": n}`` al agotar los
+    intentos. Los errores no declarados en ``errores`` se propagan tal cual.
+    """
+    if errores is None:
+        errores = (ErrorComunicacion, ConnectionError, TimeoutError)
+    errores = tuple(errores)
+    dormir = time.sleep if dormir is None else dormir
+    intentos = max(1, int(intentos))
+    ultimo = None
+    for intento in range(1, intentos + 1):
+        try:
+            return {"ok": True, "valor": funcion(), "intentos": intento}
+        except errores as error:
+            ultimo = error
+            if intento < intentos and espera > 0:
+                dormir(espera)
+    return {"ok": False, "error": str(ultimo), "intentos": intentos}
 
 
 class Subasta:
