@@ -112,13 +112,13 @@ def ejecutar(modo="mock", simbolo="EURUSD", ticks=200, salida=".runs/mt5",
             if not lista:
                 from ...game001.hist import cargar_ticks
                 lista = cargar_ticks(simbolo, max_ticks=max(500, int(ticks) + 200))
-                procedencia = {"fuente": "dukascopy_cache", "simbolo": simbolo,
-                               "ticks": len(lista)}
+                procedencia = {"fuente": "dukascopy_cache"}
             proveedor = ProveedorDukascopy(lista, procedencia)
-        estado.update({"conectado": True, "modo": "DUKASCOPY",
-                       "detalle": "datos reales (dukascopy)"})
-        estado.update({"conectado": True, "modo": "DUKASCOPY",
-                       "detalle": "datos reales de %s ticks" % procedencia["ticks"]})
+            estado["detalle"] = "datos reales (%s)" % procedencia.get("fuente")
+        estado.update({"conectado": True, "modo": "DUKASCOPY"})
+    else:
+        proveedor = proveedor or ProveedorMock()
+        estado.update({"conectado": True, "detalle": "datos sintéticos (mock)"})
     agente = AgenteDecision()
     with open(ruta_jsonl, "a", encoding="utf-8") as fh:
         for i in range(int(ticks)):
