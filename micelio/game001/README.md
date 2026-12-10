@@ -77,3 +77,16 @@ varias semillas y evalúa cada modelo contra el mismo baseline en semillas no
 usadas al entrenar. Resultado local (5/5 positivos): media +3.64 de equidad,
 IC95 entre modelos [3.54, 3.71]. Es un mundo sintético: señal consistente, no
 competencia en mercado real.
+
+
+## Matriz experimental (GAME-001C)
+
+- `escenarios.py`: diez familias deterministas (tendencias, lateral, volatilidad
+  alta/baja, cambio de régimen, falsas rupturas, ruido, huecos, costes distintos,
+  combinado), cada una con sus barras y comisión.
+- `matriz.py`: perfiles `smoke`, `standard` y `full`; entrena modelos con semillas
+  independientes y evalúa contra tres baselines congelados (WAIT, aleatorio,
+  impulso) en semillas disjuntas. Métricas por familia, no solo equidad final.
+
+El perfil `full` (2.000 episodios × 10 entrenamientos, 300 semillas) es viable
+pero costoso; se ejecuta bajo demanda y los resultados se guardan en `.runs/`.
