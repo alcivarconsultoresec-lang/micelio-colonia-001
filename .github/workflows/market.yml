@@ -10,9 +10,11 @@ on:
       - "tests/test_mt5_servicio.py"
       - "tests/test_dukascopy.py"
       - "tests/test_operacion_mercado.py"
+      - "tests/test_market_freqtrade.py"
+      - "micelio/market/freqtrade.py"
       - "micelio/market/dukascopy.py"
   push:
-    branches: [dialogo-agentes-micelio-001, integracion/mercado-contabilidad-2026-12-11]
+    branches: [dialogo-agentes-micelio-001, integracion/mercado-contabilidad-2026-12-11, integracion/freqtrade-2026-12-11]
     paths:
       - "micelio/market/**"
       - "micelio/operacion/**"
