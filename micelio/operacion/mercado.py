@@ -20,6 +20,7 @@ PUERTO = 8899
 SIMBOLOS = ["BTCUSDT", "ETHUSDT"]
 API = "https://api.binance.com/api/v3/ticker/bookTicker?symbol="
 FEE = 0.001
+QTY = 0.01
 CAPITAL = 10000.0
 
 
@@ -120,23 +121,21 @@ class EsporaMercado(threading.Thread):
         if accion == "BUY" and self.posicion == 0:
             self.posicion = 1
             self.entrada = ask
-            self.equity -= ask * FEE
+            self.equity -= ask * QTY * FEE
         elif accion == "SELL" and self.posicion == 0:
             self.posicion = -1
             self.entrada = bid
-            self.equity -= bid * FEE
+            self.equity -= bid * QTY * FEE
         elif accion == "CLOSE" and self.posicion != 0:
             salida = bid if self.posicion > 0 else ask
-            self.realizado += (salida - self.entrada) * self.posicion
+            self.realizado += (salida - self.entrada) * self.posicion * QTY
             self.equity += self.realizado * 0  # el realizado ya se refleja al cerrar
             self.posicion = 0
             self.entrada = 0.0
         self.ciclos += 1
         self.decisiones[accion] = self.decisiones.get(accion, 0) + 1
         self.ultima_accion = accion
-        despues = self.equity + self._unrealized(bid, ask) + (
-            (bid - self.entrada) * self.posicion if self.posicion > 0 else
-            ((self.entrada - ask) * (-self.posicion) if self.posicion < 0 else 0.0))
+        despues = self.equity + self._unrealized(bid, ask)
         recompensa = despues - antes
         self._aprender(clave, accion, recompensa, self._estado(bid, ask))
         self.epsilon = max(0.03, self.epsilon * 0.9995)
@@ -146,7 +145,7 @@ class EsporaMercado(threading.Thread):
     def _unrealized(self, bid, ask):
         if self.posicion == 0:
             return 0.0
-        return (bid - self.entrada) if self.posicion > 0 else (self.entrada - ask)
+        return ((bid - self.entrada) if self.posicion > 0 else (self.entrada - ask)) * QTY
 
     def valor(self, bid, ask):
         return self.equity + self._unrealized(bid, ask)
