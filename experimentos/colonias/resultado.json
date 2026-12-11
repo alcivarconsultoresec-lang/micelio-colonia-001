@@ -1,0 +1,133 @@
+{
+  "identidades": {
+    "exploradora": "espora-1-exploradora",
+    "constructora": "espora-2-constructora"
+  },
+  "descubrimiento": {
+    "problema": {
+      "habitat": "CartPole-v1",
+      "retorno_actual": 43.5,
+      "problema": "la regla de signo de angulo no alcanza retorno alto",
+      "evidencia": "10 semillas held-in 300-309"
+    },
+    "mensaje": "msg-1"
+  },
+  "solicitud_recibida": [
+    "msg-1"
+  ],
+  "construccion": {
+    "candidatos": {
+      "-2.0": 9.7,
+      "-1.0": 9.7,
+      "-0.5": 9.8,
+      "0.0": 41.4,
+      "0.5": 500.0,
+      "1.0": 500.0,
+      "2.0": 390.4
+    },
+    "elegido_k": 0.5,
+    "mensaje": "msg-2"
+  },
+  "transferencia": {
+    "recibida": true,
+    "validada_en_destino": true,
+    "antes": 43.5,
+    "despues": 500.0,
+    "mejora": 456.5,
+    "conservada": true
+  },
+  "mensajes": [
+    {
+      "id": "msg-1",
+      "origen": "espora-1-exploradora",
+      "destino": "espora-2-constructora",
+      "tipo": "problema",
+      "contenido": {
+        "habitat": "CartPole-v1",
+        "retorno_actual": 43.5,
+        "problema": "la regla de signo de angulo no alcanza retorno alto",
+        "evidencia": "10 semillas held-in 300-309"
+      },
+      "proposito": "solicitar herramienta de control",
+      "fecha": "2026-12-11T02:31:04Z",
+      "estado": "leido",
+      "resultado": null
+    },
+    {
+      "id": "msg-2",
+      "origen": "espora-2-constructora",
+      "destino": "espora-1-exploradora",
+      "tipo": "capacidad",
+      "contenido": {
+        "paquete": "micelio-capacidad-v1",
+        "id": "decidir_angulo_velocidad",
+        "origen": "espora-2-constructora",
+        "descripcion": "accion segun angulo corregido por velocidad",
+        "categoria": "navegacion",
+        "problema": "la regla de signo de angulo no alcanza retorno alto",
+        "version": 1,
+        "procedimiento": "def aplicar(entrada):\n    x, v, a, av = entrada\n    return 1 if a + (0.5) * av > 0 else 0\n",
+        "pruebas": [
+          {
+            "entrada": [
+              0,
+              0,
+              0.1,
+              0
+            ],
+            "esperado": 1
+          },
+          {
+            "entrada": [
+              0,
+              0,
+              -0.1,
+              0
+            ],
+            "esperado": 0
+          }
+        ],
+        "dependencias": [],
+        "entornos": [
+          "gymnasium:CartPole-v1"
+        ],
+        "limitaciones": [],
+        "evidencia": {
+          "pasa": true,
+          "pruebas": [
+            {
+              "entrada": [
+                0,
+                0,
+                0.1,
+                0
+              ],
+              "esperado": 1,
+              "obtenido": 1,
+              "ok": true
+            },
+            {
+              "entrada": [
+                0,
+                0,
+                -0.1,
+                0
+              ],
+              "esperado": 0,
+              "obtenido": 0,
+              "ok": true
+            }
+          ],
+          "n": 2
+        }
+      },
+      "proposito": "entregar herramienta validada para el problema",
+      "fecha": "2026-12-11T02:31:06Z",
+      "estado": "respondido",
+      "resultado": {
+        "mejora": 456.5,
+        "despues": 500.0
+      }
+    }
+  ]
+}

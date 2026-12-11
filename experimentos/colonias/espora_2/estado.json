@@ -1,0 +1,23 @@
+{
+  "identidad": "espora-2-constructora",
+  "rol": "constructora",
+  "mision": "construir y validar herramientas para problemas recibidos",
+  "ciclos": 7,
+  "acciones": 7,
+  "aprendizajes": 1,
+  "mensajes_enviados": 1,
+  "capacidades": [
+    "decidir_angulo_velocidad"
+  ],
+  "errores": 0,
+  "historial_aprendizaje": [
+    {
+      "ts": "2026-12-11T02:31:06Z",
+      "descripcion": "construida herramienta a partir del problema recibido",
+      "detalle": {
+        "mejor_k": 0.5,
+        "score_validacion": 500.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "identidad": "espora-1-exploradora",
+  "rol": "exploradora",
+  "mision": "explorar el habitat, medir limitaciones y formular problemas",
+  "ciclos": 13,
+  "acciones": 13,
+  "aprendizajes": 2,
+  "mensajes_enviados": 1,
+  "capacidades": [
+    "decidir_angulo_velocidad (receptora)"
+  ],
+  "errores": 0,
+  "historial_aprendizaje": [
+    {
+      "ts": "2026-12-11T02:31:04Z",
+      "descripcion": "medida la limitacion de la regla de angulo",
+      "detalle": {
+        "retorno_medio": 43.5,
+        "semillas": 10
+      }
+    },
+    {
+      "ts": "2026-12-11T02:31:10Z",
+      "descripcion": "capacidad transferida con mejora en contexto propio",
+      "detalle": {
+        "antes": 43.5,
+        "despues": 500.0,
+        "mejora": 456.5
+      }
+    }
+  ]
+}

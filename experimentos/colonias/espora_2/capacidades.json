@@ -1,0 +1,95 @@
+{
+  "version_esquema": 1,
+  "propietaria": "espora-2-constructora",
+  "capacidades": {
+    "decidir_angulo_velocidad": {
+      "id": "decidir_angulo_velocidad",
+      "nombre": "decidir_angulo_velocidad",
+      "descripcion": "accion segun angulo corregido por velocidad",
+      "categoria": "navegacion",
+      "origen": "espora-2-constructora",
+      "fecha": "2026-12-11T02:31:06Z",
+      "problema": "la regla de signo de angulo no alcanza retorno alto",
+      "versiones": [
+        {
+          "v": 1,
+          "procedimiento": "def aplicar(entrada):\n    x, v, a, av = entrada\n    return 1 if a + (0.5) * av > 0 else 0\n",
+          "pruebas": [
+            {
+              "entrada": [
+                0,
+                0,
+                0.1,
+                0
+              ],
+              "esperado": 1
+            },
+            {
+              "entrada": [
+                0,
+                0,
+                -0.1,
+                0
+              ],
+              "esperado": 0
+            }
+          ],
+          "recursos": {},
+          "dependencias": [],
+          "entornos": [
+            "gymnasium:CartPole-v1"
+          ],
+          "limitaciones": [],
+          "validacion": {
+            "pasa": true,
+            "pruebas": [
+              {
+                "entrada": [
+                  0,
+                  0,
+                  0.1,
+                  0
+                ],
+                "esperado": 1,
+                "obtenido": 1,
+                "ok": true
+              },
+              {
+                "entrada": [
+                  0,
+                  0,
+                  -0.1,
+                  0
+                ],
+                "esperado": 0,
+                "obtenido": 0,
+                "ok": true
+              }
+            ],
+            "n": 2
+          },
+          "evidencia_extra": {
+            "candidatos": {
+              "-2.0": 9.7,
+              "-1.0": 9.7,
+              "-0.5": 9.8,
+              "0.0": 41.4,
+              "0.5": 500.0,
+              "1.0": 500.0,
+              "2.0": 390.4
+            },
+            "elegido": 0.5
+          },
+          "fecha": "2026-12-11T02:31:06Z",
+          "estado": "validada"
+        }
+      ],
+      "actual": 0,
+      "estado": "validada",
+      "ejecuciones": 0,
+      "exitos": 0,
+      "transferencias": 0
+    }
+  },
+  "transferencias": []
+}
