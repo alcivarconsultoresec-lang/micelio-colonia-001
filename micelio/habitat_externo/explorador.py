@@ -105,8 +105,9 @@ class Explorador:
         return {"retorno": retorno, "pasos": pasos, "semilla": self.habitat.semilla}
 
     def _politica(self, obs):
-        fila = self._fila(discretizar(obs))
-        return max((0, 1), key=lambda a: (fila[a], a))
+        # lectura pura: evaluar no debe crear ni modificar estados Q
+        fila = self.q.get(str(discretizar(obs)), {})
+        return max((0, 1), key=lambda a: (fila.get(a, 0.0), a))
 
     def evaluar(self, semillas, aprender=False):
         retornos = []
