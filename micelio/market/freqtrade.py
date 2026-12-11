@@ -141,3 +141,8 @@ class FreqtradeClient:
             method="POST",
             payload={"tradeid": str(trade_id)},
         )
+
+
+if __name__ == "__main__":
+    client = FreqtradeClient()
+    print(json.dumps(client.estado(), ensure_ascii=False, indent=2))
