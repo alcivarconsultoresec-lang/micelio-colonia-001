@@ -1,0 +1,121 @@
+{
+  "autopsia": {
+    "actualizaciones_a": 19200,
+    "actualizaciones_b": 0,
+    "td_pos": 6112,
+    "td_neg": 12753,
+    "estados_unicos_a": 127,
+    "estados_unicos_b": 133,
+    "acciones_a": {},
+    "acciones_b": {},
+    "evolucion_equidad": [
+      9999.11,
+      9999.02,
+      9997.18,
+      9999.43,
+      9999.49,
+      9998.95,
+      9999.09,
+      9998.95,
+      10006.86,
+      9999.57
+    ],
+    "eval_inicial_a": 9999.166589999986,
+    "eval_b": 9999.301947333328
+  },
+  "hipotesis": {
+    "H0_base": {
+      "nombre": "H0_base",
+      "media_a": 9999.150049999986,
+      "media_b": 9999.62734516666,
+      "delta": -0.47729516667459393,
+      "ic95": [
+        null,
+        null
+      ],
+      "p_bilateral": null,
+      "lineaje": []
+    },
+    "H1_recompensa_escalada": {
+      "nombre": "H1_recompensa_escalada",
+      "media_a": 9999.150049999986,
+      "media_b": 9999.62734516666,
+      "delta": -0.47729516667459393,
+      "ic95": [
+        null,
+        null
+      ],
+      "p_bilateral": null,
+      "lineaje": []
+    },
+    "H2_alfa_bajo": {
+      "nombre": "H2_alfa_bajo",
+      "media_a": 10000.095983499985,
+      "media_b": 9999.62734516666,
+      "delta": 0.4686383333237245,
+      "ic95": [
+        null,
+        null
+      ],
+      "p_bilateral": null,
+      "lineaje": []
+    },
+    "H2_epsilon_bajo": {
+      "nombre": "H2_epsilon_bajo",
+      "media_a": 9999.796550833331,
+      "media_b": 9999.62734516666,
+      "delta": 0.1692056666697681,
+      "ic95": [
+        null,
+        null
+      ],
+      "p_bilateral": null,
+      "lineaje": []
+    },
+    "H3_estado_rico": {
+      "nombre": "H3_estado_rico",
+      "media_a": 9999.60424833332,
+      "media_b": 9999.62734516666,
+      "delta": -0.02309683334078727,
+      "ic95": [
+        null,
+        null
+      ],
+      "p_bilateral": null,
+      "lineaje": []
+    },
+    "H4_seleccion": {
+      "nombre": "H4_seleccion",
+      "media_a": 10000.507404833317,
+      "media_b": 9999.62734516666,
+      "delta": 0.8800596666560523,
+      "ic95": [
+        null,
+        null
+      ],
+      "p_bilateral": null,
+      "lineaje": [
+        {
+          "episodio": 20,
+          "score": 9998.6507,
+          "accion": "conservada"
+        },
+        {
+          "episodio": 40,
+          "score": 9999.1478,
+          "accion": "conservada"
+        },
+        {
+          "episodio": 60,
+          "score": 10001.2579,
+          "accion": "conservada"
+        },
+        {
+          "episodio": 80,
+          "score": 9999.9664,
+          "accion": "rechazada"
+        }
+      ]
+    }
+  }
+}

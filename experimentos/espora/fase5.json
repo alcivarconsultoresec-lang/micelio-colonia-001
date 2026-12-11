@@ -1,0 +1,72 @@
+{
+  "semillas": [
+    {
+      "semilla": 1,
+      "control": 9999.301947333328,
+      "base": 9999.166589999986,
+      "seleccion": 10000.022023666652,
+      "conservadas": 3,
+      "rechazadas": 1
+    },
+    {
+      "semilla": 2,
+      "control": 9999.952742999994,
+      "base": 9999.133509999987,
+      "seleccion": 10000.992785999983,
+      "conservadas": 3,
+      "rechazadas": 1
+    },
+    {
+      "semilla": 3,
+      "control": 9999.471132333327,
+      "base": 9999.141281666649,
+      "seleccion": 9998.393770666647,
+      "conservadas": 2,
+      "rechazadas": 2
+    },
+    {
+      "semilla": 4,
+      "control": 9998.51850866666,
+      "base": 9999.468071333315,
+      "seleccion": 10000.34528766665,
+      "conservadas": 2,
+      "rechazadas": 2
+    },
+    {
+      "semilla": 5,
+      "control": 9999.005043999994,
+      "base": 9999.145362666648,
+      "seleccion": 9999.162503999984,
+      "conservadas": 1,
+      "rechazadas": 3
+    }
+  ],
+  "inicial": 10000.0,
+  "seleccion-control": {
+    "media": 0.5334,
+    "ic95": [
+      -0.3584,
+      1.3356
+    ],
+    "p_bilateral": 0.2215,
+    "positivos": 4
+  },
+  "seleccion-base": {
+    "media": 0.5723,
+    "ic95": [
+      -0.1211,
+      1.2944
+    ],
+    "p_bilateral": 0.126,
+    "positivos": 4
+  },
+  "base-control": {
+    "media": -0.0389,
+    "ic95": [
+      -0.5256,
+      0.5156
+    ],
+    "p_bilateral": 0.8145,
+    "positivos": 2
+  }
+}
