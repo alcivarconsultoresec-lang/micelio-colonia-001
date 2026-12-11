@@ -37,7 +37,10 @@ class MapaHabitat:
         info["suma_r"] += r
         info["transiciones"][str(s2)] = info["transiciones"].get(str(s2), 0) + 1
         e["estado"] = "verificado"
-        self.estado(s2)["estado"] = ("verificado" if s2 == s else "conocido")
+        e2 = self.estado(s2)
+        e2["estado"] = ("verificado" if s2 == s else "conocido")
+        if e2["visitas"] == 0:
+            e2["visitas"] = 1  # observado como sucesor aunque no fuera origen
         if terminado:
             self.estado(s2)["estado"] = "verificado"
 
