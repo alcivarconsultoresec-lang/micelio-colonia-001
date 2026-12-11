@@ -118,7 +118,8 @@ class FreqtradeClient:
             raise FreqtradeSafetyError(
                 "Este puente spot solo admite posiciones LONG; no inventa cortos."
             )
-        if pair not in config.get("exchange", {}).get("pair_whitelist", []):
+        whitelist = self._request("/whitelist").get("whitelist", [])
+        if pair not in whitelist:
             raise FreqtradeSafetyError(f"Par fuera de whitelist: {pair}")
         if stake_amount <= 0:
             raise ValueError("stake_amount debe ser positivo.")
