@@ -1,0 +1,102 @@
+{
+  "colonia": "colonia-1796956419",
+  "integrantes": [
+    "espora-1-exploradora",
+    "espora-2-constructora"
+  ],
+  "tareas": {
+    "medir": {
+      "asignada": true,
+      "coste": 10,
+      "presupuesto_restante": 90
+    },
+    "construir": {
+      "asignada": true,
+      "coste": 20,
+      "presupuesto_restante": 70
+    }
+  },
+  "capacidad_colectiva": {
+    "nombre": "politica_colectiva_v1",
+    "validada": true,
+    "retorno": 500.0,
+    "retorno_individual_referencia": 43.5
+  },
+  "reproduccion": {
+    "nueva": "espora-3-optimizadora",
+    "hereda": [
+      "politica_colectiva_v1"
+    ],
+    "retorno_heredado": 500.0
+  },
+  "comparacion": {
+    "individual_mejor": 43.5,
+    "cooperativo": 500.0,
+    "mejora": 456.5,
+    "cooperacion_util": true
+  },
+  "recursos": {
+    "presupuesto": 100,
+    "usado": 30
+  },
+  "memoria": [
+    {
+      "hecho": {
+        "tipo": "medicion",
+        "retorno": 43.5,
+        "politica": "regla_angulo"
+      },
+      "procedencia": "espora-1-exploradora",
+      "vigente": true,
+      "fecha": "2026-12-11T02:33:40Z"
+    },
+    {
+      "hecho": {
+        "tipo": "herramienta",
+        "capacidad": "decidir_reducido"
+      },
+      "procedencia": "espora-2-constructora",
+      "vigente": true,
+      "fecha": "2026-12-11T02:33:41Z"
+    },
+    {
+      "hecho": {
+        "tipo": "capacidad_colectiva",
+        "nombre": "politica_colectiva_v1",
+        "retorno": 500.0,
+        "componentes": [
+          "espora-1-exploradora",
+          "espora-2-constructora"
+        ]
+      },
+      "procedencia": "colonia-1796956419",
+      "vigente": true,
+      "fecha": "2026-12-11T02:33:42Z"
+    }
+  ],
+  "linaje": [
+    {
+      "espora": "espora-1-exploradora",
+      "rol": "exploradora",
+      "motivo": "fundacion",
+      "hereda": [],
+      "fecha": "2026-12-11T02:33:39Z"
+    },
+    {
+      "espora": "espora-2-constructora",
+      "rol": "constructora",
+      "motivo": "fundacion",
+      "hereda": [],
+      "fecha": "2026-12-11T02:33:39Z"
+    },
+    {
+      "espora": "espora-3-optimizadora",
+      "rol": "optimizadora",
+      "motivo": "reproduccion_selectiva",
+      "hereda": [
+        "politica_colectiva_v1"
+      ],
+      "fecha": "2026-12-11T02:33:43Z"
+    }
+  ]
+}

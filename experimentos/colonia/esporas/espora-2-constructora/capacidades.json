@@ -1,0 +1,92 @@
+{
+  "version_esquema": 1,
+  "propietaria": "espora-2-constructora",
+  "capacidades": {
+    "decidir_reducido": {
+      "id": "decidir_reducido",
+      "nombre": "decidir_reducido",
+      "descripcion": "decide sobre angulo y velocidad angular",
+      "categoria": "navegacion",
+      "origen": "espora-2-constructora",
+      "fecha": "2026-12-11T02:33:41Z",
+      "problema": "equilibrio con estado reducido",
+      "versiones": [
+        {
+          "v": 1,
+          "procedimiento": "def aplicar(entrada):\n    a, av = entrada\n    return 1 if a + 0.5 * av > 0 else 0\n",
+          "pruebas": [
+            {
+              "entrada": [
+                0.1,
+                0.0
+              ],
+              "esperado": 1
+            },
+            {
+              "entrada": [
+                -0.1,
+                0.0
+              ],
+              "esperado": 0
+            },
+            {
+              "entrada": [
+                0.0,
+                1.0
+              ],
+              "esperado": 1
+            }
+          ],
+          "recursos": {},
+          "dependencias": [],
+          "entornos": [
+            "gymnasium:CartPole-v1"
+          ],
+          "limitaciones": [],
+          "validacion": {
+            "pasa": true,
+            "pruebas": [
+              {
+                "entrada": [
+                  0.1,
+                  0.0
+                ],
+                "esperado": 1,
+                "obtenido": 1,
+                "ok": true
+              },
+              {
+                "entrada": [
+                  -0.1,
+                  0.0
+                ],
+                "esperado": 0,
+                "obtenido": 0,
+                "ok": true
+              },
+              {
+                "entrada": [
+                  0.0,
+                  1.0
+                ],
+                "esperado": 1,
+                "obtenido": 1,
+                "ok": true
+              }
+            ],
+            "n": 3
+          },
+          "evidencia_extra": {},
+          "fecha": "2026-12-11T02:33:41Z",
+          "estado": "validada"
+        }
+      ],
+      "actual": 0,
+      "estado": "validada",
+      "ejecuciones": 0,
+      "exitos": 0,
+      "transferencias": 0
+    }
+  },
+  "transferencias": []
+}

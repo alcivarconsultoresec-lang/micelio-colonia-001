@@ -1,0 +1,94 @@
+{
+  "version_esquema": 1,
+  "propietaria": "espora-3-optimizadora",
+  "capacidades": {
+    "politica_colectiva_v1": {
+      "id": "politica_colectiva_v1",
+      "nombre": "politica_colectiva_v1",
+      "descripcion": "politica compuesta por dos esporas",
+      "categoria": "coordinacion",
+      "origen": "transferida-desde:colonia-1796956419",
+      "fecha": "2026-12-11T02:33:43Z",
+      "problema": "superar a la espora individual",
+      "versiones": [
+        {
+          "v": 1,
+          "procedimiento": "def aplicar(entrada):\n    a, av = _paso0(entrada)\n    return _paso1([a, av])\n\n\ndef _paso0(entrada):\n    x, v, a, av = entrada\n    return [a, av]\n\n\ndef _paso1(entrada):\n    a, av = entrada\n    return 1 if a + 0.5 * av > 0 else 0\n",
+          "pruebas": [
+            {
+              "entrada": [
+                0,
+                0,
+                0.2,
+                0
+              ],
+              "esperado": 1
+            },
+            {
+              "entrada": [
+                0,
+                0,
+                -0.2,
+                0
+              ],
+              "esperado": 0
+            }
+          ],
+          "recursos": {},
+          "dependencias": [],
+          "entornos": [
+            "gymnasium:CartPole-v1"
+          ],
+          "limitaciones": [],
+          "validacion": {
+            "pasa": true,
+            "pruebas": [
+              {
+                "entrada": [
+                  0,
+                  0,
+                  0.2,
+                  0
+                ],
+                "esperado": 1,
+                "obtenido": 1,
+                "ok": true
+              },
+              {
+                "entrada": [
+                  0,
+                  0,
+                  -0.2,
+                  0
+                ],
+                "esperado": 0,
+                "obtenido": 0,
+                "ok": true
+              }
+            ],
+            "n": 2
+          },
+          "evidencia_extra": {
+            "validada_en_destino": true
+          },
+          "fecha": "2026-12-11T02:33:43Z",
+          "estado": "validada"
+        }
+      ],
+      "actual": 0,
+      "estado": "validada",
+      "ejecuciones": 0,
+      "exitos": 0,
+      "transferencias": 0
+    }
+  },
+  "transferencias": [
+    {
+      "id": "politica_colectiva_v1",
+      "origen": "colonia-1796956419",
+      "destino": "espora-3-optimizadora",
+      "fecha": "2026-12-11T02:33:43Z",
+      "validada_en_destino": true
+    }
+  ]
+}
