@@ -1,0 +1,21 @@
+{
+  "registro": ".runs/capacidades\\registro.json",
+  "capacidades": [
+    "percibir_estado",
+    "decidir_por_angulo",
+    "normalizar_estado",
+    "clasificar_lado",
+    "senal_completa"
+  ],
+  "mejora_version": {
+    "aceptada": false,
+    "score_actual": 43.7,
+    "score_nuevo": 40.1
+  },
+  "transferencia": {
+    "id": "decidir_por_angulo",
+    "validada_en_destino": true,
+    "recibida": "decidir_por_angulo"
+  },
+  "dashboard": ".runs/capacidades\\tablero.html"
+}

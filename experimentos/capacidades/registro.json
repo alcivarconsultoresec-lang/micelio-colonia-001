@@ -1,0 +1,795 @@
+{
+  "version_esquema": 1,
+  "propietaria": "espora-1",
+  "capacidades": {
+    "percibir_estado": {
+      "id": "percibir_estado",
+      "nombre": "percibir_estado",
+      "descripcion": "resume posicion y angulo del CartPole",
+      "categoria": "percepcion",
+      "origen": "espora-1",
+      "fecha": "2026-12-11T02:22:50Z",
+      "problema": "necesito una vista compacta del entorno",
+      "versiones": [
+        {
+          "v": 1,
+          "procedimiento": "def aplicar(entrada):\n    x, v, a, av = entrada\n    return [round(x, 1), round(a, 1)]\n",
+          "pruebas": [
+            {
+              "entrada": [
+                0.1,
+                0.2,
+                0.3,
+                0.4
+              ],
+              "esperado": [
+                0.1,
+                0.3
+              ]
+            },
+            {
+              "entrada": [
+                -1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "esperado": [
+                -1.0,
+                0.0
+              ]
+            }
+          ],
+          "recursos": {},
+          "dependencias": [],
+          "entornos": [
+            "gymnasium:CartPole-v1"
+          ],
+          "limitaciones": [],
+          "validacion": {
+            "pasa": false,
+            "pruebas": [
+              {
+                "entrada": [
+                  0.1,
+                  0.2,
+                  0.3,
+                  0.4
+                ],
+                "esperado": [
+                  0.1,
+                  0.3
+                ],
+                "obtenido": {
+                  "error": "ejecucion fallida: ValueError: not enough values to unpack (expected 4, got 1)"
+                },
+                "ok": false
+              },
+              {
+                "entrada": [
+                  -1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "esperado": [
+                  -1.0,
+                  0.0
+                ],
+                "obtenido": {
+                  "error": "ejecucion fallida: ValueError: not enough values to unpack (expected 4, got 1)"
+                },
+                "ok": false
+              }
+            ],
+            "n": 2
+          },
+          "evidencia_extra": {},
+          "fecha": "2026-12-11T02:22:50Z",
+          "estado": "fallida"
+        },
+        {
+          "v": 2,
+          "procedimiento": "def aplicar(entrada):\n    x, v, a, av = entrada\n    return [round(x, 1), round(a, 1)]\n",
+          "pruebas": [
+            {
+              "entrada": [
+                0.1,
+                0.2,
+                0.3,
+                0.4
+              ],
+              "esperado": [
+                0.1,
+                0.3
+              ]
+            },
+            {
+              "entrada": [
+                -1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "esperado": [
+                -1.0,
+                0.0
+              ]
+            }
+          ],
+          "recursos": {},
+          "dependencias": [],
+          "entornos": [
+            "gymnasium:CartPole-v1"
+          ],
+          "limitaciones": [],
+          "validacion": {
+            "pasa": true,
+            "pruebas": [
+              {
+                "entrada": [
+                  0.1,
+                  0.2,
+                  0.3,
+                  0.4
+                ],
+                "esperado": [
+                  0.1,
+                  0.3
+                ],
+                "obtenido": [
+                  0.1,
+                  0.3
+                ],
+                "ok": true
+              },
+              {
+                "entrada": [
+                  -1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "esperado": [
+                  -1.0,
+                  0.0
+                ],
+                "obtenido": [
+                  -1.0,
+                  0.0
+                ],
+                "ok": true
+              }
+            ],
+            "n": 2
+          },
+          "evidencia_extra": {},
+          "fecha": "2026-12-11T02:23:09Z",
+          "estado": "validada"
+        }
+      ],
+      "actual": 1,
+      "estado": "validada",
+      "ejecuciones": 0,
+      "exitos": 0,
+      "transferencias": 0
+    },
+    "decidir_por_angulo": {
+      "id": "decidir_por_angulo",
+      "nombre": "decidir_por_angulo",
+      "descripcion": "accion 1 si el angulo es positivo",
+      "categoria": "navegacion",
+      "origen": "espora-1",
+      "fecha": "2026-12-11T02:22:51Z",
+      "problema": "mantener el equilibrio",
+      "versiones": [
+        {
+          "v": 1,
+          "procedimiento": "def aplicar(entrada):\n    x, v, a, av = entrada\n    return 1 if a > 0 else 0\n",
+          "pruebas": [
+            {
+              "entrada": [
+                0,
+                0,
+                0.1,
+                0
+              ],
+              "esperado": 1
+            },
+            {
+              "entrada": [
+                0,
+                0,
+                -0.1,
+                0
+              ],
+              "esperado": 0
+            }
+          ],
+          "recursos": {},
+          "dependencias": [],
+          "entornos": [
+            "gymnasium:CartPole-v1"
+          ],
+          "limitaciones": [],
+          "validacion": {
+            "pasa": false,
+            "pruebas": [
+              {
+                "entrada": [
+                  0,
+                  0,
+                  0.1,
+                  0
+                ],
+                "esperado": 1,
+                "obtenido": {
+                  "error": "ejecucion fallida: ValueError: not enough values to unpack (expected 4, got 1)"
+                },
+                "ok": false
+              },
+              {
+                "entrada": [
+                  0,
+                  0,
+                  -0.1,
+                  0
+                ],
+                "esperado": 0,
+                "obtenido": {
+                  "error": "ejecucion fallida: ValueError: not enough values to unpack (expected 4, got 1)"
+                },
+                "ok": false
+              }
+            ],
+            "n": 2
+          },
+          "evidencia_extra": {},
+          "fecha": "2026-12-11T02:22:51Z",
+          "estado": "fallida"
+        },
+        {
+          "v": 2,
+          "procedimiento": "def aplicar(entrada):\n    x, v, a, av = entrada\n    return 1 if a > 0 else 0\n",
+          "pruebas": [
+            {
+              "entrada": [
+                0,
+                0,
+                0.1,
+                0
+              ],
+              "esperado": 1
+            },
+            {
+              "entrada": [
+                0,
+                0,
+                -0.1,
+                0
+              ],
+              "esperado": 0
+            }
+          ],
+          "recursos": {},
+          "dependencias": [],
+          "entornos": [
+            "gymnasium:CartPole-v1"
+          ],
+          "limitaciones": [],
+          "validacion": {
+            "pasa": true,
+            "pruebas": [
+              {
+                "entrada": [
+                  0,
+                  0,
+                  0.1,
+                  0
+                ],
+                "esperado": 1,
+                "obtenido": 1,
+                "ok": true
+              },
+              {
+                "entrada": [
+                  0,
+                  0,
+                  -0.1,
+                  0
+                ],
+                "esperado": 0,
+                "obtenido": 0,
+                "ok": true
+              }
+            ],
+            "n": 2
+          },
+          "evidencia_extra": {},
+          "fecha": "2026-12-11T02:23:09Z",
+          "estado": "validada"
+        },
+        {
+          "v": 3,
+          "procedimiento": "def aplicar(entrada):\n    x, v, a, av = entrada\n    return 1 if a > 0.02 else 0\n",
+          "pruebas": [
+            {
+              "entrada": [
+                0,
+                0,
+                0.1,
+                0
+              ],
+              "esperado": 1
+            },
+            {
+              "entrada": [
+                0,
+                0,
+                -0.1,
+                0
+              ],
+              "esperado": 0
+            }
+          ],
+          "recursos": {},
+          "dependencias": [],
+          "entornos": [
+            "gymnasium:CartPole-v1"
+          ],
+          "limitaciones": [],
+          "validacion": {
+            "pasa": true,
+            "pruebas": [
+              {
+                "entrada": [
+                  0,
+                  0,
+                  0.1,
+                  0
+                ],
+                "esperado": 1,
+                "obtenido": 1,
+                "ok": true
+              },
+              {
+                "entrada": [
+                  0,
+                  0,
+                  -0.1,
+                  0
+                ],
+                "esperado": 0,
+                "obtenido": 0,
+                "ok": true
+              }
+            ],
+            "n": 2
+          },
+          "evidencia_extra": {
+            "score_actual": 43.7,
+            "score_nuevo": 40.1,
+            "cambio": "umbral de angulo 0.02 en vez de 0.0"
+          },
+          "fecha": "2026-12-11T02:25:50Z",
+          "estado": "rechazada_por_rendimiento"
+        }
+      ],
+      "actual": 1,
+      "estado": "validada",
+      "ejecuciones": 0,
+      "exitos": 0,
+      "transferencias": 0
+    },
+    "normalizar_estado": {
+      "id": "normalizar_estado",
+      "nombre": "normalizar_estado",
+      "descripcion": "extrae posicion y angulo",
+      "categoria": "percepcion",
+      "origen": "espora-1",
+      "fecha": "2026-12-11T02:22:51Z",
+      "problema": "reducir el estado a lo esencial",
+      "versiones": [
+        {
+          "v": 1,
+          "procedimiento": "def aplicar(entrada):\n    x, v, a, av = entrada\n    return [x, a]\n",
+          "pruebas": [
+            {
+              "entrada": [
+                0.5,
+                0.1,
+                0.2,
+                0.0
+              ],
+              "esperado": [
+                0.5,
+                0.2
+              ]
+            }
+          ],
+          "recursos": {},
+          "dependencias": [],
+          "entornos": [
+            "gymnasium:CartPole-v1"
+          ],
+          "limitaciones": [],
+          "validacion": {
+            "pasa": false,
+            "pruebas": [
+              {
+                "entrada": [
+                  0.5,
+                  0.1,
+                  0.2,
+                  0.0
+                ],
+                "esperado": [
+                  0.5,
+                  0.2
+                ],
+                "obtenido": {
+                  "error": "ejecucion fallida: ValueError: not enough values to unpack (expected 4, got 1)"
+                },
+                "ok": false
+              }
+            ],
+            "n": 1
+          },
+          "evidencia_extra": {},
+          "fecha": "2026-12-11T02:22:51Z",
+          "estado": "fallida"
+        },
+        {
+          "v": 2,
+          "procedimiento": "def aplicar(entrada):\n    x, v, a, av = entrada\n    return [x, a]\n",
+          "pruebas": [
+            {
+              "entrada": [
+                0.5,
+                0.1,
+                0.2,
+                0.0
+              ],
+              "esperado": [
+                0.5,
+                0.2
+              ]
+            }
+          ],
+          "recursos": {},
+          "dependencias": [],
+          "entornos": [
+            "gymnasium:CartPole-v1"
+          ],
+          "limitaciones": [],
+          "validacion": {
+            "pasa": true,
+            "pruebas": [
+              {
+                "entrada": [
+                  0.5,
+                  0.1,
+                  0.2,
+                  0.0
+                ],
+                "esperado": [
+                  0.5,
+                  0.2
+                ],
+                "obtenido": [
+                  0.5,
+                  0.2
+                ],
+                "ok": true
+              }
+            ],
+            "n": 1
+          },
+          "evidencia_extra": {},
+          "fecha": "2026-12-11T02:23:10Z",
+          "estado": "validada"
+        }
+      ],
+      "actual": 1,
+      "estado": "validada",
+      "ejecuciones": 0,
+      "exitos": 0,
+      "transferencias": 0
+    },
+    "clasificar_lado": {
+      "id": "clasificar_lado",
+      "nombre": "clasificar_lado",
+      "descripcion": "clasifica inclinacion",
+      "categoria": "analisis",
+      "origen": "espora-1",
+      "fecha": "2026-12-11T02:22:52Z",
+      "problema": "interpretar el estado",
+      "versiones": [
+        {
+          "v": 1,
+          "procedimiento": "def aplicar(entrada):\n    x, v, a, av = entrada\n    return 'derecha' if a > 0 else 'izquierda'\n",
+          "pruebas": [
+            {
+              "entrada": [
+                0,
+                0,
+                0.2,
+                0
+              ],
+              "esperado": "derecha"
+            },
+            {
+              "entrada": [
+                0,
+                0,
+                -0.2,
+                0
+              ],
+              "esperado": "izquierda"
+            }
+          ],
+          "recursos": {},
+          "dependencias": [],
+          "entornos": [
+            "gymnasium:CartPole-v1"
+          ],
+          "limitaciones": [],
+          "validacion": {
+            "pasa": false,
+            "pruebas": [
+              {
+                "entrada": [
+                  0,
+                  0,
+                  0.2,
+                  0
+                ],
+                "esperado": "derecha",
+                "obtenido": {
+                  "error": "ejecucion fallida: ValueError: not enough values to unpack (expected 4, got 1)"
+                },
+                "ok": false
+              },
+              {
+                "entrada": [
+                  0,
+                  0,
+                  -0.2,
+                  0
+                ],
+                "esperado": "izquierda",
+                "obtenido": {
+                  "error": "ejecucion fallida: ValueError: not enough values to unpack (expected 4, got 1)"
+                },
+                "ok": false
+              }
+            ],
+            "n": 2
+          },
+          "evidencia_extra": {},
+          "fecha": "2026-12-11T02:22:52Z",
+          "estado": "fallida"
+        },
+        {
+          "v": 2,
+          "procedimiento": "def aplicar(entrada):\n    x, v, a, av = entrada\n    return 'derecha' if a > 0 else 'izquierda'\n",
+          "pruebas": [
+            {
+              "entrada": [
+                0,
+                0,
+                0.2,
+                0
+              ],
+              "esperado": "derecha"
+            },
+            {
+              "entrada": [
+                0,
+                0,
+                -0.2,
+                0
+              ],
+              "esperado": "izquierda"
+            }
+          ],
+          "recursos": {},
+          "dependencias": [],
+          "entornos": [
+            "gymnasium:CartPole-v1"
+          ],
+          "limitaciones": [],
+          "validacion": {
+            "pasa": true,
+            "pruebas": [
+              {
+                "entrada": [
+                  0,
+                  0,
+                  0.2,
+                  0
+                ],
+                "esperado": "derecha",
+                "obtenido": "derecha",
+                "ok": true
+              },
+              {
+                "entrada": [
+                  0,
+                  0,
+                  -0.2,
+                  0
+                ],
+                "esperado": "izquierda",
+                "obtenido": "izquierda",
+                "ok": true
+              }
+            ],
+            "n": 2
+          },
+          "evidencia_extra": {},
+          "fecha": "2026-12-11T02:23:11Z",
+          "estado": "validada"
+        }
+      ],
+      "actual": 1,
+      "estado": "validada",
+      "ejecuciones": 0,
+      "exitos": 0,
+      "transferencias": 0
+    },
+    "senal_completa": {
+      "id": "senal_completa",
+      "nombre": "senal_completa",
+      "descripcion": "herramienta que clasifica y decide",
+      "categoria": "herramientas",
+      "origen": "espora-1",
+      "fecha": "2026-12-11T02:22:52Z",
+      "problema": "componer capacidades",
+      "versiones": [
+        {
+          "v": 1,
+          "procedimiento": "def aplicar(entrada):\n    valor = entrada\n    valor = _paso0(valor)\n    valor = _paso1(valor)\n    return valor\n\ndef _paso0(entrada):\n    x, v, a, av = entrada\n    return [x, a]\n\n\ndef _paso1(entrada):\n    x, v, a, av = entrada\n    return 1 if a > 0 else 0\n\n",
+          "pruebas": [
+            {
+              "entrada": [
+                0,
+                0,
+                0.2,
+                0
+              ],
+              "esperado": 1
+            },
+            {
+              "entrada": [
+                0,
+                0,
+                -0.2,
+                0
+              ],
+              "esperado": 0
+            }
+          ],
+          "recursos": {},
+          "dependencias": [
+            "normalizar_estado",
+            "decidir_por_angulo"
+          ],
+          "entornos": [
+            "gymnasium:CartPole-v1"
+          ],
+          "limitaciones": [],
+          "validacion": {
+            "pasa": false,
+            "pruebas": [
+              {
+                "entrada": [
+                  0,
+                  0,
+                  0.2,
+                  0
+                ],
+                "esperado": 1,
+                "obtenido": {
+                  "error": "ejecucion fallida: ValueError: not enough values to unpack (expected 4, got 1)"
+                },
+                "ok": false
+              },
+              {
+                "entrada": [
+                  0,
+                  0,
+                  -0.2,
+                  0
+                ],
+                "esperado": 0,
+                "obtenido": {
+                  "error": "ejecucion fallida: ValueError: not enough values to unpack (expected 4, got 1)"
+                },
+                "ok": false
+              }
+            ],
+            "n": 2
+          },
+          "evidencia_extra": {},
+          "fecha": "2026-12-11T02:22:52Z",
+          "estado": "fallida"
+        },
+        {
+          "v": 2,
+          "procedimiento": "def aplicar(entrada):\n    valor = entrada\n    valor = _paso0(valor)\n    valor = _paso1(valor)\n    return valor\n\ndef _paso0(entrada):\n    x, v, a, av = entrada\n    return [x, a]\n\n\ndef _paso1(entrada):\n    x, v, a, av = entrada\n    return 1 if a > 0 else 0\n\n",
+          "pruebas": [
+            {
+              "entrada": [
+                0,
+                0,
+                0.2,
+                0
+              ],
+              "esperado": 1
+            },
+            {
+              "entrada": [
+                0,
+                0,
+                -0.2,
+                0
+              ],
+              "esperado": 0
+            }
+          ],
+          "recursos": {},
+          "dependencias": [
+            "normalizar_estado",
+            "decidir_por_angulo"
+          ],
+          "entornos": [
+            "gymnasium:CartPole-v1"
+          ],
+          "limitaciones": [],
+          "validacion": {
+            "pasa": false,
+            "pruebas": [
+              {
+                "entrada": [
+                  0,
+                  0,
+                  0.2,
+                  0
+                ],
+                "esperado": 1,
+                "obtenido": {
+                  "error": "ejecucion fallida: ValueError: not enough values to unpack (expected 4, got 2)"
+                },
+                "ok": false
+              },
+              {
+                "entrada": [
+                  0,
+                  0,
+                  -0.2,
+                  0
+                ],
+                "esperado": 0,
+                "obtenido": {
+                  "error": "ejecucion fallida: ValueError: not enough values to unpack (expected 4, got 2)"
+                },
+                "ok": false
+              }
+            ],
+            "n": 2
+          },
+          "evidencia_extra": {},
+          "fecha": "2026-12-11T02:23:14Z",
+          "estado": "fallida"
+        }
+      ],
+      "actual": 0,
+      "estado": "experimental",
+      "ejecuciones": 0,
+      "exitos": 0,
+      "transferencias": 0
+    }
+  },
+  "transferencias": []
+}
