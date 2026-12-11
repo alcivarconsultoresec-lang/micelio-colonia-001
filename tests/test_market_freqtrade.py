@@ -68,6 +68,22 @@ class FreqtradeBridgeTests(unittest.TestCase):
             client.abrir("BTC/USDT", 50, "espora-alfa")
         self.assertFalse(any(path == "/forceenter" for path, _, _ in client.calls))
 
+    def test_bloquea_si_el_motor_no_esta_running(self):
+        config = ClienteFalso().remote_config
+        config["state"] = "stopped"
+        client = ClienteFalso(config=config)
+        with self.assertRaises(FreqtradeSafetyError):
+            client.abrir("BTC/USDT", 50, "espora-alfa")
+        self.assertFalse(any(path == "/forceenter" for path, _, _ in client.calls))
+
+    def test_bloquea_si_force_entry_no_esta_habilitado(self):
+        config = ClienteFalso().remote_config
+        config["force_entry_enable"] = False
+        client = ClienteFalso(config=config)
+        with self.assertRaises(FreqtradeSafetyError):
+            client.abrir("BTC/USDT", 50, "espora-alfa")
+        self.assertFalse(any(path == "/forceenter" for path, _, _ in client.calls))
+
     def test_bloquea_par_fuera_de_whitelist(self):
         client = ClienteFalso(whitelist=["ETH/USDT"])
         with self.assertRaises(FreqtradeSafetyError):
