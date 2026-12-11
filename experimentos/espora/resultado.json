@@ -1,0 +1,40 @@
+{
+  "entrenamientos": 3,
+  "episodios_por_entrenamiento": 300,
+  "eval_semillas": 30,
+  "detalle": [
+    {
+      "entrenamiento": 1,
+      "media_a": 9998.311656266658,
+      "media_b": 9999.10035393333,
+      "delta": -0.7886976666723058,
+      "actualizaciones_a": 72000,
+      "actualizaciones_b": 0
+    },
+    {
+      "entrenamiento": 2,
+      "media_a": 9999.756334066662,
+      "media_b": 9999.806535266665,
+      "delta": -0.05020120000335737,
+      "actualizaciones_a": 72000,
+      "actualizaciones_b": 0
+    },
+    {
+      "entrenamiento": 3,
+      "media_a": 9999.101772199994,
+      "media_b": 9999.335776399997,
+      "delta": -0.2340042000032554,
+      "actualizaciones_a": 72000,
+      "actualizaciones_b": 0
+    }
+  ],
+  "media_delta_a_menos_b": -0.3576343555596395,
+  "ic95": [
+    -0.7886976666723058,
+    -0.05020120000335737
+  ],
+  "p_bilateral": 0.0,
+  "sin_red": true,
+  "sin_clave": true,
+  "total_episodios": 2700
+}
