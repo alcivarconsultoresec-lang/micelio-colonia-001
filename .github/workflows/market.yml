@@ -2,8 +2,19 @@ name: Market MT5 tests
 
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - "micelio/market/**"
+      - "micelio/operacion/**"
+      - "tests/test_operacion_mercado.py"
+      - "micelio/operacion/**"
+      - "tests/test_market_mt5.py"
+      - "tests/test_mt5_servicio.py"
+      - "tests/test_dukascopy.py"
+      - "tests/test_operacion_mercado.py"
+      - "micelio/market/dukascopy.py"
   push:
-    branches: [dialogo-agentes-micelio-001]
+    branches: [dialogo-agentes-micelio-001, integracion/mercado-contabilidad-2026-12-11]
     paths:
       - "micelio/market/**"
       - "tests/test_market_mt5.py"
@@ -25,4 +36,4 @@ jobs:
         with:
           python-version: "3.12"
       - name: Test adaptador mock y contratos
-        run: python -m unittest tests.test_market_mt5 tests.test_mt5_servicio tests.test_dukascopy -v
+        run: python -m unittest tests.test_market_mt5 tests.test_mt5_servicio tests.test_dukascopy tests.test_operacion_mercado -v
