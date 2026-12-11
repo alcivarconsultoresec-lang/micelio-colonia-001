@@ -45,7 +45,9 @@ class Explorador:
     def _cargar_q(self):
         if os.path.exists(self.ruta_q):
             with open(self.ruta_q, "r", encoding="utf-8") as fh:
-                return {k: dict(v) for k, v in json.load(fh).get("q", {}).items()}
+                cargado = json.load(fh).get("q", {})
+            return {k: {int(a): float(v) for a, v in fila.items()}
+                    for k, fila in cargado.items()}
         return {}
 
     def _guardar_q(self):
