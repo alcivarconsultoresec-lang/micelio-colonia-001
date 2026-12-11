@@ -8,78 +8,11 @@
       "descripcion": "accion 1 si el angulo es positivo",
       "categoria": "navegacion",
       "origen": "transferida-desde:espora-1",
-      "fecha": "2026-12-11T02:22:58Z",
+      "fecha": "2026-12-11T02:29:19Z",
       "problema": "mantener el equilibrio",
       "versiones": [
         {
           "v": 1,
-          "procedimiento": "def aplicar(entrada):\n    x, v, a, av = entrada\n    return 1 if a > 0 else 0\n",
-          "pruebas": [
-            {
-              "entrada": [
-                0,
-                0,
-                0.1,
-                0
-              ],
-              "esperado": 1
-            },
-            {
-              "entrada": [
-                0,
-                0,
-                -0.1,
-                0
-              ],
-              "esperado": 0
-            }
-          ],
-          "recursos": {},
-          "dependencias": [],
-          "entornos": [
-            "gymnasium:CartPole-v1"
-          ],
-          "limitaciones": [],
-          "validacion": {
-            "pasa": false,
-            "pruebas": [
-              {
-                "entrada": [
-                  0,
-                  0,
-                  0.1,
-                  0
-                ],
-                "esperado": 1,
-                "obtenido": {
-                  "error": "ejecucion fallida: ValueError: not enough values to unpack (expected 4, got 1)"
-                },
-                "ok": false
-              },
-              {
-                "entrada": [
-                  0,
-                  0,
-                  -0.1,
-                  0
-                ],
-                "esperado": 0,
-                "obtenido": {
-                  "error": "ejecucion fallida: ValueError: not enough values to unpack (expected 4, got 1)"
-                },
-                "ok": false
-              }
-            ],
-            "n": 2
-          },
-          "evidencia_extra": {
-            "validada_en_destino": false
-          },
-          "fecha": "2026-12-11T02:22:58Z",
-          "estado": "fallida"
-        },
-        {
-          "v": 2,
           "procedimiento": "def aplicar(entrada):\n    x, v, a, av = entrada\n    return 1 if a > 0 else 0\n",
           "pruebas": [
             {
@@ -138,11 +71,11 @@
           "evidencia_extra": {
             "validada_en_destino": true
           },
-          "fecha": "2026-12-11T02:25:50Z",
+          "fecha": "2026-12-11T02:29:19Z",
           "estado": "validada"
         }
       ],
-      "actual": 1,
+      "actual": 0,
       "estado": "validada",
       "ejecuciones": 0,
       "exitos": 0,
@@ -154,14 +87,7 @@
       "id": "decidir_por_angulo",
       "origen": "espora-1",
       "destino": "espora-2",
-      "fecha": "2026-12-11T02:22:58Z",
-      "validada_en_destino": false
-    },
-    {
-      "id": "decidir_por_angulo",
-      "origen": "espora-1",
-      "destino": "espora-2",
-      "fecha": "2026-12-11T02:25:50Z",
+      "fecha": "2026-12-11T02:29:19Z",
       "validada_en_destino": true
     }
   ]

@@ -40,12 +40,14 @@ class CapacidadesTests(unittest.TestCase):
         r.adquirir("doblar", "duplica", "analisis", "x", PROC, PRUEBAS)
         rechazo = r.proponer_version(
             "doblar", "def aplicar(entrada):\n    return entrada * 2 + 1\n",
-            [{"entrada": 2, "esperado": 5}], lambda p: 1.0, "peor")
+            [{"entrada": 2, "esperado": 5}],
+            lambda p: 3.0 if "* 3" in p else 1.0, "peor")
         self.assertFalse(rechazo["aceptada"])
         self.assertEqual(r.datos["capacidades"]["doblar"]["actual"], 0)
         aceptado = r.proponer_version(
-            "doblar", "def aplicar(entrada):\n    return entrada * 2\n",
-            PRUEBAS, lambda p: 2.0, "mejor")
+            "doblar", "def aplicar(entrada):\n    return entrada * 3\n",
+            [{"entrada": 2, "esperado": 6}],
+            lambda p: 3.0 if "* 3" in p else 1.0, "mejor")
         self.assertTrue(aceptado["aceptada"])
 
     def test_composicion_y_transferencia(self):

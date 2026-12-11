@@ -239,17 +239,22 @@ def demo(salida=".runs/capacidades"):
         "mantener el equilibrio", regla,
         [{"entrada": [0, 0, 0.1, 0], "esperado": 1},
          {"entrada": [0, 0, -0.1, 0], "esperado": 0}])
-    normalizar = "def aplicar(entrada):\n    x, v, a, av = entrada\n    return [x, a]\n"
-    registro.adquirir("normalizar_estado", "extrae posicion y angulo", "percepcion",
-                      "reducir el estado a lo esencial", normalizar,
-                      [{"entrada": [0.5, 0.1, 0.2, 0.0], "esperado": [0.5, 0.2]}])
+    extraer = "def aplicar(entrada):\n    x, v, a, av = entrada\n    return a\n"
+    registro.adquirir("extraer_angulo", "extrae el angulo", "percepcion",
+                      "reducir el estado al angulo", extraer,
+                      [{"entrada": [0.5, 0.1, 0.2, 0.0], "esperado": 0.2}])
+    decidir_simple = "def aplicar(valor):\n    return 1 if valor > 0 else 0\n"
+    registro.adquirir("decidir_simple", "decide segun el valor", "navegacion",
+                      "accion a partir del angulo", decidir_simple,
+                      [{"entrada": 0.2, "esperado": 1},
+                       {"entrada": -0.2, "esperado": 0}])
     clasif = "def aplicar(entrada):\n    x, v, a, av = entrada\n    return 'derecha' if a > 0 else 'izquierda'\n"
     registro.adquirir("clasificar_lado", "clasifica inclinacion", "analisis",
                       "interpretar el estado", clasif,
                       [{"entrada": [0, 0, 0.2, 0], "esperado": "derecha"},
                        {"entrada": [0, 0, -0.2, 0], "esperado": "izquierda"}])
-    registro.componer("senal_completa", ["normalizar_estado", "decidir_por_angulo"],
-                      "herramienta que clasifica y decide",
+    registro.componer("senal_completa", ["extraer_angulo", "decidir_simple"],
+                      "herramienta que extrae el angulo y decide",
                       [{"entrada": [0, 0, 0.2, 0], "esperado": 1},
                        {"entrada": [0, 0, -0.2, 0], "esperado": 0}])
 
