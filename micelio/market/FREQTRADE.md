@@ -1,0 +1,80 @@
+# MICELIO ↔ Freqtrade
+
+Freqtrade es la plataforma externa de ejecución simulada. Freqtrade mantiene el
+feed de mercado, el motor de órdenes, fills, posiciones, comisiones, wallet,
+persistencia y P&L. MICELIO conserva la política de aprendizaje y se conecta
+por la REST API oficial.
+
+## Instalación de Freqtrade
+
+Repositorio oficial: https://github.com/freqtrade/freqtrade
+
+En Linux, instalar desde la versión estable 2026.11 siguiendo su guía oficial.
+La instalación nativa requiere Python compatible y dependencias del sistema.
+La instalación Docker es otra opción soportada oficialmente.
+
+## Configuración mínima de simulación
+
+Usar una configuración equivalente a:
+
+- `dry_run: true`
+- `dry_run_wallet: 10000`
+- `stake_currency: USDT`
+- `exchange.name: binance`
+- whitelist inicial: `BTC/USDT`, `ETH/USDT`
+- API REST habilitada en localhost.
+- `force_entry_enable: true` para aceptar órdenes simuladas enviadas por MICELIO.
+- sin claves de exchange.
+
+No poner la API REST a disposición pública. Mantenerla en localhost o detrás de
+una red privada autenticada. Nunca publicar la contraseña ni el JWT secret.
+
+## Conectar MICELIO
+
+Variables de entorno:
+
+```bash
+MICELIO_FREQTRADE_URL=http://127.0.0.1:8081
+MICELIO_FREQTRADE_USER=micelio
+MICELIO_FREQTRADE_PASSWORD=<contraseña local de Freqtrade>
+```
+
+Diagnóstico de conexión:
+
+```bash
+python -m micelio.market.freqtrade
+```
+
+Uso desde código:
+
+```python
+from micelio.market.freqtrade import FreqtradeClient
+
+motor = FreqtradeClient()
+estado = motor.estado()  # estado, pares, wallet, posiciones y P&L
+
+# Estas operaciones se bloquean si la instancia no confirma dry_run=True.
+orden = motor.abrir("BTC/USDT", stake_amount=50, tag="espora-alfa")
+motor.cerrar(orden["trade_id"])
+```
+
+## Barreras de seguridad incluidas
+
+- El puente verifica en cada operación que Freqtrade esté en `dry_run`.
+- Exige que el motor esté en estado `running`.
+- Exige `force_entry_enable`.
+- Solo admite pares incluidos en la whitelist.
+- La primera versión admite solo LONG en spot; no simula SHORT con una orden BUY.
+- No contiene claves de exchange ni credenciales por defecto.
+- Las pruebas usan un cliente falso y no transmiten órdenes.
+
+## Estado y alcance
+
+El cliente REST y sus pruebas de seguridad están incorporados en MICELIO.
+La validación de integración debe distinguir tres estados:
+1. API conectada y motor en ejecución.
+2. MICELIO envía una señal y Freqtrade registra una operación dry-run.
+3. Freqtrade informa el fill, la posición y el resultado; MICELIO aprende de ese
+   resultado.
+
+El estado 1 no debe presentarse como si demostrara los estados 2 o 3.
