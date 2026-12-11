@@ -1,0 +1,108 @@
+{
+  "id": "colonia-1796956563",
+  "nombre": "colonia-fabrica",
+  "mision": "resolver problemas que superan a una espora individual combinando percepcion, decision y validacion",
+  "creada": "2026-12-11T02:36:03Z",
+  "integrantes": [
+    "e1-exploradora",
+    "e2-constructora",
+    "e3-auditora",
+    "e4-optimizadora"
+  ],
+  "recursos": {
+    "presupuesto": 100,
+    "usado": 20
+  },
+  "tareas": [],
+  "memoria": [
+    {
+      "hecho": {
+        "tipo": "nacimiento",
+        "espora": "e3-auditora",
+        "progenitor": "e2-constructora",
+        "motivo": "diversidad de validacion"
+      },
+      "procedencia": "colonia-1796956563",
+      "vigente": true,
+      "fecha": "2026-12-11T02:36:06Z"
+    },
+    {
+      "hecho": {
+        "tipo": "nacimiento",
+        "espora": "e4-optimizadora",
+        "progenitor": "e1-exploradora",
+        "motivo": "explotar variacion de politica"
+      },
+      "procedencia": "colonia-1796956563",
+      "vigente": true,
+      "fecha": "2026-12-11T02:36:07Z"
+    }
+  ],
+  "capacidades_colectivas": [],
+  "historial": [
+    {
+      "ts": "2026-12-11T02:36:03Z",
+      "evento": "integrante_incorporada",
+      "detalle": {
+        "id": "e1-exploradora",
+        "rol": "exploradora",
+        "hereda": []
+      }
+    },
+    {
+      "ts": "2026-12-11T02:36:03Z",
+      "evento": "integrante_incorporada",
+      "detalle": {
+        "id": "e2-constructora",
+        "rol": "constructora",
+        "hereda": []
+      }
+    }
+  ],
+  "linaje": [
+    {
+      "espora": "e1-exploradora",
+      "rol": "exploradora",
+      "motivo": "fundacion",
+      "hereda": [],
+      "fecha": "2026-12-11T02:36:03Z"
+    },
+    {
+      "espora": "e2-constructora",
+      "rol": "constructora",
+      "motivo": "fundacion",
+      "hereda": [],
+      "fecha": "2026-12-11T02:36:03Z"
+    },
+    {
+      "espora": "e3-auditora",
+      "rol": "analista",
+      "motivo": "diversidad de validacion",
+      "hereda": [
+        "decidir_reducido"
+      ],
+      "progenitor": "e2-constructora",
+      "variacion": {
+        "mision": "auditar con semillas 500-504"
+      },
+      "fecha": "2026-12-11T02:36:06Z"
+    },
+    {
+      "espora": "e4-optimizadora",
+      "rol": "optimizadora",
+      "motivo": "explotar variacion de politica",
+      "hereda": [
+        "reducir_estado",
+        "regla_angulo"
+      ],
+      "progenitor": "e1-exploradora",
+      "variacion": {
+        "k": 0.5,
+        "mision": "optimizar decision"
+      },
+      "fecha": "2026-12-11T02:36:07Z"
+    }
+  ],
+  "estado": "activa",
+  "relaciones": []
+}

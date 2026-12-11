@@ -1,0 +1,121 @@
+{
+  "inicio": {
+    "integrantes": [
+      "e1-exploradora",
+      "e2-constructora"
+    ],
+    "recursos": {
+      "presupuesto": 100,
+      "usado": 0
+    }
+  },
+  "base_2": {
+    "tareas_completadas": 2,
+    "calidad_media": 272.8,
+    "tiempo": 1.274,
+    "nacimientos": 0,
+    "capacidades_heredadas": 0
+  },
+  "nacimientos": [
+    {
+      "creada": true,
+      "id": "e3-auditora",
+      "heredadas": [
+        "decidir_reducido"
+      ],
+      "lifecycle": "activa"
+    },
+    {
+      "creada": true,
+      "id": "e4-optimizadora",
+      "heredadas": [
+        "reducir_estado",
+        "regla_angulo"
+      ],
+      "lifecycle": "activa"
+    }
+  ],
+  "justificacion": {
+    "necesidad": "medir y validar politicas en contextos separados",
+    "razon": "recursos disponibles"
+  },
+  "expansion_4": {
+    "tareas_completadas": 2,
+    "calidad_media": 269.1,
+    "tiempo": 0.292,
+    "nacimientos": 2,
+    "capacidades_heredadas": 3,
+    "capacidades_desarrolladas": 1,
+    "recuperaciones": 1,
+    "retiros": 1,
+    "poblacion_total": 4,
+    "activas": 3
+  },
+  "comparacion": {
+    "calidad_base": 272.8,
+    "calidad_expansion": 269.1,
+    "delta_calidad": -3.7,
+    "conclusion": "la expansion agrega diversidad y capacidades; no demuestra mejora de calidad ni de tiempo en esta carga"
+  },
+  "recursos": {
+    "presupuesto": 100,
+    "usado": 20
+  },
+  "linaje": [
+    {
+      "espora": "e1-exploradora",
+      "rol": "exploradora",
+      "motivo": "fundacion",
+      "hereda": [],
+      "fecha": "2026-12-11T02:36:03Z"
+    },
+    {
+      "espora": "e2-constructora",
+      "rol": "constructora",
+      "motivo": "fundacion",
+      "hereda": [],
+      "fecha": "2026-12-11T02:36:03Z"
+    },
+    {
+      "espora": "e3-auditora",
+      "rol": "analista",
+      "motivo": "diversidad de validacion",
+      "hereda": [
+        "decidir_reducido"
+      ],
+      "progenitor": "e2-constructora",
+      "variacion": {
+        "mision": "auditar con semillas 500-504"
+      },
+      "fecha": "2026-12-11T02:36:06Z"
+    },
+    {
+      "espora": "e4-optimizadora",
+      "rol": "optimizadora",
+      "motivo": "explotar variacion de politica",
+      "hereda": [
+        "reducir_estado",
+        "regla_angulo"
+      ],
+      "progenitor": "e1-exploradora",
+      "variacion": {
+        "k": 0.5,
+        "mision": "optimizar decision"
+      },
+      "fecha": "2026-12-11T02:36:07Z"
+    }
+  ],
+  "arbol": {
+    "plantilla": [
+      "e1-exploradora",
+      "e2-constructora"
+    ],
+    "e2-constructora": [
+      "e3-auditora"
+    ],
+    "e1-exploradora": [
+      "e4-optimizadora"
+    ]
+  },
+  "dashboard": ".runs/fabrica\\tablero.html"
+}

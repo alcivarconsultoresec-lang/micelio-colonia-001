@@ -1,0 +1,92 @@
+{
+  "nacimientos": [
+    {
+      "id": "e3-auditora",
+      "progenitor": "e2-constructora",
+      "rol": "analista",
+      "mision": "medir y auditar politicas",
+      "objetivos": [
+        "medir politica",
+        "auditar variantes"
+      ],
+      "heredadas": [
+        "decidir_reducido"
+      ],
+      "variacion": {
+        "mision": "auditar con semillas 500-504"
+      },
+      "motivo": "diversidad de validacion",
+      "problema": "medir y validar politicas en contextos separados",
+      "evaluacion": "calidad media y tareas completadas",
+      "fecha": "2026-12-11T02:36:06Z"
+    },
+    {
+      "id": "e4-optimizadora",
+      "progenitor": "e1-exploradora",
+      "rol": "optimizadora",
+      "mision": "optimizar politicas",
+      "objetivos": [
+        "optimizar k",
+        "validar"
+      ],
+      "heredadas": [
+        "reducir_estado",
+        "regla_angulo"
+      ],
+      "variacion": {
+        "k": 0.5,
+        "mision": "optimizar decision"
+      },
+      "motivo": "explotar variacion de politica",
+      "problema": "medir y validar politicas en contextos separados",
+      "evaluacion": "calidad media y tareas completadas",
+      "fecha": "2026-12-11T02:36:07Z"
+    }
+  ],
+  "eventos": [
+    {
+      "tipo": "nacimiento",
+      "detalle": {
+        "id": "e3-auditora",
+        "progenitor": "e2-constructora"
+      },
+      "fecha": "2026-12-11T02:36:06Z"
+    },
+    {
+      "tipo": "nacimiento",
+      "detalle": {
+        "id": "e4-optimizadora",
+        "progenitor": "e1-exploradora"
+      },
+      "fecha": "2026-12-11T02:36:07Z"
+    },
+    {
+      "tipo": "suspension",
+      "detalle": {
+        "id": "e3-auditora"
+      },
+      "fecha": "2026-12-11T02:36:07Z"
+    },
+    {
+      "tipo": "recuperacion",
+      "detalle": {
+        "id": "e3-auditora",
+        "ciclos": 0
+      },
+      "fecha": "2026-12-11T02:36:07Z"
+    },
+    {
+      "tipo": "retiro",
+      "detalle": {
+        "id": "e3-auditora"
+      },
+      "fecha": "2026-12-11T02:36:08Z"
+    }
+  ],
+  "retiros": [
+    {
+      "id": "e3-auditora",
+      "fecha": "2026-12-11T02:36:07Z"
+    }
+  ]
+}
