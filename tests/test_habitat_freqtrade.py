@@ -87,5 +87,23 @@ class HabitatFreqtradeTests(unittest.TestCase):
             self.assertIn("MICELIO", open(destination, encoding="utf-8").read())
 
 
+    def test_misiones_nativas_persisten_y_se_ejecutan_en_colonia(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            app = HabitatFreqtrade(tmp, client=ClienteMercadoFalso())
+            mision = app.encolar_mision("programar_extraccion", espora="alfa")
+            self.assertEqual(mision["estado"], "pendiente")
+            self.assertEqual(app.estado()["misiones"]["pendientes"], 1)
+
+            # Simula reinicio: la misión debe sobrevivir en el Planificador nativo.
+            reanudado = HabitatFreqtrade(tmp, client=ClienteMercadoFalso())
+            self.assertEqual(reanudado.estado()["misiones"]["pendientes"], 1)
+            resultados = reanudado.procesar_misiones(limite=1)
+            self.assertEqual(resultados[0]["estado"], "completada")
+            colonia_id = reanudado.mapa["alfa"]
+            capacidades = reanudado.habitat.capacidades_de(colonia_id)
+            self.assertEqual(len(capacidades), 1)
+            self.assertEqual(reanudado.estado()["misiones"]["pendientes"], 0)
+
+
 if ( __name__ == "__main__" ):
     unittest.main()
