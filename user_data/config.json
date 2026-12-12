@@ -9,10 +9,11 @@
   "dry_run_wallet": 10000,
   "cancel_open_orders_on_exit": false,
   "trading_mode": "spot",
-  "margin_mode": "",
   "timeframe": "5m",
-  " minimal_roi": {"0": 100},
-  "stoploss": -0.10,
+  "minimal_roi": {
+    "0": 100
+  },
+  "stoploss": -0.1,
   "order_types": {
     "entry": "market",
     "exit": "market",
@@ -22,16 +23,19 @@
     "stoploss": "market",
     "stoploss_on_exchange": false
   },
-  "order_time_in_force": {"entry": "GTC", "exit": "GTC"},
+  "order_time_in_force": {
+    "entry": "GTC",
+    "exit": "GTC"
+  },
   "entry_pricing": {
     "price_side": "other",
     "use_order_book": false,
-    "price_last_balance": 0.0
+    "price_last_balance": 0
   },
   "exit_pricing": {
     "price_side": "other",
     "use_order_book": false,
-    "price_last_balance": 0.0
+    "price_last_balance": 0
   },
   "exchange": {
     "name": "binance",
@@ -39,10 +43,17 @@
     "secret": "",
     "ccxt_config": {},
     "ccxt_async_config": {},
-    "pair_whitelist": ["BTC/USDT", "ETH/USDT"],
+    "pair_whitelist": [
+      "BTC/USDT",
+      "ETH/USDT"
+    ],
     "pair_blacklist": []
   },
-  "pairlists": [{"method": "StaticPairList"}],
+  "pairlists": [
+    {
+      "method": "StaticPairList"
+    }
+  ],
   "api_server": {
     "enabled": true,
     "listen_ip_address": "0.0.0.0",
@@ -54,5 +65,6 @@
     "CORS_origins": [],
     "username": "micelio",
     "password": "${FT_API_PASSWORD}"
-  }
+  },
+  "force_entry_enable": true
 }
