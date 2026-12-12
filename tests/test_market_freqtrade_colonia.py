@@ -88,6 +88,7 @@ class ColoniaFreqtradeTests(unittest.TestCase):
             # El siguiente ciclo lee el trade cerrado desde Freqtrade y aprende.
             spore._learn_closed_trades(client)
             self.assertEqual(spore.updates, 2)
+            self.assertAlmostEqual(spore.last_reward, 1.75)
             self.assertAlmostEqual(spore.q["warming|normal"]["CLOSE"], 1.975)
             self.assertAlmostEqual(spore.q["warming|normal"]["BUY"], -0.99)
             self.assertIn("41", spore.seen_trade_ids)
