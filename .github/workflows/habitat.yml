@@ -15,6 +15,7 @@ on:
     paths:
       - "micelio/habitat/**"
       - "tests/test_habitat.py"
+      - "tests/test_habitat_freqtrade.py"
       - ".github/workflows/habitat.yml"
 
 # segunda-corrida: verifica acumulacion entre ejecuciones
@@ -44,7 +45,7 @@ jobs:
       - name: Pruebas del hábitat
         env:
           PYTHONHASHSEED: "0"
-        run: python -m unittest tests.test_habitat -v
+        run: python -m unittest tests.test_habitat tests.test_habitat_freqtrade -v
 
       - name: Prueba de fuego del ecosistema
         run: |
