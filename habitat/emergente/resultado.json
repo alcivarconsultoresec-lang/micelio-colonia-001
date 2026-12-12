@@ -1,0 +1,128 @@
+{
+  "id": "EXP-EMERGENTE-20261212T031926Z",
+  "fecha": "2026-12-12T03:19:26Z",
+  "hipotesis": "Una colonia sin capacidades propias descubre en el entorno dos artefactos compatibles, sintetiza un pipeline nuevo a partir de sus contratos y lo transmite ejecutable a otra colonia.",
+  "diseno": {
+    "colonias": [
+      "extractora",
+      "formateadora",
+      "clasificadora",
+      "descubridora",
+      "consumidora"
+    ],
+    "descubrimiento": "contratos de los manifiestos",
+    "sintesis": "generica (asignaciones derivadas campo a campo)",
+    "documentos_no_vistos": 2,
+    "checkpoint": {
+      "ciclo": 1,
+      "actualizado": "2026-12-12T03:19:26Z",
+      "ultimo_resultado": {
+        "herramientas": 4
+      }
+    }
+  },
+  "condiciones": {
+    "1_descubre_sin_poseer": true,
+    "2_pares_por_contrato": true,
+    "3_par_con_datos_compartidos": true,
+    "4_rechaza_incompatible": true,
+    "5_sintesis_desde_contratos": true,
+    "6_pruebas_generadas": true,
+    "7_verificada": true,
+    "8_nueva_y_con_dependencias": true,
+    "9_transferida_y_ejecutada": true,
+    "10_uso_en_no_vistos": true,
+    "11_sin_api_comercial": true,
+    "12_persistencia": true
+  },
+  "cumplidas": 12,
+  "total": 12,
+  "pares_descubiertos": [
+    {
+      "a": "extraer-fb00495de6",
+      "b": "formatear-1a6cb038eb",
+      "campos_compartidos": [
+        "campos"
+      ],
+      "opcionales": [],
+      "puntuacion": 1
+    }
+  ],
+  "par_elegido": {
+    "a": "extraer-fb00495de6",
+    "b": "formatear-1a6cb038eb",
+    "campos_compartidos": [
+      "campos"
+    ],
+    "opcionales": [],
+    "puntuacion": 1
+  },
+  "pipeline": {
+    "id": "pipeline-fb49f64a73-extraeformat",
+    "hash": "feec0ff4bde3a4f157c18d4b14c61f30f19bc746f9604c62bdce1163c259a6b4",
+    "dependencias": [
+      "extraer-fb00495de6",
+      "formatear-1a6cb038eb"
+    ]
+  },
+  "verificacion": {
+    "ok": true,
+    "resultados": [
+      {
+        "caso": "extrae campos simples",
+        "ok": true,
+        "comun": true,
+        "paso_b": {
+          "ficha": "[sin categoria] pedido=A-17, precio=12.5, unidades=3",
+          "categoria": "sin categoria"
+        },
+        "error": null
+      },
+      {
+        "caso": "texto sin campos",
+        "ok": true,
+        "comun": true,
+        "paso_b": {
+          "ficha": "[sin categoria] sin campos",
+          "categoria": "sin categoria"
+        },
+        "error": null
+      }
+    ]
+  },
+  "rechazo_incompatible": {
+    "compatible": false,
+    "campos_compartidos": [],
+    "faltan": [
+      "campos"
+    ],
+    "opcionales_aprovechables": [
+      "categoria"
+    ]
+  },
+  "transferencia": {
+    "ok": true,
+    "ejecutada_en_destino": true,
+    "verificada": true,
+    "duracion_ms": 16
+  },
+  "usos_no_vistos": [
+    {
+      "texto": "pedido: E-9 unidades: 12 precio: 8,25",
+      "pedido_esperado": "E-9",
+      "ficha": "[sin categoria] pedido=E-9, precio=8.25, unidades=12",
+      "aciertos": 1
+    },
+    {
+      "texto": "pedido: H-3 unidades: 1",
+      "pedido_esperado": "H-3",
+      "ficha": "[sin categoria] pedido=H-3, unidades=1",
+      "aciertos": 1
+    }
+  ],
+  "evidencia": {
+    "tablero": "habitat/tablero.json",
+    "eventos": "habitat/eventos.jsonl"
+  },
+  "veredicto": "composicion_emergente_funcional"
+}

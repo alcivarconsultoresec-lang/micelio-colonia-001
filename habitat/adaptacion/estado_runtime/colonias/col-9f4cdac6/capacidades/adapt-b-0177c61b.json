@@ -1,0 +1,87 @@
+{
+  "id": "adapt-b-0177c61b",
+  "nombre": "lector adaptado b",
+  "tipo": "lectura",
+  "version": 1,
+  "codigo": "def main(entrada):\n    import re\n    texto = entrada.get(\"texto\") or \"\"\n    campos = {}\n    m = re.search(r\"pedido\\s*[:#]?\\s*([A-Za-z0-9\\-]+)\", texto, re.I)\n    if m:\n        campos[\"pedido\"] = m.group(1)\n    m = re.search(r\"unidades?\\s*[:=]?\\s*(\\d+)\", texto, re.I)\n    if m:\n        campos[\"unidades\"] = int(m.group(1))\n    m = re.search(r\"precio\\s*[:=]?\\s*(\\d+,\\d+)\", texto, re.I)\n    if m:\n        campos[\"precio\"] = float(m.group(1).replace(\",\", \".\"))\n# gen:precio_punto\n    m = re.search(r\"precio\\s*[:=]?\\s*(\\d+\\.\\d+)\", texto, re.I)\n    if m and \"precio\" not in campos:\n        campos[\"precio\"] = float(m.group(1))\n    return {\"campos\": campos}\n",
+  "contrato": {
+    "entrada": {
+      "tipo": "dict",
+      "campos": [
+        "texto"
+      ]
+    },
+    "salida": {
+      "tipo": "dict",
+      "campos": [
+        "campos"
+      ]
+    }
+  },
+  "procedencia": {
+    "origen": "adaptacion",
+    "colonia": "col-9f4cdac6",
+    "fecha": "2026-12-12T03:19:46Z",
+    "genes": [
+      "precio_punto"
+    ],
+    "consultas_externas": 0
+  },
+  "dependencias": [],
+  "pruebas": [
+    {
+      "nombre": "regresion",
+      "entrada": {
+        "texto": "pedido: B-3 unidades: 5 precio: 7.75"
+      },
+      "salida": {
+        "campos": {
+          "pedido": "B-3",
+          "unidades": 5,
+          "precio": 7.75
+        }
+      }
+    },
+    {
+      "nombre": "regresion",
+      "entrada": {
+        "texto": "pedido: B-4 unidades: 6"
+      },
+      "salida": {
+        "campos": {
+          "pedido": "B-4",
+          "unidades": 6
+        }
+      }
+    }
+  ],
+  "etiquetas": [
+    "lectura",
+    "adaptacion"
+  ],
+  "runtime": "python-sandbox",
+  "permisos": [
+    "sin-red",
+    "sin-sistema",
+    "solo-lectura-entrada"
+  ],
+  "limites": {
+    "timeout_s": 5.0,
+    "memoria": "no impuesta"
+  },
+  "coste_estimado": 0.0,
+  "consumo_real": {
+    "ejecuciones": 2,
+    "ms_ultima": 16,
+    "ms_total": 32
+  },
+  "historial": [
+    {
+      "evento": "creada",
+      "cuando": "2026-12-12T03:19:46Z",
+      "procedencia": "adaptacion"
+    }
+  ],
+  "descendencia": [],
+  "hash": "fd8fd138fbd085c91f82e0dd20fbdedbf61c3a9d5c46d4d881b443cf6bc1002a"
+}

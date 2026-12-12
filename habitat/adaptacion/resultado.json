@@ -1,0 +1,90 @@
+{
+  "id": "EXP-ADAPTACION-20261212T031945Z",
+  "fecha": "2026-12-12T03:19:46Z",
+  "hipotesis": "Cuando el mundo cambia de formato, la colonia detecta la caida de rendimiento y evoluciona una capacidad que recupera el rendimiento sin perder lo aprendido, mejor que no adaptar o mutar al azar.",
+  "diseno": {
+    "mundo_a": "precio con coma",
+    "mundo_b": "precio con punto",
+    "umbral_caida": 0.05,
+    "generaciones_max": 4,
+    "criterio": "conservar solo mejoras en desarrollo del mundo nuevo",
+    "controles": [
+      "estatico (no adapta)",
+      "aleatorio (16 mutaciones sin medir)"
+    ]
+  },
+  "metricas": {
+    "antes_mundo_a": 1.0,
+    "antes_mundo_b": 0.8,
+    "caida": 0.2,
+    "despues_mundo_b": 1.0,
+    "retencion_mundo_a": 1.0,
+    "nuevos_mundo_b": 1.0,
+    "control_estatico_b": 0.8,
+    "control_aleatorio_b": 0.2
+  },
+  "linaje": [
+    {
+      "generacion": 1,
+      "mejor_dev": 0.666667,
+      "previo": 0.666667,
+      "decision": "descartada",
+      "genes": []
+    },
+    {
+      "generacion": 2,
+      "mejor_dev": 0.666667,
+      "previo": 0.666667,
+      "decision": "descartada",
+      "genes": []
+    },
+    {
+      "generacion": 3,
+      "mejor_dev": 1.0,
+      "previo": 0.666667,
+      "decision": "conservada",
+      "genes": [
+        "precio_punto"
+      ]
+    },
+    {
+      "generacion": 4,
+      "mejor_dev": 1.0,
+      "previo": 1.0,
+      "decision": "descartada",
+      "genes": [
+        "precio_punto"
+      ]
+    }
+  ],
+  "herramienta": {
+    "id": "adapt-b-0177c61b",
+    "hash": "fd8fd138fbd085c91f82e0dd20fbdedbf61c3a9d5c46d4d881b443cf6bc1002a",
+    "genes": [
+      "precio_punto"
+    ]
+  },
+  "transferencia": {
+    "ok": true,
+    "ejecutada_en_destino": true,
+    "verificada": true,
+    "duracion_ms": 16
+  },
+  "condiciones": {
+    "1_degradacion_detectada": true,
+    "2_lineaje_activo": true,
+    "3_mejora_en_mundo_nuevo": true,
+    "4_supera_control_estatico": true,
+    "5_supera_control_aleatorio": true,
+    "6_retencion_mundo_antiguo": true,
+    "7_generaliza_a_no_vistos": true,
+    "8_operadores_registrados": true,
+    "9_transmitida_y_ejecutada": true,
+    "10_persistencia": true,
+    "11_sin_api": true,
+    "12_evidencia_de_generaciones": true
+  },
+  "cumplidas": 12,
+  "total": 12,
+  "veredicto": "adaptacion_funcional"
+}

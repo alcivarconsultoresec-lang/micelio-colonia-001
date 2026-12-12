@@ -1,0 +1,117 @@
+{
+  "id": "lector-v2-840b0124",
+  "nombre": "lector de pedidos v2",
+  "tipo": "lectura",
+  "version": 1,
+  "codigo": "def main(entrada):\n    import re\n    texto = entrada.get(\"texto\") or \"\"\n    campos = {}\n    m = re.search(r\"pedido\\s*[:#]?\\s*([A-Za-z0-9\\-]+)\", texto, re.I)\n    if m:\n        campos[\"pedido\"] = m.group(1)\n    m = re.search(r\"unidades?\\s*[:=]?\\s*(\\d+)\", texto, re.I)\n    if m:\n        campos[\"unidades\"] = int(m.group(1))\n    m = re.search(r\"precio(?:\\s+unitario)?\\s*[:=]?\\s*(\\d+(?:[.,]\\d+)?)\", texto, re.I)\n    if m:\n        campos[\"precio\"] = float(m.group(1).replace(\",\", \".\"))\n    return {\"campos\": campos}\n",
+  "contrato": {
+    "entrada": {
+      "tipo": "dict",
+      "campos": [
+        "texto"
+      ]
+    },
+    "salida": {
+      "tipo": "dict",
+      "campos": [
+        "campos"
+      ]
+    }
+  },
+  "procedencia": {
+    "origen": "evolucion-por-seleccion",
+    "colonia": "col-54e7873a",
+    "fecha": "2026-12-12T03:19:27Z",
+    "variante": "v2",
+    "consultas_externas": 0,
+    "generacion": 3,
+    "linea": [
+      "v0",
+      "v1",
+      "v2"
+    ]
+  },
+  "dependencias": [],
+  "pruebas": [
+    {
+      "nombre": "regresion: pedido: B-1 unidades",
+      "entrada": {
+        "texto": "pedido: B-1 unidades: 7 precio: 2"
+      },
+      "salida": {
+        "campos": {
+          "pedido": "B-1",
+          "unidades": 7,
+          "precio": 2.0
+        }
+      }
+    },
+    {
+      "nombre": "regresion: pedido: B-2 unidades",
+      "entrada": {
+        "texto": "pedido: B-2 unidades: 8 precio: 2.25"
+      },
+      "salida": {
+        "campos": {
+          "pedido": "B-2",
+          "unidades": 8,
+          "precio": 2.25
+        }
+      }
+    },
+    {
+      "nombre": "regresion: pedido: B-3 unidades",
+      "entrada": {
+        "texto": "pedido: B-3 unidades: 9 precio: 2,25"
+      },
+      "salida": {
+        "campos": {
+          "pedido": "B-3",
+          "unidades": 9,
+          "precio": 2.25
+        }
+      }
+    },
+    {
+      "nombre": "regresion: pedido: B-4 unidades",
+      "entrada": {
+        "texto": "pedido: B-4 unidades: 5"
+      },
+      "salida": {
+        "campos": {
+          "pedido": "B-4",
+          "unidades": 5
+        }
+      }
+    }
+  ],
+  "etiquetas": [
+    "lectura",
+    "pedidos"
+  ],
+  "runtime": "python-sandbox",
+  "permisos": [
+    "sin-red",
+    "sin-sistema",
+    "solo-lectura-entrada"
+  ],
+  "limites": {
+    "timeout_s": 5.0,
+    "memoria": "no impuesta"
+  },
+  "coste_estimado": 0.0,
+  "consumo_real": {
+    "ejecuciones": 24,
+    "ms_ultima": 16,
+    "ms_total": 386
+  },
+  "historial": [
+    {
+      "evento": "creada",
+      "cuando": "2026-12-12T03:19:27Z",
+      "procedencia": "variante"
+    }
+  ],
+  "descendencia": [],
+  "hash": "c6b8121741d30d3227a68a1ddc51e1383b65783afba6004de613ffb4b15e45dc"
+}

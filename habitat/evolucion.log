@@ -1,0 +1,16 @@
+fecha: 2026-12-12T03:19:27Z
+evolucion: 12/12 · evolucion_acumulativa_funcional · ganadora=lector-v2-840b0124 dev=1.000 reservado=1.000 nuevos=1.000 control=0.727
+  1_capacidad_inexistente_antes      True
+  2_proceso_identificable            True
+  3_conserva_solo_mejoras            True
+  4_holdout_no_usado_en_seleccion    True
+  5_mejora_en_reservado              True
+  6_supera_al_control                True
+  7_generaliza_a_nuevos              True
+  8_transmitida_y_ejecutada          True
+  9_combinable                       True
+  10_sin_api_comercial               True
+  11_persistencia                    True
+  12_reproducible                    True
+evidencia: /home/runner/work/micelio-colonia-001/micelio-colonia-001/experimentos/habitat/EXP-EVOLUCION-20261212T031927Z
+evolucion devolvio 0

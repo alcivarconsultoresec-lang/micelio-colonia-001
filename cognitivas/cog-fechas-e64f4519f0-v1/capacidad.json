@@ -1,0 +1,41 @@
+{
+  "id": "cog-fechas-e64f4519f0-v1",
+  "familia": "fechas",
+  "version": 1,
+  "hash": "e64f4519f0afe97de8f234d516eceb80213eb89067e465b647a128ea9d178d79",
+  "codigo": "import re\nfrom datetime import datetime\n\ndef resolver(entrada):\n    s = entrada.strip()\n    meses = {\n        'enero': 1, 'febrero': 2, 'marzo': 3, 'abril': 4,\n        'mayo': 5, 'junio': 6, 'julio': 7, 'agosto': 8,\n        'septiembre': 9, 'octubre': 10, 'noviembre': 11, 'diciembre': 12\n    }\n    m = re.match(r'^(\\d{1,2})\\s+de\\s+([a-záéíóú]+)\\s+(?:de|del)\\s+(\\d{4})$', s, re.IGNORECASE)\n    if m:\n        d = int(m.group(1))\n        mes = meses[m.group(2).lower()]\n        y = int(m.group(3))\n        return f\"{y:04d}-{mes:02d}-{d:02d}\"\n    m = re.match(r'^(\\d{4})-(\\d{1,2})-(\\d{1,2})$', s)\n    if m:\n        y, mes, d = int(m.group(1)), int(m.group(2)), int(m.group(3))\n        return f\"{y:04d}-{mes:02d}-{d:02d}\"\n    m = re.match(r'^(\\d{1,2})[/.-](\\d{1,2})[/.-](\\d{4})$', s)\n    if m:\n        d, mes, y = int(m.group(1)), int(m.group(2)), int(m.group(3))\n        return f\"{y:04d}-{mes:02d}-{d:02d}\"\n    return None",
+  "procedencia": {
+    "modelo": "deepseek-flash",
+    "proveedor": "deepseek",
+    "fecha": "2026-12-10T13:34:29Z",
+    "latencia_ms": 1837,
+    "consultas": 1,
+    "digest_prompt": "c1ce88ad35aa8329",
+    "semillas_dev": [
+      1,
+      2,
+      3
+    ],
+    "semillas_holdout": [
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006
+    ],
+    "mejor_ejemplo": [
+      "5 de octubre de 2034",
+      "2034-10-05"
+    ]
+  },
+  "utilidad": {
+    "dev": 1.0,
+    "holdout": 1.0,
+    "control_ingenuo": 0.1875,
+    "control_fuerte": 1.0,
+    "utilidad": 0.0,
+    "umbral": 0.05,
+    "seleccionada": false
+  }
+}

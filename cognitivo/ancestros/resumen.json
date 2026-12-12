@@ -1,0 +1,78 @@
+{
+  "estado_json": "experimentos/cognitivo/ancestros/estado.json",
+  "generaciones": 10,
+  "colonias_vivas": 2,
+  "habitats_ocupados": [
+    "cruce",
+    "ladera"
+  ],
+  "habitats_totales": 6,
+  "colonias_fundadas": 1,
+  "extinciones": 1,
+  "expansiones": 0,
+  "migraciones": 3,
+  "aptitud_media_final": 0.532114,
+  "duracion_s": 0.08,
+  "serie": [
+    {
+      "gen": 1,
+      "colonias": 3,
+      "habitats": 3,
+      "espacios": 6
+    },
+    {
+      "gen": 2,
+      "colonias": 3,
+      "habitats": 3,
+      "espacios": 6
+    },
+    {
+      "gen": 3,
+      "colonias": 3,
+      "habitats": 3,
+      "espacios": 6
+    },
+    {
+      "gen": 4,
+      "colonias": 2,
+      "habitats": 2,
+      "espacios": 6
+    },
+    {
+      "gen": 5,
+      "colonias": 2,
+      "habitats": 2,
+      "espacios": 6
+    },
+    {
+      "gen": 6,
+      "colonias": 2,
+      "habitats": 2,
+      "espacios": 6
+    },
+    {
+      "gen": 7,
+      "colonias": 2,
+      "habitats": 2,
+      "espacios": 6
+    },
+    {
+      "gen": 8,
+      "colonias": 2,
+      "habitats": 2,
+      "espacios": 6
+    },
+    {
+      "gen": 9,
+      "colonias": 2,
+      "habitats": 2,
+      "espacios": 6
+    },
+    {
+      "gen": 10,
+      "colonias": 2,
+      "habitats": 2,
+      "espacios": 6
+    }
+  ]
+}

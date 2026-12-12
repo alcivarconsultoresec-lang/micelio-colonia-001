@@ -1,0 +1,18 @@
+fecha: 2026-12-12T03:19:36Z
+familias: 12/12 · parametros_y_reparacion_funcional
+  pedidos    base=0.667 sel=0.889(sd 0.096) aleatorio=0.278 reparacion=0.611 nuevos=0.778
+  contactos  base=0.500 sel=0.917(sd 0.144) aleatorio=0.250 reparacion=0.250 nuevos=1.000
+  1_operador_parametros_usado            True
+  2_operador_reparar_usado               True
+  3_dos_familias                         True
+  4_seleccion_supera_aleatorio           True
+  5_seleccion_no_peor_que_reparacion     True
+  6_mejora_sobre_base                    True
+  7_mayoria_semillas                     True
+  8_generaliza_nuevos                    True
+  9_transmitida                          True
+  10_persistencia                        True
+  11_sin_api                             True
+  12_distribucion_reportada              True
+evidencia: /home/runner/work/micelio-colonia-001/micelio-colonia-001/experimentos/habitat/EXP-FAMILIAS-20261212T031936Z
+familias devolvio 0

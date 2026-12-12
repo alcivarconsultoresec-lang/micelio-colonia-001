@@ -1,0 +1,17 @@
+fecha: 2026-12-12T03:19:54Z
+<frozen runpy>:128: RuntimeWarning: 'micelio.habitat.chronos' found in sys.modules after import of package 'micelio.habitat', but prior to execution of 'micelio.habitat.chronos'; this may result in unpredictable behaviour
+chronos v0: 12/12 · chronos_v0_funcional
+  1_reanuda_sin_repetir_pasos        True
+  2_persistencia_desde_disco         True
+  3_idempotencia_sin_efectos_nuevos  True
+  4_ingenuo_repite_trabajo           True
+  5_planificador_solo_vencidas       True
+  6_menos_examinadas                 True
+  7_planificador_persistente         True
+  8_supervisor_degrada               True
+  9_limite_reinicios                 True
+  10_subasta_elige_por_utilidad      True
+  11_subasta_reporta                 True
+  12_dueno_unico_y_lease             True
+evidencia: /home/runner/work/micelio-colonia-001/micelio-colonia-001/experimentos/habitat/EXP-CHRONOS-20261212T031954Z
+chronos devolvio 0

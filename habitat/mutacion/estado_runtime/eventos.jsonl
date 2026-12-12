@@ -1,0 +1,6 @@
+{"cuando": "2026-12-12T03:19:28Z", "tipo": "colonia_creada", "datos": {"colonia": "col-69c6bf2a", "nombre": "lectora", "especialidades": ["lectura"]}}
+{"cuando": "2026-12-12T03:19:28Z", "tipo": "colonia_creada", "datos": {"colonia": "col-eec2f848", "nombre": "receptora", "especialidades": ["uso"]}}
+{"cuando": "2026-12-12T03:19:36Z", "tipo": "herramienta_registrada", "datos": {"herramienta": "mutante-cruce-505b99da", "tipo": "lectura", "hash": "e3174d3725469e68c23ee4cc626c8a5965deba0f5e689211774f4ea586d41756", "colonia": "col-69c6bf2a"}}
+{"cuando": "2026-12-12T03:19:36Z", "tipo": "capacidad_instalada", "datos": {"colonia": "col-69c6bf2a", "herramienta": "mutante-cruce-505b99da", "origen": "registro", "verificada": true}}
+{"cuando": "2026-12-12T03:19:36Z", "tipo": "capacidad_instalada", "datos": {"colonia": "col-eec2f848", "herramienta": "mutante-cruce-505b99da", "origen": "col-69c6bf2a", "verificada": true}}
+{"cuando": "2026-12-12T03:19:36Z", "tipo": "ciclo", "datos": {"ciclo": 1, "resultado": {"herramientas": 1}}}

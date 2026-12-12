@@ -1,0 +1,40 @@
+{
+  "id": "EXP-EXTERNO-20261212T025027Z",
+  "fecha": "2026-12-12T02:50:27Z",
+  "hipotesis": "Una capacidad adquirida de un modelo real resuelve tareas que el solucionador local no resuelve, y se sostiene en tareas no vistas (holdout).",
+  "diseno": {
+    "bateria": "aritmetica + extraccion + clasificacion",
+    "semilla_dev": 7,
+    "semilla_holdout": 3,
+    "items_por_bateria": 9,
+    "margen_pre_registrado": 0.002,
+    "digest_prompt_dev": "f1089866de857da7",
+    "digest_prompt_holdout": "34a144fa80968b72",
+    "consultas": 2
+  },
+  "resultados": {
+    "local_dev": 0.13334,
+    "externo_dev": 1.0,
+    "local_holdout": 0.06666,
+    "externo_holdout": 1.0,
+    "ganancia_holdout": 0.93334,
+    "items_ok_externo_holdout": 9,
+    "items_total_holdout": 9,
+    "modelo": "meta/muse-ember-1.1:free",
+    "proveedor": "openrouter",
+    "latencia_ms": null,
+    "tokens": {
+      "prompt_tokens": 422,
+      "completion_tokens": 1053
+    },
+    "coste_usd": 0.0,
+    "reintentos": 0
+  },
+  "veredicto": "capacidad_nueva_demostrada",
+  "decision": "CONSERVAR: la capacidad externa supera al local en holdout con margen.",
+  "evidencia": [
+    "resultado.json",
+    "respuesta_dev.txt",
+    "respuesta_holdout.txt"
+  ]
+}

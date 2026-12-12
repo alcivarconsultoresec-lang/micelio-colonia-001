@@ -1,0 +1,34 @@
+{
+  "publicaciones": [
+    {
+      "cuando": "2026-12-12T03:19:26Z",
+      "tipo": "transferencia",
+      "datos": {
+        "herramienta": "extraer-fb00495de6",
+        "desde": "col-5a67a6ff",
+        "hacia": "col-4a425cc6",
+        "hash": "65b020991367f4a98d2b7ed52772d0ea516d29f8e856e05a72c77d3480e59d95"
+      }
+    },
+    {
+      "cuando": "2026-12-12T03:19:26Z",
+      "tipo": "transferencia",
+      "datos": {
+        "herramienta": "clasificar-5900cf4088",
+        "desde": "col-b5336d64",
+        "hacia": "col-4a425cc6",
+        "hash": "7e8618b0df89e3db738a53427308573e343a532ebee9dbc127f86d0beb4b35a6"
+      }
+    },
+    {
+      "cuando": "2026-12-12T03:19:26Z",
+      "tipo": "transferencia",
+      "datos": {
+        "herramienta": "componer-9765d17227",
+        "desde": "col-4a425cc6",
+        "hacia": "col-2060986d",
+        "hash": "c4b61fd4e1a0a124d252b2285ac2ad00c9830e2febe34f721f7272e18de39cac"
+      }
+    }
+  ]
+}

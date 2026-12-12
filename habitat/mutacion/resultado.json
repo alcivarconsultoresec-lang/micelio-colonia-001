@@ -1,0 +1,489 @@
+{
+  "id": "EXP-MUTACION-20261212T031928Z",
+  "fecha": "2026-12-12T03:19:36Z",
+  "hipotesis": "Con mutaciones que tambien rompen, la seleccion por utilidad medida supera al control sin seleccion en la mayoria de semillas.",
+  "diseno": {
+    "base": "lector pedido+unidades",
+    "operadores": [
+      "insertar",
+      "eliminar",
+      "romper"
+    ],
+    "generaciones": 5,
+    "mutantes_por_generacion": 4,
+    "semillas": [
+      2026,
+      7,
+      11
+    ],
+    "desarrollo": 6,
+    "reservado": 4,
+    "nuevos": 3,
+    "criterio": "media en reservado por semilla; control = caminata aleatoria con el mismo numero de mutaciones intentadas (presupuesto igualado)",
+    "presupuesto_igualado": 20
+  },
+  "seleccion": [
+    {
+      "semilla": 2026,
+      "herramienta": "mutante-s2026g4-bebaecd6",
+      "dev": 0.888889,
+      "reservado": 0.846154,
+      "genes": [
+        "descuento",
+        "fecha_iso",
+        "precio_punto"
+      ],
+      "historial": [
+        {
+          "generacion": 1,
+          "operadores": [
+            "insertar",
+            "insertar",
+            "romper",
+            "romper"
+          ],
+          "mejor_dev": 0.722222,
+          "previo": 0.666667,
+          "decision": "conservada",
+          "genes": [
+            "fecha_iso"
+          ]
+        },
+        {
+          "generacion": 2,
+          "operadores": [
+            "eliminar",
+            "eliminar",
+            "eliminar",
+            "eliminar"
+          ],
+          "mejor_dev": 0.666667,
+          "previo": 0.722222,
+          "decision": "descartada",
+          "genes": [
+            "fecha_iso"
+          ]
+        },
+        {
+          "generacion": 3,
+          "operadores": [
+            "romper",
+            "eliminar",
+            "insertar",
+            "insertar"
+          ],
+          "mejor_dev": 0.833333,
+          "previo": 0.722222,
+          "decision": "conservada",
+          "genes": [
+            "fecha_iso",
+            "precio_punto"
+          ]
+        },
+        {
+          "generacion": 4,
+          "operadores": [
+            "romper",
+            "romper",
+            "eliminar",
+            "insertar"
+          ],
+          "mejor_dev": 0.888889,
+          "previo": 0.833333,
+          "decision": "conservada",
+          "genes": [
+            "descuento",
+            "fecha_iso",
+            "precio_punto"
+          ]
+        },
+        {
+          "generacion": 5,
+          "operadores": [
+            "eliminar",
+            "romper",
+            "eliminar",
+            "insertar"
+          ],
+          "mejor_dev": 0.888889,
+          "previo": 0.888889,
+          "decision": "descartada",
+          "genes": [
+            "descuento",
+            "fecha_iso",
+            "precio_punto"
+          ]
+        }
+      ],
+      "operadores": {
+        "insertar": 6,
+        "romper": 6,
+        "eliminar": 8
+      }
+    },
+    {
+      "semilla": 7,
+      "herramienta": "mutante-s7g1-67d3c725",
+      "dev": 0.777778,
+      "reservado": 0.692308,
+      "genes": [
+        "precio_punto"
+      ],
+      "historial": [
+        {
+          "generacion": 1,
+          "operadores": [
+            "romper",
+            "romper",
+            "insertar",
+            "insertar"
+          ],
+          "mejor_dev": 0.777778,
+          "previo": 0.666667,
+          "decision": "conservada",
+          "genes": [
+            "precio_punto"
+          ]
+        },
+        {
+          "generacion": 2,
+          "operadores": [
+            "romper",
+            "romper",
+            "eliminar",
+            "insertar"
+          ],
+          "mejor_dev": 0.777778,
+          "previo": 0.777778,
+          "decision": "descartada",
+          "genes": [
+            "precio_punto"
+          ]
+        },
+        {
+          "generacion": 3,
+          "operadores": [
+            "eliminar",
+            "eliminar",
+            "eliminar",
+            "eliminar"
+          ],
+          "mejor_dev": 0.666667,
+          "previo": 0.777778,
+          "decision": "descartada",
+          "genes": [
+            "precio_punto"
+          ]
+        },
+        {
+          "generacion": 4,
+          "operadores": [
+            "romper",
+            "eliminar",
+            "eliminar",
+            "insertar"
+          ],
+          "mejor_dev": 0.777778,
+          "previo": 0.777778,
+          "decision": "descartada",
+          "genes": [
+            "precio_punto"
+          ]
+        },
+        {
+          "generacion": 5,
+          "operadores": [
+            "eliminar",
+            "romper",
+            "romper",
+            "eliminar"
+          ],
+          "mejor_dev": 0.666667,
+          "previo": 0.777778,
+          "decision": "descartada",
+          "genes": [
+            "precio_punto"
+          ]
+        }
+      ],
+      "operadores": {
+        "romper": 7,
+        "insertar": 4,
+        "eliminar": 9
+      }
+    },
+    {
+      "semilla": 11,
+      "herramienta": "mutante-s11g5-0e138a7c",
+      "dev": 0.944444,
+      "reservado": 0.923077,
+      "genes": [
+        "cliente",
+        "descuento",
+        "fecha_iso",
+        "precio_punto"
+      ],
+      "historial": [
+        {
+          "generacion": 1,
+          "operadores": [
+            "romper",
+            "romper",
+            "insertar",
+            "romper"
+          ],
+          "mejor_dev": 0.777778,
+          "previo": 0.666667,
+          "decision": "conservada",
+          "genes": [
+            "precio_punto"
+          ]
+        },
+        {
+          "generacion": 2,
+          "operadores": [
+            "eliminar",
+            "insertar",
+            "eliminar",
+            "romper"
+          ],
+          "mejor_dev": 0.833333,
+          "previo": 0.777778,
+          "decision": "conservada",
+          "genes": [
+            "descuento",
+            "precio_punto"
+          ]
+        },
+        {
+          "generacion": 3,
+          "operadores": [
+            "insertar",
+            "romper",
+            "romper",
+            "romper"
+          ],
+          "mejor_dev": 0.833333,
+          "previo": 0.833333,
+          "decision": "descartada",
+          "genes": [
+            "descuento",
+            "precio_punto"
+          ]
+        },
+        {
+          "generacion": 4,
+          "operadores": [
+            "eliminar",
+            "eliminar",
+            "romper",
+            "insertar"
+          ],
+          "mejor_dev": 0.888889,
+          "previo": 0.833333,
+          "decision": "conservada",
+          "genes": [
+            "descuento",
+            "fecha_iso",
+            "precio_punto"
+          ]
+        },
+        {
+          "generacion": 5,
+          "operadores": [
+            "insertar",
+            "romper",
+            "romper",
+            "insertar"
+          ],
+          "mejor_dev": 0.944444,
+          "previo": 0.888889,
+          "decision": "conservada",
+          "genes": [
+            "cliente",
+            "descuento",
+            "fecha_iso",
+            "precio_punto"
+          ]
+        }
+      ],
+      "operadores": {
+        "romper": 10,
+        "insertar": 6,
+        "eliminar": 4
+      }
+    }
+  ],
+  "control": [
+    {
+      "semilla": 2026,
+      "herramienta": "mutante-ctrl2026-b15d4446",
+      "reservado": 0.153846,
+      "genes": [
+        "fecha_iso",
+        "precio_coma"
+      ],
+      "operadores": [
+        "insertar",
+        "eliminar",
+        "insertar",
+        "eliminar",
+        "romper",
+        "romper",
+        "insertar",
+        "eliminar",
+        "insertar",
+        "insertar",
+        "insertar",
+        "insertar",
+        "insertar",
+        "eliminar",
+        "insertar",
+        "eliminar",
+        "insertar",
+        "eliminar",
+        "eliminar",
+        "eliminar"
+      ]
+    },
+    {
+      "semilla": 7,
+      "herramienta": "mutante-ctrl7-a8ab4fe6",
+      "reservado": 0.153846,
+      "genes": [
+        "fecha_iso",
+        "precio_coma"
+      ],
+      "operadores": [
+        "insertar",
+        "eliminar",
+        "insertar",
+        "romper",
+        "romper",
+        "eliminar",
+        "insertar",
+        "eliminar",
+        "insertar",
+        "eliminar",
+        "insertar",
+        "insertar",
+        "insertar",
+        "eliminar",
+        "eliminar",
+        "insertar",
+        "eliminar",
+        "eliminar",
+        "insertar",
+        "insertar"
+      ]
+    },
+    {
+      "semilla": 11,
+      "herramienta": "mutante-ctrl11-dba13790",
+      "reservado": 0.153846,
+      "genes": [
+        "descuento",
+        "precio_coma"
+      ],
+      "operadores": [
+        "romper",
+        "insertar",
+        "eliminar",
+        "romper",
+        "insertar",
+        "eliminar",
+        "insertar",
+        "eliminar",
+        "insertar",
+        "insertar",
+        "insertar",
+        "insertar",
+        "eliminar",
+        "eliminar",
+        "eliminar",
+        "insertar",
+        "insertar",
+        "eliminar",
+        "eliminar",
+        "insertar"
+      ]
+    }
+  ],
+  "comparacion": {
+    "seleccion_media": 0.820513,
+    "seleccion_desviacion": 0.117502,
+    "control_media": 0.153846,
+    "control_desviacion": 0.0,
+    "victorias_seleccion": 3,
+    "empates": 0,
+    "pares": [
+      [
+        0.846154,
+        0.153846
+      ],
+      [
+        0.692308,
+        0.153846
+      ],
+      [
+        0.923077,
+        0.153846
+      ]
+    ]
+  },
+  "ganadora": {
+    "herramienta": "mutante-cruce-505b99da",
+    "genes": [
+      "cliente",
+      "descuento",
+      "fecha_iso",
+      "precio_punto"
+    ],
+    "hash": "e3174d3725469e68c23ee4cc626c8a5965deba0f5e689211774f4ea586d41756",
+    "reservado": 0.923077,
+    "nuevos": 0.9
+  },
+  "base": {
+    "reservado": 0.615385
+  },
+  "recombinacion": {
+    "usada": true,
+    "mejoro": true,
+    "genes": [
+      "cliente",
+      "descuento",
+      "fecha_iso",
+      "precio_punto"
+    ]
+  },
+  "transferencia": {
+    "ok": true,
+    "ejecutada_en_destino": true,
+    "verificada": true,
+    "duracion_ms": 16
+  },
+  "checkpoint": {
+    "ciclo": 1,
+    "actualizado": "2026-12-12T03:19:36Z",
+    "ultimo_resultado": {
+      "herramientas": 1
+    }
+  },
+  "condiciones": {
+    "1_capacidad_inexistente_antes": true,
+    "2_mutaciones_no_solo_aditivas": true,
+    "3_operadores_registrados": true,
+    "4_conserva_solo_mejoras": true,
+    "5_mejora_sobre_base": true,
+    "6_supera_al_control_en_media": true,
+    "7_mayoria_de_semillas": true,
+    "8_distribucion_reportada": true,
+    "9_generaliza_a_nuevos": true,
+    "10_recombinacion_probada": true,
+    "11_transmitida_y_ejecutada": true,
+    "12_persistencia": true
+  },
+  "cumplidas": 12,
+  "total": 12,
+  "veredicto": "mutacion_controlada_funcional"
+}

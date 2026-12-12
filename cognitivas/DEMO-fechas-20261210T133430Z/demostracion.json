@@ -1,0 +1,97 @@
+{
+  "id": "DEMO-fechas-20261210T133430Z",
+  "fecha": "2026-12-10T13:34:30Z",
+  "capacidad": "cog-fechas-e64f4519f0-v1",
+  "familia": "fechas",
+  "programa_hash": "e64f4519f0afe97de8f234d516eceb80213eb89067e465b647a128ea9d178d79",
+  "procedencia": {
+    "modelo": "deepseek-flash",
+    "proveedor": "deepseek",
+    "fecha": "2026-12-10T13:34:29Z",
+    "latencia_ms": 1837,
+    "consultas": 1,
+    "digest_prompt": "c1ce88ad35aa8329",
+    "semillas_dev": [
+      1,
+      2,
+      3
+    ],
+    "semillas_holdout": [
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006
+    ],
+    "mejor_ejemplo": [
+      "5 de octubre de 2034",
+      "2034-10-05"
+    ]
+  },
+  "condiciones": {
+    "adquisicion_verificable": true,
+    "heredada_4_generaciones": true,
+    "transferencia_horizontal": {
+      "antes": 0.1875,
+      "despues": 1.0,
+      "mejora": 0.8125,
+      "capacidades_receptora": [
+        "cognitiva:fechas",
+        "cognitiva:unidades"
+      ]
+    },
+    "persistencia_reload": {
+      "score_original": 1.0,
+      "score_recargada": 1.0,
+      "sobrevive": true
+    },
+    "sin_proveedor": true,
+    "seleccion": {
+      "dev": 1.0,
+      "holdout": 1.0,
+      "control_ingenuo": 0.1875,
+      "control_fuerte": 1.0,
+      "utilidad": 0.0,
+      "umbral": 0.05,
+      "seleccionada": false
+    }
+  },
+  "evidencia": {
+    "herencia": [
+      {
+        "generacion": 1,
+        "espora": "e_ec562a",
+        "linaje": "fundadora",
+        "capacidades": [
+          "cognitiva:fechas"
+        ]
+      },
+      {
+        "generacion": 2,
+        "espora": "e_1897a4",
+        "linaje": "e_ec562a",
+        "capacidades": [
+          "cognitiva:fechas"
+        ]
+      },
+      {
+        "generacion": 3,
+        "espora": "e_b68316",
+        "linaje": "e_1897a4",
+        "capacidades": [
+          "cognitiva:fechas"
+        ]
+      },
+      {
+        "generacion": 4,
+        "espora": "e_671944",
+        "linaje": "e_b68316",
+        "capacidades": [
+          "cognitiva:fechas"
+        ]
+      }
+    ]
+  },
+  "veredicto": "capacidad_heredable_operativa"
+}

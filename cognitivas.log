@@ -1,0 +1,11 @@
+fecha: 2026-12-10T13:34:27Z
+claves -> deepseek: 35 | openrouter: 73 | gemini: 53
+capacidad cog-fechas-e64f4519f0-v1 · dev=1.0000 holdout=1.0000 control_fuerte=1.0000 utilidad=+0.0000 -> DESCARTAR
+evidencia: experimentos/cognitivas/cog-fechas-e64f4519f0-v1
+capacidad cog-unidades-13c7b216e0-v1 · dev=1.0000 holdout=1.0000 control_fuerte=0.5417 utilidad=+0.4583 -> CONSERVAR
+evidencia: experimentos/cognitivas/cog-unidades-13c7b216e0-v1
+demo DEMO-fechas-20261210T133430Z · heredada=True transferencia=+0.8125 persistencia=True veredicto=capacidad_heredable_operativa
+evidencia: experimentos/cognitivas/DEMO-fechas-20261210T133430Z
+demo DEMO-unidades-20261210T133430Z · heredada=True transferencia=+1.0000 persistencia=True veredicto=capacidad_heredable_operativa
+evidencia: experimentos/cognitivas/DEMO-unidades-20261210T133430Z
+adquisicion devolvio 0

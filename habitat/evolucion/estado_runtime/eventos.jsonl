@@ -1,0 +1,13 @@
+{"cuando": "2026-12-12T03:19:27Z", "tipo": "colonia_creada", "datos": {"colonia": "col-54e7873a", "nombre": "lectora", "especialidades": ["lectura", "pedidos"]}}
+{"cuando": "2026-12-12T03:19:27Z", "tipo": "colonia_creada", "datos": {"colonia": "col-09154991", "nombre": "receptora", "especialidades": ["uso"]}}
+{"cuando": "2026-12-12T03:19:27Z", "tipo": "colonia_creada", "datos": {"colonia": "col-3ac0e7d3", "nombre": "formateadora", "especialidades": ["formateo"]}}
+{"cuando": "2026-12-12T03:19:28Z", "tipo": "herramienta_registrada", "datos": {"herramienta": "lector-v2-840b0124", "tipo": "lectura", "hash": "c6b8121741d30d3227a68a1ddc51e1383b65783afba6004de613ffb4b15e45dc", "colonia": "col-54e7873a"}}
+{"cuando": "2026-12-12T03:19:28Z", "tipo": "capacidad_instalada", "datos": {"colonia": "col-54e7873a", "herramienta": "lector-v2-840b0124", "origen": "registro", "verificada": true}}
+{"cuando": "2026-12-12T03:19:28Z", "tipo": "capacidad_instalada", "datos": {"colonia": "col-09154991", "herramienta": "lector-v2-840b0124", "origen": "col-54e7873a", "verificada": true}}
+{"cuando": "2026-12-12T03:19:28Z", "tipo": "mision_encolada", "datos": {"mision": "mis-1", "tipo": "programar_formateo"}}
+{"cuando": "2026-12-12T03:19:28Z", "tipo": "herramienta_registrada", "datos": {"herramienta": "formatear-1a6cb038eb", "tipo": "formateo", "hash": "c62e891fcf0d58d846bde6b8e23cd1961f019ed12b69003e9d6cd2e8873e2f4e", "colonia": "col-3ac0e7d3"}}
+{"cuando": "2026-12-12T03:19:28Z", "tipo": "capacidad_instalada", "datos": {"colonia": "col-3ac0e7d3", "herramienta": "formatear-1a6cb038eb", "origen": "registro", "verificada": true}}
+{"cuando": "2026-12-12T03:19:28Z", "tipo": "mision_ejecutada", "datos": {"mision": "mis-1", "tipo": "programar_formateo", "estado": "completada"}}
+{"cuando": "2026-12-12T03:19:28Z", "tipo": "herramienta_registrada", "datos": {"herramienta": "cadena-80eb4b5dda-lectform", "tipo": "composicion_emergente", "hash": "c05e25435966e779c532fb5eba75d0c3ec5d75e1a201c2c39d2e54693edbd748", "colonia": "col-54e7873a"}}
+{"cuando": "2026-12-12T03:19:28Z", "tipo": "capacidad_instalada", "datos": {"colonia": "col-54e7873a", "herramienta": "cadena-80eb4b5dda-lectform", "origen": "registro", "verificada": false}}
+{"cuando": "2026-12-12T03:19:28Z", "tipo": "ciclo", "datos": {"ciclo": 1, "resultado": {"herramientas": 3}}}

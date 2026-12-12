@@ -1,0 +1,111 @@
+{
+  "generado_en": "2026-12-12T02:50:27Z",
+  "total": 17,
+  "cumplidos": 17,
+  "parciales": 0,
+  "no_cumplidos": 0,
+  "requisitos": [
+    {
+      "requisito": "ciclo_operativo",
+      "estado": "cumplido",
+      "evidencia": "2 módulos de ciclo, 10 experimentos con decisión",
+      "nombre": "Ciclo operativo completo"
+    },
+    {
+      "requisito": "inspeccion_entorno",
+      "estado": "cumplido",
+      "evidencia": "habitat.py + arquitectura.py presentes",
+      "nombre": "Inspección del entorno"
+    },
+    {
+      "requisito": "reconocimiento_limitaciones",
+      "estado": "cumplido",
+      "evidencia": "limitaciones declaradas en README y en conclusiones de experimentos",
+      "nombre": "Reconocimiento de limitaciones"
+    },
+    {
+      "requisito": "organizacion_recursos",
+      "estado": "cumplido",
+      "evidencia": "estado 2127962 bytes (127860 comprimido), proveedor determinista sin red",
+      "nombre": "Organización de recursos"
+    },
+    {
+      "requisito": "experimentos",
+      "estado": "cumplido",
+      "evidencia": "10 experimentos con evidencia",
+      "nombre": "Experimentos con evidencia"
+    },
+    {
+      "requisito": "aprendizaje",
+      "estado": "cumplido",
+      "evidencia": "decisiones registradas: CONSERVAR configuracion actu, CONSERVAR diversidad=0.6 com, CONSERVAR diversidad=0.6 y c, CONSERVAR el bucle autorrecu, CONSERVAR modo perturbacion , CONSERVAR ",
+      "nombre": "Aprendizaje medido"
+    },
+    {
+      "requisito": "conservacion_aprendizajes",
+      "estado": "cumplido",
+      "evidencia": "2364 esporas con capacidades conservadas en el estado vivo",
+      "nombre": "Conservación de aprendizajes"
+    },
+    {
+      "requisito": "evaluacion_capacidades",
+      "estado": "cumplido",
+      "evidencia": "capacidad externa demostrada en holdout: +0.9333 (meta/muse-ember-1.1:free)",
+      "nombre": "Evaluación de capacidades nuevas"
+    },
+    {
+      "requisito": "prevencion_regresiones",
+      "estado": "cumplido",
+      "evidencia": "variantes revertidas registradas",
+      "nombre": "Prevención de regresiones"
+    },
+    {
+      "requisito": "recuperacion_estado",
+      "estado": "cumplido",
+      "evidencia": "persistence.py con reintentos y respaldo; estado presente",
+      "nombre": "Recuperación de estado"
+    },
+    {
+      "requisito": "continuidad_interrupcion",
+      "estado": "cumplido",
+      "evidencia": "supervisor + reanudación; generación restaurada 29084",
+      "nombre": "Continuidad tras interrupción"
+    },
+    {
+      "requisito": "decisiones_justificadas",
+      "estado": "cumplido",
+      "evidencia": "10 de 10 experimentos con decisión y conclusión",
+      "nombre": "Decisiones justificadas"
+    },
+    {
+      "requisito": "autonomia_demostrada",
+      "estado": "cumplido",
+      "evidencia": "estado publicado desde la nube: gen 29084 (corrida en Actions)",
+      "nombre": "Autonomía demostrada sin operador"
+    },
+    {
+      "requisito": "observabilidad_real",
+      "estado": "cumplido",
+      "evidencia": "dashboard de 15967 bytes con procedencia por bloque",
+      "nombre": "Observabilidad real"
+    },
+    {
+      "requisito": "resultados_reproducibles",
+      "estado": "cumplido",
+      "evidencia": "42 módulos de prueba y comandos de reproducción en README",
+      "nombre": "Resultados reproducibles"
+    },
+    {
+      "requisito": "distincion_exito_fracaso",
+      "estado": "cumplido",
+      "evidencia": "hay decisiones de conservar y de revertir con evidencia",
+      "nombre": "Distinción entre éxito y fracaso"
+    },
+    {
+      "requisito": "evolucion_capacidades",
+      "estado": "cumplido",
+      "evidencia": "capacidad nueva verificada en holdout: local 0.0667 -> externo 1.0000 (ganancia +0.9333, modelo meta/muse-ember-1.1:free)",
+      "nombre": "Evolución que aumenta capacidades"
+    }
+  ]
+}

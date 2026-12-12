@@ -1,0 +1,25 @@
+{
+  "conocimiento": [
+    {
+      "cuando": "2026-12-12T03:19:28Z",
+      "herramienta": "lector-v2-840b0124",
+      "origen": "registro",
+      "hash": "c6b8121741d30d3227a68a1ddc51e1383b65783afba6004de613ffb4b15e45dc",
+      "verificada": true
+    },
+    {
+      "cuando": "2026-12-12T03:19:28Z",
+      "herramienta": "cadena-80eb4b5dda-lectform",
+      "origen": "registro",
+      "hash": "c05e25435966e779c532fb5eba75d0c3ec5d75e1a201c2c39d2e54693edbd748",
+      "verificada": false
+    }
+  ],
+  "lecciones": [
+    {
+      "cuando": "2026-12-12T03:19:28Z",
+      "leccion": "lector de pedidos evolucionado a v2"
+    }
+  ],
+  "misiones": []
+}

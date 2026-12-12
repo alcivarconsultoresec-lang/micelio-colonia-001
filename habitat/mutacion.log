@@ -1,0 +1,16 @@
+fecha: 2026-12-12T03:19:28Z
+mutacion: 12/12 · mutacion_controlada_funcional · sel=[0.846154, 0.692308, 0.923077] media=0.821 sd=0.118 | ctrl media=0.154 sd=0.000 victorias=3/3 | base=0.615 ganadora=0.923 nuevos=0.900 ops=['eliminar', 'insertar', 'romper']
+  1_capacidad_inexistente_antes      True
+  2_mutaciones_no_solo_aditivas      True
+  3_operadores_registrados           True
+  4_conserva_solo_mejoras            True
+  5_mejora_sobre_base                True
+  6_supera_al_control_en_media       True
+  7_mayoria_de_semillas              True
+  8_distribucion_reportada           True
+  9_generaliza_a_nuevos              True
+  10_recombinacion_probada           True
+  11_transmitida_y_ejecutada         True
+  12_persistencia                    True
+evidencia: /home/runner/work/micelio-colonia-001/micelio-colonia-001/experimentos/habitat/EXP-MUTACION-20261212T031928Z
+mutacion devolvio 0

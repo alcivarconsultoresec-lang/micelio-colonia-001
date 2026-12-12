@@ -1,0 +1,96 @@
+{
+  "id": "componer-9765d17227",
+  "nombre": "extractor + clasificador",
+  "tipo": "composicion",
+  "version": 1,
+  "codigo": "def main(entrada):\n    texto = entrada.get(\"texto\") or \"\"\n    def _extraer(entrada):\n        import re\n        texto = entrada.get(\"texto\") or \"\"\n        campos = {}\n        m = re.search(r\"pedido\\s*[:#]?\\s*([A-Za-z0-9\\-]+)\", texto, re.I)\n        if m:\n            campos[\"pedido\"] = m.group(1)\n        m = re.search(r\"unidades?\\s*[:=]?\\s*(\\d+)\", texto, re.I)\n        if m:\n            campos[\"unidades\"] = int(m.group(1))\n        m = re.search(r\"precio(?:\\s+unitario)?\\s*[:=]?\\s*([\\d.,]+)\", texto, re.I)\n        if m:\n            campos[\"precio\"] = float(m.group(1).replace(\",\", \".\"))\n        return {\"campos\": campos, \"campos_encontrados\": sorted(campos)}\n    def _clasificar(entrada):\n        texto = (entrada.get(\"texto\") or \"\").lower()\n        reglas = {\"factura\": [\"factura\", \"iva\", \"importe total\"],\n                  \"pedido\": [\"pedido\", \"envio\", \"entrega\"],\n                  \"incidencia\": [\"error\", \"fallo\", \"devolucion\", \"averia\"]}\n        puntajes = {}\n        for categoria, palabras in reglas.items():\n            puntajes[categoria] = sum(1 for p in palabras if p in texto)\n        mejor = \"otro\"\n        maximo = 0\n        for categoria in sorted(puntajes):\n            if puntajes[categoria] > maximo:\n                mejor, maximo = categoria, puntajes[categoria]\n        return {\"categoria\": mejor, \"puntajes\": puntajes}\n    campos = _extraer({\"texto\": texto})[\"campos\"]\n    clasificacion = _clasificar({\"texto\": texto})\n    return {\"campos\": campos, \"categoria\": clasificacion[\"categoria\"],\n            \"puntajes\": clasificacion[\"puntajes\"],\n            \"estructura\": {\"documento\": campos.get(\"pedido\") or campos.get(\"unidades\"),\n                           \"campos\": len(campos)}}\n",
+  "contrato": {
+    "entrada": {
+      "tipo": "dict",
+      "campos": [
+        "texto"
+      ]
+    },
+    "salida": {
+      "tipo": "dict",
+      "campos": [
+        "campos",
+        "categoria",
+        "puntajes",
+        "estructura"
+      ]
+    }
+  },
+  "procedencia": {
+    "origen": "composicion",
+    "colonia": "col-4a425cc6",
+    "fecha": "2026-12-12T03:19:26Z",
+    "compuesto_de": [
+      "extraer-fb00495de6",
+      "clasificar-5900cf4088"
+    ],
+    "consultas_externas": 0
+  },
+  "dependencias": [
+    "extraer-fb00495de6",
+    "clasificar-5900cf4088"
+  ],
+  "pruebas": [
+    {
+      "nombre": "compuesta sobre factura",
+      "entrada": {
+        "texto": "Factura pedido: B-9 unidades: 4 precio: 20 total con IVA"
+      },
+      "salida": {
+        "campos": {
+          "pedido": "B-9",
+          "unidades": 4,
+          "precio": 20.0
+        },
+        "categoria": "factura",
+        "puntajes": {
+          "factura": 2,
+          "incidencia": 0,
+          "pedido": 1
+        },
+        "estructura": {
+          "campos": 3,
+          "documento": "B-9"
+        }
+      }
+    }
+  ],
+  "etiquetas": [
+    "composicion",
+    "extraccion",
+    "clasificacion"
+  ],
+  "runtime": "python-sandbox",
+  "permisos": [
+    "sin-red",
+    "sin-sistema",
+    "solo-lectura-entrada"
+  ],
+  "limites": {
+    "timeout_s": 5.0,
+    "memoria": "no impuesta"
+  },
+  "coste_estimado": 0.0,
+  "consumo_real": {
+    "ejecuciones": 3,
+    "ms_ultima": 17,
+    "ms_total": 51
+  },
+  "historial": [
+    {
+      "evento": "creada",
+      "cuando": "2026-12-12T03:19:26Z",
+      "procedencia": "composicion"
+    }
+  ],
+  "descendencia": [
+    "extraer-fb00495de6",
+    "clasificar-5900cf4088"
+  ],
+  "hash": "c4b61fd4e1a0a124d252b2285ac2ad00c9830e2febe34f721f7272e18de39cac"
+}

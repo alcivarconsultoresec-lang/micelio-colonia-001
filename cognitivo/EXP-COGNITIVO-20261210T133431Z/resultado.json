@@ -1,0 +1,157 @@
+{
+  "id": "EXP-COGNITIVO-20261210T133431Z",
+  "fecha": "2026-12-10T13:34:31Z",
+  "hipotesis": "Una colonia descendiente resuelve tareas cognitivas que su antecesora no resolvia, gracias a una capacidad heredada y sin volver a consultar al proveedor.",
+  "diseno": {
+    "familia": "unidades",
+    "capacidad": "cog-unidades-13c7b216e0-v1",
+    "generaciones": 10,
+    "inyectar_en": 2,
+    "motor": "micelio.colonizacion con habitat cognitivo"
+  },
+  "fases": {
+    "ancestros": {
+      "generacion": 10,
+      "colonias": 2,
+      "aptitud_cognitiva_maxima": 0,
+      "aptitud_cognitiva_serie": [
+        0,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "esporas_con_capacidad": 0,
+      "transferidas_a_vecinas": 0,
+      "capacidad_inyectada": null,
+      "generaciones_con_capacidad": 0,
+      "fraccion_final_portadoras": 0.0
+    },
+    "sin_seleccion": {
+      "generacion": 10,
+      "colonias": 1,
+      "aptitud_cognitiva_maxima": 1.0,
+      "aptitud_cognitiva_serie": [
+        0,
+        1.0,
+        0.125,
+        0.125,
+        0.125,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "esporas_con_capacidad": 1,
+      "transferidas_a_vecinas": 0,
+      "capacidad_inyectada": {
+        "generacion": 2,
+        "capacidad": "cog-unidades-13c7b216e0-v1",
+        "espora": "e_2bb532",
+        "colonia": "c_49a047"
+      },
+      "generaciones_con_capacidad": 4,
+      "fraccion_final_portadoras": 0.0
+    },
+    "descendientes": {
+      "generacion": 10,
+      "colonias": 3,
+      "aptitud_cognitiva_maxima": 1.0,
+      "aptitud_cognitiva_serie": [
+        0,
+        1.0,
+        0.125,
+        0.625,
+        1.0,
+        1.0,
+        0.888889,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "esporas_con_capacidad": 8,
+      "transferidas_a_vecinas": 1,
+      "capacidad_inyectada": {
+        "generacion": 2,
+        "capacidad": "cog-unidades-13c7b216e0-v1",
+        "espora": "e_6872d9",
+        "colonia": "c_49a047"
+      },
+      "generaciones_con_capacidad": 9,
+      "fraccion_final_portadoras": 1.0
+    },
+    "interrupcion": {
+      "generacion": 10,
+      "colonias": 3,
+      "aptitud_cognitiva_maxima": 1.0,
+      "aptitud_cognitiva_serie": [
+        0,
+        1.0,
+        0.125,
+        0.625,
+        1.0,
+        1.0,
+        0.888889,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "esporas_con_capacidad": 8,
+      "transferidas_a_vecinas": 1,
+      "capacidad_inyectada": {
+        "generacion": 2,
+        "capacidad": "cog-unidades-13c7b216e0-v1",
+        "espora": "e_6872d9",
+        "colonia": "c_49a047"
+      },
+      "generaciones_con_capacidad": 9,
+      "fraccion_final_portadoras": 1.0
+    },
+    "reanudado": {
+      "generacion": 10,
+      "colonias": 3,
+      "aptitud_cognitiva_maxima": 1.0,
+      "aptitud_cognitiva_serie": [
+        0,
+        1.0,
+        0.125,
+        0.625,
+        1.0,
+        1.0,
+        0.888889,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "esporas_con_capacidad": 8,
+      "transferidas_a_vecinas": 1,
+      "capacidad_inyectada": {
+        "generacion": 2,
+        "capacidad": "cog-unidades-13c7b216e0-v1",
+        "espora": "e_6872d9",
+        "colonia": "c_49a047"
+      },
+      "generaciones_con_capacidad": 9,
+      "fraccion_final_portadoras": 1.0
+    }
+  },
+  "condiciones": {
+    "ancestros_sin_capacidad": true,
+    "descendientes_con_capacidad": true,
+    "mejora_sobre_ancestros": 1.0,
+    "fijacion_con_seleccion": 1.0,
+    "fijacion_sin_seleccion": 0.0,
+    "transferencia_a_vecinas": 1,
+    "interrupcion_guardada": true,
+    "capacidad_sobrevive_reinicio": true,
+    "aptitud_tras_reinicio": 1.0
+  },
+  "veredicto": "capacidad_fijada_por_seleccion",
+  "decision": "CONSERVAR: la seleccion intra-colonia fija la capacidad heredada, que se usa en el motor real y sobrevive a la interrupcion."
+}

@@ -1,0 +1,1151 @@
+{
+  "version": "6.0",
+  "creado": "2026-12-10T13:34:31Z",
+  "actualizado": "2026-12-10T13:34:31Z",
+  "generacion": 10,
+  "colonias": [
+    {
+      "id": "c_1e7ea4",
+      "habitat": "cruce",
+      "fundada_en": 1,
+      "origen": "fundadora",
+      "linaje_id": "e_f3f492",
+      "sin_vitalidad": 0,
+      "aptitud": 0.528051,
+      "aptitud_holdout": 0.529743,
+      "historia": [
+        {
+          "generacion": 9,
+          "aptitud": 0.51261,
+          "aptitud_holdout": 0.518493,
+          "esporas": 8
+        },
+        {
+          "generacion": 10,
+          "aptitud": 0.528051,
+          "aptitud_holdout": 0.529743,
+          "esporas": 8
+        }
+      ],
+      "esporas": [
+        {
+          "id": "e_59001a",
+          "generacion": 1,
+          "linaje_id": "e_59001a",
+          "genoma": {
+            "id": "g_fadb89",
+            "estrategia": {
+              "temperatura": 0.59,
+              "exploracion": 0.317,
+              "tasa_mutacion": 0.191
+            }
+          },
+          "aptitud": 0.712647
+        },
+        {
+          "id": "e_bef7e2",
+          "generacion": 1,
+          "linaje_id": "e_bef7e2",
+          "genoma": {
+            "id": "g_837a79",
+            "estrategia": {
+              "temperatura": 1.099,
+              "exploracion": 0.353,
+              "tasa_mutacion": 0.182
+            }
+          },
+          "aptitud": 0.705294
+        },
+        {
+          "id": "e_89be9c",
+          "generacion": 1,
+          "linaje_id": "e_89be9c",
+          "genoma": {
+            "id": "g_4ac87f",
+            "estrategia": {
+              "temperatura": 0.738,
+              "exploracion": 0.665,
+              "tasa_mutacion": 0.059
+            }
+          },
+          "aptitud": 0.653823
+        },
+        {
+          "id": "e_14aa4e",
+          "generacion": 1,
+          "linaje_id": "e_14aa4e",
+          "genoma": {
+            "id": "g_1c593a",
+            "estrategia": {
+              "temperatura": 0.873,
+              "exploracion": 0.425,
+              "tasa_mutacion": 0.021
+            }
+          },
+          "aptitud": 0.750588
+        },
+        {
+          "id": "e_a09955",
+          "generacion": 10,
+          "linaje_id": "e_59001a",
+          "genoma": {
+            "id": "g_69f396",
+            "estrategia": {
+              "temperatura": 0.59,
+              "exploracion": 0.213,
+              "tasa_mutacion": 0.149
+            }
+          },
+          "capacidades": [
+            "bandido",
+            "clasificacion"
+          ],
+          "aptitud": 0.470588
+        },
+        {
+          "id": "e_cbb079",
+          "generacion": 10,
+          "linaje_id": "e_59001a",
+          "genoma": {
+            "id": "g_fb4a2d",
+            "estrategia": {
+              "temperatura": 0.58,
+              "exploracion": 0.317,
+              "tasa_mutacion": 0.251
+            }
+          },
+          "capacidades": [
+            "clasificacion",
+            "presupuesto"
+          ],
+          "aptitud": 0.294118
+        },
+        {
+          "id": "e_79bf3d",
+          "generacion": 10,
+          "linaje_id": "e_14aa4e",
+          "genoma": {
+            "id": "g_59ff00",
+            "estrategia": {
+              "temperatura": 0.873,
+              "exploracion": 0.543,
+              "tasa_mutacion": 0.01
+            }
+          },
+          "capacidades": [
+            "clasificacion",
+            "presupuesto"
+          ],
+          "aptitud": 0.294118
+        },
+        {
+          "id": "e_982d97",
+          "generacion": 10,
+          "linaje_id": "e_14aa4e",
+          "genoma": {
+            "id": "g_2e5dc8",
+            "estrategia": {
+              "temperatura": 0.873,
+              "exploracion": 0.425,
+              "tasa_mutacion": 0.019
+            }
+          },
+          "capacidades": [
+            "clasificacion",
+            "presupuesto"
+          ],
+          "aptitud": 0.294118
+        }
+      ]
+    },
+    {
+      "id": "c_49a047",
+      "habitat": "cognitivo",
+      "fundada_en": 1,
+      "origen": "fundadora",
+      "linaje_id": "e_93d204",
+      "sin_vitalidad": 0,
+      "aptitud": 1.0,
+      "aptitud_holdout": 1.0,
+      "historia": [
+        {
+          "generacion": 9,
+          "aptitud": 1.0,
+          "aptitud_holdout": 1.0,
+          "esporas": 8
+        },
+        {
+          "generacion": 10,
+          "aptitud": 1.0,
+          "aptitud_holdout": 1.0,
+          "esporas": 8
+        }
+      ],
+      "esporas": [
+        {
+          "id": "e_51b493",
+          "generacion": 10,
+          "linaje_id": "e_1dcf88",
+          "genoma": {
+            "id": "g_6d4ae6",
+            "estrategia": {
+              "temperatura": 0.434,
+              "exploracion": 0.742,
+              "tasa_mutacion": 0.335
+            }
+          },
+          "capacidades": [
+            "cognitiva:unidades"
+          ],
+          "aptitud": 1.0
+        },
+        {
+          "id": "e_db473f",
+          "generacion": 10,
+          "linaje_id": "e_1dcf88",
+          "genoma": {
+            "id": "g_2442df",
+            "estrategia": {
+              "temperatura": 0.498,
+              "exploracion": 0.692,
+              "tasa_mutacion": 0.281
+            }
+          },
+          "capacidades": [
+            "cognitiva:unidades"
+          ],
+          "aptitud": 1.0
+        },
+        {
+          "id": "e_a7d3f9",
+          "generacion": 8,
+          "linaje_id": "e_1dcf88",
+          "genoma": {
+            "id": "g_2b3e12",
+            "estrategia": {
+              "temperatura": 0.434,
+              "exploracion": 0.71,
+              "tasa_mutacion": 0.321
+            }
+          },
+          "capacidades": [
+            "cognitiva:unidades"
+          ],
+          "aptitud": 1.0
+        },
+        {
+          "id": "e_2e686d",
+          "generacion": 10,
+          "linaje_id": "e_1dcf88",
+          "genoma": {
+            "id": "g_870ec7",
+            "estrategia": {
+              "temperatura": 0.503,
+              "exploracion": 0.594,
+              "tasa_mutacion": 0.31
+            }
+          },
+          "capacidades": [
+            "cognitiva:unidades"
+          ],
+          "aptitud": 1.0
+        },
+        {
+          "id": "e_b1e27d",
+          "generacion": 10,
+          "linaje_id": "e_1dcf88",
+          "genoma": {
+            "id": "g_39f757",
+            "estrategia": {
+              "temperatura": 0.503,
+              "exploracion": 0.608,
+              "tasa_mutacion": 0.27
+            }
+          },
+          "capacidades": [
+            "cognitiva:unidades"
+          ],
+          "aptitud": 1.0
+        },
+        {
+          "id": "e_f24839",
+          "generacion": 9,
+          "linaje_id": "e_1dcf88",
+          "genoma": {
+            "id": "g_82c87b",
+            "estrategia": {
+              "temperatura": 0.503,
+              "exploracion": 0.536,
+              "tasa_mutacion": 0.31
+            }
+          },
+          "capacidades": [
+            "cognitiva:unidades"
+          ],
+          "aptitud": 1.0
+        },
+        {
+          "id": "e_70ee17",
+          "generacion": 8,
+          "linaje_id": "e_1dcf88",
+          "genoma": {
+            "id": "g_acc42b",
+            "estrategia": {
+              "temperatura": 0.503,
+              "exploracion": 0.536,
+              "tasa_mutacion": 0.27
+            }
+          },
+          "capacidades": [
+            "cognitiva:unidades"
+          ],
+          "aptitud": 1.0
+        },
+        {
+          "id": "e_4c463a",
+          "generacion": 9,
+          "linaje_id": "e_1dcf88",
+          "genoma": {
+            "id": "g_d61f7e",
+            "estrategia": {
+              "temperatura": 0.371,
+              "exploracion": 0.425,
+              "tasa_mutacion": 0.25
+            }
+          },
+          "capacidades": [
+            "cognitiva:unidades"
+          ],
+          "aptitud": 1.0
+        }
+      ]
+    },
+    {
+      "id": "c_7528ea",
+      "habitat": "ladera",
+      "fundada_en": 1,
+      "origen": "dispersión desde c_1e7ea4",
+      "linaje_id": "e_14aa4e",
+      "sin_vitalidad": 0,
+      "aptitud": 0.531503,
+      "aptitud_holdout": 0.509477,
+      "historia": [
+        {
+          "generacion": 9,
+          "aptitud": 0.517059,
+          "aptitud_holdout": 0.495033,
+          "esporas": 9
+        },
+        {
+          "generacion": 10,
+          "aptitud": 0.531503,
+          "aptitud_holdout": 0.509477,
+          "esporas": 8
+        }
+      ],
+      "esporas": [
+        {
+          "id": "e_ebcd6d",
+          "generacion": 10,
+          "linaje_id": "e_14aa4e",
+          "genoma": {
+            "id": "g_f5c6be",
+            "estrategia": {
+              "temperatura": 0.667,
+              "exploracion": 0.642,
+              "tasa_mutacion": 0.016
+            }
+          },
+          "capacidades": [
+            "deteccion_anomalias",
+            "optimizacion",
+            "presupuesto",
+            "secuenciacion"
+          ],
+          "aptitud": 0.546471
+        },
+        {
+          "id": "e_38761b",
+          "generacion": 9,
+          "linaje_id": "e_14aa4e",
+          "genoma": {
+            "id": "g_0374b6",
+            "estrategia": {
+              "temperatura": 0.667,
+              "exploracion": 0.642,
+              "tasa_mutacion": 0.038
+            }
+          },
+          "capacidades": [
+            "deteccion_anomalias",
+            "optimizacion",
+            "presupuesto",
+            "secuenciacion"
+          ],
+          "aptitud": 0.552941
+        },
+        {
+          "id": "e_abbbcf",
+          "generacion": 8,
+          "linaje_id": "e_14aa4e",
+          "genoma": {
+            "id": "g_9116dd",
+            "estrategia": {
+              "temperatura": 0.667,
+              "exploracion": 0.61,
+              "tasa_mutacion": 0.051
+            }
+          },
+          "capacidades": [
+            "deteccion_anomalias",
+            "optimizacion",
+            "presupuesto",
+            "secuenciacion"
+          ],
+          "aptitud": 0.547353
+        },
+        {
+          "id": "e_cce382",
+          "generacion": 9,
+          "linaje_id": "e_14aa4e",
+          "genoma": {
+            "id": "g_3e7705",
+            "estrategia": {
+              "temperatura": 0.667,
+              "exploracion": 0.61,
+              "tasa_mutacion": 0.051
+            }
+          },
+          "capacidades": [
+            "deteccion_anomalias",
+            "optimizacion",
+            "presupuesto",
+            "secuenciacion"
+          ],
+          "aptitud": 0.547353
+        },
+        {
+          "id": "e_eec88d",
+          "generacion": 8,
+          "linaje_id": "e_14aa4e",
+          "genoma": {
+            "id": "g_a981dd",
+            "estrategia": {
+              "temperatura": 0.608,
+              "exploracion": 0.567,
+              "tasa_mutacion": 0.098
+            }
+          },
+          "capacidades": [
+            "deteccion_anomalias",
+            "optimizacion",
+            "presupuesto",
+            "secuenciacion"
+          ],
+          "aptitud": 0.548529
+        },
+        {
+          "id": "e_d2dde7",
+          "generacion": 10,
+          "linaje_id": "e_14aa4e",
+          "genoma": {
+            "id": "g_fe217f",
+            "estrategia": {
+              "temperatura": 0.644,
+              "exploracion": 0.58,
+              "tasa_mutacion": 0.036
+            }
+          },
+          "capacidades": [
+            "deteccion_anomalias",
+            "optimizacion",
+            "presupuesto",
+            "secuenciacion"
+          ],
+          "aptitud": 0.534118
+        },
+        {
+          "id": "e_de7ee4",
+          "generacion": 10,
+          "linaje_id": "e_14aa4e",
+          "genoma": {
+            "id": "g_42b6be",
+            "estrategia": {
+              "temperatura": 0.667,
+              "exploracion": 0.592,
+              "tasa_mutacion": 0.038
+            }
+          },
+          "capacidades": [
+            "deteccion_anomalias",
+            "optimizacion",
+            "presupuesto",
+            "secuenciacion"
+          ],
+          "aptitud": 0.538235
+        },
+        {
+          "id": "e_4fb0d4",
+          "generacion": 10,
+          "linaje_id": "e_14aa4e",
+          "genoma": {
+            "id": "g_1c3e16",
+            "estrategia": {
+              "temperatura": 0.667,
+              "exploracion": 0.576,
+              "tasa_mutacion": 0.105
+            }
+          },
+          "capacidades": [
+            "deteccion_anomalias",
+            "optimizacion",
+            "presupuesto",
+            "secuenciacion"
+          ],
+          "aptitud": 0.553235
+        }
+      ]
+    }
+  ],
+  "espacios": {
+    "cuenca": {
+      "tareas": [
+        "clasificacion",
+        "ordenamiento",
+        "estimacion",
+        "agrupamiento"
+      ]
+    },
+    "ladera": {
+      "tareas": [
+        "optimizacion",
+        "deteccion_anomalias",
+        "secuenciacion",
+        "presupuesto"
+      ]
+    },
+    "delta": {
+      "tareas": [
+        "bandido",
+        "estabilidad",
+        "planificacion",
+        "cooperacion"
+      ]
+    },
+    "cruce": {
+      "tareas": [
+        "clasificacion",
+        "optimizacion",
+        "bandido",
+        "presupuesto"
+      ]
+    },
+    "profundo": {
+      "tareas": [
+        "agrupamiento",
+        "secuenciacion",
+        "cooperacion",
+        "estimacion"
+      ]
+    },
+    "cognitivo": {
+      "tareas": [
+        "cognitiva:unidades"
+      ]
+    }
+  },
+  "adyacencia": {
+    "cuenca": [
+      "ladera",
+      "cruce"
+    ],
+    "ladera": [
+      "cuenca",
+      "delta",
+      "cruce"
+    ],
+    "delta": [
+      "ladera",
+      "profundo"
+    ],
+    "cruce": [
+      "cuenca",
+      "ladera",
+      "profundo",
+      "cognitivo"
+    ],
+    "profundo": [
+      "delta",
+      "cruce"
+    ],
+    "cognitivo": [
+      "cruce"
+    ]
+  },
+  "mundo": [
+    {
+      "id": "clasificacion",
+      "tipo": "simple",
+      "parametro": "exploracion",
+      "objetivo": 0.2,
+      "tolerancia": 0.85,
+      "creada_en": 0,
+      "origen": "inicial"
+    },
+    {
+      "id": "ordenamiento",
+      "tipo": "simple",
+      "parametro": "temperatura",
+      "objetivo": 0.55,
+      "tolerancia": 0.85,
+      "creada_en": 0,
+      "origen": "inicial"
+    },
+    {
+      "id": "estimacion",
+      "tipo": "simple",
+      "parametro": "tasa_mutacion",
+      "objetivo": 0.35,
+      "tolerancia": 0.85,
+      "creada_en": 0,
+      "origen": "inicial"
+    },
+    {
+      "id": "agrupamiento",
+      "tipo": "simple",
+      "parametro": "exploracion",
+      "objetivo": 0.7,
+      "tolerancia": 0.85,
+      "creada_en": 0,
+      "origen": "inicial"
+    },
+    {
+      "id": "optimizacion",
+      "tipo": "simple",
+      "parametro": "temperatura",
+      "objetivo": 0.85,
+      "tolerancia": 0.85,
+      "creada_en": 0,
+      "origen": "inicial"
+    },
+    {
+      "id": "deteccion_anomalias",
+      "tipo": "simple",
+      "parametro": "tasa_mutacion",
+      "objetivo": 0.6,
+      "tolerancia": 0.85,
+      "creada_en": 0,
+      "origen": "inicial"
+    },
+    {
+      "id": "secuenciacion",
+      "tipo": "simple",
+      "parametro": "temperatura",
+      "objetivo": 0.15,
+      "tolerancia": 0.85,
+      "creada_en": 0,
+      "origen": "inicial"
+    },
+    {
+      "id": "presupuesto",
+      "tipo": "simple",
+      "parametro": "exploracion",
+      "objetivo": 0.9,
+      "tolerancia": 0.85,
+      "creada_en": 0,
+      "origen": "inicial"
+    },
+    {
+      "id": "bandido",
+      "tipo": "simple",
+      "parametro": "exploracion",
+      "objetivo": 0.3,
+      "tolerancia": 0.85,
+      "creada_en": 0,
+      "origen": "inicial"
+    },
+    {
+      "id": "estabilidad",
+      "tipo": "simple",
+      "parametro": "temperatura",
+      "objetivo": 0.6,
+      "tolerancia": 0.85,
+      "creada_en": 0,
+      "origen": "inicial"
+    },
+    {
+      "id": "planificacion",
+      "tipo": "simple",
+      "parametro": "exploracion",
+      "objetivo": 0.5,
+      "tolerancia": 0.85,
+      "creada_en": 0,
+      "origen": "inicial"
+    },
+    {
+      "id": "cooperacion",
+      "tipo": "simple",
+      "parametro": "temperatura",
+      "objetivo": 0.4,
+      "tolerancia": 0.85,
+      "creada_en": 0,
+      "origen": "inicial"
+    }
+  ],
+  "historia": [
+    {
+      "generacion": 1,
+      "colonias": 3,
+      "habitats_ocupados": [
+        "cognitivo",
+        "cruce",
+        "ladera"
+      ],
+      "fundaciones": 1,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 1,
+      "especializacion": {
+        "distancia_media": 0.5031,
+        "desviacion_parametros": {
+          "temperatura": 0.3526,
+          "exploracion": 0.0991,
+          "tasa_mutacion": 0.0731
+        },
+        "linajes": 2,
+        "campeones": 3
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "cuota_linaje_max": 0.5,
+      "linajes_territorio": 2,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 0.833,
+      "aptitud_media": 0.301936,
+      "cognitivo": {
+        "colonias": 1,
+        "aptitud": 0,
+        "esporas_con_capacidad": 0,
+        "transferidas": 0,
+        "capacidad_inyectada": false
+      }
+    },
+    {
+      "generacion": 2,
+      "colonias": 3,
+      "habitats_ocupados": [
+        "cognitivo",
+        "cruce",
+        "ladera"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 1,
+      "especializacion": {
+        "distancia_media": 0.3271,
+        "desviacion_parametros": {
+          "temperatura": 0.1167,
+          "exploracion": 0.0824,
+          "tasa_mutacion": 0.1263
+        },
+        "linajes": 2,
+        "campeones": 3
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "cuota_linaje_max": 0.3333,
+      "linajes_territorio": 3,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 0.917,
+      "aptitud_media": 0.252598,
+      "cognitivo": {
+        "colonias": 1,
+        "aptitud": 1.0,
+        "esporas_con_capacidad": 1,
+        "transferidas": 0,
+        "capacidad_inyectada": true
+      }
+    },
+    {
+      "generacion": 3,
+      "colonias": 3,
+      "habitats_ocupados": [
+        "cognitivo",
+        "cruce",
+        "ladera"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 1,
+      "especializacion": {
+        "distancia_media": 0.2942,
+        "desviacion_parametros": {
+          "temperatura": 0.0805,
+          "exploracion": 0.085,
+          "tasa_mutacion": 0.1203
+        },
+        "linajes": 2,
+        "campeones": 3
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "cuota_linaje_max": 0.3333,
+      "linajes_territorio": 3,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.333524,
+      "cognitivo": {
+        "colonias": 1,
+        "aptitud": 0.125,
+        "esporas_con_capacidad": 5,
+        "transferidas": 0,
+        "capacidad_inyectada": true
+      }
+    },
+    {
+      "generacion": 4,
+      "colonias": 3,
+      "habitats_ocupados": [
+        "cognitivo",
+        "cruce",
+        "ladera"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.3853,
+        "desviacion_parametros": {
+          "temperatura": 0.1691,
+          "exploracion": 0.0827,
+          "tasa_mutacion": 0.1212
+        },
+        "linajes": 2,
+        "campeones": 3
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "cuota_linaje_max": 0.3333,
+      "linajes_territorio": 3,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.529895,
+      "cognitivo": {
+        "colonias": 1,
+        "aptitud": 0.625,
+        "esporas_con_capacidad": 8,
+        "transferidas": 0,
+        "capacidad_inyectada": true
+      }
+    },
+    {
+      "generacion": 5,
+      "colonias": 3,
+      "habitats_ocupados": [
+        "cognitivo",
+        "cruce",
+        "ladera"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.2622,
+        "desviacion_parametros": {
+          "temperatura": 0.1241,
+          "exploracion": 0.0321,
+          "tasa_mutacion": 0.0954
+        },
+        "linajes": 2,
+        "campeones": 3
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "cuota_linaje_max": 0.3333,
+      "linajes_territorio": 3,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.668823,
+      "cognitivo": {
+        "colonias": 1,
+        "aptitud": 1.0,
+        "esporas_con_capacidad": 8,
+        "transferidas": 0,
+        "capacidad_inyectada": true
+      }
+    },
+    {
+      "generacion": 6,
+      "colonias": 3,
+      "habitats_ocupados": [
+        "cognitivo",
+        "cruce",
+        "ladera"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 1,
+      "especializacion": {
+        "distancia_media": 0.3062,
+        "desviacion_parametros": {
+          "temperatura": 0.1046,
+          "exploracion": 0.0979,
+          "tasa_mutacion": 0.0951
+        },
+        "linajes": 2,
+        "campeones": 3
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "cuota_linaje_max": 0.3333,
+      "linajes_territorio": 3,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.667941,
+      "cognitivo": {
+        "colonias": 1,
+        "aptitud": 1.0,
+        "esporas_con_capacidad": 8,
+        "transferidas": 0,
+        "capacidad_inyectada": true
+      }
+    },
+    {
+      "generacion": 7,
+      "colonias": 3,
+      "habitats_ocupados": [
+        "cognitivo",
+        "cruce",
+        "ladera"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 1,
+      "especializacion": {
+        "distancia_media": 0.3996,
+        "desviacion_parametros": {
+          "temperatura": 0.197,
+          "exploracion": 0.0918,
+          "tasa_mutacion": 0.0857
+        },
+        "linajes": 2,
+        "campeones": 3
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "cuota_linaje_max": 0.3333,
+      "linajes_territorio": 3,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.645108,
+      "cognitivo": {
+        "colonias": 1,
+        "aptitud": 0.888889,
+        "esporas_con_capacidad": 8,
+        "transferidas": 1,
+        "capacidad_inyectada": true
+      }
+    },
+    {
+      "generacion": 8,
+      "colonias": 3,
+      "habitats_ocupados": [
+        "cognitivo",
+        "cruce",
+        "ladera"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 1,
+      "especializacion": {
+        "distancia_media": 0.3404,
+        "desviacion_parametros": {
+          "temperatura": 0.1201,
+          "exploracion": 0.0922,
+          "tasa_mutacion": 0.1172
+        },
+        "linajes": 2,
+        "campeones": 3
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "cuota_linaje_max": 0.3333,
+      "linajes_territorio": 3,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.667012,
+      "cognitivo": {
+        "colonias": 1,
+        "aptitud": 1.0,
+        "esporas_con_capacidad": 8,
+        "transferidas": 0,
+        "capacidad_inyectada": true
+      }
+    },
+    {
+      "generacion": 9,
+      "colonias": 3,
+      "habitats_ocupados": [
+        "cognitivo",
+        "cruce",
+        "ladera"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 1,
+      "especializacion": {
+        "distancia_media": 0.4213,
+        "desviacion_parametros": {
+          "temperatura": 0.206,
+          "exploracion": 0.1023,
+          "tasa_mutacion": 0.1042
+        },
+        "linajes": 2,
+        "campeones": 3
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "cuota_linaje_max": 0.3333,
+      "linajes_territorio": 3,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.676556,
+      "cognitivo": {
+        "colonias": 1,
+        "aptitud": 1.0,
+        "esporas_con_capacidad": 8,
+        "transferidas": 0,
+        "capacidad_inyectada": true
+      }
+    },
+    {
+      "generacion": 10,
+      "colonias": 3,
+      "habitats_ocupados": [
+        "cognitivo",
+        "cruce",
+        "ladera"
+      ],
+      "fundaciones": 0,
+      "expansiones": 0,
+      "extinciones": 0,
+      "migraciones": 0,
+      "especializacion": {
+        "distancia_media": 0.4756,
+        "desviacion_parametros": {
+          "temperatura": 0.1793,
+          "exploracion": 0.1295,
+          "tasa_mutacion": 0.1327
+        },
+        "linajes": 2,
+        "campeones": 3
+      },
+      "dispersiones_descartadas": 0,
+      "perturbaciones": 0,
+      "tareas_mundo": 12,
+      "tareas_nuevas": 0,
+      "herramientas_exportadas": 0,
+      "catalogo_herramientas": 0,
+      "cuota_linaje_max": 0.3333,
+      "linajes_territorio": 3,
+      "habitat_perturbado": null,
+      "linaje_max_espacios": 1,
+      "cobertura_capacidades": 1.0,
+      "aptitud_media": 0.686518,
+      "cognitivo": {
+        "colonias": 1,
+        "aptitud": 1.0,
+        "esporas_con_capacidad": 8,
+        "transferidas": 0,
+        "capacidad_inyectada": true
+      }
+    }
+  ],
+  "config": {
+    "generaciones": 10,
+    "tamano_colonia": 8,
+    "max_colonias": 40,
+    "habitat_inicial": "cruce",
+    "seed": 2026,
+    "dispersion_predictiva": false,
+    "umbral_dispersion": 0.45,
+    "max_segundos": 0,
+    "novedad_cada": 0,
+    "cognitivo": true,
+    "seleccion_intra": true,
+    "cognitivo_familia": "unidades",
+    "capacidad": "cog-unidades-13c7b216e0-v1",
+    "inyectar_en": 2,
+    "herramientas": false,
+    "umbral_herramienta": 0.1,
+    "cuota_linaje": 0.0,
+    "mundo_abierto": false,
+    "perturbacion_cada": 0,
+    "perturbacion_tareas": 2,
+    "diversidad": 0.6,
+    "capacidades": true,
+    "usar_capacidades": true
+  },
+  "consultas": [],
+  "consultas_usadas": 0,
+  "capacidad_inyectada": {
+    "generacion": 2,
+    "capacidad": "cog-unidades-13c7b216e0-v1",
+    "espora": "e_6872d9",
+    "colonia": "c_49a047"
+  },
+  "cognitivo_familia": "unidades"
+}

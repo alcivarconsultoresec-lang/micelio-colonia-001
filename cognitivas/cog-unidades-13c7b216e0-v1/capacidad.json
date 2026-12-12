@@ -1,0 +1,41 @@
+{
+  "id": "cog-unidades-13c7b216e0-v1",
+  "familia": "unidades",
+  "version": 1,
+  "hash": "13c7b216e0205ed77ec9edb379adc005fdd388c219502742f08e700f033b3bca",
+  "codigo": "def resolver(entrada):\n    import re\n    entrada = entrada.strip()\n    partes = entrada.split()\n    idx_a = partes.index('a')\n    origen = partes[:idx_a]\n    destino = partes[idx_a+1]\n    \n    longitudes = {'mm': 0.001, 'cm': 0.01, 'm': 1.0, 'km': 1000.0}\n    tiempos = {'s': 1.0, 'min': 60.0, 'h': 3600.0}\n    \n    def a_base(valor, unidad):\n        if unidad in longitudes:\n            return valor * longitudes[unidad]\n        else:\n            return valor * tiempos[unidad]\n    \n    total_base = 0.0\n    i = 0\n    while i < len(origen):\n        num = float(origen[i])\n        uni = origen[i+1]\n        total_base += a_base(num, uni)\n        i += 2\n    \n    if destino in longitudes:\n        resultado = total_base / longitudes[destino]\n    else:\n        resultado = total_base / tiempos[destino]\n    \n    resultado = round(resultado, 3)\n    if resultado == int(resultado):\n        return str(int(resultado))\n    return str(resultado)",
+  "procedencia": {
+    "modelo": "deepseek-flash",
+    "proveedor": "deepseek",
+    "fecha": "2026-12-10T13:34:30Z",
+    "latencia_ms": 1241,
+    "consultas": 1,
+    "digest_prompt": "7867ad558a26d2b5",
+    "semillas_dev": [
+      1,
+      2,
+      3
+    ],
+    "semillas_holdout": [
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006
+    ],
+    "mejor_ejemplo": [
+      "2 km 262 m a m",
+      "2262"
+    ]
+  },
+  "utilidad": {
+    "dev": 1.0,
+    "holdout": 1.0,
+    "control_ingenuo": 0.0,
+    "control_fuerte": 0.541667,
+    "utilidad": 0.458333,
+    "umbral": 0.05,
+    "seleccionada": true
+  }
+}

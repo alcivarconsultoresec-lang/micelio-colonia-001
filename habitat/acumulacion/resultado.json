@@ -1,0 +1,146 @@
+{
+  "id": "EXP-ACUMULACION-20261212T031952Z",
+  "fecha": "2026-12-12T03:19:52Z",
+  "hipotesis": "Partiendo del registro persistente, los ciclos mejoran o se detienen por convergencia; la novedad estructural se registra sin usarse para seleccionar.",
+  "diseno": {
+    "familias": [
+      "pedidos",
+      "contactos"
+    ],
+    "semilla": 2026,
+    "max_rechazos": 4,
+    "max_ciclos": 12,
+    "criterio": "dev estricto y reservado no peor"
+  },
+  "antes": {
+    "capacidades": 7
+  },
+  "despues": {
+    "capacidades": 7
+  },
+  "resumen": {
+    "pedidos": {
+      "familia": "pedidos",
+      "ciclos": [
+        {
+          "ciclo": 1,
+          "dev_propuesto": 0.909091,
+          "reservado_propuesto": 0.833333,
+          "dev_actual": 0.909091,
+          "aceptada": false,
+          "operador": "base",
+          "motivo": "sin mejora estricta o reservado peor"
+        },
+        {
+          "ciclo": 2,
+          "dev_propuesto": 0.909091,
+          "reservado_propuesto": 0.833333,
+          "dev_actual": 0.909091,
+          "aceptada": false,
+          "operador": "base",
+          "motivo": "sin mejora estricta o reservado peor"
+        },
+        {
+          "ciclo": 3,
+          "dev_propuesto": 0.909091,
+          "reservado_propuesto": 0.833333,
+          "dev_actual": 0.909091,
+          "aceptada": false,
+          "operador": "base",
+          "motivo": "sin mejora estricta o reservado peor"
+        },
+        {
+          "ciclo": 4,
+          "dev_propuesto": 0.909091,
+          "reservado_propuesto": 0.833333,
+          "dev_actual": 0.909091,
+          "aceptada": false,
+          "operador": "base",
+          "motivo": "sin mejora estricta o reservado peor"
+        }
+      ],
+      "convergida": true,
+      "aceptadas": 0,
+      "rechazadas": 4,
+      "dev_inicial": 0.909091,
+      "dev_final": 0.909091,
+      "reservado_final": 0.833333,
+      "nuevos_final": null,
+      "novedad_max": 0.0,
+      "capacidades": 3
+    },
+    "contactos": {
+      "familia": "contactos",
+      "ciclos": [
+        {
+          "ciclo": 1,
+          "dev_propuesto": 1.0,
+          "reservado_propuesto": 1.0,
+          "dev_actual": 1.0,
+          "aceptada": false,
+          "operador": "base",
+          "motivo": "sin mejora estricta o reservado peor"
+        },
+        {
+          "ciclo": 2,
+          "dev_propuesto": 1.0,
+          "reservado_propuesto": 1.0,
+          "dev_actual": 1.0,
+          "aceptada": false,
+          "operador": "base",
+          "motivo": "sin mejora estricta o reservado peor"
+        },
+        {
+          "ciclo": 3,
+          "dev_propuesto": 1.0,
+          "reservado_propuesto": 1.0,
+          "dev_actual": 1.0,
+          "aceptada": false,
+          "operador": "base",
+          "motivo": "sin mejora estricta o reservado peor"
+        },
+        {
+          "ciclo": 4,
+          "dev_propuesto": 1.0,
+          "reservado_propuesto": 1.0,
+          "dev_actual": 1.0,
+          "aceptada": false,
+          "operador": "base",
+          "motivo": "sin mejora estricta o reservado peor"
+        }
+      ],
+      "convergida": true,
+      "aceptadas": 0,
+      "rechazadas": 4,
+      "dev_inicial": 1.0,
+      "dev_final": 1.0,
+      "reservado_final": 1.0,
+      "nuevos_final": 1.0,
+      "novedad_max": 0.0,
+      "capacidades": 4
+    }
+  },
+  "mejor_actual": {
+    "pedidos": {
+      "id": "cap-pedidos-v3",
+      "dev": 0.909091,
+      "reservado": 0.833333,
+      "nuevos": null,
+      "genes": [
+        "fecha_iso",
+        "precio_punto"
+      ]
+    },
+    "contactos": {
+      "id": "cap-contactos-v6",
+      "dev": 1.0,
+      "reservado": 1.0,
+      "nuevos": 1.0,
+      "genes": [
+        "email",
+        "empresa",
+        "telefono"
+      ]
+    }
+  }
+}

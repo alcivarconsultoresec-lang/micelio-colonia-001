@@ -1,0 +1,1692 @@
+{
+  "version": 1,
+  "familia": "pedidos",
+  "capacidades": [
+    {
+      "id": "cap-pedidos-v1",
+      "familia": "pedidos",
+      "version": 1,
+      "codigo": "def main(entrada):\n    import re\n    texto = entrada.get(\"texto\") or \"\"\n    campos = {}\n    m = re.search(r\"pedido\\s*[:#]?\\s*([A-Za-z0-9\\-]+)\", texto, re.I)\n    if m:\n        campos[\"pedido\"] = m.group(1)\n    m = re.search(r\"unidades?\\s*[:=]?\\s*(\\d+)\", texto, re.I)\n    if m:\n        campos[\"unidades\"] = int(m.group(1))\n    return {\"campos\": campos}\n",
+      "hash": "base",
+      "genes": [],
+      "dev": 0.727273,
+      "reservado": 0.666667,
+      "padre": null,
+      "creada": "2026-12-09T19:22:55Z",
+      "operador": "base"
+    },
+    {
+      "id": "cap-pedidos-v2",
+      "familia": "pedidos",
+      "version": 2,
+      "codigo": "def main(entrada):\n    import re\n    texto = entrada.get(\"texto\") or \"\"\n    campos = {}\n    m = re.search(r\"pedido\\s*[:#]?\\s*([A-Za-z0-9\\-]+)\", texto, re.I)\n    if m:\n        campos[\"pedido\"] = m.group(1)\n    m = re.search(r\"unidades?\\s*[:=]?\\s*(\\d+)\", texto, re.I)\n    if m:\n        campos[\"unidades\"] = int(m.group(1))\n# gen:precio_punto\n    m = re.search(r\"precio\\s*[:=]?\\s*(\\d+(?:\\.\\d+)?)\", texto, re.I)\n    if m and \"precio\" not in campos:\n        campos[\"precio\"] = float(m.group(1))\n    return {\"campos\": campos}\n",
+      "hash": "c272938b8c89641b06321beaec12f0f0a97339ffb6c10a5722b0bdf38f4e1861",
+      "genes": [
+        "precio_punto"
+      ],
+      "dev": 0.818182,
+      "reservado": 0.666667,
+      "padre": "cap-pedidos-v1",
+      "padre2": null,
+      "operador": "insertar",
+      "creada": "2026-12-09T19:22:56Z"
+    },
+    {
+      "id": "cap-pedidos-v3",
+      "familia": "pedidos",
+      "version": 3,
+      "codigo": "def main(entrada):\n    import re\n    texto = entrada.get(\"texto\") or \"\"\n    campos = {}\n    m = re.search(r\"pedido\\s*[:#]?\\s*([A-Za-z0-9\\-]+)\", texto, re.I)\n    if m:\n        campos[\"pedido\"] = m.group(1)\n    m = re.search(r\"unidades?\\s*[:=]?\\s*(\\d+)\", texto, re.I)\n    if m:\n        campos[\"unidades\"] = int(m.group(1))\n# gen:precio_punto\n    m = re.search(r\"precio\\s*[:=]?\\s*(\\d+(?:\\.\\d+)?)\", texto, re.I)\n    if m and \"precio\" not in campos:\n        campos[\"precio\"] = float(m.group(1))\n# gen:fecha_iso\n    m = re.search(r\"fecha\\s*[:=]?\\s*(\\d{4}-\\d{2}-\\d{2})\", texto, re.I)\n    if m:\n        campos[\"fecha\"] = m.group(1)\n    return {\"campos\": campos}\n",
+      "hash": "f981cf50124bd9578f23084b2145da2c0590f86e82fb5ed7c420807afc81743e",
+      "genes": [
+        "fecha_iso",
+        "precio_punto"
+      ],
+      "dev": 0.909091,
+      "reservado": 0.833333,
+      "padre": "cap-pedidos-v2",
+      "padre2": null,
+      "operador": "insertar",
+      "creada": "2026-12-09T19:27:54Z"
+    },
+    {
+      "id": "cap-contactos-v1",
+      "familia": "contactos",
+      "version": 1,
+      "codigo": "def main(entrada):\n    import re\n    texto = entrada.get(\"texto\") or \"\"\n    campos = {}\n    m = re.search(r\"nombre\\s*[:=]?\\s*([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)\", texto, re.I)\n    if m:\n        campos[\"nombre\"] = m.group(1)\n    return {\"campos\": campos}\n",
+      "hash": "base",
+      "genes": [],
+      "dev": 0.571429,
+      "reservado": 0.5,
+      "nuevos": 0.5,
+      "padre": null,
+      "operador": "base",
+      "novedad": 0.0,
+      "creada": "2026-12-09T19:49:28Z"
+    },
+    {
+      "id": "cap-contactos-v4",
+      "familia": "contactos",
+      "version": 4,
+      "codigo": "def main(entrada):\n    import re\n    texto = entrada.get(\"texto\") or \"\"\n    campos = {}\n    m = re.search(r\"nombre\\s*[:=]?\\s*([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)\", texto, re.I)\n    if m:\n        campos[\"nombre\"] = m.group(1)\n# gen:empresa\n    m = re.search(r\"empresa\\s*[:=]?\\s*([A-Z][A-Za-z0-9 ]{2,30})\", texto, re.I)\n    if m:\n        campos[\"empresa\"] = m.group(1).strip()\n    return {\"campos\": campos}\n",
+      "hash": "3865890ccd1241ef5c503f484553ed224d903ea4a9a54bac4824278b1b3781ae",
+      "genes": [
+        "empresa"
+      ],
+      "dev": 0.714286,
+      "reservado": 0.5,
+      "nuevos": 0.5,
+      "padre": "cap-contactos-v1",
+      "padre2": null,
+      "operador": "insertar",
+      "novedad": {
+        "estructural": 1.0,
+        "jaccard": 1.0
+      },
+      "creada": "2026-12-09T19:49:29Z"
+    },
+    {
+      "id": "cap-contactos-v5",
+      "familia": "contactos",
+      "version": 5,
+      "codigo": "def main(entrada):\n    import re\n    texto = entrada.get(\"texto\") or \"\"\n    campos = {}\n    m = re.search(r\"nombre\\s*[:=]?\\s*([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)\", texto, re.I)\n    if m:\n        campos[\"nombre\"] = m.group(1)\n# gen:empresa\n    m = re.search(r\"empresa\\s*[:=]?\\s*([A-Z][A-Za-z0-9 ]{2,30})\", texto, re.I)\n    if m:\n        campos[\"empresa\"] = m.group(1).strip()\n# gen:telefono\n    m = re.search(r\"telefono\\s*[:=]?\\s*(\\d{9})\", texto, re.I)\n    if m:\n        campos[\"telefono\"] = m.group(1)\n    return {\"campos\": campos}\n",
+      "hash": "d1d525f1efaee029ae3512c579b9e3fa82362774791ccb3c55a2c15b171f3a7e",
+      "genes": [
+        "empresa",
+        "telefono"
+      ],
+      "dev": 0.857143,
+      "reservado": 0.75,
+      "nuevos": 1.0,
+      "padre": "cap-contactos-v4",
+      "padre2": null,
+      "operador": "insertar",
+      "novedad": {
+        "estructural": 1.0,
+        "jaccard": 0.5
+      },
+      "creada": "2026-12-09T19:49:29Z"
+    },
+    {
+      "id": "cap-contactos-v6",
+      "familia": "contactos",
+      "version": 6,
+      "codigo": "def main(entrada):\n    import re\n    texto = entrada.get(\"texto\") or \"\"\n    campos = {}\n    m = re.search(r\"nombre\\s*[:=]?\\s*([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)\", texto, re.I)\n    if m:\n        campos[\"nombre\"] = m.group(1)\n# gen:empresa\n    m = re.search(r\"empresa\\s*[:=]?\\s*([A-Z][A-Za-z0-9 ]{2,30})\", texto, re.I)\n    if m:\n        campos[\"empresa\"] = m.group(1).strip()\n# gen:telefono\n    m = re.search(r\"telefono\\s*[:=]?\\s*(\\d{9})\", texto, re.I)\n    if m:\n        campos[\"telefono\"] = m.group(1)\n# gen:email\n    m = re.search(r\"([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,})\", texto)\n    if m:\n        campos[\"email\"] = m.group(1)\n    return {\"campos\": campos}\n",
+      "hash": "834839dc2525237e3ad9ab64ce5794a1463b13f345d8a84a3151634261dd5dcd",
+      "genes": [
+        "email",
+        "empresa",
+        "telefono"
+      ],
+      "dev": 1.0,
+      "reservado": 1.0,
+      "nuevos": 1.0,
+      "padre": "cap-contactos-v5",
+      "padre2": null,
+      "operador": "insertar",
+      "novedad": {
+        "estructural": 1.0,
+        "jaccard": 0.333333
+      },
+      "creada": "2026-12-09T19:49:30Z"
+    }
+  ],
+  "historial": [
+    {
+      "cuando": "2026-12-09T19:22:55Z",
+      "evento": "semilla",
+      "capacidad": "cap-pedidos-v1"
+    },
+    {
+      "cuando": "2026-12-09T19:22:56Z",
+      "evento": "mejora",
+      "capacidad": "cap-pedidos-v2",
+      "desde": "cap-pedidos-v1",
+      "operador": "insertar"
+    },
+    {
+      "cuando": "2026-12-09T19:27:54Z",
+      "evento": "mejora",
+      "capacidad": "cap-pedidos-v3",
+      "desde": "cap-pedidos-v2",
+      "operador": "insertar"
+    },
+    {
+      "cuando": "2026-12-09T19:49:26Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 1,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-09T19:49:27Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 2,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-09T19:49:28Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 3,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-09T19:49:28Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 4,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-09T19:49:28Z",
+      "evento": "semilla",
+      "familia": "contactos",
+      "capacidad": "cap-contactos-v1"
+    },
+    {
+      "cuando": "2026-12-09T19:49:29Z",
+      "evento": "mejora",
+      "familia": "contactos",
+      "capacidad": "cap-contactos-v4",
+      "desde": "cap-contactos-v1",
+      "operador": "insertar",
+      "novedad": {
+        "estructural": 1.0,
+        "jaccard": 1.0
+      }
+    },
+    {
+      "cuando": "2026-12-09T19:49:29Z",
+      "evento": "mejora",
+      "familia": "contactos",
+      "capacidad": "cap-contactos-v5",
+      "desde": "cap-contactos-v4",
+      "operador": "insertar",
+      "novedad": {
+        "estructural": 1.0,
+        "jaccard": 0.5
+      }
+    },
+    {
+      "cuando": "2026-12-09T19:49:30Z",
+      "evento": "mejora",
+      "familia": "contactos",
+      "capacidad": "cap-contactos-v6",
+      "desde": "cap-contactos-v5",
+      "operador": "insertar",
+      "novedad": {
+        "estructural": 1.0,
+        "jaccard": 0.333333
+      }
+    },
+    {
+      "cuando": "2026-12-09T19:49:31Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 4,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-09T19:49:31Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 5,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-09T19:49:32Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 6,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-09T19:49:32Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 7,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-09T20:02:46Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 1,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-09T20:02:47Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 2,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-09T20:02:47Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 3,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-09T20:02:48Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 4,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-09T20:02:49Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 1,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-09T20:02:50Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 2,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-09T20:02:51Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 3,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-09T20:02:51Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 4,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-09T20:14:05Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 1,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-09T20:14:06Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 2,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-09T20:14:07Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 3,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-09T20:14:08Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 4,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-09T20:14:09Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 1,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-09T20:14:10Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 2,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-09T20:14:11Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 3,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-09T20:14:12Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 4,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-09T20:24:52Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 1,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-09T20:24:53Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 2,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-09T20:24:54Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 3,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-09T20:24:55Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 4,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-09T20:24:55Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 1,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-09T20:24:56Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 2,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-09T20:24:57Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 3,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-09T20:24:58Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 4,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-09T20:44:07Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 1,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-09T20:44:08Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 2,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-09T20:44:09Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 3,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-09T20:44:10Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 4,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-09T20:44:11Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 1,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-09T20:44:11Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 2,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-09T20:44:12Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 3,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-09T20:44:13Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 4,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-09T21:36:47Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 1,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-09T21:36:47Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 2,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-09T21:36:48Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 3,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-09T21:36:48Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 4,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-09T21:36:49Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 1,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-09T21:36:50Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 2,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-09T21:36:50Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 3,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-09T21:36:51Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 4,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-10T13:21:52Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 1,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-10T13:21:53Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 2,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-10T13:21:54Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 3,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-10T13:21:55Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 4,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-10T13:21:55Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 1,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-10T13:21:56Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 2,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-10T13:21:57Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 3,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-10T13:21:58Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 4,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-10T13:30:28Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 1,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-10T13:30:29Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 2,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-10T13:30:29Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 3,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-10T13:30:30Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 4,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-10T13:30:30Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 1,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-10T13:30:31Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 2,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-10T13:30:32Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 3,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-10T13:30:32Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 4,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-10T13:36:05Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 1,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-10T13:36:06Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 2,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-10T13:36:07Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 3,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-10T13:36:07Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 4,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-10T13:36:08Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 1,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-10T13:36:09Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 2,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-10T13:36:10Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 3,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-10T13:36:11Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 4,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-10T13:46:34Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 1,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-10T13:46:34Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 2,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-10T13:46:35Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 3,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-10T13:46:36Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 4,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-10T13:46:37Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 1,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-10T13:46:38Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 2,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-10T13:46:39Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 3,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-10T13:46:40Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 4,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-10T14:16:49Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 1,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-10T14:16:50Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 2,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-10T14:16:50Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 3,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-10T14:16:51Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 4,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-10T14:16:52Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 1,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-10T14:16:53Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 2,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-10T14:16:54Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 3,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-10T14:16:55Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 4,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-11T07:54:03Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 1,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-11T07:54:04Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 2,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-11T07:54:05Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 3,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-11T07:54:06Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 4,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-11T07:54:07Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 1,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-11T07:54:08Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 2,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-11T07:54:09Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 3,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-11T07:54:10Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 4,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T01:02:38Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 1,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T01:02:39Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 2,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T01:02:40Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 3,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T01:02:41Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 4,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T01:02:42Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 1,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T01:02:43Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 2,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T01:02:44Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 3,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T01:02:44Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 4,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T01:54:53Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 1,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T01:54:54Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 2,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T01:54:55Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 3,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T01:54:56Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 4,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T01:54:57Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 1,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T01:54:58Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 2,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T01:54:58Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 3,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T01:54:59Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 4,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T01:56:36Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 1,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T01:56:37Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 2,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T01:56:38Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 3,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T01:56:39Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 4,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T01:56:40Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 1,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T01:56:40Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 2,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T01:56:41Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 3,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T01:56:42Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 4,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T02:18:15Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 1,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T02:18:16Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 2,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T02:18:17Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 3,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T02:18:18Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 4,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T02:18:19Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 1,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T02:18:20Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 2,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T02:18:21Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 3,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T02:18:22Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 4,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T02:19:44Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 1,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T02:19:45Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 2,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T02:19:45Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 3,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T02:19:46Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 4,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T02:19:47Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 1,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T02:19:47Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 2,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T02:19:48Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 3,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T02:19:48Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 4,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T02:46:25Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 1,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T02:46:26Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 2,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T02:46:26Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 3,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T02:46:27Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 4,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T02:46:27Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 1,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T02:46:28Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 2,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T02:46:29Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 3,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T02:46:29Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 4,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T02:56:37Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 1,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T02:56:37Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 2,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T02:56:38Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 3,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T02:56:39Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 4,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T02:56:39Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 1,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T02:56:40Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 2,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T02:56:40Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 3,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T02:56:41Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 4,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T02:58:29Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 1,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T02:58:30Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 2,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T02:58:31Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 3,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T02:58:32Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 4,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T02:58:33Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 1,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T02:58:34Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 2,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T02:58:34Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 3,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T02:58:35Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 4,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T02:59:50Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 1,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T02:59:50Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 2,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T02:59:51Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 3,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T02:59:51Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 4,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T02:59:52Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 1,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T02:59:52Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 2,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T02:59:53Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 3,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T02:59:54Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 4,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T03:11:05Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 1,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T03:11:06Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 2,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T03:11:06Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 3,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T03:11:07Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 4,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T03:11:08Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 1,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T03:11:08Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 2,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T03:11:09Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 3,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T03:11:09Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 4,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T03:19:47Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 1,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T03:19:48Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 2,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T03:19:48Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 3,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T03:19:49Z",
+      "evento": "rechazo",
+      "familia": "pedidos",
+      "ciclo": 4,
+      "dev_propuesto": 0.909091,
+      "reservado_propuesto": 0.833333
+    },
+    {
+      "cuando": "2026-12-12T03:19:50Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 1,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T03:19:50Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 2,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T03:19:51Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 3,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    },
+    {
+      "cuando": "2026-12-12T03:19:52Z",
+      "evento": "rechazo",
+      "familia": "contactos",
+      "ciclo": 4,
+      "dev_propuesto": 1.0,
+      "reservado_propuesto": 1.0
+    }
+  ],
+  "ultima_ejecucion": "2026-12-12T03:19:52Z",
+  "mejor_actual": {
+    "pedidos": {
+      "id": "cap-pedidos-v3",
+      "dev": 0.909091,
+      "reservado": 0.833333,
+      "nuevos": null,
+      "genes": [
+        "fecha_iso",
+        "precio_punto"
+      ]
+    },
+    "contactos": {
+      "id": "cap-contactos-v6",
+      "dev": 1.0,
+      "reservado": 1.0,
+      "nuevos": 1.0,
+      "genes": [
+        "email",
+        "empresa",
+        "telefono"
+      ]
+    }
+  }
+}

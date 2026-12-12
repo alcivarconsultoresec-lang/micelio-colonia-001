@@ -1,0 +1,125 @@
+{
+  "id": "EXP-FAMILIAS-20261212T031936Z",
+  "fecha": "2026-12-12T03:19:45Z",
+  "hipotesis": "La seleccion por utilidad medida supera a un control sin seleccion y no es peor que un control que repara, en dos familias distintas.",
+  "diseno": {
+    "familias": [
+      "pedidos",
+      "contactos"
+    ],
+    "semillas": [
+      2026,
+      7,
+      11
+    ],
+    "generaciones": 5,
+    "mutantes_por_generacion": 4,
+    "operadores": [
+      "insertar",
+      "eliminar",
+      "romper",
+      "parametrizar",
+      "reparar (solo control)"
+    ],
+    "presupuesto_igualado": 20
+  },
+  "resumen": {
+    "pedidos": {
+      "base": 0.666667,
+      "seleccion_media": 0.888889,
+      "seleccion_sd": 0.096225,
+      "aleatorio_media": 0.277778,
+      "reparacion_media": 0.611111,
+      "nuevos_media": 0.777778,
+      "pares": [
+        {
+          "semilla": 2026,
+          "seleccion": 0.833333,
+          "nuevos": 0.666667
+        },
+        {
+          "semilla": 7,
+          "seleccion": 0.833333,
+          "nuevos": 0.666667
+        },
+        {
+          "semilla": 11,
+          "seleccion": 1.0,
+          "nuevos": 1.0
+        }
+      ],
+      "victorias_aleatorio": 3,
+      "victorias_reparacion": 2
+    },
+    "contactos": {
+      "base": 0.5,
+      "seleccion_media": 0.916667,
+      "seleccion_sd": 0.144338,
+      "aleatorio_media": 0.25,
+      "reparacion_media": 0.25,
+      "nuevos_media": 1.0,
+      "pares": [
+        {
+          "semilla": 2026,
+          "seleccion": 1.0,
+          "nuevos": 1.0
+        },
+        {
+          "semilla": 7,
+          "seleccion": 1.0,
+          "nuevos": 1.0
+        },
+        {
+          "semilla": 11,
+          "seleccion": 0.75,
+          "nuevos": 1.0
+        }
+      ],
+      "victorias_aleatorio": 3,
+      "victorias_reparacion": 3
+    }
+  },
+  "ganadora": {
+    "familia": "contactos",
+    "herramienta": "familia-contactos",
+    "hash": "63f940f0ab5c8734b8623b1e8e84897fb1619876ccd565b4e75ff138316a2695",
+    "reservado": 1.0,
+    "nuevos": 1.0
+  },
+  "transferencia": {
+    "ok": true,
+    "ejecutada_en_destino": true,
+    "verificada": true,
+    "duracion_ms": 16
+  },
+  "checkpoint": {
+    "ciclo": 1,
+    "actualizado": "2026-12-12T03:19:45Z",
+    "ultimo_resultado": {
+      "herramientas": 1
+    }
+  },
+  "operadores_vistos": [
+    "eliminar",
+    "insertar",
+    "parametrizar",
+    "romper"
+  ],
+  "condiciones": {
+    "1_operador_parametros_usado": true,
+    "2_operador_reparar_usado": true,
+    "3_dos_familias": true,
+    "4_seleccion_supera_aleatorio": true,
+    "5_seleccion_no_peor_que_reparacion": true,
+    "6_mejora_sobre_base": true,
+    "7_mayoria_semillas": true,
+    "8_generaliza_nuevos": true,
+    "9_transmitida": true,
+    "10_persistencia": true,
+    "11_sin_api": true,
+    "12_distribucion_reportada": true
+  },
+  "cumplidas": 12,
+  "total": 12,
+  "veredicto": "parametros_y_reparacion_funcional"
+}

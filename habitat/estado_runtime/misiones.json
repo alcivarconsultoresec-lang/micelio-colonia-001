@@ -1,0 +1,305 @@
+{
+  "misiones": [
+    {
+      "id": "mis-1",
+      "tipo": "programar_extraccion",
+      "colonia": "col-5a67a6ff",
+      "parametros": {},
+      "estado": "completada",
+      "creada": "2026-12-12T03:19:25Z",
+      "intentos": 1,
+      "resultado": {
+        "ok": true,
+        "herramienta": "extraer-fb00495de6",
+        "verificacion": {
+          "ok": true,
+          "resultados": [
+            {
+              "caso": "extrae campos simples",
+              "ok": true,
+              "obtenido": {
+                "campos": {
+                  "pedido": "A-17",
+                  "unidades": 3,
+                  "precio": 12.5
+                },
+                "campos_encontrados": [
+                  "pedido",
+                  "precio",
+                  "unidades"
+                ]
+              },
+              "error": null
+            },
+            {
+              "caso": "texto sin campos",
+              "ok": true,
+              "obtenido": {
+                "campos": {},
+                "campos_encontrados": []
+              },
+              "error": null
+            }
+          ]
+        },
+        "hash": "65b020991367f4a98d2b7ed52772d0ea516d29f8e856e05a72c77d3480e59d95"
+      },
+      "completada": "2026-12-12T03:19:26Z"
+    },
+    {
+      "id": "mis-2",
+      "tipo": "programar_clasificacion",
+      "colonia": "col-b5336d64",
+      "parametros": {},
+      "estado": "completada",
+      "creada": "2026-12-12T03:19:25Z",
+      "intentos": 1,
+      "resultado": {
+        "ok": true,
+        "herramienta": "clasificar-5900cf4088",
+        "verificacion": {
+          "ok": true,
+          "resultados": [
+            {
+              "caso": "clasifica factura",
+              "ok": true,
+              "obtenido": {
+                "categoria": "factura",
+                "puntajes": {
+                  "factura": 3,
+                  "pedido": 0,
+                  "incidencia": 0
+                }
+              },
+              "error": null
+            },
+            {
+              "caso": "clasifica incidencia",
+              "ok": true,
+              "obtenido": {
+                "categoria": "incidencia",
+                "puntajes": {
+                  "factura": 0,
+                  "pedido": 1,
+                  "incidencia": 2
+                }
+              },
+              "error": null
+            }
+          ]
+        },
+        "hash": "7e8618b0df89e3db738a53427308573e343a532ebee9dbc127f86d0beb4b35a6"
+      },
+      "completada": "2026-12-12T03:19:26Z"
+    },
+    {
+      "id": "mis-3",
+      "tipo": "transferir",
+      "colonia": "col-4a425cc6",
+      "parametros": {
+        "origen": "col-5a67a6ff",
+        "herramienta": "extraer-fb00495de6"
+      },
+      "estado": "completada",
+      "creada": "2026-12-12T03:19:26Z",
+      "intentos": 1,
+      "resultado": {
+        "ok": true,
+        "ejecutada_en_destino": true,
+        "verificada": true,
+        "duracion_ms": 22
+      },
+      "completada": "2026-12-12T03:19:26Z"
+    },
+    {
+      "id": "mis-4",
+      "tipo": "transferir",
+      "colonia": "col-4a425cc6",
+      "parametros": {
+        "origen": "col-b5336d64",
+        "herramienta": "clasificar-5900cf4088"
+      },
+      "estado": "completada",
+      "creada": "2026-12-12T03:19:26Z",
+      "intentos": 1,
+      "resultado": {
+        "ok": true,
+        "ejecutada_en_destino": true,
+        "verificada": true,
+        "duracion_ms": 16
+      },
+      "completada": "2026-12-12T03:19:26Z"
+    },
+    {
+      "id": "mis-5",
+      "tipo": "componer",
+      "colonia": "col-4a425cc6",
+      "parametros": {
+        "extraer": "extraer-fb00495de6",
+        "clasificar": "clasificar-5900cf4088"
+      },
+      "estado": "completada",
+      "creada": "2026-12-12T03:19:26Z",
+      "intentos": 1,
+      "resultado": {
+        "ok": true,
+        "herramienta": "componer-9765d17227",
+        "dependencias": [
+          "extraer-fb00495de6",
+          "clasificar-5900cf4088"
+        ],
+        "verificacion": {
+          "ok": true,
+          "resultados": [
+            {
+              "caso": "compuesta sobre factura",
+              "ok": true,
+              "obtenido": {
+                "campos": {
+                  "pedido": "B-9",
+                  "unidades": 4,
+                  "precio": 20.0
+                },
+                "categoria": "factura",
+                "puntajes": {
+                  "factura": 2,
+                  "pedido": 1,
+                  "incidencia": 0
+                },
+                "estructura": {
+                  "documento": "B-9",
+                  "campos": 3
+                }
+              },
+              "error": null
+            }
+          ]
+        },
+        "hash": "c4b61fd4e1a0a124d252b2285ac2ad00c9830e2febe34f721f7272e18de39cac"
+      },
+      "completada": "2026-12-12T03:19:26Z"
+    },
+    {
+      "id": "mis-6",
+      "tipo": "transferir",
+      "colonia": "col-2060986d",
+      "parametros": {
+        "origen": "col-4a425cc6",
+        "herramienta": "componer-9765d17227"
+      },
+      "estado": "completada",
+      "creada": "2026-12-12T03:19:26Z",
+      "intentos": 1,
+      "resultado": {
+        "ok": true,
+        "ejecutada_en_destino": true,
+        "verificada": true,
+        "duracion_ms": 17
+      },
+      "completada": "2026-12-12T03:19:26Z"
+    },
+    {
+      "id": "mis-7",
+      "tipo": "usar",
+      "colonia": "col-2060986d",
+      "parametros": {
+        "herramienta": "componer-9765d17227",
+        "entrada": {
+          "texto": "pedido: Z-42 unidades: 7 precio: 3,75"
+        }
+      },
+      "estado": "completada",
+      "creada": "2026-12-12T03:19:26Z",
+      "intentos": 1,
+      "resultado": {
+        "ok": true,
+        "salida": {
+          "campos": {
+            "pedido": "Z-42",
+            "unidades": 7,
+            "precio": 3.75
+          },
+          "categoria": "pedido",
+          "puntajes": {
+            "factura": 0,
+            "pedido": 1,
+            "incidencia": 0
+          },
+          "estructura": {
+            "documento": "Z-42",
+            "campos": 3
+          }
+        },
+        "error": null,
+        "ms": 17
+      },
+      "completada": "2026-12-12T03:19:26Z"
+    },
+    {
+      "id": "mis-8",
+      "tipo": "usar",
+      "colonia": "col-2060986d",
+      "parametros": {
+        "herramienta": "componer-9765d17227",
+        "entrada": {
+          "texto": "Aviso de averia en la entrega"
+        }
+      },
+      "estado": "completada",
+      "creada": "2026-12-12T03:19:26Z",
+      "intentos": 1,
+      "resultado": {
+        "ok": true,
+        "salida": {
+          "campos": {},
+          "categoria": "incidencia",
+          "puntajes": {
+            "factura": 0,
+            "pedido": 1,
+            "incidencia": 1
+          },
+          "estructura": {
+            "documento": null,
+            "campos": 0
+          }
+        },
+        "error": null,
+        "ms": 16
+      },
+      "completada": "2026-12-12T03:19:26Z"
+    },
+    {
+      "id": "mis-9",
+      "tipo": "usar",
+      "colonia": "col-2060986d",
+      "parametros": {
+        "herramienta": "componer-9765d17227",
+        "entrada": {
+          "texto": "Factura con IVA e importe total por 250"
+        }
+      },
+      "estado": "completada",
+      "creada": "2026-12-12T03:19:26Z",
+      "intentos": 1,
+      "resultado": {
+        "ok": true,
+        "salida": {
+          "campos": {},
+          "categoria": "factura",
+          "puntajes": {
+            "factura": 3,
+            "pedido": 0,
+            "incidencia": 0
+          },
+          "estructura": {
+            "documento": null,
+            "campos": 0
+          }
+        },
+        "error": null,
+        "ms": 16
+      },
+      "completada": "2026-12-12T03:19:26Z"
+    }
+  ]
+}

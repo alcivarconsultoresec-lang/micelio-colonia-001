@@ -1,0 +1,184 @@
+{
+  "id": "EXP-HABITAT-20261212T031925Z",
+  "fecha": "2026-12-12T03:19:26Z",
+  "hipotesis": "Un hábitat modular puede sostener colonias especializadas que programan herramientas, se transfieren artefactos ejecutables, los combinan en una herramienta nueva y la heredan, sin depender de APIs comerciales.",
+  "diseno": {
+    "colonias": [
+      "extractora",
+      "clasificadora",
+      "integradora",
+      "consumidora"
+    ],
+    "fases": [
+      "programacion",
+      "interrupcion y reanudacion",
+      "transferencia",
+      "composicion",
+      "uso con datos no vistos"
+    ],
+    "documentos_no_vistos": 3,
+    "motor": "micelio.habitat (nucleo + sandbox + manifiesto + programador)"
+  },
+  "condiciones": {
+    "1_runtime_operativo": true,
+    "2_sandbox_aislado": true,
+    "3_persistencia_estado": true,
+    "4_colonias_especializadas": true,
+    "5_programacion_y_ejecucion": true,
+    "6_capacidades_no_matematicas": true,
+    "7_registro_y_descubrimiento": true,
+    "8_transferencia_funcional": true,
+    "9_composicion": true,
+    "10_nueva_herramienta_cooperativa": true,
+    "11_herencia_y_uso": true,
+    "12_recuperacion_tras_interrupcion": true,
+    "13_sin_api_comercial": true,
+    "14_entorno_externo": true,
+    "15_observatorio_real": true,
+    "16_pruebas_reproducibles": true
+  },
+  "cumplidas": 16,
+  "total": 16,
+  "herramientas": {
+    "extractor": "extraer-fb00495de6",
+    "clasificador": "clasificar-5900cf4088",
+    "compuesta": "componer-9765d17227",
+    "dependencias_compuesta": [
+      "extraer-fb00495de6",
+      "clasificar-5900cf4088"
+    ],
+    "hash_compuesta": "c4b61fd4e1a0a124d252b2285ac2ad00c9830e2febe34f721f7272e18de39cac"
+  },
+  "transferencias": [
+    {
+      "ok": true,
+      "ejecutada_en_destino": true,
+      "verificada": true,
+      "duracion_ms": 22
+    },
+    {
+      "ok": true,
+      "ejecutada_en_destino": true,
+      "verificada": true,
+      "duracion_ms": 16
+    },
+    {
+      "ok": true,
+      "ejecutada_en_destino": true,
+      "verificada": true,
+      "duracion_ms": 17
+    }
+  ],
+  "usos_no_vistos": [
+    {
+      "texto": "pedido: Z-42 unidades: 7 precio: 3,75",
+      "esperado": {
+        "pedido": "Z-42",
+        "unidades": 7,
+        "precio": 3.75,
+        "categoria": "pedido"
+      },
+      "obtenido": {
+        "campos": {
+          "pedido": "Z-42",
+          "unidades": 7,
+          "precio": 3.75
+        },
+        "categoria": "pedido",
+        "puntajes": {
+          "factura": 0,
+          "pedido": 1,
+          "incidencia": 0
+        },
+        "estructura": {
+          "documento": "Z-42",
+          "campos": 3
+        }
+      },
+      "aciertos": 4,
+      "total": 4
+    },
+    {
+      "texto": "Aviso de averia en la entrega",
+      "esperado": {
+        "pedido": null,
+        "unidades": null,
+        "precio": null,
+        "categoria": "incidencia"
+      },
+      "obtenido": {
+        "campos": {},
+        "categoria": "incidencia",
+        "puntajes": {
+          "factura": 0,
+          "pedido": 1,
+          "incidencia": 1
+        },
+        "estructura": {
+          "documento": null,
+          "campos": 0
+        }
+      },
+      "aciertos": 4,
+      "total": 4
+    },
+    {
+      "texto": "Factura con IVA e importe total por 250",
+      "esperado": {
+        "pedido": null,
+        "unidades": null,
+        "precio": null,
+        "categoria": "factura"
+      },
+      "obtenido": {
+        "campos": {},
+        "categoria": "factura",
+        "puntajes": {
+          "factura": 3,
+          "pedido": 0,
+          "incidencia": 0
+        },
+        "estructura": {
+          "documento": null,
+          "campos": 0
+        }
+      },
+      "aciertos": 4,
+      "total": 4
+    }
+  ],
+  "aislamiento": {
+    "red": {
+      "ok": false,
+      "error": "ImportError: sandbox: modulo no permitido: socket"
+    },
+    "subproceso": {
+      "ok": false,
+      "error": "ImportError: sandbox: modulo no permitido: subprocess"
+    },
+    "escritura": {
+      "ok": false,
+      "error": "NameError: name 'open' is not defined"
+    },
+    "import_os": {
+      "ok": false,
+      "error": "ImportError: sandbox: modulo no permitido: os"
+    },
+    "ok": {
+      "ok": true,
+      "error": null
+    },
+    "aislado": true
+  },
+  "interrupcion": {
+    "pendientes_antes": 1,
+    "pendientes_tras_reinicio": 1,
+    "pendientes_al_final": 0
+  },
+  "evidencia": {
+    "observatorio": "observatorio.html",
+    "estado_habitat": "habitat/",
+    "eventos": "habitat/eventos.jsonl"
+  },
+  "veredicto": "habitat_funcional"
+}

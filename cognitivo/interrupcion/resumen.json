@@ -1,0 +1,79 @@
+{
+  "estado_json": "experimentos/cognitivo/interrupcion/estado.json",
+  "generaciones": 10,
+  "colonias_vivas": 3,
+  "habitats_ocupados": [
+    "cognitivo",
+    "cruce",
+    "ladera"
+  ],
+  "habitats_totales": 6,
+  "colonias_fundadas": 1,
+  "extinciones": 0,
+  "expansiones": 0,
+  "migraciones": 7,
+  "aptitud_media_final": 0.686518,
+  "duracion_s": 0.0,
+  "serie": [
+    {
+      "gen": 1,
+      "colonias": 3,
+      "habitats": 3,
+      "espacios": 6
+    },
+    {
+      "gen": 2,
+      "colonias": 3,
+      "habitats": 3,
+      "espacios": 6
+    },
+    {
+      "gen": 3,
+      "colonias": 3,
+      "habitats": 3,
+      "espacios": 6
+    },
+    {
+      "gen": 4,
+      "colonias": 3,
+      "habitats": 3,
+      "espacios": 6
+    },
+    {
+      "gen": 5,
+      "colonias": 3,
+      "habitats": 3,
+      "espacios": 6
+    },
+    {
+      "gen": 6,
+      "colonias": 3,
+      "habitats": 3,
+      "espacios": 6
+    },
+    {
+      "gen": 7,
+      "colonias": 3,
+      "habitats": 3,
+      "espacios": 6
+    },
+    {
+      "gen": 8,
+      "colonias": 3,
+      "habitats": 3,
+      "espacios": 6
+    },
+    {
+      "gen": 9,
+      "colonias": 3,
+      "habitats": 3,
+      "espacios": 6
+    },
+    {
+      "gen": 10,
+      "colonias": 3,
+      "habitats": 3,
+      "espacios": 6
+    }
+  ]
+}
