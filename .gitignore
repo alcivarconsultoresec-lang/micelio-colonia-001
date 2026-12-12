@@ -30,3 +30,9 @@ experimentos/trading/
 *.whl
 experimentos/commodities/
 experimentos/organismo/
+
+# Runtime local Freqtrade / dashboard
+runtime/
+dashboard/
+user_data/*.sqlite
+user_data/*.json.backup
