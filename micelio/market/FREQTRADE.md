@@ -78,3 +78,33 @@ La validación de integración debe distinguir tres estados:
    resultado.
 
 El estado 1 no debe presentarse como si demostrara los estados 2 o 3.
+
+
+## Bucle de esporas conectado (Q-learning → Freqtrade → recompensa)
+
+El bucle experimental está en `micelio.market.freqtrade_colonia`.
+Dos esporas independientes gestionan BTC/USDT y ETH/USDT:
+
+```bash
+MICELIO_FREQTRADE_URL=http://127.0.0.1:8081 \
+MICELIO_FREQTRADE_USER=micelio \
+MICELIO_FREQTRADE_PASSWORD=<contraseña> \
+python -m micelio.market.freqtrade_colonia
+```
+
+Cada espora:
+- observa bid/ask públicos y codifica tendencia/spread como estado;
+- elige WAIT o BUY cuando está FLAT, WAIT o CLOSE cuando tiene su posición;
+- solo abre LONG en Spot, con stake fijo configurable (por defecto 50 USDT);
+- identifica sus operaciones mediante `entry_tag` propio;
+- consulta el historial de Freqtrade y aprende usando `profit_abs` del trade cerrado;
+- persiste su tabla Q y el registro de operaciones procesadas en `.runs/freqtrade-colonia/`.
+
+La política no entrena con P&L inventado ni con el precio de pantalla: la recompensa
+se obtiene del trade cerrado que Freqtrade devuelve por su API. Las órdenes,
+fills, comisiones, posiciones y P&L pertenecen al simulador externo.
+
+Para una prueba breve, ejecutar el módulo en un entorno Freqtrade configurado en
+dry-run. No ejecutar dos instancias de la colonia simultáneamente sobre la misma
+wallet. El experimento no demuestra rentabilidad; demuestra el circuito de
+decisión, ejecución simulada y realimentación de aprendizaje.
