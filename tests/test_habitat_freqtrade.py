@@ -1,0 +1,91 @@
+"""Pruebas de integración del hábitat central con Freqtrade."""
+import os
+import tempfile
+import unittest
+
+from micelio.habitat.freqtrade import HabitatFreqtrade
+
+
+class ClienteMercadoFalso:
+    def __init__(self):
+        self.open = {}
+
+    def estado(self):
+        return {"conectado": True, "dry_run": True, "estado": "running"}
+
+    def _exigir_simulacion(self):
+        return {
+            "dry_run": True, "runmode": "dry_run", "state": "running",
+            "force_entry_enable": True, "trading_mode": "spot",
+            "short_allowed": False,
+        }
+
+    def _request(self, path, method="GET", payload=None):
+        if path == "/whitelist":
+            return {"whitelist": ["BTC/USDT", "ETH/USDT"]}
+        if path == "/status":
+            return list(self.open.values())
+        if path == "/trades":
+            return {"trades": []}
+        raise AssertionError(path)
+
+    def abrir(self, pair, stake_amount, tag, side="long"):
+        trade_id = 41 if pair == "BTC/USDT" else 42
+        self.open[pair] = {
+            "trade_id": trade_id, "pair": pair,
+            "enter_tag": tag, "is_open": True,
+        }
+        return {"trade_id": trade_id}
+
+    def cerrar(self, trade_id):
+        return {"result": "exit queued"}
+
+
+class HabitatFreqtradeTests(unittest.TestCase):
+    def test_registra_dos_colonias_no_duplica_al_reiniciar(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            client = ClienteMercadoFalso()
+            first = HabitatFreqtrade(tmp, client=client)
+            ids = dict(first.mapa)
+            self.assertEqual(len(first.habitat.colonias()), 2)
+            second = HabitatFreqtrade(tmp, client=client)
+            self.assertEqual(second.mapa, ids)
+            self.assertEqual(len(second.habitat.colonias()), 2)
+
+    def test_ciclo_registra_eventos_y_checkpoint_en_habitat(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            app = HabitatFreqtrade(tmp, client=ClienteMercadoFalso())
+            alfa, beta = app.colonia.esporas
+            alfa.epsilon = beta.epsilon = 0.0
+            state = alfa.state(100.0, 100.01)
+            alfa.q[state] = {"WAIT": -1.0, "BUY": 2.0, "CLOSE": -1.0}
+            checkpoint = app.ciclo({
+                "BTCUSDT": (100.0, 100.01),
+                "ETHUSDT": (200.0, 200.01),
+            })
+            self.assertEqual(checkpoint["ciclo"], 1)
+            self.assertEqual(len(checkpoint["ultimo_resultado"]), 2)
+            self.assertEqual(alfa.entries, 1)
+            self.assertTrue(any(
+                event["tipo"] == "freqtrade_espora"
+                for event in app.habitat.eventos()
+            ))
+            self.assertTrue(os.path.exists(
+                os.path.join(tmp, "integraciones", "freqtrade", "colonias.json")
+            ))
+
+    def test_estado_y_observatorio_exponen_habitat_y_mercado(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            app = HabitatFreqtrade(tmp, client=ClienteMercadoFalso())
+            state = app.estado()
+            self.assertEqual(state["totales"]["colonias"], 2)
+            self.assertEqual(state["mercado"]["plataforma"], "Freqtrade")
+            self.assertEqual(len(state["mercado"]["esporas"]), 2)
+            destination = os.path.join(tmp, "observatorio.html")
+            app.generar_observatorio(destination, consultar_plataforma=False)
+            self.assertTrue(os.path.exists(destination))
+            self.assertIn("MICELIO", open(destination, encoding="utf-8").read())
+
+
+if ( __name__ == "__main__" ):
+    unittest.main()
