@@ -75,6 +75,7 @@ class ColoniaFreqtradeTests(unittest.TestCase):
             spore = EsporaFreqtrade("alfa", "BTC/USDT", "BTCUSDT",
                                     state_dir=tmp, epsilon=0.0)
             spore.pending_state = "warming|normal"
+            spore.pending_exit_state = "warming|normal"
             spore.pending_trade_id = 41
             client.open_trades = [{
                 "trade_id": 41, "pair": "BTC/USDT",
@@ -86,10 +87,12 @@ class ColoniaFreqtradeTests(unittest.TestCase):
             self.assertEqual(client.orders[-1][0], "exit")
             # El siguiente ciclo lee el trade cerrado desde Freqtrade y aprende.
             spore._learn_closed_trades(client)
-            self.assertEqual(spore.updates, 1)
-            self.assertAlmostEqual(spore.q["warming|normal"]["BUY"], -0.725)
+            self.assertEqual(spore.updates, 2)
+            self.assertAlmostEqual(spore.q["warming|normal"]["CLOSE"], 1.975)
+            self.assertAlmostEqual(spore.q["warming|normal"]["BUY"], -0.99)
             self.assertIn("41", spore.seen_trade_ids)
             self.assertIsNone(spore.pending_state)
+            self.assertIsNone(spore.pending_exit_state)
 
     def test_ignora_trades_de_otra_espora(self):
         with tempfile.TemporaryDirectory() as tmp:
