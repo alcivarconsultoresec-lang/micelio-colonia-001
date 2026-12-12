@@ -103,6 +103,11 @@ class HabitatFreqtradeTests(unittest.TestCase):
             capacidades = reanudado.habitat.capacidades_de(colonia_id)
             self.assertEqual(len(capacidades), 1)
             self.assertEqual(reanudado.estado()["misiones"]["pendientes"], 0)
+            diario = os.path.join(tmp, "chronos", "diario.jsonl")
+            self.assertTrue(os.path.isfile(diario))
+            with open(diario, encoding="utf-8") as handle:
+                registros = [linea for linea in handle if linea.strip()]
+            self.assertTrue(any('"paso": "despachar"' in linea for linea in registros))
 
 
 if ( __name__ == "__main__" ):

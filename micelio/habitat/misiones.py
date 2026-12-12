@@ -8,7 +8,7 @@ import json
 import os
 import time
 
-from . import programador
+from . import programador, chronos
 
 
 def _fecha():
@@ -20,6 +20,7 @@ class Planificador:
         self.habitat = habitat
         self.ruta = os.path.join(habitat.raiz, "misiones.json")
         self._misiones = self._leer()
+        self.diario = chronos.Diario(os.path.join(habitat.raiz, "chronos", "diario.jsonl"))
 
     def _leer(self):
         try:
@@ -60,7 +61,11 @@ class Planificador:
         mision["estado"] = "ejecutando"
         self._guardar()
         try:
-            resultado = self._despachar(mision)
+            # Si el proceso cayó después de ejecutar el paso pero antes de
+            # guardar misiones.json, el diario evita repetir sus efectos.
+            resultado = self.diario.ejecutar(
+                mision["id"], "despachar", lambda: self._despachar(mision), []
+            )
             mision["estado"] = "completada" if resultado.get("ok") else "fallida"
             mision["resultado"] = resultado
             mision["completada"] = _fecha()
