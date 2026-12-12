@@ -108,3 +108,38 @@ Para una prueba breve, ejecutar el módulo en un entorno Freqtrade configurado e
 dry-run. No ejecutar dos instancias de la colonia simultáneamente sobre la misma
 wallet. El experimento no demuestra rentabilidad; demuestra el circuito de
 decisión, ejecución simulada y realimentación de aprendizaje.
+
+
+## Integración con el núcleo del hábitat MICELIO
+
+La colonia de mercado ya no tiene que ejecutarse como organismo paralelo. El
+adaptador `micelio.habitat.freqtrade.HabitatFreqtrade` registra las esporas
+dentro del núcleo persistente `Habitat`:
+
+- crea o recupera las colonias especializadas `espora-alfa` y `espora-beta`;
+- conserva el identificador de cada colonia y su identidad de espora;
+- delega las decisiones y órdenes en `ColoniaFreqtrade` (sin duplicar el motor);
+- registra cada ciclo en el diario de eventos y en el checkpoint del hábitat;
+- cuando detecta nuevas actualizaciones Q procedentes de operaciones cerradas,
+  escribe una lección en la memoria de la colonia y publica el resultado en el
+  tablero compartido;
+- expone un estado combinado del hábitat y del mercado y puede generar el
+  observatorio HTML existente.
+
+Ejemplo de arranque desde Python:
+
+```python
+from micelio.habitat.freqtrade import HabitatFreqtrade
+
+organismo = HabitatFreqtrade(".runs/habitat-freqtrade")
+print(organismo.estado())
+organismo.ciclo()  # una ronda; el adaptador consulta el mercado y Freqtrade
+organismo.generar_observatorio(".runs/habitat-freqtrade/observatorio.html")
+```
+
+La raíz del hábitat conserva identidades, memorias, eventos y checkpoints.
+Las tablas Q y el registro de operaciones procesadas permanecen en el subdirectorio
+de integración de Freqtrade, bajo esa misma raíz. La integración no declara
+todavía conectados Planificador, CHRONOS, GAME-001, Stress Lab, cooperación entre
+esporas ni adquisición de herramientas: esos son los siguientes órganos a
+integrar, no capacidades que deban darse por conectadas.
