@@ -1,0 +1,45 @@
+services:
+  freqtrade:
+    image: freqtradeorg/freqtrade:stable
+    container_name: micelio-freqtrade
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "-c"]
+    command: >
+      python /freqtrade/user_data/render_config.py &&
+      freqtrade trade --config /freqtrade/user_data/config.runtime.json
+      --strategy MicelioIdleStrategy
+      --strategy-path /freqtrade/user_data/strategies
+    volumes:
+      - ./user_data:/freqtrade/user_data
+    ports:
+      - "127.0.0.1:8081:8080"
+    env_file: .env
+    healthcheck:
+      test: ["CMD-SHELL", "python -c "import urllib.request; urllib.request.urlopen(\"http://127.0.0.1:8080/api/v1/ping\", timeout=3)""]
+      interval: 20s
+      timeout: 5s
+      retries: 15
+      start_period: 90s
+
+  micelio:
+    build:
+      context: .
+      dockerfile: Dockerfile.micelio
+    container_name: micelio-colonia-trading
+    restart: unless-stopped
+    depends_on:
+      freqtrade:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      MICELIO_FREQTRADE_URL: http://freqtrade:8080
+      MICELIO_FREQTRADE_USER: micelio
+      MICELIO_FREQTRADE_PASSWORD: ${FT_API_PASSWORD}
+      MICELIO_FREQTRADE_STATE: /app/.runs/freqtrade-colonia
+      MICELIO_HABITAT_DIR: /app/.runs/habitat-freqtrade
+      MICELIO_DASHBOARD_DIR: /app/dashboard
+    volumes:
+      - ./runtime:/app/.runs
+      - ./dashboard:/app/dashboard
+    ports:
+      - "127.0.0.1:8899:8899"

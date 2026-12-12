@@ -8,7 +8,7 @@ import json
 import os
 import time
 
-from . import programador
+from . import programador, chronos
 
 
 def _fecha():
@@ -20,6 +20,7 @@ class Planificador:
         self.habitat = habitat
         self.ruta = os.path.join(habitat.raiz, "misiones.json")
         self._misiones = self._leer()
+        self.diario = chronos.Diario(os.path.join(habitat.raiz, "chronos", "diario.jsonl"))
 
     def _leer(self):
         try:
@@ -60,7 +61,11 @@ class Planificador:
         mision["estado"] = "ejecutando"
         self._guardar()
         try:
-            resultado = self._despachar(mision)
+            # Si el proceso cayó después de ejecutar el paso pero antes de
+            # guardar misiones.json, el diario evita repetir sus efectos.
+            resultado = self.diario.ejecutar(
+                mision["id"], "despachar", lambda: self._despachar(mision), []
+            )
             mision["estado"] = "completada" if resultado.get("ok") else "fallida"
             mision["resultado"] = resultado
             mision["completada"] = _fecha()
@@ -134,6 +139,67 @@ class Planificador:
             return {"ok": verificacion["ok"], "herramienta": compuesta.id,
                     "dependencias": compuesta.dependencias,
                     "verificacion": verificacion, "hash": compuesta.hash}
+        if tipo == "estres_ejecutar":
+            # Reutiliza el Stress Lab general existente; no lo reemplaza por
+            # una prueba reducida. Los datos completos quedan en la colonia.
+            from . import estres
+            directorio = os.path.join(
+                self.habitat._dir_colonia(colonia), "experimentos", "estres"
+            )
+            semillas = int(parametros.get("semillas", 2))
+            if semillas < 1:
+                return {"ok": False, "error": "semillas debe ser >= 1"}
+            resumen = estres.ejecutar(semillas=semillas, raiz=directorio)
+            resultado = {
+                "tipo": "stress_lab",
+                "semillas": semillas,
+                "resumen": resumen,
+                "directorio": directorio,
+            }
+            self.habitat.aprender(colonia, resultado)
+            self.habitat.tablero.publicar("resultado_stress_lab", {
+                "colonia": colonia, **resultado
+            })
+            self.habitat.evento("stress_lab_ejecutado", {
+                "colonia": colonia, "ensayos": resumen["total_ensayos"],
+                "fallidos": resumen["ensayos_fallidos"],
+                "duracion_real_s": resumen["duracion_real_s"],
+            })
+            return {"ok": resumen["ensayos_fallidos"] == 0, **resultado}
+        if tipo == "game001_entrenar":
+            # GAME-001 sigue siendo un órgano existente: Habitat lo invoca como
+            # entorno experimental y conserva modelo/resultados en la colonia.
+            from ..game001 import train as game001_train
+            directorio = os.path.join(
+                self.habitat._dir_colonia(colonia), "aprendizajes", "game001"
+            )
+            os.makedirs(directorio, exist_ok=True)
+            episodios = int(parametros.get("episodios", 10))
+            semillas = int(parametros.get("eval_semillas", 5))
+            if episodios < 1 or semillas < 1:
+                return {"ok": False, "error": "episodios y eval_semillas deben ser >= 1"}
+            game001_train.main([
+                "--episodios", str(episodios),
+                "--eval-semillas", str(semillas),
+                "--salida", directorio,
+            ])
+            with open(os.path.join(directorio, "resultado.json"),
+                      encoding="utf-8") as handle:
+                comparacion = json.load(handle)["comparacion"]
+            leccion = {
+                "tipo": "game001_entrenamiento",
+                "episodios": episodios,
+                "comparacion": comparacion,
+                "modelo": os.path.join(directorio, "modelo.json"),
+            }
+            self.habitat.aprender(colonia, leccion)
+            self.habitat.tablero.publicar("resultado_game001", {
+                "colonia": colonia, **leccion
+            })
+            self.habitat.evento("game001_entrenamiento", {
+                "colonia": colonia, "comparacion": comparacion,
+            })
+            return {"ok": True, **leccion}
         if tipo == "usar":
             herramienta = self.habitat.herramienta(parametros["herramienta"])
             if herramienta is None:

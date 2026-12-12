@@ -205,7 +205,13 @@ def _publicar(destino=PUBLICACION, mensaje=None, url_remoto=None, trabajo=None):
     codigo, _, error = _git("clone", "--depth", "1", "--branch", RAMO_ESTADO, url, trabajo)
     if codigo == 0:
         amend = True
+        codigo_base, base_remota, error_base = _git("-C", trabajo, "rev-parse", "HEAD")
+        if codigo_base != 0:
+            _log("no se pudo fijar el lease remoto: %s" % error_base[:160])
+            return 1
+        lease_remoto = base_remota.strip()
     else:
+        lease_remoto = None
         shutil.rmtree(trabajo, ignore_errors=True)
         os.makedirs(trabajo, exist_ok=True)
         _git("init", trabajo)
@@ -249,14 +255,14 @@ def _publicar(destino=PUBLICACION, mensaje=None, url_remoto=None, trabajo=None):
         _log("sin cambios que publicar (%s)" % error[:120])
         return 0
 
-    modo_force = "--force-with-lease" if amend else "--force"
+    lease = ("--force-with-lease=refs/heads/%s:%s" % (RAMO_ESTADO, lease_remoto)
+             if amend else "--force")
     _log("publicando %s archivos desde %s" % (len(os.listdir(trabajo)), trabajo))
-    # La URL ya lleva la credencial: se empuja contra ella directamente, sin
-    # depender de un remoto configurado ni de helpers (que fallan en sandboxes).
+    # Lease explícito: el push usa URL directa y no depende de refs de seguimiento.
     codigo, _, error = _git("-C", trabajo,
                             "-c", "credential.helper=",
                             "-c", "core.askPass=",
-                            "push", modo_force,
+                            "push", lease,
                             url, "HEAD:refs/heads/%s" % RAMO_ESTADO)
     if codigo != 0:
         _log("push rechazado: %s" % error[:200])
