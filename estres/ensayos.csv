@@ -1,0 +1,97 @@
+familia,semilla,condicion,ok,dev,reservado,nuevos,genes,hash,ejecuciones,duracion_ms
+pedidos,1,seleccion,True,1.0,1.0,1.0,"['fecha_iso', 'precio_coma', 'precio_punto']",c323122c7b4ea730,17,1671
+pedidos,1,aleatorio,True,0.181818,0.166667,0.0,"['fecha_iso', 'precio_coma', 'precio_punto']",edf17f6749db103c,7,656
+pedidos,1,reparacion,True,0.363636,0.333333,0.333333,[],831d82f70cf7389f,7,653
+pedidos,2,seleccion,True,1.0,1.0,1.0,"['fecha_iso', 'precio_coma', 'precio_punto']",c323122c7b4ea730,17,1637
+pedidos,2,aleatorio,True,0.636364,0.666667,0.666667,"['fecha_iso', 'precio_coma', 'precio_punto']",336760e83d54024a,7,659
+pedidos,2,reparacion,True,0.454545,0.333333,0.333333,['precio_punto'],f1906b689e884196,7,664
+pedidos,3,seleccion,True,0.818182,0.833333,0.666667,['fecha_iso'],5fe01fbed1a147cc,17,1626
+pedidos,3,aleatorio,True,0.545455,0.666667,0.666667,"['fecha_iso', 'precio_coma']",281591f14576a9ab,7,654
+pedidos,3,reparacion,True,0.181818,0.333333,0.333333,"['fecha_iso', 'precio_coma']",7d3894c83f55cf03,7,643
+pedidos,4,seleccion,True,1.0,1.0,1.0,"['fecha_iso', 'precio_coma', 'precio_punto']",fbed1d472c5f33d9,17,1648
+pedidos,4,aleatorio,True,0.636364,0.666667,0.666667,"['fecha_iso', 'precio_coma', 'precio_punto']",20a0210a51d2fcfc,7,659
+pedidos,4,reparacion,True,0.818182,0.666667,0.666667,['precio_punto'],7ab299aaf9ea5aac,7,664
+pedidos,5,seleccion,True,1.0,1.0,1.0,"['fecha_iso', 'precio_coma', 'precio_punto']",d6885ca2523f7094,17,1654
+pedidos,5,aleatorio,True,0.363636,0.333333,0.333333,[],831d82f70cf7389f,7,661
+pedidos,5,reparacion,True,0.272727,0.333333,0.333333,"['fecha_iso', 'precio_coma', 'precio_punto']",11470d478084bfae,7,655
+pedidos,6,seleccion,True,0.909091,0.833333,0.666667,"['fecha_iso', 'precio_punto']",f88f4e9cded30985,17,1633
+pedidos,6,aleatorio,True,0.545455,0.666667,0.666667,"['fecha_iso', 'precio_coma']",281591f14576a9ab,7,646
+pedidos,6,reparacion,True,0.454545,0.5,0.333333,['fecha_iso'],10797d416c4a7b2c,7,645
+pedidos,7,seleccion,True,1.0,1.0,1.0,"['fecha_iso', 'precio_coma', 'precio_punto']",fbed1d472c5f33d9,17,1645
+pedidos,7,aleatorio,True,0.454545,0.333333,0.333333,['precio_punto'],f2c3ead938645ed3,7,657
+pedidos,7,reparacion,True,0.545455,0.5,0.666667,"['precio_coma', 'precio_punto']",ee8556aa99cc6020,7,649
+pedidos,8,seleccion,True,1.0,1.0,1.0,"['fecha_iso', 'precio_coma', 'precio_punto']",d6885ca2523f7094,17,1639
+pedidos,8,aleatorio,True,0.363636,0.333333,0.333333,[],831d82f70cf7389f,7,657
+pedidos,8,reparacion,True,0.636364,0.666667,0.666667,"['fecha_iso', 'precio_coma', 'precio_punto']",352ba2a5cf95c656,7,647
+pedidos,9,seleccion,True,0.909091,0.833333,1.0,"['precio_coma', 'precio_punto']",22e1bd860357a180,17,1632
+pedidos,9,aleatorio,True,0.545455,0.5,0.666667,"['precio_coma', 'precio_punto']",56bc050559aadd2e,7,680
+pedidos,9,reparacion,True,0.727273,0.666667,0.666667,[],94c73b138e4112ed,7,667
+pedidos,10,seleccion,True,1.0,1.0,1.0,"['fecha_iso', 'precio_coma', 'precio_punto']",fbed1d472c5f33d9,17,1653
+pedidos,10,aleatorio,True,0.454545,0.5,0.666667,['precio_coma'],28e09c9a166b8c67,7,651
+pedidos,10,reparacion,True,0.454545,0.5,0.333333,['fecha_iso'],0007494a4c709fea,7,650
+pedidos,11,seleccion,True,1.0,1.0,1.0,"['fecha_iso', 'precio_coma', 'precio_punto']",d6885ca2523f7094,17,1630
+pedidos,11,aleatorio,True,0.545455,0.666667,0.666667,"['fecha_iso', 'precio_coma']",281591f14576a9ab,7,649
+pedidos,11,reparacion,True,0.727273,0.5,0.0,"['fecha_iso', 'precio_coma', 'precio_punto']",f8eca8eaff92bc31,7,664
+pedidos,12,seleccion,True,1.0,1.0,1.0,"['fecha_iso', 'precio_coma', 'precio_punto']",fbed1d472c5f33d9,17,1615
+pedidos,12,aleatorio,True,0.454545,0.333333,0.0,"['fecha_iso', 'precio_coma', 'precio_punto']",f09a8f29378ea247,7,644
+pedidos,12,reparacion,True,0.181818,0.166667,0.333333,"['precio_coma', 'precio_punto']",55feda98133693d0,7,659
+pedidos,13,seleccion,True,0.818182,0.666667,0.666667,['precio_punto'],c272938b8c89641b,17,1610
+pedidos,13,aleatorio,True,0.363636,0.333333,0.333333,[],831d82f70cf7389f,7,654
+pedidos,13,reparacion,True,0.636364,0.666667,0.666667,"['fecha_iso', 'precio_coma', 'precio_punto']",2f0a5e64afd238f5,7,654
+pedidos,14,seleccion,True,1.0,1.0,1.0,"['fecha_iso', 'precio_coma', 'precio_punto']",d6885ca2523f7094,17,1635
+pedidos,14,aleatorio,True,0.454545,0.5,0.333333,['fecha_iso'],0007494a4c709fea,7,651
+pedidos,14,reparacion,True,0.818182,0.833333,0.666667,['fecha_iso'],d564f605497f123c,7,652
+pedidos,15,seleccion,True,0.909091,0.833333,0.666667,"['fecha_iso', 'precio_punto']",f981cf50124bd957,17,1639
+pedidos,15,aleatorio,True,0.363636,0.333333,0.333333,[],831d82f70cf7389f,7,654
+pedidos,15,reparacion,True,1.0,1.0,1.0,"['fecha_iso', 'precio_coma', 'precio_punto']",385657a5846bd539,7,655
+pedidos,16,seleccion,True,0.818182,0.666667,0.666667,['precio_punto'],c272938b8c89641b,17,1623
+pedidos,16,aleatorio,True,0.0,0.0,0.0,[],6d4d9a4bc5f4405b,7,641
+pedidos,16,reparacion,True,0.545455,0.5,0.333333,"['fecha_iso', 'precio_punto']",e2d6941065d5bf7f,7,650
+contactos,1,seleccion,True,1.0,1.0,1.0,"['email', 'empresa', 'telefono']",834839dc2525237e,17,1624
+contactos,1,aleatorio,True,0.142857,0.25,0.0,['email'],0026c577daf00a59,7,681
+contactos,1,reparacion,True,0.0,0.0,0.0,[],6d4d9a4bc5f4405b,7,648
+contactos,2,seleccion,True,1.0,1.0,1.0,"['email', 'empresa', 'telefono']",c05c56e62a0c5bc4,17,1644
+contactos,2,aleatorio,True,0.285714,0.25,0.5,"['empresa', 'telefono']",67c33fa7094c0f75,7,650
+contactos,2,reparacion,True,1.0,1.0,1.0,"['email', 'empresa', 'telefono']",aff2ef7805143e90,7,657
+contactos,3,seleccion,True,0.857143,0.75,0.5,"['email', 'empresa']",afc0c81baf0cc07f,17,1612
+contactos,3,aleatorio,True,0.285714,0.25,0.5,"['empresa', 'telefono']",f564885cc5a3504a,7,663
+contactos,3,reparacion,True,0.428571,0.5,0.5,"['email', 'empresa', 'telefono']",4893f5a3d7dcefb2,7,658
+contactos,4,seleccion,True,0.857143,1.0,1.0,"['email', 'telefono']",0e083cc8eb965c06,17,1628
+contactos,4,aleatorio,True,0.0,0.0,0.0,[],6d4d9a4bc5f4405b,7,666
+contactos,4,reparacion,True,0.142857,0.25,0.5,['telefono'],59558236eabbd671,7,671
+contactos,5,seleccion,True,1.0,1.0,1.0,"['email', 'empresa', 'telefono']",f471f186a0623a50,17,1652
+contactos,5,aleatorio,True,0.285714,0.25,0.0,"['email', 'empresa']",5266421da025d9dd,7,653
+contactos,5,reparacion,True,1.0,1.0,1.0,"['email', 'empresa', 'telefono']",01c28e3cb925cee6,7,637
+contactos,6,seleccion,True,1.0,1.0,1.0,"['email', 'empresa', 'telefono']",1aba7f429116f51a,17,1611
+contactos,6,aleatorio,True,0.285714,0.5,0.5,"['email', 'telefono']",8241c5530c2425a6,7,656
+contactos,6,reparacion,True,0.428571,0.5,0.5,"['email', 'empresa', 'telefono']",21db8efb08e6591c,7,658
+contactos,7,seleccion,True,1.0,1.0,1.0,"['email', 'empresa', 'telefono']",1aba7f429116f51a,17,1642
+contactos,7,aleatorio,True,0.142857,0.0,0.0,['empresa'],7794bf975aefc51d,7,649
+contactos,7,reparacion,True,0.285714,0.25,0.5,"['empresa', 'telefono']",25ca5e7d582847ac,7,643
+contactos,8,seleccion,True,1.0,1.0,1.0,"['email', 'empresa', 'telefono']",c05c56e62a0c5bc4,17,1632
+contactos,8,aleatorio,True,0.142857,0.0,0.0,['empresa'],9732c7db901e0d45,7,653
+contactos,8,reparacion,True,0.0,0.0,0.0,[],6d4d9a4bc5f4405b,7,662
+contactos,9,seleccion,True,1.0,1.0,1.0,"['email', 'empresa', 'telefono']",1aba7f429116f51a,17,1658
+contactos,9,aleatorio,True,0.428571,0.5,0.5,"['email', 'empresa', 'telefono']",21db8efb08e6591c,7,654
+contactos,9,reparacion,True,0.285714,0.5,0.5,"['email', 'telefono']",8241c5530c2425a6,7,654
+contactos,10,seleccion,True,1.0,1.0,1.0,"['email', 'empresa', 'telefono']",1aba7f429116f51a,17,1643
+contactos,10,aleatorio,True,0.142857,0.25,0.5,['telefono'],c89c051430deb879,7,654
+contactos,10,reparacion,True,0.714286,0.75,0.5,['email'],e6f08e0f98f07e84,7,660
+contactos,11,seleccion,True,0.857143,0.75,1.0,"['empresa', 'telefono']",d1d525f1efaee029,17,1661
+contactos,11,aleatorio,True,0.142857,0.25,0.0,['email'],0026c577daf00a59,7,653
+contactos,11,reparacion,True,0.142857,0.25,0.0,['email'],0026c577daf00a59,7,666
+contactos,12,seleccion,True,1.0,1.0,1.0,"['email', 'empresa', 'telefono']",1aba7f429116f51a,17,1656
+contactos,12,aleatorio,True,0.428571,0.5,0.5,"['email', 'empresa', 'telefono']",afed6b3e0fddcb14,7,648
+contactos,12,reparacion,True,0.0,0.0,0.0,[],6d4d9a4bc5f4405b,7,647
+contactos,13,seleccion,True,1.0,1.0,1.0,"['email', 'empresa', 'telefono']",246ad6a93972cbbd,17,1643
+contactos,13,aleatorio,True,0.142857,0.25,0.0,['email'],0026c577daf00a59,7,637
+contactos,13,reparacion,True,0.714286,0.75,0.5,['email'],2eb1b71501db3e4c,7,701
+contactos,14,seleccion,True,1.0,1.0,1.0,"['email', 'empresa', 'telefono']",246ad6a93972cbbd,17,1659
+contactos,14,aleatorio,True,0.142857,0.25,0.5,['telefono'],c89c051430deb879,7,655
+contactos,14,reparacion,True,0.0,0.0,0.0,[],6d4d9a4bc5f4405b,7,657
+contactos,15,seleccion,True,1.0,1.0,1.0,"['email', 'empresa', 'telefono']",f471f186a0623a50,17,1682
+contactos,15,aleatorio,True,0.285714,0.5,0.5,"['email', 'telefono']",344e4ddaa3d94172,7,668
+contactos,15,reparacion,True,0.857143,0.75,1.0,"['empresa', 'telefono']",640408b5a954ba9c,7,683
+contactos,16,seleccion,True,1.0,1.0,1.0,"['email', 'empresa', 'telefono']",4f800a879aef40c4,17,1674
+contactos,16,aleatorio,True,0.428571,0.5,0.5,"['email', 'empresa', 'telefono']",713d79ef13fd4d50,7,669
+contactos,16,reparacion,True,0.857143,1.0,1.0,"['email', 'telefono']",67eb26c6d1ce2faa,7,691
