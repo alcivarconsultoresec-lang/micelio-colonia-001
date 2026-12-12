@@ -87,6 +87,49 @@ class HabitatFreqtradeTests(unittest.TestCase):
             self.assertIn("MICELIO", open(destination, encoding="utf-8").read())
 
 
+    def test_buzon_persistente_intercambia_leccion_entre_colonias(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            app = HabitatFreqtrade(tmp, client=ClienteMercadoFalso())
+            ruta = app.enviar_mensaje(
+                "alfa", "beta", "prueba", {"capacidad": "extraccion"}
+            )
+            self.assertTrue(os.path.isfile(ruta))
+            recibidos = app.recibir_mensajes("beta")
+            self.assertEqual(len(recibidos), 1)
+            memoria = app.habitat._memoria(app.mapa["beta"])
+            self.assertEqual(
+                memoria["lecciones"][-1]["leccion"]["tipo"],
+                "mensaje_intercolonia",
+            )
+            self.assertEqual(app.buzones["beta"].recibir(), [])
+
+    def test_recurso_compartido_tiene_dueno_unico_y_transferencia(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            app = HabitatFreqtrade(tmp, client=ClienteMercadoFalso())
+            primero = app.adquirir_recurso("cpu-lab", "alfa", ttl=60)
+            segundo = app.adquirir_recurso("cpu-lab", "beta", ttl=60)
+            self.assertTrue(primero["obtenido"])
+            self.assertFalse(segundo["obtenido"])
+            cambio = app.transferir_recurso("cpu-lab", "beta")
+            self.assertTrue(cambio["transferido"])
+            self.assertEqual(cambio["estado"]["colonia"], app.mapa["beta"])
+            self.assertFalse(app.liberar_recurso("cpu-lab", "alfa"))
+            self.assertTrue(app.liberar_recurso("cpu-lab", "beta"))
+
+    def test_transferencia_capacidad_entre_colonias(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            app = HabitatFreqtrade(tmp, client=ClienteMercadoFalso())
+            mision = app.encolar_mision("programar_extraccion", espora="alfa")
+            resultado = app.procesar_misiones(limite=1)[0]
+            self.assertEqual(resultado["estado"], "completada")
+            herramienta = resultado["resultado"]["herramienta"]
+            transferida = app.transferir_capacidad("alfa", "beta", herramienta)
+            self.assertTrue(transferida["ok"])
+            self.assertTrue(any(
+                item["id"] == herramienta
+                for item in app.habitat.capacidades_de(app.mapa["beta"])
+            ))
+
     def test_misiones_nativas_persisten_y_se_ejecutan_en_colonia(self):
         with tempfile.TemporaryDirectory() as tmp:
             app = HabitatFreqtrade(tmp, client=ClienteMercadoFalso())

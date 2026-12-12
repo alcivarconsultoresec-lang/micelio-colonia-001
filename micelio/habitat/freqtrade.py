@@ -10,7 +10,7 @@ import json
 import os
 from pathlib import Path
 
-from . import Habitat, Planificador, observatorio
+from . import Habitat, Planificador, observatorio, comunicacion, chronos
 from ..market.freqtrade_colonia import ColoniaFreqtrade
 
 
@@ -30,6 +30,15 @@ class HabitatFreqtrade:
         self.integracion.mkdir(parents=True, exist_ok=True)
         self.mapa_path = self.integracion / "colonias.json"
         self.mapa = self._registrar_colonias()
+        # Buzones persistentes: cada colonia recibe en su propio directorio.
+        self.buzones = {
+            identidad: comunicacion.Buzon(
+                os.path.join(self.habitat._dir_colonia(colonia_id), "buzon")
+            )
+            for identidad, colonia_id in self.mapa.items()
+        }
+        self.recursos_dir = self.raiz / "recursos_compartidos"
+        self.recursos_dir.mkdir(parents=True, exist_ok=True)
         q_dir = state_dir or str(self.integracion / "q-learning")
         self.colonia = ColoniaFreqtrade(
             client=client, state_dir=q_dir, stake=stake, seed=seed
@@ -116,9 +125,131 @@ class HabitatFreqtrade:
                             "error": f"{type(exc).__name__}: {exc}",
                         })
             self._registrar_resultados(resultados, antes)
+            self._intercambiar_lecciones()
             return resultados
 
         return self.habitat.ciclo(ejecutar)
+
+    def _resolver_colonia(self, identidad_o_id):
+        if identidad_o_id in self.mapa:
+            return self.mapa[identidad_o_id]
+        if identidad_o_id in self.mapa.values():
+            return identidad_o_id
+        raise ValueError("colonia o espora desconocida: %s" % identidad_o_id)
+
+    def enviar_mensaje(self, origen, destino, asunto, cuerpo):
+        """Deposita un mensaje persistente en el buzón de la colonia destino."""
+        origen_id = self._resolver_colonia(origen)
+        destino_id = self._resolver_colonia(destino)
+        destino_key = next(k for k, v in self.mapa.items() if v == destino_id)
+        ruta = self.buzones[destino_key].enviar(
+            destino_id, origen_id, asunto, cuerpo
+        )
+        self.habitat.evento("mensaje_enviado", {
+            "desde": origen_id, "hacia": destino_id, "asunto": asunto,
+            "archivo": os.path.basename(ruta),
+        })
+        return ruta
+
+    def recibir_mensajes(self, destino):
+        """Consume mensajes persistidos y los convierte en memoria de colonia."""
+        destino_id = self._resolver_colonia(destino)
+        destino_key = next(k for k, v in self.mapa.items() if v == destino_id)
+        mensajes = self.buzones[destino_key].recibir()
+        for mensaje in mensajes:
+            leccion = {
+                "tipo": "mensaje_intercolonia",
+                "de": mensaje.get("de"),
+                "asunto": mensaje.get("asunto"),
+                "cuerpo": mensaje.get("cuerpo"),
+                "cuando": mensaje.get("cuando"),
+            }
+            self.habitat.aprender(destino_id, leccion)
+            self.habitat.tablero.publicar("mensaje_recibido", {
+                "colonia": destino_id, **leccion
+            })
+            self.habitat.evento("mensaje_recibido", {
+                "colonia": destino_id, "de": mensaje.get("de"),
+                "asunto": mensaje.get("asunto"),
+            })
+        return mensajes
+
+    def _intercambiar_lecciones(self):
+        """Difunde la última lección nueva a la otra colonia, sin auto-recepción."""
+        for origen, destino in (("alfa", "beta"), ("beta", "alfa")):
+            colonia_id = self.mapa[origen]
+            memoria = self.habitat._memoria(colonia_id)
+            lecciones = memoria.get("lecciones") or []
+            marcador = self.integracion / ("lecciones_%s.json" % origen)
+            try:
+                enviados = int(marcador.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                enviados = 0
+            if len(lecciones) > enviados:
+                nueva = lecciones[-1]
+                self.enviar_mensaje(
+                    origen, destino, "leccion_aprendida",
+                    {"leccion": nueva.get("leccion"), "fuente": "memoria_colonia"}
+                )
+                temporal = marcador.with_suffix(".tmp")
+                temporal.write_text(str(len(lecciones)), encoding="utf-8")
+                os.replace(temporal, marcador)
+        # Los mensajes se consumen en el ciclo siguiente; se conserva el buzón
+        # como frontera asincrónica entre colonias.
+
+    def adquirir_recurso(self, nombre, colonia, mision=None, ttl=30.0):
+        """Adquiere un recurso compartido con lease persistente y dueño único."""
+        colonia_id = self._resolver_colonia(colonia)
+        recurso = chronos.Recurso(
+            str(self.recursos_dir / (nombre + ".json")), nombre=nombre, ttl=ttl
+        )
+        obtenido = recurso.adquirir(colonia_id, mision=mision)
+        self.habitat.evento("recurso_solicitado", {
+            "recurso": nombre, "colonia": colonia_id, "obtenido": obtenido,
+            "mision": mision,
+        })
+        return {"obtenido": obtenido, "estado": recurso.estado()}
+
+    def transferir_recurso(self, nombre, destino, mision=None, ttl=30.0):
+        destino_id = self._resolver_colonia(destino)
+        recurso = chronos.Recurso(
+            str(self.recursos_dir / (nombre + ".json")), nombre=nombre, ttl=ttl
+        )
+        transferido = recurso.transferir(destino_id, mision=mision)
+        self.habitat.evento("recurso_transferido", {
+            "recurso": nombre, "destino": destino_id, "transferido": transferido,
+        })
+        return {"transferido": transferido, "estado": recurso.estado()}
+
+    def liberar_recurso(self, nombre, colonia):
+        colonia_id = self._resolver_colonia(colonia)
+        recurso = chronos.Recurso(
+            str(self.recursos_dir / (nombre + ".json")), nombre=nombre
+        )
+        liberado = recurso.liberar(colonia_id)
+        self.habitat.evento("recurso_liberado", {
+            "recurso": nombre, "colonia": colonia_id, "liberado": liberado,
+        })
+        return liberado
+
+    def transferir_capacidad(self, origen, destino, herramienta):
+        origen_id = self._resolver_colonia(origen)
+        destino_id = self._resolver_colonia(destino)
+        resultado = self.habitat.transferir(origen_id, destino_id, herramienta)
+        self.habitat.evento("capacidad_intercambiada", {
+            "origen": origen_id, "destino": destino_id,
+            "herramienta": herramienta, "resultado": resultado,
+        })
+        if resultado.get("ok"):
+            self.habitat.aprender(
+                destino_id, {"tipo": "capacidad_transferida",
+                             "herramienta": herramienta, "desde": origen_id}
+            )
+            self.enviar_mensaje(
+                origen_id, destino_id, "capacidad_disponible",
+                {"herramienta": herramienta, "hash": resultado.get("hash")}
+            )
+        return resultado
 
     def estado(self, consultar_plataforma=True):
         estado = self.habitat.estado()
@@ -126,6 +257,13 @@ class HabitatFreqtrade:
             "pendientes": len(self.planificador.pendientes()),
             "total": len(self.planificador._misiones.get("misiones", [])),
             "registros": self.planificador._misiones.get("misiones", []),
+        }
+        estado["comunicacion"] = {
+            "buzones": {
+                identidad: len(os.listdir(buzon.directorio))
+                for identidad, buzon in self.buzones.items()
+            },
+            "tablero_publicaciones": len(self.habitat.tablero.todo(1000000)),
         }
         estado["mercado"] = {
             "plataforma": "Freqtrade",
