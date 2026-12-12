@@ -207,6 +207,10 @@ class EsporaFreqtrade:
         open_trade = self._own_open_trade(client)
         state = self.state(bid, ask)
         action = self.choose(state, open_trade is not None)
+        # Freqtrade may still be filling an entry or exit order. Do not issue
+        # another force-exit while the exchange simulator reports an open order.
+        if open_trade is not None and open_trade.get("has_open_orders"):
+            action = "WAIT"
         result = None
 
         if open_trade is None and action == "BUY":
