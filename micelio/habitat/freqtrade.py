@@ -10,7 +10,7 @@ import json
 import os
 from pathlib import Path
 
-from . import Habitat, observatorio
+from . import Habitat, Planificador, observatorio
 from ..market.freqtrade_colonia import ColoniaFreqtrade
 
 
@@ -24,6 +24,7 @@ class HabitatFreqtrade:
 
     def __init__(self, raiz, client=None, stake=50.0, seed=100, state_dir=None):
         self.habitat = Habitat(raiz, "micelio-habitat-freqtrade")
+        self.planificador = Planificador(self.habitat)
         self.raiz = Path(self.habitat.raiz)
         self.integracion = self.raiz / "integraciones" / "freqtrade"
         self.integracion.mkdir(parents=True, exist_ok=True)
@@ -121,6 +122,11 @@ class HabitatFreqtrade:
 
     def estado(self, consultar_plataforma=True):
         estado = self.habitat.estado()
+        estado["misiones"] = {
+            "pendientes": len(self.planificador.pendientes()),
+            "total": len(self.planificador._misiones.get("misiones", [])),
+            "registros": self.planificador._misiones.get("misiones", []),
+        }
         estado["mercado"] = {
             "plataforma": "Freqtrade",
             "esporas": [{
@@ -142,6 +148,16 @@ class HabitatFreqtrade:
             ),
         }
         return estado
+
+    def encolar_mision(self, tipo, espora="alfa", parametros=None):
+        """Encola una misión persistente asignada a la colonia de una espora."""
+        if espora not in self.mapa:
+            raise ValueError("espora desconocida: %s" % espora)
+        return self.planificador.encolar(tipo, self.mapa[espora], parametros)
+
+    def procesar_misiones(self, limite=None):
+        """Procesa misiones pendientes usando el Planificador nativo de Habitat."""
+        return self.planificador.procesar(limite=limite)
 
     def generar_observatorio(self, destino, consultar_plataforma=True):
         estado = self.estado(consultar_plataforma=consultar_plataforma)
