@@ -3,8 +3,10 @@ services:
     image: freqtradeorg/freqtrade:stable
     container_name: micelio-freqtrade
     restart: unless-stopped
+    entrypoint: ["/bin/sh", "-c"]
     command: >
-      trade --config /freqtrade/user_data/config.json
+      python /freqtrade/user_data/render_config.py &&
+      freqtrade trade --config /freqtrade/user_data/config.runtime.json
       --strategy MicelioIdleStrategy
       --strategy-path /freqtrade/user_data/strategies
     volumes:
