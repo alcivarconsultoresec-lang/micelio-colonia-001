@@ -74,20 +74,20 @@ class ColoniaFreqtradeTests(unittest.TestCase):
             client = MotorFalso()
             spore = EsporaFreqtrade("alfa", "BTC/USDT", "BTCUSDT",
                                     state_dir=tmp, epsilon=0.0)
-            spore.pending_state = "flat|normal"
+            spore.pending_state = "warming|normal"
             spore.pending_trade_id = 41
             client.open_trades = [{
                 "trade_id": 41, "pair": "BTC/USDT",
                 "enter_tag": "micelio-alfa", "is_open": True,
             }]
-            spore.q["flat|normal"] = {"WAIT": -1.0, "BUY": -1.0, "CLOSE": 2.0}
+            spore.q["warming|normal"] = {"WAIT": -1.0, "BUY": -1.0, "CLOSE": 2.0}
             result = spore.step(client, 100.0, 100.01)
             self.assertEqual(result["action"], "CLOSE")
             self.assertEqual(client.orders[-1][0], "exit")
             # El siguiente ciclo lee el trade cerrado desde Freqtrade y aprende.
             spore.step(client, 100.0, 100.01)
             self.assertEqual(spore.updates, 1)
-            self.assertAlmostEqual(spore.q["flat|normal"]["BUY"], -0.725)
+            self.assertAlmostEqual(spore.q["warming|normal"]["BUY"], -0.725)
             self.assertIn("41", spore.seen_trade_ids)
             self.assertIsNone(spore.pending_state)
 
