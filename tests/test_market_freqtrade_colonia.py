@@ -94,6 +94,23 @@ class ColoniaFreqtradeTests(unittest.TestCase):
             self.assertIsNone(spore.pending_state)
             self.assertIsNone(spore.pending_exit_state)
 
+    def test_no_repite_cierre_mientras_freqtrade_tiene_orden_pendiente(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            client = MotorFalso()
+            spore = EsporaFreqtrade("alfa", "BTC/USDT", "BTCUSDT",
+                                    state_dir=tmp, epsilon=0.0)
+            spore.q["warming|normal"] = {
+                "WAIT": -1.0, "BUY": -1.0, "CLOSE": 100.0,
+            }
+            client.open_trades = [{
+                "trade_id": 42, "pair": "BTC/USDT",
+                "enter_tag": "micelio-alfa", "is_open": True,
+                "has_open_orders": True,
+            }]
+            result = spore.step(client, 100.0, 100.01)
+            self.assertEqual(result["action"], "WAIT")
+            self.assertFalse(any(kind == "exit" for kind, _ in client.orders))
+
     def test_ignora_trades_de_otra_espora(self):
         with tempfile.TemporaryDirectory() as tmp:
             client = MotorFalso()
