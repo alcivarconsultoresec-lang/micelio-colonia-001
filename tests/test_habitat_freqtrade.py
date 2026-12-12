@@ -157,6 +157,25 @@ class HabitatFreqtradeTests(unittest.TestCase):
                 for item in app.habitat.capacidades_de(app.mapa["beta"])
             ))
 
+    def test_game001_se_ejecuta_como_mision_de_colonia_y_persiste_modelo(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            app = HabitatFreqtrade(tmp, client=ClienteMercadoFalso())
+            app.encolar_mision(
+                "game001_entrenar", espora="alfa",
+                parametros={"episodios": 1, "eval_semillas": 2},
+            )
+            resultado = app.procesar_misiones(limite=1)[0]
+            self.assertEqual(resultado["estado"], "completada")
+            datos = resultado["resultado"]
+            self.assertTrue(datos["ok"])
+            self.assertEqual(datos["comparacion"]["episodios"], 1)
+            self.assertEqual(datos["comparacion"]["eval_semillas"], 2)
+            self.assertTrue(os.path.isfile(datos["modelo"]))
+            self.assertTrue(any(
+                event["tipo"] == "resultado_game001"
+                for event in app.habitat.tablero.todo()
+            ))
+
     def test_misiones_nativas_persisten_y_se_ejecutan_en_colonia(self):
         with tempfile.TemporaryDirectory() as tmp:
             app = HabitatFreqtrade(tmp, client=ClienteMercadoFalso())

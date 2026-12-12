@@ -139,6 +139,40 @@ class Planificador:
             return {"ok": verificacion["ok"], "herramienta": compuesta.id,
                     "dependencias": compuesta.dependencias,
                     "verificacion": verificacion, "hash": compuesta.hash}
+        if tipo == "game001_entrenar":
+            # GAME-001 sigue siendo un órgano existente: Habitat lo invoca como
+            # entorno experimental y conserva modelo/resultados en la colonia.
+            from ..game001 import train as game001_train
+            directorio = os.path.join(
+                self.habitat._dir_colonia(colonia), "aprendizajes", "game001"
+            )
+            os.makedirs(directorio, exist_ok=True)
+            episodios = int(parametros.get("episodios", 10))
+            semillas = int(parametros.get("eval_semillas", 5))
+            if episodios < 1 or semillas < 1:
+                return {"ok": False, "error": "episodios y eval_semillas deben ser >= 1"}
+            game001_train.main([
+                "--episodios", str(episodios),
+                "--eval-semillas", str(semillas),
+                "--salida", directorio,
+            ])
+            with open(os.path.join(directorio, "resultado.json"),
+                      encoding="utf-8") as handle:
+                comparacion = json.load(handle)["comparacion"]
+            leccion = {
+                "tipo": "game001_entrenamiento",
+                "episodios": episodios,
+                "comparacion": comparacion,
+                "modelo": os.path.join(directorio, "modelo.json"),
+            }
+            self.habitat.aprender(colonia, leccion)
+            self.habitat.tablero.publicar("resultado_game001", {
+                "colonia": colonia, **leccion
+            })
+            self.habitat.evento("game001_entrenamiento", {
+                "colonia": colonia, "comparacion": comparacion,
+            })
+            return {"ok": True, **leccion}
         if tipo == "usar":
             herramienta = self.habitat.herramienta(parametros["herramienta"])
             if herramienta is None:
