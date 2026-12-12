@@ -191,6 +191,9 @@ jobs:
           if [ -n "$ultimo" ]; then
             cp "$ultimo/resultado.json" .pub/estado/habitat/resultado.json 2>/dev/null
             cp "$ultimo/observatorio.html" .pub/estado/habitat/observatorio.html 2>/dev/null
+            # La página raíz muestra el observatorio operativo del hábitat recién
+            # ejecutado; el dashboard histórico de colonización no se presenta como live.
+            cp "$ultimo/observatorio.html" .pub/estado/index.html
             cp -r "$ultimo/habitat" .pub/estado/habitat/estado_runtime 2>/dev/null
             echo "$ultimo" > .pub/estado/habitat/ULTIMO.txt
           fi
