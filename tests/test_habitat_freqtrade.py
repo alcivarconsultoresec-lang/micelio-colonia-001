@@ -103,6 +103,25 @@ class HabitatFreqtradeTests(unittest.TestCase):
             )
             self.assertEqual(app.buzones["beta"].recibir(), [])
 
+    def test_ciclo_entrega_lecciones_al_buzon_de_la_otra_colonia(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            app = HabitatFreqtrade(tmp, client=ClienteMercadoFalso())
+            app.habitat.aprender(app.mapa["alfa"], "patron de mercado observado")
+            app._intercambiar_lecciones()
+            # El segundo ciclo de intercambio consume el mensaje persistido.
+            app._intercambiar_lecciones()
+            memoria_beta = app.habitat._memoria(app.mapa["beta"])
+            recibidas = [
+                item for item in memoria_beta["lecciones"]
+                if isinstance(item.get("leccion"), dict)
+                and item["leccion"].get("tipo") == "mensaje_intercolonia"
+            ]
+            self.assertEqual(len(recibidas), 1)
+            self.assertEqual(
+                recibidas[0]["leccion"]["cuerpo"]["leccion"],
+                "patron de mercado observado",
+            )
+
     def test_recurso_compartido_tiene_dueno_unico_y_transferencia(self):
         with tempfile.TemporaryDirectory() as tmp:
             app = HabitatFreqtrade(tmp, client=ClienteMercadoFalso())

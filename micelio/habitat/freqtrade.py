@@ -175,7 +175,11 @@ class HabitatFreqtrade:
         return mensajes
 
     def _intercambiar_lecciones(self):
-        """Difunde la última lección nueva a la otra colonia, sin auto-recepción."""
+        """Consume mensajes previos y difunde lecciones nuevas en ambos sentidos."""
+        # Recepción al comienzo del intercambio: los mensajes del ciclo actual
+        # se consumen en el siguiente, manteniendo asincronía entre colonias.
+        self.recibir_mensajes("alfa")
+        self.recibir_mensajes("beta")
         for origen, destino in (("alfa", "beta"), ("beta", "alfa")):
             colonia_id = self.mapa[origen]
             memoria = self.habitat._memoria(colonia_id)
@@ -186,11 +190,12 @@ class HabitatFreqtrade:
             except (OSError, ValueError):
                 enviados = 0
             if len(lecciones) > enviados:
-                nueva = lecciones[-1]
-                self.enviar_mensaje(
-                    origen, destino, "leccion_aprendida",
-                    {"leccion": nueva.get("leccion"), "fuente": "memoria_colonia"}
-                )
+                for nueva in lecciones[enviados:]:
+                    self.enviar_mensaje(
+                        origen, destino, "leccion_aprendida",
+                        {"leccion": nueva.get("leccion"),
+                         "fuente": "memoria_colonia"}
+                    )
                 temporal = marcador.with_suffix(".tmp")
                 temporal.write_text(str(len(lecciones)), encoding="utf-8")
                 os.replace(temporal, marcador)
