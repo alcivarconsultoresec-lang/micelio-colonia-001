@@ -139,6 +139,33 @@ class Planificador:
             return {"ok": verificacion["ok"], "herramienta": compuesta.id,
                     "dependencias": compuesta.dependencias,
                     "verificacion": verificacion, "hash": compuesta.hash}
+        if tipo == "estres_ejecutar":
+            # Reutiliza el Stress Lab general existente; no lo reemplaza por
+            # una prueba reducida. Los datos completos quedan en la colonia.
+            from . import estres
+            directorio = os.path.join(
+                self.habitat._dir_colonia(colonia), "experimentos", "estres"
+            )
+            semillas = int(parametros.get("semillas", 2))
+            if semillas < 1:
+                return {"ok": False, "error": "semillas debe ser >= 1"}
+            resumen = estres.ejecutar(semillas=semillas, raiz=directorio)
+            resultado = {
+                "tipo": "stress_lab",
+                "semillas": semillas,
+                "resumen": resumen,
+                "directorio": directorio,
+            }
+            self.habitat.aprender(colonia, resultado)
+            self.habitat.tablero.publicar("resultado_stress_lab", {
+                "colonia": colonia, **resultado
+            })
+            self.habitat.evento("stress_lab_ejecutado", {
+                "colonia": colonia, "ensayos": resumen["total_ensayos"],
+                "fallidos": resumen["ensayos_fallidos"],
+                "duracion_real_s": resumen["duracion_real_s"],
+            })
+            return {"ok": resumen["ensayos_fallidos"] == 0, **resultado}
         if tipo == "game001_entrenar":
             # GAME-001 sigue siendo un órgano existente: Habitat lo invoca como
             # entorno experimental y conserva modelo/resultados en la colonia.
