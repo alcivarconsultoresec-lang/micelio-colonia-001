@@ -11,6 +11,7 @@ on:
       - "tests/test_dukascopy.py"
       - "tests/test_operacion_mercado.py"
       - "tests/test_market_freqtrade.py"
+      - "tests/test_market_freqtrade_colonia.py"
       - "micelio/market/freqtrade.py"
       - "micelio/market/dukascopy.py"
   push:
@@ -39,4 +40,4 @@ jobs:
         with:
           python-version: "3.12"
       - name: Test adaptador mock, contratos y contabilidad de operación
-        run: python -m unittest tests.test_market_mt5 tests.test_mt5_servicio tests.test_dukascopy tests.test_operacion_mercado tests.test_market_freqtrade -v
+        run: python -m unittest tests.test_market_mt5 tests.test_mt5_servicio tests.test_dukascopy tests.test_operacion_mercado tests.test_market_freqtrade tests.test_market_freqtrade_colonia -v
