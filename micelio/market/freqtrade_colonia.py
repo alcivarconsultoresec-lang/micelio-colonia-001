@@ -188,6 +188,7 @@ class EsporaFreqtrade:
                            next_actions=("WAIT", "BUY"))
             else:
                 self.learn(entry_state, "BUY", reward)
+            self.last_reward = reward
             self.seen_trade_ids.add(trade_id)
             self.pending_state = None
             self.pending_exit_state = None
