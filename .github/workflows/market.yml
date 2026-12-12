@@ -51,7 +51,7 @@ jobs:
           python-version: "3.12"
       - name: Validar runtime Freqtrade local
         run: |
-          python -m py_compile micelio/operacion/run_freqtrade_habitat.py user_data/strategies/MicelioIdleStrategy.py
+          python -m py_compile micelio/operacion/run_freqtrade_habitat.py user_data/strategies/MicelioIdleStrategy.py user_data/render_config.py
           python -c "import json; c=json.load(open('user_data/config.json')); assert c['dry_run'] is True and c['force_entry_enable'] is True and c['api_server']['enabled'] is True; print('config Freqtrade dry-run OK')"
       - name: Test adaptador mock, contratos y contabilidad de operación
         run: python -m unittest tests.test_market_mt5 tests.test_mt5_servicio tests.test_dukascopy tests.test_operacion_mercado tests.test_market_freqtrade tests.test_market_freqtrade_colonia -v
