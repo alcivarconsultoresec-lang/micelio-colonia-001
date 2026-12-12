@@ -1,0 +1,8 @@
+{"cuando": "2027-01-02T14:59:12Z", "tipo": "colonia_creada", "datos": {"colonia": "col-cae0a105", "nombre": "adaptativa", "especialidades": ["lectura", "adaptacion"]}}
+{"cuando": "2027-01-02T14:59:12Z", "tipo": "colonia_creada", "datos": {"colonia": "col-e1ece818", "nombre": "receptora", "especialidades": ["uso"]}}
+{"cuando": "2027-01-02T14:59:13Z", "tipo": "herramienta_registrada", "datos": {"herramienta": "adapt-b-0177c61b", "tipo": "lectura", "hash": "fd8fd138fbd085c91f82e0dd20fbdedbf61c3a9d5c46d4d881b443cf6bc1002a", "colonia": "col-cae0a105"}}
+{"cuando": "2027-01-02T14:59:13Z", "tipo": "capacidad_instalada", "datos": {"colonia": "col-cae0a105", "herramienta": "adapt-b-0177c61b", "origen": "registro", "verificada": true}}
+{"cuando": "2027-01-02T14:59:13Z", "tipo": "degradacion_detectada", "datos": {"caida": 0.2, "antes_a": 1.0, "antes_b": 0.8}}
+{"cuando": "2027-01-02T14:59:13Z", "tipo": "adaptacion", "datos": {"generaciones": 4, "despues_b": 1.0, "retencion_a": 1.0}}
+{"cuando": "2027-01-02T14:59:13Z", "tipo": "capacidad_instalada", "datos": {"colonia": "col-e1ece818", "herramienta": "adapt-b-0177c61b", "origen": "col-cae0a105", "verificada": true}}
+{"cuando": "2027-01-02T14:59:13Z", "tipo": "ciclo", "datos": {"ciclo": 1, "resultado": {"herramientas": 1}}}

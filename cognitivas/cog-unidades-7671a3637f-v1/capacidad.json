@@ -1,0 +1,41 @@
+{
+  "id": "cog-unidades-7671a3637f-v1",
+  "familia": "unidades",
+  "version": 1,
+  "hash": "7671a3637f9f7f1b4e6b72cd81f41a632c01c847b011d11d9ebbfb3aedc5696b",
+  "codigo": "def resolver(entrada):\n    tokens = entrada.split()\n    try:\n        a_index = tokens.index('a')\n    except ValueError:\n        return \"\"\n    if a_index + 1 >= len(tokens):\n        return \"\"\n    dest_unit = tokens[a_index + 1]\n    src_tokens = tokens[:a_index]\n    \n    length_factors = {'mm': 0.001, 'cm': 0.01, 'm': 1.0, 'km': 1000.0}\n    time_factors = {'s': 1.0, 'min': 60.0, 'h': 3600.0}\n    \n    total_base = 0.0\n    for i in range(0, len(src_tokens), 2):\n        if i + 1 >= len(src_tokens):\n            break\n        num_str = src_tokens[i]\n        unit = src_tokens[i + 1]\n        try:\n            value = float(num_str)\n        except ValueError:\n            continue\n        if unit in length_factors:\n            total_base += value * length_factors[unit]\n        elif unit in time_factors:\n            total_base += value * time_factors[unit]\n    \n    if dest_unit in length_factors:\n        result = total_base / length_factors[dest_unit]\n    elif dest_unit in time_factors:\n        result = total_base / time_factors[dest_unit]\n    else:\n        result = 0.0\n    \n    s = f\"{result:.3f}\"\n    if '.' in s:\n        s = s.rstrip('0').rstrip('.')\n    return s",
+  "procedencia": {
+    "modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "proveedor": "openrouter",
+    "fecha": "2026-12-17T01:13:12Z",
+    "latencia_ms": 155369,
+    "consultas": 1,
+    "digest_prompt": "7867ad558a26d2b5",
+    "semillas_dev": [
+      1,
+      2,
+      3
+    ],
+    "semillas_holdout": [
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006
+    ],
+    "mejor_ejemplo": [
+      "2 km 262 m a m",
+      "2262"
+    ]
+  },
+  "utilidad": {
+    "dev": 1.0,
+    "holdout": 1.0,
+    "control_ingenuo": 0.0,
+    "control_fuerte": 0.541667,
+    "utilidad": 0.458333,
+    "umbral": 0.05,
+    "seleccionada": true
+  }
+}
