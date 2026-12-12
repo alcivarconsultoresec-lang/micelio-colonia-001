@@ -191,10 +191,14 @@ class HabitatFreqtrade:
                 enviados = 0
             if len(lecciones) > enviados:
                 for nueva in lecciones[enviados:]:
+                    leccion = nueva.get("leccion")
+                    # No reenviar mensajes recibidos: evita ecos Alfa↔Beta.
+                    if (isinstance(leccion, dict)
+                            and leccion.get("tipo") == "mensaje_intercolonia"):
+                        continue
                     self.enviar_mensaje(
                         origen, destino, "leccion_aprendida",
-                        {"leccion": nueva.get("leccion"),
-                         "fuente": "memoria_colonia"}
+                        {"leccion": leccion, "fuente": "memoria_colonia"}
                     )
                 temporal = marcador.with_suffix(".tmp")
                 temporal.write_text(str(len(lecciones)), encoding="utf-8")

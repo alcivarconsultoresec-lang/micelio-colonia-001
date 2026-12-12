@@ -110,6 +110,7 @@ class HabitatFreqtradeTests(unittest.TestCase):
             app._intercambiar_lecciones()
             # El segundo ciclo de intercambio consume el mensaje persistido.
             app._intercambiar_lecciones()
+            app._intercambiar_lecciones()
             memoria_beta = app.habitat._memoria(app.mapa["beta"])
             recibidas = [
                 item for item in memoria_beta["lecciones"]
@@ -121,6 +122,13 @@ class HabitatFreqtradeTests(unittest.TestCase):
                 recibidas[0]["leccion"]["cuerpo"]["leccion"],
                 "patron de mercado observado",
             )
+            memoria_alfa = app.habitat._memoria(app.mapa["alfa"])
+            ecos = [
+                item for item in memoria_alfa["lecciones"]
+                if isinstance(item.get("leccion"), dict)
+                and item["leccion"].get("tipo") == "mensaje_intercolonia"
+            ]
+            self.assertEqual(ecos, [])
 
     def test_recurso_compartido_tiene_dueno_unico_y_transferencia(self):
         with tempfile.TemporaryDirectory() as tmp:
