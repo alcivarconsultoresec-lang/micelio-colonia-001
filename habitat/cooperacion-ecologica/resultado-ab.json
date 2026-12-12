@@ -1,0 +1,2108 @@
+{
+  "experimento": "AB-COOPERACION-ECOLOGICA-001",
+  "fecha": "2026-12-19T09:46:54Z",
+  "semillas": 5,
+  "generaciones": 30,
+  "variable_independiente": "cooperacion_ecologica",
+  "control": "misma colonización con cooperación ecológica desactivada",
+  "tratamiento": "necesidad -> descubrimiento -> oferta -> holdout -> feedback",
+  "pares": [
+    {
+      "seed": 1,
+      "control": {
+        "estado_json": ".runs/cooperacion-ecologica/AB-20261219T094653Z/control-001/estado.json",
+        "generaciones": 30,
+        "colonias_vivas": 6,
+        "habitats_ocupados": [
+          "cruce",
+          "cuenca",
+          "delta",
+          "espacio_01",
+          "ladera",
+          "profundo"
+        ],
+        "habitats_totales": 7,
+        "colonias_fundadas": 10,
+        "extinciones": 5,
+        "expansiones": 2,
+        "migraciones": 13,
+        "transferencias_ecologicas": 0,
+        "necesidades_ecologicas": 0,
+        "aptitud_media_final": 0.536373,
+        "duracion_s": 0.06,
+        "serie": [
+          {
+            "gen": 1,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 7
+          },
+          {
+            "gen": 2,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 7
+          },
+          {
+            "gen": 3,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 7
+          },
+          {
+            "gen": 4,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 7
+          },
+          {
+            "gen": 5,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 7
+          },
+          {
+            "gen": 6,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 7
+          },
+          {
+            "gen": 7,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 7
+          },
+          {
+            "gen": 8,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 7
+          },
+          {
+            "gen": 9,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 7
+          },
+          {
+            "gen": 10,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 7
+          },
+          {
+            "gen": 11,
+            "colonias": 3,
+            "habitats": 3,
+            "espacios": 7
+          },
+          {
+            "gen": 12,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 7
+          },
+          {
+            "gen": 13,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 7
+          },
+          {
+            "gen": 14,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 7
+          },
+          {
+            "gen": 15,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 7
+          },
+          {
+            "gen": 16,
+            "colonias": 3,
+            "habitats": 3,
+            "espacios": 7
+          },
+          {
+            "gen": 17,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 7
+          },
+          {
+            "gen": 18,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 7
+          },
+          {
+            "gen": 19,
+            "colonias": 5,
+            "habitats": 5,
+            "espacios": 7
+          },
+          {
+            "gen": 20,
+            "colonias": 6,
+            "habitats": 6,
+            "espacios": 7
+          },
+          {
+            "gen": 21,
+            "colonias": 5,
+            "habitats": 5,
+            "espacios": 7
+          },
+          {
+            "gen": 22,
+            "colonias": 6,
+            "habitats": 6,
+            "espacios": 7
+          },
+          {
+            "gen": 23,
+            "colonias": 6,
+            "habitats": 6,
+            "espacios": 7
+          },
+          {
+            "gen": 24,
+            "colonias": 5,
+            "habitats": 5,
+            "espacios": 7
+          },
+          {
+            "gen": 25,
+            "colonias": 6,
+            "habitats": 6,
+            "espacios": 7
+          },
+          {
+            "gen": 26,
+            "colonias": 5,
+            "habitats": 5,
+            "espacios": 7
+          },
+          {
+            "gen": 27,
+            "colonias": 6,
+            "habitats": 6,
+            "espacios": 7
+          },
+          {
+            "gen": 28,
+            "colonias": 6,
+            "habitats": 6,
+            "espacios": 7
+          },
+          {
+            "gen": 29,
+            "colonias": 5,
+            "habitats": 5,
+            "espacios": 7
+          },
+          {
+            "gen": 30,
+            "colonias": 6,
+            "habitats": 6,
+            "espacios": 7
+          }
+        ]
+      },
+      "cooperacion": {
+        "estado_json": ".runs/cooperacion-ecologica/AB-20261219T094653Z/cooperacion-001/estado.json",
+        "generaciones": 30,
+        "colonias_vivas": 8,
+        "habitats_ocupados": [
+          "cruce",
+          "cuenca",
+          "delta",
+          "espacio_01",
+          "espacio_02",
+          "espacio_03",
+          "ladera",
+          "profundo"
+        ],
+        "habitats_totales": 8,
+        "colonias_fundadas": 12,
+        "extinciones": 5,
+        "expansiones": 3,
+        "migraciones": 18,
+        "transferencias_ecologicas": 9,
+        "necesidades_ecologicas": 42,
+        "aptitud_media_final": 0.587027,
+        "duracion_s": 0.23,
+        "serie": [
+          {
+            "gen": 1,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 2,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 3,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 4,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 5,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 6,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 7,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 8,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 9,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 10,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 11,
+            "colonias": 3,
+            "habitats": 3,
+            "espacios": 8
+          },
+          {
+            "gen": 12,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 13,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 14,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 15,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 16,
+            "colonias": 3,
+            "habitats": 3,
+            "espacios": 8
+          },
+          {
+            "gen": 17,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 18,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 19,
+            "colonias": 5,
+            "habitats": 5,
+            "espacios": 8
+          },
+          {
+            "gen": 20,
+            "colonias": 6,
+            "habitats": 6,
+            "espacios": 8
+          },
+          {
+            "gen": 21,
+            "colonias": 5,
+            "habitats": 5,
+            "espacios": 8
+          },
+          {
+            "gen": 22,
+            "colonias": 6,
+            "habitats": 6,
+            "espacios": 8
+          },
+          {
+            "gen": 23,
+            "colonias": 6,
+            "habitats": 6,
+            "espacios": 8
+          },
+          {
+            "gen": 24,
+            "colonias": 5,
+            "habitats": 5,
+            "espacios": 8
+          },
+          {
+            "gen": 25,
+            "colonias": 6,
+            "habitats": 6,
+            "espacios": 8
+          },
+          {
+            "gen": 26,
+            "colonias": 5,
+            "habitats": 5,
+            "espacios": 8
+          },
+          {
+            "gen": 27,
+            "colonias": 7,
+            "habitats": 7,
+            "espacios": 8
+          },
+          {
+            "gen": 28,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 29,
+            "colonias": 7,
+            "habitats": 7,
+            "espacios": 8
+          },
+          {
+            "gen": 30,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          }
+        ]
+      },
+      "delta_aptitud": 0.050654,
+      "delta_colonias": 2,
+      "transferencias": 9
+    },
+    {
+      "seed": 2,
+      "control": {
+        "estado_json": ".runs/cooperacion-ecologica/AB-20261219T094653Z/control-002/estado.json",
+        "generaciones": 30,
+        "colonias_vivas": 8,
+        "habitats_ocupados": [
+          "cruce",
+          "cuenca",
+          "delta",
+          "espacio_01",
+          "espacio_02",
+          "espacio_03",
+          "ladera",
+          "profundo"
+        ],
+        "habitats_totales": 8,
+        "colonias_fundadas": 7,
+        "extinciones": 0,
+        "expansiones": 3,
+        "migraciones": 19,
+        "transferencias_ecologicas": 0,
+        "necesidades_ecologicas": 0,
+        "aptitud_media_final": 0.766559,
+        "duracion_s": 0.07,
+        "serie": [
+          {
+            "gen": 1,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 2,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 3,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 4,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 5,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 6,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 7,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 8,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 9,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 10,
+            "colonias": 3,
+            "habitats": 3,
+            "espacios": 8
+          },
+          {
+            "gen": 11,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 12,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 13,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 14,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 15,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 16,
+            "colonias": 5,
+            "habitats": 5,
+            "espacios": 8
+          },
+          {
+            "gen": 17,
+            "colonias": 6,
+            "habitats": 6,
+            "espacios": 8
+          },
+          {
+            "gen": 18,
+            "colonias": 7,
+            "habitats": 7,
+            "espacios": 8
+          },
+          {
+            "gen": 19,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 20,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 21,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 22,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 23,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 24,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 25,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 26,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 27,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 28,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 29,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 30,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          }
+        ]
+      },
+      "cooperacion": {
+        "estado_json": ".runs/cooperacion-ecologica/AB-20261219T094653Z/cooperacion-002/estado.json",
+        "generaciones": 30,
+        "colonias_vivas": 8,
+        "habitats_ocupados": [
+          "cruce",
+          "cuenca",
+          "delta",
+          "espacio_01",
+          "espacio_02",
+          "espacio_03",
+          "ladera",
+          "profundo"
+        ],
+        "habitats_totales": 8,
+        "colonias_fundadas": 8,
+        "extinciones": 1,
+        "expansiones": 3,
+        "migraciones": 23,
+        "transferencias_ecologicas": 6,
+        "necesidades_ecologicas": 21,
+        "aptitud_media_final": 0.789485,
+        "duracion_s": 0.12,
+        "serie": [
+          {
+            "gen": 1,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 2,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 3,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 4,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 5,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 6,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 7,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 8,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 9,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 10,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 11,
+            "colonias": 3,
+            "habitats": 3,
+            "espacios": 8
+          },
+          {
+            "gen": 12,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 13,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 14,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 15,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 16,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 17,
+            "colonias": 5,
+            "habitats": 5,
+            "espacios": 8
+          },
+          {
+            "gen": 18,
+            "colonias": 6,
+            "habitats": 6,
+            "espacios": 8
+          },
+          {
+            "gen": 19,
+            "colonias": 7,
+            "habitats": 7,
+            "espacios": 8
+          },
+          {
+            "gen": 20,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 21,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 22,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 23,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 24,
+            "colonias": 7,
+            "habitats": 7,
+            "espacios": 8
+          },
+          {
+            "gen": 25,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 26,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 27,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 28,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 29,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 30,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          }
+        ]
+      },
+      "delta_aptitud": 0.022926,
+      "delta_colonias": 0,
+      "transferencias": 6
+    },
+    {
+      "seed": 3,
+      "control": {
+        "estado_json": ".runs/cooperacion-ecologica/AB-20261219T094653Z/control-003/estado.json",
+        "generaciones": 30,
+        "colonias_vivas": 7,
+        "habitats_ocupados": [
+          "cruce",
+          "cuenca",
+          "delta",
+          "espacio_01",
+          "espacio_02",
+          "ladera",
+          "profundo"
+        ],
+        "habitats_totales": 8,
+        "colonias_fundadas": 13,
+        "extinciones": 7,
+        "expansiones": 3,
+        "migraciones": 19,
+        "transferencias_ecologicas": 0,
+        "necesidades_ecologicas": 0,
+        "aptitud_media_final": 0.575921,
+        "duracion_s": 0.06,
+        "serie": [
+          {
+            "gen": 1,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 2,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 3,
+            "colonias": 3,
+            "habitats": 3,
+            "espacios": 8
+          },
+          {
+            "gen": 4,
+            "colonias": 3,
+            "habitats": 3,
+            "espacios": 8
+          },
+          {
+            "gen": 5,
+            "colonias": 3,
+            "habitats": 3,
+            "espacios": 8
+          },
+          {
+            "gen": 6,
+            "colonias": 3,
+            "habitats": 3,
+            "espacios": 8
+          },
+          {
+            "gen": 7,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 8,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 9,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 10,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 11,
+            "colonias": 3,
+            "habitats": 3,
+            "espacios": 8
+          },
+          {
+            "gen": 12,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 13,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 14,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 15,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 16,
+            "colonias": 3,
+            "habitats": 3,
+            "espacios": 8
+          },
+          {
+            "gen": 17,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 18,
+            "colonias": 5,
+            "habitats": 5,
+            "espacios": 8
+          },
+          {
+            "gen": 19,
+            "colonias": 6,
+            "habitats": 6,
+            "espacios": 8
+          },
+          {
+            "gen": 20,
+            "colonias": 7,
+            "habitats": 7,
+            "espacios": 8
+          },
+          {
+            "gen": 21,
+            "colonias": 6,
+            "habitats": 6,
+            "espacios": 8
+          },
+          {
+            "gen": 22,
+            "colonias": 6,
+            "habitats": 6,
+            "espacios": 8
+          },
+          {
+            "gen": 23,
+            "colonias": 7,
+            "habitats": 7,
+            "espacios": 8
+          },
+          {
+            "gen": 24,
+            "colonias": 6,
+            "habitats": 6,
+            "espacios": 8
+          },
+          {
+            "gen": 25,
+            "colonias": 7,
+            "habitats": 7,
+            "espacios": 8
+          },
+          {
+            "gen": 26,
+            "colonias": 6,
+            "habitats": 6,
+            "espacios": 8
+          },
+          {
+            "gen": 27,
+            "colonias": 7,
+            "habitats": 7,
+            "espacios": 8
+          },
+          {
+            "gen": 28,
+            "colonias": 7,
+            "habitats": 7,
+            "espacios": 8
+          },
+          {
+            "gen": 29,
+            "colonias": 6,
+            "habitats": 6,
+            "espacios": 8
+          },
+          {
+            "gen": 30,
+            "colonias": 7,
+            "habitats": 7,
+            "espacios": 8
+          }
+        ]
+      },
+      "cooperacion": {
+        "estado_json": ".runs/cooperacion-ecologica/AB-20261219T094653Z/cooperacion-003/estado.json",
+        "generaciones": 30,
+        "colonias_vivas": 8,
+        "habitats_ocupados": [
+          "cruce",
+          "cuenca",
+          "delta",
+          "espacio_01",
+          "espacio_02",
+          "espacio_03",
+          "ladera",
+          "profundo"
+        ],
+        "habitats_totales": 8,
+        "colonias_fundadas": 7,
+        "extinciones": 0,
+        "expansiones": 3,
+        "migraciones": 22,
+        "transferencias_ecologicas": 6,
+        "necesidades_ecologicas": 13,
+        "aptitud_media_final": 0.806529,
+        "duracion_s": 0.14,
+        "serie": [
+          {
+            "gen": 1,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 2,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 3,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 4,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 5,
+            "colonias": 3,
+            "habitats": 3,
+            "espacios": 8
+          },
+          {
+            "gen": 6,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 7,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 8,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 9,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 10,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 11,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 12,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 13,
+            "colonias": 5,
+            "habitats": 5,
+            "espacios": 8
+          },
+          {
+            "gen": 14,
+            "colonias": 6,
+            "habitats": 6,
+            "espacios": 8
+          },
+          {
+            "gen": 15,
+            "colonias": 7,
+            "habitats": 7,
+            "espacios": 8
+          },
+          {
+            "gen": 16,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 17,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 18,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 19,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 20,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 21,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 22,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 23,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 24,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 25,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 26,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 27,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 28,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 29,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 30,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          }
+        ]
+      },
+      "delta_aptitud": 0.230608,
+      "delta_colonias": 1,
+      "transferencias": 6
+    },
+    {
+      "seed": 4,
+      "control": {
+        "estado_json": ".runs/cooperacion-ecologica/AB-20261219T094653Z/control-004/estado.json",
+        "generaciones": 30,
+        "colonias_vivas": 8,
+        "habitats_ocupados": [
+          "cruce",
+          "cuenca",
+          "delta",
+          "espacio_01",
+          "espacio_02",
+          "espacio_03",
+          "ladera",
+          "profundo"
+        ],
+        "habitats_totales": 8,
+        "colonias_fundadas": 12,
+        "extinciones": 5,
+        "expansiones": 3,
+        "migraciones": 19,
+        "transferencias_ecologicas": 0,
+        "necesidades_ecologicas": 0,
+        "aptitud_media_final": 0.57702,
+        "duracion_s": 0.06,
+        "serie": [
+          {
+            "gen": 1,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 2,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 3,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 4,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 5,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 6,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 7,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 8,
+            "colonias": 3,
+            "habitats": 3,
+            "espacios": 8
+          },
+          {
+            "gen": 9,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 10,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 11,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 12,
+            "colonias": 3,
+            "habitats": 3,
+            "espacios": 8
+          },
+          {
+            "gen": 13,
+            "colonias": 3,
+            "habitats": 3,
+            "espacios": 8
+          },
+          {
+            "gen": 14,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 15,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 16,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 17,
+            "colonias": 3,
+            "habitats": 3,
+            "espacios": 8
+          },
+          {
+            "gen": 18,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 19,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 20,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 21,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 22,
+            "colonias": 3,
+            "habitats": 3,
+            "espacios": 8
+          },
+          {
+            "gen": 23,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 24,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 25,
+            "colonias": 5,
+            "habitats": 5,
+            "espacios": 8
+          },
+          {
+            "gen": 26,
+            "colonias": 6,
+            "habitats": 6,
+            "espacios": 8
+          },
+          {
+            "gen": 27,
+            "colonias": 6,
+            "habitats": 6,
+            "espacios": 8
+          },
+          {
+            "gen": 28,
+            "colonias": 7,
+            "habitats": 7,
+            "espacios": 8
+          },
+          {
+            "gen": 29,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 30,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          }
+        ]
+      },
+      "cooperacion": {
+        "estado_json": ".runs/cooperacion-ecologica/AB-20261219T094653Z/cooperacion-004/estado.json",
+        "generaciones": 30,
+        "colonias_vivas": 8,
+        "habitats_ocupados": [
+          "cruce",
+          "cuenca",
+          "delta",
+          "espacio_01",
+          "espacio_02",
+          "espacio_03",
+          "ladera",
+          "profundo"
+        ],
+        "habitats_totales": 8,
+        "colonias_fundadas": 12,
+        "extinciones": 5,
+        "expansiones": 3,
+        "migraciones": 17,
+        "transferencias_ecologicas": 6,
+        "necesidades_ecologicas": 42,
+        "aptitud_media_final": 0.632629,
+        "duracion_s": 0.14,
+        "serie": [
+          {
+            "gen": 1,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 2,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 3,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 4,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 5,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 6,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 7,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 8,
+            "colonias": 3,
+            "habitats": 3,
+            "espacios": 8
+          },
+          {
+            "gen": 9,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 10,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 11,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 12,
+            "colonias": 3,
+            "habitats": 3,
+            "espacios": 8
+          },
+          {
+            "gen": 13,
+            "colonias": 3,
+            "habitats": 3,
+            "espacios": 8
+          },
+          {
+            "gen": 14,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 15,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 16,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 17,
+            "colonias": 3,
+            "habitats": 3,
+            "espacios": 8
+          },
+          {
+            "gen": 18,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 19,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 20,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 21,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 22,
+            "colonias": 3,
+            "habitats": 3,
+            "espacios": 8
+          },
+          {
+            "gen": 23,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 24,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 25,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 26,
+            "colonias": 5,
+            "habitats": 5,
+            "espacios": 8
+          },
+          {
+            "gen": 27,
+            "colonias": 5,
+            "habitats": 5,
+            "espacios": 8
+          },
+          {
+            "gen": 28,
+            "colonias": 6,
+            "habitats": 6,
+            "espacios": 8
+          },
+          {
+            "gen": 29,
+            "colonias": 7,
+            "habitats": 7,
+            "espacios": 8
+          },
+          {
+            "gen": 30,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          }
+        ]
+      },
+      "delta_aptitud": 0.055609,
+      "delta_colonias": 0,
+      "transferencias": 6
+    },
+    {
+      "seed": 5,
+      "control": {
+        "estado_json": ".runs/cooperacion-ecologica/AB-20261219T094653Z/control-005/estado.json",
+        "generaciones": 30,
+        "colonias_vivas": 8,
+        "habitats_ocupados": [
+          "cruce",
+          "cuenca",
+          "delta",
+          "espacio_01",
+          "espacio_02",
+          "espacio_03",
+          "ladera",
+          "profundo"
+        ],
+        "habitats_totales": 8,
+        "colonias_fundadas": 7,
+        "extinciones": 0,
+        "expansiones": 3,
+        "migraciones": 17,
+        "transferencias_ecologicas": 0,
+        "necesidades_ecologicas": 0,
+        "aptitud_media_final": 0.77275,
+        "duracion_s": 0.06,
+        "serie": [
+          {
+            "gen": 1,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 2,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 3,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 4,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 5,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 6,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 7,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 8,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 9,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 10,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 11,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 12,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 13,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 14,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 15,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 16,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 17,
+            "colonias": 3,
+            "habitats": 3,
+            "espacios": 8
+          },
+          {
+            "gen": 18,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 19,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 20,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 21,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 22,
+            "colonias": 5,
+            "habitats": 5,
+            "espacios": 8
+          },
+          {
+            "gen": 23,
+            "colonias": 6,
+            "habitats": 6,
+            "espacios": 8
+          },
+          {
+            "gen": 24,
+            "colonias": 7,
+            "habitats": 7,
+            "espacios": 8
+          },
+          {
+            "gen": 25,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 26,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 27,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 28,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 29,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 30,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          }
+        ]
+      },
+      "cooperacion": {
+        "estado_json": ".runs/cooperacion-ecologica/AB-20261219T094653Z/cooperacion-005/estado.json",
+        "generaciones": 30,
+        "colonias_vivas": 8,
+        "habitats_ocupados": [
+          "cruce",
+          "cuenca",
+          "delta",
+          "espacio_01",
+          "espacio_02",
+          "espacio_03",
+          "ladera",
+          "profundo"
+        ],
+        "habitats_totales": 8,
+        "colonias_fundadas": 7,
+        "extinciones": 0,
+        "expansiones": 3,
+        "migraciones": 20,
+        "transferencias_ecologicas": 4,
+        "necesidades_ecologicas": 30,
+        "aptitud_media_final": 0.797817,
+        "duracion_s": 0.11,
+        "serie": [
+          {
+            "gen": 1,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 2,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 3,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 4,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 5,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 6,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 7,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 8,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 9,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 10,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 11,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 12,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 13,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 14,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 15,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 16,
+            "colonias": 2,
+            "habitats": 2,
+            "espacios": 8
+          },
+          {
+            "gen": 17,
+            "colonias": 3,
+            "habitats": 3,
+            "espacios": 8
+          },
+          {
+            "gen": 18,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 19,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 20,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 21,
+            "colonias": 4,
+            "habitats": 4,
+            "espacios": 8
+          },
+          {
+            "gen": 22,
+            "colonias": 5,
+            "habitats": 5,
+            "espacios": 8
+          },
+          {
+            "gen": 23,
+            "colonias": 5,
+            "habitats": 5,
+            "espacios": 8
+          },
+          {
+            "gen": 24,
+            "colonias": 6,
+            "habitats": 6,
+            "espacios": 8
+          },
+          {
+            "gen": 25,
+            "colonias": 7,
+            "habitats": 7,
+            "espacios": 8
+          },
+          {
+            "gen": 26,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 27,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 28,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 29,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          },
+          {
+            "gen": 30,
+            "colonias": 8,
+            "habitats": 8,
+            "espacios": 8
+          }
+        ]
+      },
+      "delta_aptitud": 0.025067,
+      "delta_colonias": 0,
+      "transferencias": 4
+    }
+  ],
+  "resumen": {
+    "aptitud_delta_media": 0.076973,
+    "aptitud_delta_mediana": 0.050654,
+    "semillas_con_mejora": 5,
+    "semillas_sin_cambio": 0,
+    "semillas_con_empeora": 0,
+    "transferencias_validadas": 31,
+    "delta_colonias_media": 0.6
+  },
+  "limite_inferencia": "El resultado solo permite atribuir diferencias al interruptor de cooperación dentro de esta simulación/configuración. No demuestra generalización a otros entornos ni aprendizaje semántico abierto."
+}

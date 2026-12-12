@@ -1,0 +1,41 @@
+{
+  "id": "cog-fechas-3ff3a4d59f-v1",
+  "familia": "fechas",
+  "version": 1,
+  "hash": "3ff3a4d59f2e9c8aff5c0d62db2413c61e3c762e6686ec65029e09bdf8b0f2d6",
+  "codigo": "def resolver(entrada):\n    entrada = entrada.strip().lower()\n    \n    meses = {\n        'enero': '01', 'febrero': '02', 'marzo': '03', 'abril': '04',\n        'mayo': '05', 'junio': '06', 'julio': '07', 'agosto': '08',\n        'septiembre': '09', 'octubre': '10', 'noviembre': '11', 'diciembre': '12'\n    }\n    \n    match_texto = re.match(r'^(\\d{1,2})\\s+de\\s+([a-z]+)\\s+del?\\s+(\\d{4})$', entrada)\n    if match_texto:\n        dia, mes_nombre, anio = match_texto.groups()\n        if mes_nombre in meses:\n            return f\"{anio}-{meses[mes_nombre]}-{int(dia):02d}\"\n\n    match_iso = re.match(r'^(\\d{4})-(\\d{2})-(\\d{2})$', entrada)\n    if match_iso:\n        return entrada\n\n    match_num = re.match(r'^(\\d{1,2})[\\/\\.-](\\d{1,2})[\\/\\.-](\\d{4})$', entrada)\n    if match_num:\n        dia, mes, anio = match_num.groups()\n        return f\"{anio}-{int(mes):02d}-{int(dia):02d}\"\n\n    return entrada",
+  "procedencia": {
+    "modelo": "gemini-3.5-flash",
+    "proveedor": "gemini",
+    "fecha": "2026-12-17T01:10:37Z",
+    "latencia_ms": 168879,
+    "consultas": 1,
+    "digest_prompt": "c1ce88ad35aa8329",
+    "semillas_dev": [
+      1,
+      2,
+      3
+    ],
+    "semillas_holdout": [
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006
+    ],
+    "mejor_ejemplo": [
+      "5 de octubre de 2034",
+      "2034-10-05"
+    ]
+  },
+  "utilidad": {
+    "dev": 1.0,
+    "holdout": 1.0,
+    "control_ingenuo": 0.1875,
+    "control_fuerte": 1.0,
+    "utilidad": 0.0,
+    "umbral": 0.05,
+    "seleccionada": false
+  }
+}

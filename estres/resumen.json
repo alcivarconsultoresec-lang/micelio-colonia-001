@@ -1,0 +1,429 @@
+{
+  "por_familia": {
+    "contactos": {
+      "condiciones": {
+        "seleccion": {
+          "n": 16,
+          "validos": 16,
+          "fracasos": 0,
+          "reservado_media": 0.96875,
+          "reservado_sd": 0.085391,
+          "nuevos_media": 0.96875,
+          "ejecuciones_media": 17.0,
+          "duracion_media_ms": 1645.1
+        },
+        "aleatorio": {
+          "n": 16,
+          "validos": 16,
+          "fracasos": 0,
+          "reservado_media": 0.28125,
+          "reservado_sd": 0.179699,
+          "nuevos_media": 0.28125,
+          "ejecuciones_media": 7.0,
+          "duracion_media_ms": 656.8
+        },
+        "reparacion": {
+          "n": 16,
+          "validos": 16,
+          "fracasos": 0,
+          "reservado_media": 0.46875,
+          "reservado_sd": 0.375,
+          "nuevos_media": 0.46875,
+          "ejecuciones_media": 7.0,
+          "duracion_media_ms": 662.1
+        }
+      },
+      "comparaciones": {
+        "aleatorio": {
+          "semillas_pareadas": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "diferencias": [
+            0.75,
+            0.75,
+            0.5,
+            1.0,
+            0.75,
+            0.5,
+            1.0,
+            1.0,
+            0.5,
+            0.75,
+            0.5,
+            0.5,
+            0.75,
+            0.75,
+            0.5,
+            0.5
+          ],
+          "t_pareada": {
+            "n": 16,
+            "media": 0.6875,
+            "sd": 0.193649,
+            "t": 14.2009,
+            "d": 3.5502
+          },
+          "t_critico_95": 2.131,
+          "significativa_95": true,
+          "gana_seleccion": 16,
+          "pierde_seleccion": 0,
+          "empates": 0,
+          "bootstrap": {
+            "ic95": [
+              0.59375,
+              0.78125
+            ],
+            "remuestreos": 4000
+          }
+        },
+        "reparacion": {
+          "semillas_pareadas": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "diferencias": [
+            1.0,
+            0.0,
+            0.25,
+            0.75,
+            0.0,
+            0.5,
+            0.75,
+            1.0,
+            0.5,
+            0.25,
+            0.5,
+            1.0,
+            0.25,
+            1.0,
+            0.25,
+            0.0
+          ],
+          "t_pareada": {
+            "n": 16,
+            "media": 0.5,
+            "sd": 0.376386,
+            "t": 5.3137,
+            "d": 1.3284
+          },
+          "t_critico_95": 2.131,
+          "significativa_95": true,
+          "gana_seleccion": 13,
+          "pierde_seleccion": 0,
+          "empates": 3,
+          "bootstrap": {
+            "ic95": [
+              0.328125,
+              0.671875
+            ],
+            "remuestreos": 4000
+          }
+        }
+      }
+    },
+    "pedidos": {
+      "condiciones": {
+        "seleccion": {
+          "n": 16,
+          "validos": 16,
+          "fracasos": 0,
+          "reservado_media": 0.916667,
+          "reservado_sd": 0.121716,
+          "nuevos_media": 0.895833,
+          "ejecuciones_media": 17.0,
+          "duracion_media_ms": 1636.9
+        },
+        "aleatorio": {
+          "n": 16,
+          "validos": 16,
+          "fracasos": 0,
+          "reservado_media": 0.4375,
+          "reservado_sd": 0.200693,
+          "nuevos_media": 0.416667,
+          "ejecuciones_media": 7.0,
+          "duracion_media_ms": 654.6
+        },
+        "reparacion": {
+          "n": 16,
+          "validos": 16,
+          "fracasos": 0,
+          "reservado_media": 0.53125,
+          "reservado_sd": 0.212731,
+          "nuevos_media": 0.479167,
+          "ejecuciones_media": 7.0,
+          "duracion_media_ms": 654.4
+        }
+      },
+      "comparaciones": {
+        "aleatorio": {
+          "semillas_pareadas": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "diferencias": [
+            0.833333,
+            0.333333,
+            0.166666,
+            0.333333,
+            0.666667,
+            0.166666,
+            0.666667,
+            0.666667,
+            0.333333,
+            0.5,
+            0.333333,
+            0.666667,
+            0.333334,
+            0.5,
+            0.5,
+            0.666667
+          ],
+          "t_pareada": {
+            "n": 16,
+            "media": 0.479167,
+            "sd": 0.200693,
+            "t": 9.5502,
+            "d": 2.3876
+          },
+          "t_critico_95": 2.131,
+          "significativa_95": true,
+          "gana_seleccion": 16,
+          "pierde_seleccion": 0,
+          "empates": 0,
+          "bootstrap": {
+            "ic95": [
+              0.385416,
+              0.572917
+            ],
+            "remuestreos": 4000
+          }
+        },
+        "reparacion": {
+          "semillas_pareadas": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "diferencias": [
+            0.666667,
+            0.666667,
+            0.5,
+            0.333333,
+            0.666667,
+            0.333333,
+            0.5,
+            0.333333,
+            0.166666,
+            0.5,
+            0.5,
+            0.833333,
+            0.0,
+            0.166667,
+            -0.166667,
+            0.166667
+          ],
+          "t_pareada": {
+            "n": 16,
+            "media": 0.385417,
+            "sd": 0.270245,
+            "t": 5.7047,
+            "d": 1.4262
+          },
+          "t_critico_95": 2.131,
+          "significativa_95": true,
+          "gana_seleccion": 14,
+          "pierde_seleccion": 1,
+          "empates": 1,
+          "bootstrap": {
+            "ic95": [
+              0.25,
+              0.510417
+            ],
+            "remuestreos": 4000
+          }
+        }
+      }
+    }
+  },
+  "global": {
+    "aleatorio": {
+      "diferencias": [
+        0.75,
+        0.75,
+        0.5,
+        1.0,
+        0.75,
+        0.5,
+        1.0,
+        1.0,
+        0.5,
+        0.75,
+        0.5,
+        0.5,
+        0.75,
+        0.75,
+        0.5,
+        0.5,
+        0.833333,
+        0.333333,
+        0.166666,
+        0.333333,
+        0.666667,
+        0.166666,
+        0.666667,
+        0.666667,
+        0.333333,
+        0.5,
+        0.333333,
+        0.666667,
+        0.333334,
+        0.5,
+        0.5,
+        0.666667
+      ],
+      "t_pareada": {
+        "n": 32,
+        "media": 0.583333,
+        "sd": 0.220987,
+        "t": 14.9323,
+        "d": 2.6397
+      },
+      "t_critico_95": 1.96,
+      "significativa_95": true,
+      "bootstrap": {
+        "ic95": [
+          0.510417,
+          0.661458
+        ],
+        "remuestreos": 4000
+      }
+    },
+    "reparacion": {
+      "diferencias": [
+        1.0,
+        0.0,
+        0.25,
+        0.75,
+        0.0,
+        0.5,
+        0.75,
+        1.0,
+        0.5,
+        0.25,
+        0.5,
+        1.0,
+        0.25,
+        1.0,
+        0.25,
+        0.0,
+        0.666667,
+        0.666667,
+        0.5,
+        0.333333,
+        0.666667,
+        0.333333,
+        0.5,
+        0.333333,
+        0.166666,
+        0.5,
+        0.5,
+        0.833333,
+        0.0,
+        0.166667,
+        -0.166667,
+        0.166667
+      ],
+      "t_pareada": {
+        "n": 32,
+        "media": 0.442708,
+        "sd": 0.327528,
+        "t": 7.6462,
+        "d": 1.3517
+      },
+      "t_critico_95": 1.96,
+      "significativa_95": true,
+      "bootstrap": {
+        "ic95": [
+          0.330729,
+          0.552083
+        ],
+        "remuestreos": 4000
+      }
+    }
+  },
+  "total_ensayos": 96,
+  "ensayos_fallidos": 0,
+  "ejecuciones_totales": 992,
+  "duracion_total_ms": 94557,
+  "duracion_real_s": 94.6,
+  "diseno": {
+    "familias": [
+      "pedidos",
+      "contactos"
+    ],
+    "semillas": 16,
+    "condiciones": [
+      "seleccion",
+      "aleatorio",
+      "reparacion"
+    ],
+    "generaciones": 5,
+    "mutantes": 3
+  }
+}
