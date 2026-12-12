@@ -248,8 +248,17 @@ class ColoniaFreqtrade:
     def ciclo(self):
         results = []
         for spore in self.esporas:
-            bid, ask = precio_libro(spore.symbol)
-            results.append(spore.step(self.client, bid, ask))
+            try:
+                bid, ask = precio_libro(spore.symbol)
+                results.append(spore.step(self.client, bid, ask))
+            except Exception as exc:  # keep the other spores alive
+                spore.errors += 1
+                results.append({
+                    "espora": spore.identidad, "pair": spore.pair,
+                    "error": f"{type(exc).__name__}: {exc}",
+                    "errors": spore.errors,
+                })
+                spore.save()
         return results
 
     def estado(self):
@@ -268,9 +277,20 @@ class ColoniaFreqtrade:
 
     def run(self, interval=5.0, max_cycles=None):
         completed = 0
+        status_path = self.esporas[0].state_dir / "estado.json"
         while max_cycles is None or completed < max_cycles:
-            self.ciclo()
+            results = self.ciclo()
             completed += 1
+            snapshot = {
+                "cycle": completed,
+                "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                "platform": "Freqtrade dry-run",
+                "results": results,
+            }
+            tmp = status_path.with_suffix(".tmp")
+            tmp.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2), encoding="utf-8")
+            os.replace(tmp, status_path)
+            print(json.dumps(snapshot, ensure_ascii=False), flush=True)
             time.sleep(interval)
 
 
