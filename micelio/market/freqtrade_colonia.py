@@ -56,6 +56,7 @@ class EsporaFreqtrade:
         self.q = {}
         self.prices = []
         self.pending_state = None
+        self.pending_exit_state = None
         self.pending_trade_id = None
         self.seen_trade_ids = set()
         self.cycles = 0
@@ -86,6 +87,7 @@ class EsporaFreqtrade:
                       for key, row in data.get("q", {}).items()}
             self.epsilon = float(data.get("epsilon", self.epsilon))
             self.pending_state = data.get("pending_state")
+            self.pending_exit_state = data.get("pending_exit_state")
             self.pending_trade_id = data.get("pending_trade_id")
             self.seen_trade_ids = set(str(x) for x in data.get("seen_trade_ids", []))
             self.cycles = int(data.get("cycles", 0))
@@ -101,6 +103,7 @@ class EsporaFreqtrade:
             "identity": self.identidad, "pair": self.pair,
             "q": self.q, "epsilon": self.epsilon,
             "pending_state": self.pending_state,
+            "pending_exit_state": self.pending_exit_state,
             "pending_trade_id": self.pending_trade_id,
             "seen_trade_ids": sorted(self.seen_trade_ids),
             "cycles": self.cycles, "updates": self.updates,
@@ -134,11 +137,13 @@ class EsporaFreqtrade:
             return self.rng.choice(allowed)
         return max(allowed, key=lambda action: (row[action], action))
 
-    def learn(self, state, action, reward, next_state=None):
+    def learn(self, state, action, reward, next_state=None,
+              next_actions=("WAIT", "BUY")):
         row = self._row(state)
         target = float(reward)
         if next_state is not None:
-            target += self.gamma * max(self._row(next_state).values())
+            next_row = self._row(next_state)
+            target += self.gamma * max(next_row[a] for a in next_actions)
         row[action] += self.alpha * (target - row[action])
         self.updates += 1
         self.last_reward = float(reward)
@@ -172,10 +177,20 @@ class EsporaFreqtrade:
             if profit is None:
                 # Do not train from a missing or guessed reward.
                 continue
-            state = self.pending_state or "unknown|normal"
-            self.learn(state, "BUY", float(profit))
+            reward = float(profit)
+            entry_state = self.pending_state or "unknown|normal"
+            exit_state = self.pending_exit_state
+            if exit_state is not None:
+                # Terminal reward updates the exit decision; entry receives
+                # discounted value of the flat-state choices available next.
+                self.learn(exit_state, "CLOSE", reward)
+                self.learn(entry_state, "BUY", 0.0, next_state=exit_state,
+                           next_actions=("WAIT", "BUY"))
+            else:
+                self.learn(entry_state, "BUY", reward)
             self.seen_trade_ids.add(trade_id)
             self.pending_state = None
+            self.pending_exit_state = None
             self.pending_trade_id = None
             changed = True
         if changed:
@@ -203,6 +218,7 @@ class EsporaFreqtrade:
             self.entries += 1
         elif open_trade is not None and action == "CLOSE":
             trade_id = open_trade.get("trade_id", open_trade.get("id"))
+            self.pending_exit_state = state
             result = client.cerrar(trade_id)
             self.exits += 1
 
