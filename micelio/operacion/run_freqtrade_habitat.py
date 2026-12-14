@@ -32,6 +32,17 @@ def render(data):
     profit = conn.get("rendimiento") or {}
     spores = market.get("esporas") or []
     positions = conn.get("posiciones") or []
+    missions = data.get("misiones") or {}
+    mission_records = missions.get("registros") or []
+    mission_rows = "".join(
+        "<tr><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td></tr>".format(
+            html.escape(str(m.get("id", ""))),
+            html.escape(str(m.get("tipo", ""))),
+            html.escape(str(m.get("colonia", ""))),
+            html.escape(str(m.get("estado", ""))),
+            m.get("intentos", 0),
+        ) for m in mission_records[-12:]
+    ) or "<tr><td colspan='5'>Todavía no hay misiones</td></tr>"
     def val(obj, *keys):
         for key in keys:
             if isinstance(obj, dict) and obj.get(key) is not None:
@@ -63,18 +74,36 @@ def render(data):
 <div class="cards"><div class="card"><small>Capital simulado</small><div class="n">{money(val(balance,"total","total_balance"))}</div></div>
 <div class="card"><small>Ganancia / pérdida reportada por Freqtrade</small><div class="n">{money(total_profit)}</div></div>
 <div class="card"><small>Posiciones abiertas</small><div class="n">{len(positions) if isinstance(positions,list) else 0}</div></div>
-<div class="card"><small>Colonias de mercado</small><div class="n">{len(spores)}</div></div></div>
+<div class="card"><small>Colonias de mercado</small><div class="n">{len(spores)}</div></div>
+<div class="card"><small>Misiones pendientes</small><div class="n">{missions.get("pendientes", 0)}</div></div></div>
 <h2>Esporas</h2><table><tr><th>Espora</th><th>Par</th><th>Última decisión</th><th>Ciclos</th><th>Aprendizajes Q</th><th>Última recompensa</th><th>Errores</th></tr>{rows or "<tr><td colspan='7'>Esperando datos</td></tr>"}</table>
+<h2>Misiones y capacidades</h2><table><tr><th>ID</th><th>Misión</th><th>Colonia</th><th>Estado</th><th>Intentos</th></tr>{mission_rows}</table>
 <h2>Operaciones abiertas</h2><table><tr><th>Par</th><th>Entrada</th><th>Precio actual</th><th>P&amp;L flotante</th></tr>{pos_rows}</table>
 <p><small>Las órdenes y el P&amp;L provienen del motor Freqtrade. Cuenta dry-run: no hay dinero real en riesgo. Rentabilidad no demostrada.</small></p>
 {f"<p class='warning'>Aviso runtime: {html.escape(str(STATE['error']))}</p>" if STATE.get("error") else ""}
 </main></html>"""
 
 
+def preparar_misiones_iniciales(org):
+    """Siembra dos misiones de capacidad una sola vez en un hábitat nuevo."""
+    estado = org.estado(consultar_plataforma=False)
+    misiones = estado.get("misiones") or {}
+    if int(misiones.get("total", 0)) == 0:
+        org.encolar_mision("programar_extraccion", espora="alfa")
+        org.encolar_mision("programar_clasificacion", espora="beta")
+
+
+def ejecutar_ciclo_operativo(org):
+    """Avanza mercado y procesa como máximo una misión persistente por ciclo."""
+    resultados_mercado = org.ciclo()
+    resultados_misiones = org.procesar_misiones(limite=1)
+    return resultados_mercado, resultados_misiones
+
+
 def refresh(org):
     while True:
         try:
-            results = org.ciclo()
+            results, mission_results = ejecutar_ciclo_operativo(org)
             data = org.estado(consultar_plataforma=True)
             STATE.update(updated=datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC"),
                          error=None, organism=data)
@@ -110,6 +139,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     org = HabitatFreqtrade(str(ROOT), stake=float(os.getenv("MICELIO_STAKE_USDT","50")))
+    preparar_misiones_iniciales(org)
     threading.Thread(target=refresh, args=(org,), daemon=True).start()
     print("MICELIO dashboard: http://127.0.0.1:8899", flush=True)
     ThreadingHTTPServer(("0.0.0.0", 8899), Handler).serve_forever()
