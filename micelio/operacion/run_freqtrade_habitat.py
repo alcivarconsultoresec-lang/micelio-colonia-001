@@ -91,6 +91,8 @@ def preparar_misiones_iniciales(org):
     if int(misiones.get("total", 0)) == 0:
         org.encolar_mision("programar_extraccion", espora="alfa")
         org.encolar_mision("programar_clasificacion", espora="beta")
+        org.encolar_mision("cooperar_capacidades", espora="alfa",
+                           parametros={"origen": "alfa", "destino": "beta"})
 
 
 def ejecutar_ciclo_operativo(org):
