@@ -53,9 +53,9 @@ class RuntimeFreqtradeTests(unittest.TestCase):
         preparar_misiones_iniciales(org)
         self.assertEqual(
             [m["tipo"] for m in org.misiones],
-            ["programar_extraccion", "programar_clasificacion"],
+            ["programar_extraccion", "programar_clasificacion", "cooperar_capacidades"],
         )
-        self.assertEqual(len(org.misiones), 2)
+        self.assertEqual(len(org.misiones), 3)
 
     def test_cada_ciclo_avanza_mercado_y_despacha_una_mision(self):
         org = OrganismoFalso()
@@ -64,7 +64,7 @@ class RuntimeFreqtradeTests(unittest.TestCase):
         self.assertEqual(len(mercado), 1)
         self.assertEqual(misiones[0]["estado"], "completada")
         self.assertEqual(org.llamadas[-2:], [("mercado",), ("misiones", 1)])
-        self.assertEqual(len(org.misiones), 1)
+        self.assertEqual(len(org.misiones), 2)
 
     def test_dashboard_muestra_estado_y_tipo_de_misiones(self):
         html = render({
