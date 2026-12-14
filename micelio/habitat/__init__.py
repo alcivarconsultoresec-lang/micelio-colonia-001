@@ -14,8 +14,9 @@ Capas:
 from .manifiesto import Herramienta
 from .misiones import Planificador
 from .nucleo import Habitat
+from .freqtrade import HabitatFreqtrade
 
-__all__ = ["Habitat", "Herramienta", "Planificador", "detectar"]
+__all__ = ["Habitat", "Herramienta", "Planificador", "HabitatFreqtrade", "detectar"]
 
 
 def detectar():
