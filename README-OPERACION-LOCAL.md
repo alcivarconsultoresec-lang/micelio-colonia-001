@@ -21,6 +21,13 @@ Capital simulado, P&L calculado por Freqtrade, posiciones abiertas, decisiones d
 Alfa y Beta, ciclos, actualizaciones de aprendizaje y errores. La página se refresca
 cada cinco segundos. Los datos persistentes quedan en `runtime/` y `user_data/`.
 
+En un hábitat nuevo, MICELIO encola automáticamente dos misiones iniciales:
+Alfa programa y verifica una capacidad de extracción; Beta programa y verifica
+una capacidad de clasificación. El runtime procesa como máximo una misión por
+ciclo, conserva su resultado y lo muestra en la sección **Misiones y capacidades**.
+No son señales de trading ni se presentan como rentabilidad: son capacidades
+computacionales verificadas por sus propias pruebas.
+
 ## Seguridad y límites
 
 - `dry_run: true` está fijado en la configuración. El puente MICELIO bloquea
