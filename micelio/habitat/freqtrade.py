@@ -267,6 +267,15 @@ class HabitatFreqtrade:
             "total": len(self.planificador._misiones.get("misiones", [])),
             "registros": self.planificador._misiones.get("misiones", []),
         }
+        estado["capacidades"] = {
+            identidad: [
+                {"id": dato.get("id"), "nombre": dato.get("nombre"),
+                 "tipo": dato.get("tipo"), "hash": dato.get("hash"),
+                 "origen": dato.get("procedencia", {}).get("origen")}
+                for dato in self.habitat.capacidades_de(self.mapa[identidad])
+            ]
+            for identidad in self.mapa
+        }
         estado["comunicacion"] = {
             "buzones": {
                 identidad: len(os.listdir(buzon.directorio))
