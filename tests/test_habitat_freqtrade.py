@@ -221,6 +221,20 @@ class HabitatFreqtradeTests(unittest.TestCase):
                 registros = [linea for linea in handle if linea.strip()]
             self.assertTrue(any('"paso": "despachar"' in linea for linea in registros))
 
+    def test_mision_fallida_no_se_reintenta_en_cada_ciclo(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            app = HabitatFreqtrade(tmp, client=ClienteMercadoFalso())
+            mision = app.encolar_mision("tipo_inexistente", espora="alfa")
+
+            primero = app.procesar_misiones(limite=1)
+            self.assertEqual(primero[0]["estado"], "fallida")
+            self.assertEqual(mision["intentos"], 1)
+            self.assertEqual(app.estado()["misiones"]["pendientes"], 0)
+
+            # Los ciclos siguientes no vuelven a ejecutar ni cuentan la misión.
+            self.assertEqual(app.procesar_misiones(limite=1), [])
+            self.assertEqual(mision["intentos"], 1)
+
 
 if ( __name__ == "__main__" ):
     unittest.main()
