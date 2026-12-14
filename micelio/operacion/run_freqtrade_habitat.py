@@ -110,7 +110,8 @@ def refresh(org):
             DASH.mkdir(parents=True, exist_ok=True)
             (DASH / "index.html").write_text(render(data), encoding="utf-8")
             (DASH / "estado.json").write_text(json.dumps(
-                {"updated": STATE["updated"], "cycle_results": results, "state": data},
+                {"updated": STATE["updated"], "cycle_results": results,
+                 "mission_results": mission_results, "state": data},
                 ensure_ascii=False, indent=2), encoding="utf-8")
         except Exception as exc:
             STATE["error"] = f"{type(exc).__name__}: {exc}"
