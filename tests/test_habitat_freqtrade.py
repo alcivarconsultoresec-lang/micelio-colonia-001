@@ -221,6 +221,40 @@ class HabitatFreqtradeTests(unittest.TestCase):
                 registros = [linea for linea in handle if linea.strip()]
             self.assertTrue(any('"paso": "despachar"' in linea for linea in registros))
 
+    def test_cooperacion_compone_transfiere_y_ejecuta_capacidad_en_beta(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            app = HabitatFreqtrade(tmp, client=ClienteMercadoFalso())
+            app.encolar_mision("programar_extraccion", espora="alfa")
+            app.encolar_mision("programar_clasificacion", espora="beta")
+            for _ in range(2):
+                resultado = app.procesar_misiones(limite=1)[0]
+                self.assertEqual(resultado["estado"], "completada")
+                self.assertTrue(resultado["resultado"]["ok"])
+
+            app.encolar_mision("cooperar_capacidades", espora="alfa",
+                               parametros={"origen": "alfa", "destino": "beta"})
+            cooperacion = app.procesar_misiones(limite=1)[0]
+            self.assertEqual(cooperacion["estado"], "completada")
+            datos = cooperacion["resultado"]
+            self.assertTrue(datos["ok"], datos)
+            self.assertTrue(datos["verificacion"]["ok"])
+            self.assertTrue(datos["transferencia"]["verificada"])
+            self.assertIn("campos", datos["ejecucion_destino"])
+            capacidades_beta = app.habitat.capacidades_de(app.mapa["beta"])
+            self.assertTrue(any(
+                item["id"] == datos["herramienta"] and item["tipo"] == "composicion"
+                for item in capacidades_beta
+            ))
+            self.assertTrue(any(
+                event["tipo"] == "cooperacion_capacidades_completada"
+                for event in app.habitat.eventos()
+            ))
+            memoria_beta = app.habitat._memoria(app.mapa["beta"])
+            self.assertTrue(any(
+                item.get("leccion", {}).get("tipo") == "capacidad_compuesta_recibida"
+                for item in memoria_beta["lecciones"]
+            ))
+
     def test_mision_fallida_no_se_reintenta_en_cada_ciclo(self):
         with tempfile.TemporaryDirectory() as tmp:
             app = HabitatFreqtrade(tmp, client=ClienteMercadoFalso())
