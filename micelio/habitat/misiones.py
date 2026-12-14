@@ -46,7 +46,11 @@ class Planificador:
         return mision
 
     def pendientes(self):
-        return [m for m in self._misiones["misiones"] if m["estado"] != "completada"]
+        # Solo las pendientes nuevas y las que quedaron interrumpidas se despachan.
+        # Una misión fallida es terminal: reintentarla en cada ciclo residente
+        # repetiría indefinidamente el mismo fallo (CHRONOS conserva su salida).
+        return [m for m in self._misiones["misiones"]
+                if m.get("estado") in ("pendiente", "ejecutando")]
 
     def procesar(self, limite=None):
         resultados = []
