@@ -14,7 +14,9 @@ on:
   push:
     paths:
       - "micelio/habitat/**"
+      - "micelio/colonizacion.py"
       - "tests/test_habitat.py"
+      - "tests/test_colonizacion.py"
       - ".github/workflows/habitat.yml"
 
 # segunda-corrida: verifica acumulacion entre ejecuciones
@@ -45,6 +47,11 @@ jobs:
         env:
           PYTHONHASHSEED: "0"
         run: python -m unittest tests.test_habitat -v
+
+      - name: Integración del hábitat con la ecología evolutiva
+        env:
+          PYTHONHASHSEED: "0"
+        run: python -m unittest tests.test_colonizacion -v
 
       - name: Prueba de fuego del ecosistema
         run: |
