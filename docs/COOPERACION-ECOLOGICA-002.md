@@ -51,6 +51,19 @@ Cada semilla se ejecuta dos veces con idénticos parámetros: control sin puente
 - Ejecutar el A/B con varias semillas y publicar el JSON íntegro.
 - Si el efecto medio es negativo o inconsistente, mantener cooperación opt-in y ajustar el mecanismo con evidencia; no cambiar umbrales para fabricar un resultado positivo.
 
+## Resultado piloto ya ejecutado
+
+Ejecución CI 49686953221, commit 7dccbc1, 5 semillas pareadas × 30 generaciones:
+- aptitud media final: delta promedio **+0.076973**; mediana **+0.050654**;
+- 5/5 semillas mejoraron aptitud;
+- 31 transferencias ecológicas validadas;
+- colonias vivas al final: delta medio **+0.6**;
+- una semilla tuvo una extinción adicional en el brazo cooperativo, así que el resultado no permite afirmar que la supervivencia mejore en todos los casos.
+
+El desglose por semilla y la procedencia están en `experimentos/resultados/AB-COOPERACION-ECOLOGICA-001.json`. El ZIP íntegro se conservó como artefacto de GitHub Actions `micelio-ab-cooperacion-49686953221`.
+
+Es un resultado piloto favorable, no una prueba general. La siguiente evaluación debe ampliar semillas, repetir con otros umbrales y comparar también cobertura y estabilidad a largo plazo.
+
 ## Límites actuales
 
 La compatibilidad usa identificadores de tareas y especialidades compartidas; todavía no hay comprensión semántica abierta. La validación usa aptitud holdout determinista de la propia tarea; no equivale a validar un programa nuevo ni a probar transferencia de una estrategia general. El tablero local es persistente para un runner/hábitat; sincronizar entre procesos o runners separados requiere una capa de transporte adicional.
