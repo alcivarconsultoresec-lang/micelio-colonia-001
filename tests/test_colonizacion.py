@@ -175,6 +175,7 @@ class TestColonias(unittest.TestCase):
         receptora_real = next(
             c for c in estado["colonias"] if c["id"] == registro["receptores"][0])
         self.assertEqual(resultado["transferencias_ejecutables"], 1)
+        self.assertEqual(resultado["misiones_herramientas_ejecutadas"], 2)
         utilidad = registro["utilidad"]["clasificar_documento"]
         self.assertEqual(utilidad["ejecuciones"], 2)
         self.assertEqual(utilidad["aciertos"], 2)
@@ -201,6 +202,9 @@ class TestColonias(unittest.TestCase):
         self.assertIn("mision_herramienta_ejecutada", tipos)
         compacto = colonizacion._compactar(estado)
         self.assertIn(herramienta.id, compacto["herramientas_ejecutables"])
+        self.assertEqual(
+            compacto["herramientas_ejecutables"][herramienta.id]["utilidad"]
+            ["clasificar_documento"]["score"], 1.0)
         colonia_compacta = next(
             x for x in compacto["colonias"] if x["id"] == receptora_real["id"])
         self.assertTrue(any(
