@@ -340,7 +340,7 @@ class CoordinadorCooperacion:
         }
         self._registrar("evaluacion", {
             "solicitud": solicitud["solicitud"], "herramienta": resultado["herramienta"],
-            "informe": informe,
+            "hash": resultado.get("hash") or compuesto.hash, "informe": informe,
         })
         return informe
 
