@@ -40,6 +40,19 @@ python -m micelio.colonizacion \
 
 El proceso conserva el mapa de herramientas ejecutables en el estado ecológico; la identidad de cada artefacto se mantiene en `herramientas_ejecutables`.
 
+## Uso de herramientas en misiones nuevas
+
+Los manifiestos pueden incluir `casos_uso`, separados de desarrollo y holdout e incluidos en el hash. No participan en la aceptación inicial ni en la validación de transferencia: se reservan para medir si la colonia receptora sabe aplicar la herramienta en trabajo posterior.
+
+Después de una transferencia validada, la colonia:
+1. descubre las herramientas que tiene instaladas;
+2. filtra las que declaran la misión y las etiquetas requeridas;
+3. si hay varias candidatas, elige la de mayor utilidad histórica medida (empate determinista por ID);
+4. ejecuta la misión, compara la salida esperada y publica el resultado en el tablero;
+5. registra utilidad, latencia y lección en el estado y memoria de la colonia.
+
+Las métricas `misiones_herramientas_ejecutadas` y `herramientas_ejecutables[*].utilidad` permiten distinguir transferencia de uso efectivo. El workflow exige al menos una misión posterior independiente, además de la transferencia.
+
 ## Activación
 
 ```bash
