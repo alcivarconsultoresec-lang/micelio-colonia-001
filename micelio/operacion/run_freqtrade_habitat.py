@@ -34,6 +34,17 @@ def render(data):
     positions = conn.get("posiciones") or []
     missions = data.get("misiones") or {}
     mission_records = missions.get("registros") or []
+    capabilities = data.get("capacidades") or {}
+    capability_rows = "".join(
+        "<tr><td>{}</td><td>{}</td><td>{}</td><td><code>{}</code></td></tr>".format(
+            html.escape(str(colonia)),
+            html.escape(str(cap.get("nombre") or cap.get("id") or "")),
+            html.escape(str(cap.get("tipo") or "")),
+            html.escape(str(cap.get("hash") or "")[:16]),
+        )
+        for colonia, items in capabilities.items()
+        for cap in items
+    ) or "<tr><td colspan='4'>Las colonias todavía no han adquirido capacidades</td></tr>"
     mission_rows = "".join(
         "<tr><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td></tr>".format(
             html.escape(str(m.get("id", ""))),
@@ -77,6 +88,7 @@ def render(data):
 <div class="card"><small>Colonias de mercado</small><div class="n">{len(spores)}</div></div>
 <div class="card"><small>Misiones pendientes</small><div class="n">{missions.get("pendientes", 0)}</div></div></div>
 <h2>Esporas</h2><table><tr><th>Espora</th><th>Par</th><th>Última decisión</th><th>Ciclos</th><th>Aprendizajes Q</th><th>Última recompensa</th><th>Errores</th></tr>{rows or "<tr><td colspan='7'>Esperando datos</td></tr>"}</table>
+<h2>Capacidades adquiridas y compuestas</h2><table><tr><th>Colonia</th><th>Herramienta</th><th>Tipo</th><th>Hash</th></tr>{capability_rows}</table>
 <h2>Misiones y capacidades</h2><table><tr><th>ID</th><th>Misión</th><th>Colonia</th><th>Estado</th><th>Intentos</th></tr>{mission_rows}</table>
 <h2>Operaciones abiertas</h2><table><tr><th>Par</th><th>Entrada</th><th>Precio actual</th><th>P&amp;L flotante</th></tr>{pos_rows}</table>
 <p><small>Las órdenes y el P&amp;L provienen del motor Freqtrade. Cuenta dry-run: no hay dinero real en riesgo. Rentabilidad no demostrada.</small></p>
@@ -91,6 +103,8 @@ def preparar_misiones_iniciales(org):
     if int(misiones.get("total", 0)) == 0:
         org.encolar_mision("programar_extraccion", espora="alfa")
         org.encolar_mision("programar_clasificacion", espora="beta")
+        org.encolar_mision("cooperar_capacidades", espora="alfa",
+                           parametros={"origen": "alfa", "destino": "beta"})
 
 
 def ejecutar_ciclo_operativo(org):
