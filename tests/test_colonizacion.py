@@ -135,6 +135,16 @@ class TestColonias(unittest.TestCase):
                  "salida": {"categoria": "factura"}},
                 {"nombre": "holdout-otro", "entrada": {"texto": "aviso general"},
                  "salida": {"categoria": "otro"}},
+            ],
+            casos_uso=[
+                {"nombre": "mision-factura", "mision": "clasificar_documento",
+                 "etiquetas": ["clasificacion"],
+                 "entrada": {"texto": "Factura C-2"},
+                 "salida": {"categoria": "factura"}},
+                {"nombre": "mision-aviso", "mision": "clasificar_documento",
+                 "etiquetas": ["clasificacion"],
+                 "entrada": {"texto": "aviso interno"},
+                 "salida": {"categoria": "otro"}},
             ])
         ruta = herramienta.guardar(base)
 
@@ -165,6 +175,12 @@ class TestColonias(unittest.TestCase):
         receptora_real = next(
             c for c in estado["colonias"] if c["id"] == registro["receptores"][0])
         self.assertEqual(resultado["transferencias_ejecutables"], 1)
+        utilidad = registro["utilidad"]["clasificar_documento"]
+        self.assertEqual(utilidad["ejecuciones"], 2)
+        self.assertEqual(utilidad["aciertos"], 2)
+        self.assertEqual(utilidad["score"], 1.0)
+        self.assertEqual(len(registro["misiones"]), 2)
+        self.assertTrue(all(x["ok"] for x in registro["misiones"]))
 
         campeon = max(receptora_real["esporas"],
                       key=lambda e: float(e.get("aptitud_holdout") or 0.0))
@@ -182,6 +198,7 @@ class TestColonias(unittest.TestCase):
         self.assertIn("oferta_capacidad", tipos)
         self.assertIn("necesidad_resuelta", tipos)
         self.assertIn("feedback_capacidad", tipos)
+        self.assertIn("mision_herramienta_ejecutada", tipos)
         compacto = colonizacion._compactar(estado)
         self.assertIn(herramienta.id, compacto["herramientas_ejecutables"])
         colonia_compacta = next(
