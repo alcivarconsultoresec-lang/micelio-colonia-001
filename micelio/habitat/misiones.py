@@ -181,7 +181,7 @@ class Planificador:
         if tipo == "detectar_necesidad_capacidad":
             from . import cooperacion
             return cooperacion.detectar_necesidad(
-                self.habitat, colonia, parametros["capacidad"],
+                self.habitat, colonia, parametros.get("capacidad"),
                 parametros.get("evidencia") or {},
                 parametros.get("especialidades"),
                 parametros.get("umbral", 0.8))
