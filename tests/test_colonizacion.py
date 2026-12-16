@@ -118,9 +118,9 @@ class TestColonias(unittest.TestCase):
         herramienta = Herramienta(
             "clasificador-adquirido", "clasificador de texto adquirido",
             "clasificacion",
-            "def main(entrada):\\n"
-            "    texto = (entrada.get('texto') or '').lower()\\n"
-            "    return {'categoria': 'factura' if 'factura' in texto else 'otro'}\\n",
+            "def main(entrada):\n"
+            "    texto = (entrada.get('texto') or '').lower()\n"
+            "    return {'categoria': 'factura' if 'factura' in texto else 'otro'}\n",
             {"entrada": {"texto": "texto"}, "salida": {"categoria": "etiqueta"}},
             {"origen": "especialista-externo", "consultas_externas": 1},
             etiquetas=["clasificacion", "texto"],
