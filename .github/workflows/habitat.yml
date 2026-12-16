@@ -273,6 +273,7 @@ jobs:
           cp .runs/chronos.log .pub/estado/habitat/chronos.log 2>/dev/null
           mkdir -p .pub/estado/habitat/cooperacion
           cp .runs/cooperacion-semillas/resultado.json .pub/estado/habitat/cooperacion/resultado.json 2>/dev/null
+          cp .runs/cooperacion-semillas/observatorio.html .pub/estado/habitat/cooperacion/observatorio.html 2>/dev/null
           cp .runs/cooperacion-semillas/ejecucion.log .pub/estado/habitat/cooperacion/ejecucion.log 2>/dev/null
           cp .runs/habitat.log .pub/estado/habitat.log 2>/dev/null
           cd .pub/estado
