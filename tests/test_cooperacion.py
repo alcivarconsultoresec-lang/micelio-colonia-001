@@ -103,6 +103,22 @@ class TestCooperacionEntreColonias(unittest.TestCase):
         self.assertFalse(transferencia["resultado"]["ok"])
         self.assertEqual(self.habitat.capacidades_de(self.solicitante["id"]), [])
 
+    def test_una_colonia_no_puede_ofertar_herramienta_ajena(self):
+        intrusa = self.habitat.crear_colonia("intrusa", ["calculo"])
+        necesidad = self.plan.encolar(
+            "detectar_necesidad_capacidad", self.solicitante["id"],
+            {"capacidad": "suma", "especialidades": ["calculo"],
+             "evidencia": {"score": 0.1}})
+        self.plan.procesar()
+        oferta = self.plan.encolar(
+            "ofrecer_capacidad", intrusa["id"],
+            {"solicitud_id": necesidad["resultado"]["solicitud_id"],
+             "herramienta": self.herramienta.id})
+        self.plan.procesar()
+        self.assertEqual(oferta["estado"], "fallida")
+        self.assertFalse(oferta["resultado"]["ok"])
+        self.assertIn("no posee", oferta["resultado"]["motivo"])
+
     def test_no_descubre_solicitudes_de_la_propia_colonia(self):
         necesidad = self.plan.encolar(
             "detectar_necesidad_capacidad", self.solicitante["id"],
