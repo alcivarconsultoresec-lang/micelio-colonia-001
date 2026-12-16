@@ -69,7 +69,7 @@ class TestHerramientas(unittest.TestCase):
     def test_holdout_independiente_persiste_y_esta_protegido_por_hash(self):
         herramienta = Herramienta(
             "herr-holdout", "herramienta con holdout", "prueba",
-            "def main(entrada):\\n    return {'y': entrada['x'] + 1}\\n",
+            "def main(entrada):\n    return {'y': entrada['x'] + 1}\n",
             {"entrada": "x", "salida": "y"}, {"origen": "test"},
             pruebas=[{"entrada": {"x": 1}, "salida": {"y": 2}}],
             casos_holdout=[
