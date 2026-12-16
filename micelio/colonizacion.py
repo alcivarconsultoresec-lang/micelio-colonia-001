@@ -688,6 +688,7 @@ def _compactar(estado):
         "config": estado.get("config") or {},
         "consultas": estado.get("consultas") or [],
         "consultas_usadas": estado.get("consultas_usadas", 0),
+        "mapa_colonias_habitat": estado.get("mapa_colonias_habitat") or {},
     }
     if "cierre" in estado:
         compacto["cierre"] = estado["cierre"]
