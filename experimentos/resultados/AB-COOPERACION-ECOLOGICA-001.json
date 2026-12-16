@@ -1,0 +1,154 @@
+{
+  "experimento": "AB-COOPERACION-ECOLOGICA-001",
+  "fecha": "2026-12-16T00:50:53Z",
+  "commit_codigo": "b6a970a7bd40930407e98a8a6dc9c31fd9c1488d",
+  "workflow_run_id": 49687213082,
+  "artifact_id": 16949497077,
+  "parametros": {
+    "semillas": 10,
+    "generaciones": 40,
+    "tamano_colonia": 8,
+    "max_colonias": 8,
+    "capacidades": true,
+    "mundo_abierto": true,
+    "seleccion_intra": true,
+    "diversidad": 0.6,
+    "umbral_cooperacion": 0.35
+  },
+  "diseño": "Comparación pareada por semilla. Control y tratamiento comparten semilla y configuración; la variable independiente es cooperacion_ecologica.",
+  "resumen": {
+    "aptitud_delta_media": 0.077016,
+    "aptitud_delta_mediana": 0.044256,
+    "semillas_con_mejora": 10,
+    "semillas_sin_cambio": 0,
+    "semillas_con_empeora": 0,
+    "transferencias_validadas": 77,
+    "delta_colonias_media": 0.8
+  },
+  "pares": [
+    {
+      "semilla": 1,
+      "aptitud_control": 0.631323,
+      "aptitud_cooperacion": 0.681755,
+      "delta_aptitud": 0.050432,
+      "colonias_control": 8,
+      "colonias_cooperacion": 8,
+      "extinciones_control": 7,
+      "extinciones_cooperacion": 7,
+      "transferencias": 9
+    },
+    {
+      "semilla": 2,
+      "aptitud_control": 0.76451,
+      "aptitud_cooperacion": 0.800776,
+      "delta_aptitud": 0.036266,
+      "colonias_control": 8,
+      "colonias_cooperacion": 8,
+      "extinciones_control": 0,
+      "extinciones_cooperacion": 1,
+      "transferencias": 6
+    },
+    {
+      "semilla": 3,
+      "aptitud_control": 0.608386,
+      "aptitud_cooperacion": 0.823087,
+      "delta_aptitud": 0.214701,
+      "colonias_control": 7,
+      "colonias_cooperacion": 8,
+      "extinciones_control": 11,
+      "extinciones_cooperacion": 0,
+      "transferencias": 6
+    },
+    {
+      "semilla": 4,
+      "aptitud_control": 0.768852,
+      "aptitud_cooperacion": 0.774662,
+      "delta_aptitud": 0.00581,
+      "colonias_control": 8,
+      "colonias_cooperacion": 8,
+      "extinciones_control": 5,
+      "extinciones_cooperacion": 6,
+      "transferencias": 6
+    },
+    {
+      "semilla": 5,
+      "aptitud_control": 0.799277,
+      "aptitud_cooperacion": 0.82889,
+      "delta_aptitud": 0.029613,
+      "colonias_control": 8,
+      "colonias_cooperacion": 8,
+      "extinciones_control": 0,
+      "extinciones_cooperacion": 0,
+      "transferencias": 4
+    },
+    {
+      "semilla": 6,
+      "aptitud_control": 0.743801,
+      "aptitud_cooperacion": 0.827793,
+      "delta_aptitud": 0.083992,
+      "colonias_control": 4,
+      "colonias_cooperacion": 8,
+      "extinciones_control": 7,
+      "extinciones_cooperacion": 0,
+      "transferencias": 9
+    },
+    {
+      "semilla": 7,
+      "aptitud_control": 0.760976,
+      "aptitud_cooperacion": 0.795778,
+      "delta_aptitud": 0.034802,
+      "colonias_control": 8,
+      "colonias_cooperacion": 8,
+      "extinciones_control": 0,
+      "extinciones_cooperacion": 4,
+      "transferencias": 11
+    },
+    {
+      "semilla": 8,
+      "aptitud_control": 0.651156,
+      "aptitud_cooperacion": 0.821663,
+      "delta_aptitud": 0.170507,
+      "colonias_control": 5,
+      "colonias_cooperacion": 8,
+      "extinciones_control": 7,
+      "extinciones_cooperacion": 1,
+      "transferencias": 10
+    },
+    {
+      "semilla": 9,
+      "aptitud_control": 0.771072,
+      "aptitud_cooperacion": 0.809153,
+      "delta_aptitud": 0.038081,
+      "colonias_control": 8,
+      "colonias_cooperacion": 8,
+      "extinciones_control": 0,
+      "extinciones_cooperacion": 2,
+      "transferencias": 10
+    },
+    {
+      "semilla": 10,
+      "aptitud_control": 0.724288,
+      "aptitud_cooperacion": 0.830242,
+      "delta_aptitud": 0.105954,
+      "colonias_control": 8,
+      "colonias_cooperacion": 8,
+      "extinciones_control": 0,
+      "extinciones_cooperacion": 0,
+      "transferencias": 6
+    }
+  ],
+  "verificacion": {
+    "pruebas_puente_ecologico": "success",
+    "experimento_ab": "success",
+    "workflow_run": "success",
+    "artifact": "micelio-ab-cooperacion-49687213082"
+  },
+  "lectura": "Las diez semillas mejoraron la aptitud media final; se validaron 77 transferencias. La media del delta fue +0.077016 y la mediana +0.044256. El promedio de colonias vivas aumentó +0.8. La extinción por semilla varió: en algunas hubo más y en otras menos, por lo que no se afirma mejora universal de supervivencia.",
+  "limites": [
+    "Diez semillas en una sola configuración de 40 generaciones.",
+    "La métrica mide aptitud dentro de este simulador, no inteligencia general.",
+    "La capacidad transferida es una tarea/competencia heredable del simulador, no un programa ejecutable.",
+    "La compatibilidad ecológica se basa en IDs de tareas y no implica comprensión semántica abierta.",
+    "Se requiere repetir en otros mundos, umbrales y perturbaciones antes de activar cooperación por defecto."
+  ]
+}

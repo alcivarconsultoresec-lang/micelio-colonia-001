@@ -308,11 +308,17 @@ def paso(estado, rng, config):
     fundaciones = []
     expansiones = []
     dispersiones_descartadas = 0
+    necesidades_ecologicas = 0
     registro = []
 
     indice_mundo = mundo.indice(estado.get("mundo") or [])
     tareas_nuevas_mundo = []
     herramientas_exportadas = []
+    puente_ecologico = None
+    if config.get("cooperacion_ecologica"):
+        from .habitat.ecologia import PuenteEcologico
+        puente_ecologico = PuenteEcologico(
+            os.path.join(config.get("_base_run", BASE), "habitat"), estado)
 
     # Reparto de territorio por linaje (para la cuota de colonización).
     cuota = float(config.get("cuota_linaje", 0.0) or 0.0)
@@ -529,6 +535,73 @@ def paso(estado, rng, config):
                         "generacion": generacion, "capacidad": cap,
                         "desde": vecino["id"], "hacia": colonia["id"], "ganancia": round(ganancia, 6)})
 
+        # Cooperación ecológica conectada al motor evolutivo.
+        # Una necesidad nace de la cobertura real del campeón; una oferta solo
+        # se acepta si donante y receptora superan el umbral en holdout.
+        if puente_ecologico is not None and config.get("capacidades", False):
+            campeon = max(colonia["esporas"], key=lambda e: e.get("aptitud", 0.0))
+            capacidades_campeon = set(campeon.get("capacidades") or [])
+            deficits = [t for t in tareas if t not in capacidades_campeon]
+            if deficits:
+                necesidades_ecologicas += 1
+                puente_ecologico.necesidad(
+                    colonia, generacion,
+                    [{"capacidad": cap, "motivo": "sin cobertura en el campeón"}
+                     for cap in deficits])
+            umbral_holdout = float(config.get("umbral_cooperacion", 0.35))
+            for vecino_habitat in estado["adyacencia"].get(colonia["habitat"], []):
+                donante = next((c for c in estado["colonias"]
+                                if c["habitat"] == vecino_habitat
+                                and c["id"] != colonia["id"]), None)
+                if donante is None or not donante.get("esporas"):
+                    continue
+                campeon_donante = max(
+                    donante["esporas"], key=lambda e: e.get("aptitud", 0.0))
+                capacidades_donante = set(campeon_donante.get("capacidades") or [])
+                ofrecibles = sorted((capacidades_donante & set(tareas)) - capacidades_campeon)
+                for capacidad in ofrecibles:
+                    if not puente_ecologico.necesidad_compatible(
+                            donante, colonia, capacidad):
+                        continue
+                    score_donante = _aptitud(
+                        campeon_donante, [capacidad], banco.SALT_HOLDOUT,
+                        False, indice_mundo)[0]
+                    if score_donante < umbral_holdout:
+                        continue
+                    oferta = puente_ecologico.oferta(
+                        donante, colonia, capacidad, generacion, score_donante)
+                    score_receptora = _aptitud(
+                        campeon, [capacidad], banco.SALT_HOLDOUT,
+                        False, indice_mundo)[0]
+                    validacion = puente_ecologico.aceptar(
+                        oferta, score_receptora, umbral_holdout)
+                    if not validacion["aceptada"]:
+                        continue
+                    # La capacidad se incorpora al repertorio heredable del campeón.
+                    campeon["capacidades"] = sorted(
+                        set(campeon.get("capacidades") or []) | {capacidad})
+                    capacidades_campeon.add(capacidad)
+                    score_dev = _aptitud(
+                        campeon, [capacidad], banco.SALT_DEV, False, indice_mundo)[0]
+                    puente_ecologico.feedback(
+                        colonia, capacidad, score_dev, score_receptora, generacion)
+                    herramientas_exportadas.append({
+                        "generacion": generacion, "capacidad": capacidad,
+                        "desde": donante["id"], "hacia": colonia["id"],
+                        "ganancia": round(score_dev, 6),
+                        "holdout_donante": round(score_donante, 6),
+                        "holdout_receptora": round(score_receptora, 6),
+                        "validada": True})
+            # Recalcular aptitud con el repertorio actualizado para que la
+            # adquisición tenga efecto en selección, supervivencia y dispersión.
+            if capacidades_campeon:
+                colonia["aptitud"] = round(sum(
+                    _aptitud(e, tareas, banco.SALT_DEV, True, indice_mundo)[0]
+                    for e in colonia["esporas"]) / max(1, len(colonia["esporas"])), 6)
+                colonia["aptitud_holdout"] = round(sum(
+                    _aptitud(e, tareas, banco.SALT_HOLDOUT, True, indice_mundo)[0]
+                    for e in colonia["esporas"]) / max(1, len(colonia["esporas"])), 6)
+
         colonia["historia"].append({
             "generacion": generacion,
             "aptitud": aptitud,
@@ -560,6 +633,8 @@ def paso(estado, rng, config):
         "tareas_mundo": len(estado.get("mundo") or []),
         "tareas_nuevas": max(0, len(estado.get("mundo") or []) - 12),
         "herramientas_exportadas": len(herramientas_exportadas),
+        "transferencias_ecologicas": sum(1 for h in herramientas_exportadas if h.get("validada")),
+        "necesidades_ecologicas": necesidades_ecologicas,
         "catalogo_herramientas": len(estado.get("herramientas") or {}),
         "cuota_linaje_max": round(max(conteo_linajes.values()) / total_colonias, 4) if conteo_linajes else 0.0,
         "linajes_territorio": len(conteo_linajes),
@@ -577,6 +652,8 @@ def paso(estado, rng, config):
             "habitats": sorted({c["habitat"] for c in estado["colonias"]}),
             "fundaciones": fundaciones, "extinciones": extinciones, "expansiones": expansiones,
             "migraciones": len(migraciones),
+            "transferencias_ecologicas": sum(1 for h in herramientas_exportadas if h.get("validada")),
+            "necesidades_ecologicas": necesidades_ecologicas,
         "cobertura_capacidades": round(
             sum(len(set(c["esporas"][0].get("capacidades") or []))
                 for c in estado["colonias"]) / max(1, len(estado["colonias"])), 2), "registro": registro}
@@ -620,6 +697,7 @@ def _compactar(estado):
         "config": estado.get("config") or {},
         "consultas": estado.get("consultas") or [],
         "consultas_usadas": estado.get("consultas_usadas", 0),
+        "mapa_colonias_habitat": estado.get("mapa_colonias_habitat") or {},
     }
     if "cierre" in estado:
         compacto["cierre"] = estado["cierre"]
@@ -660,7 +738,7 @@ def ejecutar(config, base=BASE):
             "espacios": {nombre: {"tareas": list(tareas)} for nombre, tareas in HABITATS.items()},
             "adyacencia": {nombre: list(vecinos) for nombre, vecinos in ADYACENCIA.items()},
             "historia": [],
-            "config": {k: v for k, v in config.items() if k != "reanudar"},
+            "config": {k: v for k, v in config.items() if k not in ("reanudar", "_base_run")},
         }
         if config.get("cognitivo"):
             familia = config.get("cognitivo_familia") or "unidades"
@@ -675,6 +753,8 @@ def ejecutar(config, base=BASE):
             estado["cognitivo_familia"] = familia
 
     estado.setdefault("mundo", mundo.inicial())
+    config = dict(config)
+    config["_base_run"] = base
     inicio = time.time()
     limite_segundos = float(config.get("max_segundos", 0) or 0)
     try:
@@ -753,6 +833,8 @@ def ejecutar(config, base=BASE):
         "extinciones": sum(h["extinciones"] for h in estado["historia"]),
         "expansiones": sum(h.get("expansiones", 0) for h in estado["historia"]),
         "migraciones": sum(h["migraciones"] for h in estado["historia"]),
+        "transferencias_ecologicas": sum(h.get("transferencias_ecologicas", 0) for h in estado["historia"]),
+        "necesidades_ecologicas": sum(h.get("necesidades_ecologicas", 0) for h in estado["historia"]),
         "aptitud_media_final": estado["historia"][-1]["aptitud_media"] if estado["historia"] else None,
         "duracion_s": round(time.time() - inicio, 2),
         "serie": [{"gen": h["generacion"], "colonias": h["colonias"],
@@ -788,6 +870,10 @@ def main(argv=None):
     parser.add_argument("--inyectar-en", type=int, default=3)
     parser.add_argument("--herramientas", action="store_true",
                         help="permite exportar capacidades entre colonias vecinas")
+    parser.add_argument("--cooperacion-ecologica", action="store_true",
+                        help="conecta necesidades, ofertas, holdout y feedback al hábitat persistente")
+    parser.add_argument("--umbral-cooperacion", type=float, default=0.35,
+                        help="aptitud holdout mínima para aceptar una capacidad vecina")
     parser.add_argument("--umbral-herramienta", type=float, default=0.10)
     parser.add_argument("--cuota-linaje", type=float, default=0.0,
                         help="fraccion maxima de territorio por linaje antes de bloquear su expansion (0 = sin cuota)")
@@ -814,6 +900,8 @@ def main(argv=None):
         "diversidad": args.diversidad,
         "mundo_abierto": args.mundo_abierto,
         "herramientas": args.herramientas,
+        "cooperacion_ecologica": args.cooperacion_ecologica,
+        "umbral_cooperacion": args.umbral_cooperacion,
         "seleccion_intra": args.seleccion_intra,
         "cognitivo": args.cognitivo,
         "cognitivo_familia": args.cognitivo_familia,

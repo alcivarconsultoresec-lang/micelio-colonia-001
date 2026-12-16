@@ -14,7 +14,9 @@ on:
   push:
     paths:
       - "micelio/habitat/**"
+      - "micelio/colonizacion.py"
       - "tests/test_habitat.py"
+      - "tests/test_colonizacion.py"
       - ".github/workflows/habitat.yml"
 
 # segunda-corrida: verifica acumulacion entre ejecuciones
@@ -45,6 +47,17 @@ jobs:
         env:
           PYTHONHASHSEED: "0"
         run: python -m unittest tests.test_habitat -v
+
+      - name: Integración del hábitat con la ecología evolutiva
+        env:
+          PYTHONHASHSEED: "0"
+        run: python -m unittest tests.test_colonizacion -v
+
+      - name: A/B pareado de cooperación ecológica (5 semillas)
+        env:
+          PYTHONHASHSEED: "0"
+        run: |
+          python -m experimentos.cooperacion_ecologica --semillas 5 --generaciones 30 --salida .runs/cooperacion-ecologica
 
       - name: Prueba de fuego del ecosistema
         run: |
@@ -260,6 +273,12 @@ jobs:
           fi
           cp .runs/chronos.log .pub/estado/habitat/chronos.log 2>/dev/null
           cp .runs/habitat.log .pub/estado/habitat.log 2>/dev/null
+          ultimo_coop=$(ls -d .runs/cooperacion-ecologica/AB-* 2>/dev/null | sort | tail -1)
+          if [ -n "$ultimo_coop" ]; then
+            mkdir -p .pub/estado/habitat/cooperacion-ecologica
+            cp "$ultimo_coop/resultado-ab.json" .pub/estado/habitat/cooperacion-ecologica/resultado-ab.json 2>/dev/null
+            echo "$ultimo_coop" > .pub/estado/habitat/cooperacion-ecologica/ULTIMO.txt
+          fi
           cd .pub/estado
           git config user.name "MICELIO habitat"
           git config user.email "habitat@micelio.invalid"

@@ -134,6 +134,41 @@ class Planificador:
             return {"ok": verificacion["ok"], "herramienta": compuesta.id,
                     "dependencias": compuesta.dependencias,
                     "verificacion": verificacion, "hash": compuesta.hash}
+        if tipo == "publicar_microlenguaje":
+            from . import lenguajes
+            return lenguajes.publicar(self.habitat, colonia, parametros["paquete"])
+        if tipo == "descubrir_microlenguaje":
+            from . import lenguajes
+            encontrados = lenguajes.descubrir(
+                self.habitat, colonia, parametros.get("consulta"),
+                limite=parametros.get("limite", 20))
+            if parametros.get("importar", True) and encontrados:
+                importados = [
+                    lenguajes.importar(self.habitat, colonia, item)
+                    for item in encontrados
+                ]
+            else:
+                importados = []
+            return {"ok": True, "descubiertos": encontrados,
+                    "importados": importados}
+        if tipo == "inferir_extension_microlenguaje":
+            from . import lenguajes
+            return lenguajes.inferir_extension_redondeo(
+                self.habitat, colonia, parametros["huella_base"],
+                parametros.get("ejemplos", []),
+                parametros.get("casos_validacion", []))
+        if tipo == "proponer_extension_microlenguaje":
+            from . import lenguajes
+            return lenguajes.proponer_extension(
+                self.habitat, colonia, parametros["huella_base"],
+                parametros["paquete"], parametros.get("casos_validacion", []))
+        if tipo == "ejecutar_microlenguaje":
+            from . import lenguajes
+            salida = lenguajes.ejecutar(
+                self.habitat, colonia, parametros["fingerprint"],
+                parametros.get("contexto") or {})
+            return {"ok": True, "salida": salida,
+                    "fingerprint": parametros["fingerprint"]}
         if tipo == "usar":
             herramienta = self.habitat.herramienta(parametros["herramienta"])
             if herramienta is None:
@@ -143,4 +178,31 @@ class Planificador:
                 herramienta.id, "ok" if ejecucion.ok else ejecucion.error))
             return {"ok": ejecucion.ok, "salida": ejecucion.salida,
                     "error": ejecucion.error, "ms": ejecucion.duracion_ms}
+        if tipo == "detectar_necesidad_capacidad":
+            from . import cooperacion
+            return cooperacion.detectar_necesidad(
+                self.habitat, colonia, parametros.get("capacidad"),
+                parametros.get("evidencia") or {},
+                parametros.get("especialidades"),
+                parametros.get("umbral", 0.8))
+        if tipo == "descubrir_necesidades":
+            from . import cooperacion
+            return {"ok": True, "necesidades": cooperacion.descubrir_necesidades(
+                self.habitat, colonia, parametros.get("especialidades"),
+                parametros.get("limite", 20))}
+        if tipo == "ofrecer_capacidad":
+            from . import cooperacion
+            return cooperacion.ofrecer_capacidad(
+                self.habitat, colonia, parametros["solicitud_id"],
+                parametros["herramienta"])
+        if tipo == "evaluar_transferencia_cooperativa":
+            from . import cooperacion
+            return cooperacion.evaluar_y_transferir(
+                self.habitat, colonia, parametros["solicitud_id"],
+                parametros["oferta_id"], parametros.get("casos_holdout", []))
+        if tipo == "ejecutar_feedback_capacidad":
+            from . import cooperacion
+            return cooperacion.ejecutar_y_devolver_feedback(
+                self.habitat, colonia, parametros["herramienta"],
+                parametros.get("entrada") or {}, parametros.get("esperado"))
         return {"ok": False, "error": "tipo de mision desconocido: %s" % tipo}

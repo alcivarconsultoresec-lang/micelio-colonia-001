@@ -66,6 +66,49 @@ class TestColonias(unittest.TestCase):
         segunda = colonizacion.ejecutar(config, base=base)
         self.assertEqual(segunda["generaciones"], 9)
 
+    def test_cooperacion_ecologica_conecta_colonias_y_habitat_persistente(self):
+        import random
+        base = fresh_dir("colon-cooperacion-")
+        rng = random.Random(77)
+        cuenca = colonizacion.colonia_fundadora(rng, "cuenca", 2)
+        cruce = colonizacion.colonia_fundadora(rng, "cruce", 2)
+        capacidad = "clasificacion"
+        for espora in cuenca["esporas"]:
+            espora["capacidades"] = ["ordenamiento"]
+        for espora in cruce["esporas"]:
+            espora["capacidades"] = [capacidad]
+        estado = {
+            "generacion": 0,
+            "colonias": [cuenca, cruce],
+            "historia": [],
+            "espacios": {n: {"tareas": list(t)} for n, t in colonizacion.HABITATS.items()},
+            "adyacencia": {n: list(v) for n, v in colonizacion.ADYACENCIA.items()},
+            "mundo": colonizacion.mundo.inicial(),
+        }
+        config = self._config(2)
+        config["tamano_colonia"] = 2
+        config.update({"capacidades": True, "cooperacion_ecologica": True,
+                       "umbral_cooperacion": 0.0, "max_colonias": 6,
+                       "_base_run": base})
+        resultado = colonizacion.paso(estado, rng, config)
+        ruta = os.path.join(base, "habitat", "tablero.json")
+        self.assertTrue(os.path.exists(ruta))
+        with open(ruta, encoding="utf-8") as handle:
+            tablero = json.load(handle)
+        tipos = {p["tipo"] for p in tablero["publicaciones"]}
+        self.assertIn("necesidad_ecologica", tipos)
+        self.assertIn("oferta_ecologica", tipos)
+        self.assertTrue(any(t.startswith("transferencia_ecologica_") for t in tipos))
+        self.assertTrue(estado.get("mapa_colonias_habitat"))
+        self.assertTrue(os.path.exists(os.path.join(base, "habitat", "eventos.jsonl")))
+        self.assertGreaterEqual(resultado["generacion"], 1)
+
+    def test_mapa_de_colonias_se_conserva_en_checkpoint_compacto(self):
+        estado = {"generacion": 1, "colonias": [], "historia": [],
+                  "mapa_colonias_habitat": {"c_1": "col-1"}}
+        compacto = colonizacion._compactar(estado)
+        self.assertEqual(compacto["mapa_colonias_habitat"], {"c_1": "col-1"})
+
     def test_la_serie_muestra_crecimiento(self):
         base = fresh_dir("colon-serie-")
         resumen = colonizacion.ejecutar(self._config(16), base=base)
