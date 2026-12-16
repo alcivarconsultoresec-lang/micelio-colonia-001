@@ -135,12 +135,12 @@ def ejecutar(raiz=None, semillas=10, casos_por_semilla=3):
         ],
     }
     ruta = os.path.join(raiz, "resultado.json")
-    with open(ruta, "w", encoding="utf-8") as handle:
-        json.dump(registro, handle, indent=2, ensure_ascii=False)
     dashboard = os.path.join(raiz, "observatorio.html")
     observatorio.generar(habitat.estado(), dashboard)
     registro["archivo"] = ruta
     registro["observatorio"] = dashboard
+    with open(ruta, "w", encoding="utf-8") as handle:
+        json.dump(registro, handle, indent=2, ensure_ascii=False)
     return registro
 
 
