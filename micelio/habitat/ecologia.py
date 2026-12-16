@@ -43,7 +43,7 @@ class PuenteEcologico:
         """Descubre en el tablero una necesidad abierta de la colonia receptora."""
         receptora_id = self.identidad(receptora)
         publicaciones = self.habitat.tablero.todo(limite=5000)
-        return any(
+        encontrada = any(
             p.get("tipo") == "necesidad_ecologica"
             and (p.get("datos") or {}).get("colonia_habitat") == receptora_id
             and (p.get("datos") or {}).get("estado") == "abierta"
@@ -51,6 +51,11 @@ class PuenteEcologico:
                     for d in ((p.get("datos") or {}).get("deficits") or []))
             for p in publicaciones
         )
+        if encontrada:
+            self.habitat.evento("necesidad_ecologica_descubierta", {
+                "desde": self.identidad(donante), "hacia": receptora_id,
+                "capacidad": capacidad})
+        return encontrada
 
     def oferta(self, donante, receptora, capacidad, generacion, score_holdout):
         desde, hacia = self.identidad(donante), self.identidad(receptora)
