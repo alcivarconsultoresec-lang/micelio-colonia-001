@@ -236,6 +236,7 @@ class CoordinadorCooperacion:
         cooperativo_scores, retencion_scores = [], []
         tiempos = {"individual_ms": 0.0, "cooperativo_ms": 0.0, "retencion_ms": 0.0}
         fallos = {"individual": 0, "baseline": 0, "cooperativo": 0, "retencion": 0}
+        detalle = []
         solicitante = solicitud["solicitante"]
         for indice, caso in enumerate(casos):
             entrada = caso.get("entrada", caso) if isinstance(caso, dict) else {}
@@ -271,13 +272,21 @@ class CoordinadorCooperacion:
             receptor = CoordinadorCooperacion(recargado)
             retenida = receptor.reutilizar(solicitante, resultado["herramienta"], entrada)
             if retenida.get("ok"):
-                retencion_scores.append(self._calidad(retenida["salida"], esperado))
-                artefacto = recargado.herramienta(resultado["herramienta"])
-                if artefacto is not None:
-                    tiempos["retencion_ms"] += float(retenida.get("duracion_ms") or 0)
+                score_retencion = self._calidad(retenida["salida"], esperado)
+                retencion_scores.append(score_retencion)
+                tiempos["retencion_ms"] += float(retenida.get("duracion_ms") or 0)
             else:
-                retencion_scores.append(0.0)
+                score_retencion = 0.0
+                retencion_scores.append(score_retencion)
                 fallos["retencion"] += 1
+            detalle.append({
+                "semilla": caso.get("semilla", indice) if isinstance(caso, dict) else indice,
+                "baseline": baseline_scores[-1],
+                "individual": individual_scores[-1],
+                "cooperativo": cooperativo_scores[-1],
+                "retencion": score_retencion,
+                "esperado_verificado": esperado is not None,
+            })
 
         def media(valores):
             return round(sum(valores) / len(valores), 6) if valores else 0.0
@@ -285,11 +294,28 @@ class CoordinadorCooperacion:
         oraculo_independiente = all(
             isinstance(c, dict) and c.get("esperado") is not None for c in casos
         )
+        agrupado = {}
+        for fila in detalle:
+            agrupado.setdefault(fila["semilla"], []).append(fila)
+        por_semilla = []
+        for semilla, filas in sorted(agrupado.items(), key=lambda x: str(x[0])):
+            medias = {
+                nombre: media([f[nombre] for f in filas])
+                for nombre in ("baseline", "individual", "cooperativo", "retencion")
+            }
+            por_semilla.append({
+                "semilla": semilla, "casos": len(filas), **medias,
+                "mejora_vs_baseline": medias["cooperativo"] > medias["baseline"],
+                "mejora_vs_individual": medias["cooperativo"] > medias["individual"],
+                "retencion": medias["retencion"] >= medias["cooperativo"],
+            })
         informe = {
             "ok": True, "n": len(casos),
             "metrica": "exactitud_paso_b" if oraculo_independiente
                 else "cobertura_estructural",
             "oraculo_independiente": oraculo_independiente,
+            "detalle": detalle,
+            "por_semilla": por_semilla,
             "semillas": [c.get("semilla", i) if isinstance(c, dict) else i
                          for i, c in enumerate(casos)],
             "baseline": {"calidad": media(baseline_scores), "fallos": fallos["baseline"]},
