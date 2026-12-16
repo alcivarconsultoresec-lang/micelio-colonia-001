@@ -53,6 +53,21 @@ Después de una transferencia validada, la colonia:
 
 Las métricas `misiones_herramientas_ejecutadas` y `herramientas_ejecutables[*].utilidad` permiten distinguir transferencia de uso efectivo. El workflow exige al menos una misión posterior independiente, además de la transferencia.
 
+## Composición de herramientas dentro del ciclo ecológico
+
+Cuando una colonia posee dos herramientas con contratos compatibles, puede crear una tercera herramienta ejecutable:
+1. descubre caminos de dos artefactos usando los campos de entrada/salida de sus manifiestos;
+2. exige que ambas dependencias estén instaladas en la misma colonia;
+3. sintetiza un pipeline con el programador determinista, sin llamadas a un modelo externo;
+4. ejecuta cada dependencia por separado para producir salidas esperadas independientes;
+5. construye al menos dos casos holdout y casos de uso propios; el código, dependencias y casos quedan protegidos por el hash;
+6. verifica el artefacto compuesto en sandbox, lo registra como descendiente de sus componentes y lo publica en el tablero;
+7. la nueva herramienta entra en el circuito normal de necesidades, oferta, transferencia, holdout, ejecución y misiones.
+
+Las misiones del compuesto reciben un identificador distinto de las misiones de cada componente. Así se evita que la colonia sustituya accidentalmente el pipeline nuevo por una herramienta base con mejor puntuación histórica. Las métricas `herramientas_compuestas` y `misiones_compuestas_ejecutadas` distinguen creación y uso real del nuevo artefacto.
+
+El primer escenario de integración combina un conversor adquirido externamente con un aplicador de impuesto creado por MICELIO. El resultado debe ser una herramienta nueva que convierta y luego calcule impuesto/total; no basta con registrar dos dependencias ni con declarar compatibilidad contractual.
+
 ## Activación
 
 ```bash
