@@ -41,6 +41,13 @@ class ExperimentoCooperacionTests(unittest.TestCase):
             with open(os.path.join(tmp, "resultado.json"), encoding="utf-8") as handle:
                 persistido = json.load(handle)
             self.assertEqual(persistido["hash_banco"], registro["hash_banco"])
+            dashboard = os.path.join(tmp, "observatorio.html")
+            self.assertTrue(os.path.isfile(dashboard))
+            with open(dashboard, encoding="utf-8") as handle:
+                html = handle.read()
+            self.assertIn("Cooperación autónoma entre colonias", html)
+            self.assertIn("12 casos / 4 semillas", html)
+            self.assertIn("calidad coop./base", html)
 
 
 if __name__ == "__main__":
