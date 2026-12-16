@@ -34,13 +34,16 @@ DEFAULT_TIMEOUT = float(os.getenv("MICELIO_OPENROUTER_TIMEOUT", "90"))
 # Preferencia estable entre modelos gratuitos: primero texto puro y contextos
 # grandes. No se fija un modelo único para no depender de su disponibilidad.
 PREFERRED_HINTS = (
-    "openrouter/free",
+    # Modelo gratuito ya validado en la misión de adquisición de MICELIO.
+    # Se prioriza frente al router genérico, que puede elegir una salida
+    # sintácticamente válida pero inútil para la tarea.
+    "recursive/flint",
     "google/gemma-4-31b-it",
     "google/gemma-4-26b-a4b-it",
+    "openrouter/free",
     "nvidia/nemotron-3-ultra",
     "liquid/lfm-3-1.7b",
     "scaledown/toolcall",
-    "recursive/flint",
     "particle-ai/particle-1",
 )
 
