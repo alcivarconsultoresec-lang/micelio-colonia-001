@@ -220,11 +220,11 @@ class TestColonias(unittest.TestCase):
         conversor = Herramienta(
             "conversor-moneda-componible", "conversor de moneda",
             "moneda",
-            "def main(entrada):\\n"
-            "    texto = entrada.get('texto', '')\\n"
-            "    partes = texto.split()\\n"
-            "    importe = float(partes[1]) * float(partes[6].replace(',', '.'))\\n"
-            "    return {'importe': round(importe, 2)}\\n",
+            "def main(entrada):\n"
+            "    texto = entrada.get('texto', '')\n"
+            "    partes = texto.split()\n"
+            "    importe = float(partes[1]) * float(partes[6].replace(',', '.'))\n"
+            "    return {'importe': round(importe, 2)}\n",
             {"entrada": {"tipo": "dict", "campos": ["texto"]},
              "salida": {"tipo": "dict", "campos": ["importe"]}},
             {"origen": "especialista-externo", "consultas_externas": 1},
