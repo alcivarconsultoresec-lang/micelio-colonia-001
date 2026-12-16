@@ -16,7 +16,8 @@ VERSION_MANIFIESTO = 1
 class Herramienta:
     def __init__(self, identificador, nombre, tipo, codigo, contrato,
                  procedencia, dependencias=None, pruebas=None, version=VERSION_MANIFIESTO,
-                 etiquetas=None, timeout=5.0, runtime="python-sandbox"):
+                 etiquetas=None, timeout=5.0, runtime="python-sandbox",
+                 casos_holdout=None):
         if not callable(codigo) and "def main(" not in (codigo or ""):
             raise ValueError("el artefacto no define main(entrada)")
         self.id = identificador
@@ -27,6 +28,7 @@ class Herramienta:
         self.procedencia = dict(procedencia)
         self.dependencias = list(dependencias or [])
         self.pruebas = list(pruebas or [])
+        self.casos_holdout = list(casos_holdout or [])
         self.version = version
         self.etiquetas = list(etiquetas or [])
         self.timeout = timeout
@@ -41,9 +43,12 @@ class Herramienta:
         self.hash = self._hash()
 
     def _hash(self):
-        base = json.dumps({"codigo": self.codigo, "contrato": self.contrato,
-                           "dependencias": self.dependencias, "version": self.version},
-                          sort_keys=True, ensure_ascii=False)
+        datos = {"codigo": self.codigo, "contrato": self.contrato,
+                 "dependencias": self.dependencias, "version": self.version}
+        # Mantiene compatibilidad de hash con manifiestos históricos sin holdout.
+        if self.casos_holdout:
+            datos["casos_holdout"] = self.casos_holdout
+        base = json.dumps(datos, sort_keys=True, ensure_ascii=False)
         return hashlib.sha256(base.encode("utf-8")).hexdigest()
 
     # -- ejecución ---------------------------------------------------------
@@ -73,6 +78,7 @@ class Herramienta:
                 "version": self.version, "codigo": self.codigo,
                 "contrato": self.contrato, "procedencia": self.procedencia,
                 "dependencias": self.dependencias, "pruebas": self.pruebas,
+                "casos_holdout": self.casos_holdout,
                 "etiquetas": self.etiquetas, "runtime": self.runtime,
                 "permisos": self.permisos, "limites": self.limites,
                 "coste_estimado": self.coste_estimado,
@@ -95,7 +101,8 @@ class Herramienta:
                           datos.get("dependencias"), datos.get("pruebas"),
                           datos.get("version", 1), datos.get("etiquetas"),
                           datos.get("timeout_s", datos.get("limites", {}).get("timeout_s", 5.0)),
-                          datos.get("runtime", "python-sandbox"))
+                          datos.get("runtime", "python-sandbox"),
+                          datos.get("casos_holdout"))
         herramienta.hash = datos["hash"]
         herramienta.historial = datos.get("historial") or herramienta.historial
         herramienta.descendencia = datos.get("descendencia") or []
