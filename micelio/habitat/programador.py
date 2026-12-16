@@ -155,6 +155,54 @@ COMPUESTO = '''def main(entrada):
 
 
 
+
+IMPUESTO_CODIGO = '''def main(entrada):
+    importe = float(entrada.get("importe", 0))
+    impuesto = round(importe * 0.19, 2)
+    return {"impuesto": impuesto, "total": round(importe + impuesto, 2)}
+'''
+
+
+def programar_aplicador_impuesto(colonia_id, tasa=0.19):
+    """Crea una capacidad local que consume el importe y calcula impuesto/total.
+
+    Es una herramienta compañera deliberadamente simple para que el hábitat
+    pueda demostrar composición ejecutable: conversor -> cálculo posterior.
+    """
+    tasa = float(tasa)
+    if not 0.0 <= tasa <= 1.0:
+        raise ValueError("la tasa debe estar entre 0 y 1")
+    codigo = IMPUESTO_CODIGO.replace("0.19", repr(tasa))
+    contrato = {
+        "entrada": {"tipo": "dict", "campos": ["importe"]},
+        "salida": {"tipo": "dict", "campos": ["impuesto", "total"]},
+    }
+    pruebas = [
+        {"nombre": "impuesto sobre 100", "entrada": {"importe": 100.0},
+         "salida": {"impuesto": round(100.0 * tasa, 2),
+                    "total": round(100.0 * (1.0 + tasa), 2)}},
+        {"nombre": "impuesto sobre 20", "entrada": {"importe": 20.0},
+         "salida": {"impuesto": round(20.0 * tasa, 2),
+                    "total": round(20.0 * (1.0 + tasa), 2)}},
+    ]
+    holdout = [
+        {"nombre": "holdout-impuesto-7-60", "entrada": {"importe": 7.6},
+         "salida": {"impuesto": round(7.6 * tasa, 2),
+                    "total": round(7.6 * (1.0 + tasa), 2)}},
+        {"nombre": "holdout-impuesto-210", "entrada": {"importe": 210.0},
+         "salida": {"impuesto": round(210.0 * tasa, 2),
+                    "total": round(210.0 * (1.0 + tasa), 2)}},
+    ]
+    return Herramienta(
+        _id("impuesto", codigo), "aplicador de impuesto",
+        "moneda", codigo, contrato,
+        {"origen": "programacion-autonoma", "colonia": colonia_id,
+         "fecha": _fecha(), "tasa": tasa, "consultas_externas": 0},
+        pruebas=pruebas, etiquetas=["moneda", "adquirida", "conversion"],
+        casos_holdout=holdout)
+
+
+
 def compatibilidad(a, b):
     """¿La salida de a satisface la entrada requerida de b? (desde contratos)"""
     salida = set((a.contrato.get("salida") or {}).get("campos") or [])
