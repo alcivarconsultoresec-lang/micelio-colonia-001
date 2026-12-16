@@ -110,6 +110,7 @@ DIRECTIVA_OMEGA.md   directiva de propósito vigente
 ## Documentos de auditoría
 
 - `docs/COOPERACION-001.md` — ciclo de cinco saltos de cooperación entre colonias.
+- `docs/COOPERACION-ECOLOGICA-002.md` — conexión de cooperación con selección y evolución en `micelio/colonizacion.py`.
 - `docs/MICROLENGUAJE-001.md` — transferencia declarativa y extensión de lenguajes.
 - `AUDITORIA_EXTERNA_HANDOFF.md` — ubicación, verificación y limitaciones.
 - `AUDITORIA_PUBLICACION_GITHUB.md` — qué se publicó y cómo comprobarlo.
