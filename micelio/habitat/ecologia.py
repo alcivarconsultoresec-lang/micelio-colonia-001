@@ -93,6 +93,94 @@ class PuenteEcologico:
         self.habitat.aprender(cid, {"tipo": "feedback_ecologico", **datos})
         return datos
 
+    @staticmethod
+    def _salida_coincide(salida, esperado):
+        if not isinstance(esperado, dict):
+            return salida == esperado
+        if not isinstance(salida, dict):
+            return False
+        for clave, valor in esperado.items():
+            obtenido = salida.get(clave)
+            if isinstance(valor, (int, float)) and not isinstance(valor, bool):
+                try:
+                    if abs(float(obtenido) - float(valor)) > 1e-6:
+                        return False
+                except (TypeError, ValueError):
+                    return False
+            elif obtenido != valor:
+                return False
+        return True
+
+    def _ejecutar_misiones_herramienta(self, herramienta, colonia, generacion):
+        """Deja que una colonia use herramientas instaladas en misiones nuevas.
+
+        Las misiones de uso son distintas de desarrollo y holdout. Si hay varias
+        herramientas locales compatibles con la misma misión, se elige la de
+        mayor utilidad histórica medida; los empates se resuelven por ID.
+        """
+        if herramienta is None or not herramienta.casos_uso:
+            return []
+        colonia_habitat = self.identidad(colonia)
+        instaladas = {item.get("id") for item in
+                      self.habitat.capacidades_de(colonia_habitat)}
+        registro = self.estado.setdefault("herramientas_ejecutables", {})
+        resultados = []
+        for caso in herramienta.casos_uso:
+            mision = str(caso.get("mision") or caso.get("nombre") or herramienta.id)
+            etiquetas_requeridas = set(str(x).lower() for x in
+                                       (caso.get("etiquetas") or []))
+            candidatas = []
+            for herramienta_id in sorted(instaladas):
+                disponible = self.habitat.herramienta(herramienta_id)
+                if disponible is None:
+                    continue
+                if not any(str(x.get("mision") or x.get("nombre") or disponible.id) == mision
+                           for x in disponible.casos_uso):
+                    continue
+                etiquetas = set(str(x).lower() for x in
+                                ([disponible.tipo] + list(disponible.etiquetas)))
+                if etiquetas_requeridas and not (etiquetas_requeridas & etiquetas):
+                    continue
+                candidatas.append(disponible)
+            if not candidatas:
+                resultados.append({"ok": False, "mision": mision,
+                                   "motivo": "ninguna herramienta local compatible"})
+                continue
+
+            def utilidad_previa(candidata):
+                datos = (registro.get(candidata.id) or {}).get("utilidad", {}).get(mision, {})
+                return float(datos.get("score", -1.0)), candidata.id
+
+            elegida = max(candidatas, key=utilidad_previa)
+            ejecucion = elegida.ejecutar(caso.get("entrada") or {})
+            esperado = caso.get("salida")
+            ok = bool(ejecucion.ok and self._salida_coincide(ejecucion.salida, esperado))
+            ficha = registro.setdefault(elegida.id, {})
+            por_mision = ficha.setdefault("utilidad", {}).setdefault(
+                mision, {"ejecuciones": 0, "aciertos": 0, "score": 0.0})
+            por_mision["ejecuciones"] += 1
+            por_mision["aciertos"] += int(ok)
+            por_mision["score"] = round(
+                por_mision["aciertos"] / por_mision["ejecuciones"], 6)
+            evento = {
+                "mision": mision, "herramienta": elegida.id,
+                "hash": elegida.hash, "colonia": colonia["id"],
+                "colonia_habitat": colonia_habitat,
+                "generacion": generacion, "ok": ok,
+                "salida": ejecucion.salida, "esperado": esperado,
+                "score_utilidad": por_mision["score"],
+                "duracion_ms": ejecucion.duracion_ms,
+                "error": ejecucion.error,
+            }
+            self.habitat.tablero.publicar("mision_herramienta_ejecutada", evento)
+            self.habitat.evento("mision_herramienta_ejecutada", evento)
+            self.habitat.aprender(colonia_habitat, {
+                "tipo": "mision_herramienta", "mision": mision,
+                "herramienta": elegida.id, "ok": ok,
+                "score_utilidad": por_mision["score"]})
+            resultados.append(evento)
+        return resultados
+
     def sincronizar_herramientas_ejecutables(self, rutas, colonias, generacion):
         """Introduce herramientas adquiridas en la ecología y propaga una por ciclo.
 
@@ -153,7 +241,7 @@ class PuenteEcologico:
                 "tipo": herramienta.tipo, "etiquetas": list(herramienta.etiquetas),
                 "colonia_oferente": donante["id"], "receptores": [],
                 "generacion_adquirida": generacion,
-                "procedencia": herramienta.procedencia,
+                "procedencia": herramienta.procedencia, "utilidad": {},
             }
             publicacion = {
                 "herramienta": herramienta.id, "hash": herramienta.hash,
@@ -240,13 +328,16 @@ class PuenteEcologico:
             feedback = cooperacion.ejecutar_y_devolver_feedback(
                 self.habitat, destino_id, herramienta_id,
                 caso.get("entrada") or {}, caso.get("salida"))
+            misiones = self._ejecutar_misiones_herramienta(
+                self.habitat.herramienta(herramienta_id), receptora, generacion
+            ) if feedback.get("ok") else []
             evento = {
                 "herramienta": herramienta_id, "hash": herramienta.hash,
                 "desde": donante["id"], "hacia": receptora["id"],
                 "generacion": generacion,
                 "holdout": transferencia["pruebas"],
                 "ejecutada_en_destino": bool(feedback.get("ok")),
-                "feedback": feedback,
+                "feedback": feedback, "misiones": misiones,
             }
             self.habitat.tablero.publicar("herramienta_ejecutable_transferida", evento)
             self.habitat.evento("herramienta_ejecutable_heredada", evento)
@@ -258,6 +349,7 @@ class PuenteEcologico:
                                "herramienta": herramienta_id,
                                "desde": donante["id"], "hacia": receptora["id"],
                                "ejecutada_en_destino": bool(feedback.get("ok")),
-                               "holdout": transferencia["pruebas"]})
+                               "holdout": transferencia["pruebas"],
+                               "misiones": misiones})
         return resultados
 
