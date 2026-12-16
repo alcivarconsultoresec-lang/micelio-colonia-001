@@ -283,13 +283,36 @@ jobs:
           cd .pub/estado
           git config user.name "MICELIO habitat"
           git config user.email "habitat@micelio.invalid"
+          base_observada=$(git rev-parse HEAD)
           git add -A
+          # Conserva solo los cambios de esta publicación para re-aplicarlos
+          # sobre el estado remoto más reciente si otro workflow gana la carrera.
+          git diff --cached --binary "$base_observada" > ../habitat-publicacion.patch
           git commit --amend -m "estado: habitat ecosistema ${GITHUB_RUN_ID}"
-          git push --force-with-lease origin HEAD:estado
-          echo "evidencia publicada"
 
-          # verificacion exigida por la Directiva II: la publicacion se comprueba,
-          # no se asume. Si el remoto no coincide, el paso falla.
+          publicado=0
+          for intento in 1 2 3; do
+            if git push --force-with-lease="refs/heads/estado:$base_observada" origin HEAD:refs/heads/estado; then
+              publicado=1
+              break
+            fi
+            if [ "$intento" -lt 3 ]; then
+              echo "lease perdido en intento $intento; se rebasea la publicación sobre el estado remoto"
+              git fetch origin refs/heads/estado
+              base_observada=$(git rev-parse FETCH_HEAD)
+              git reset --hard "$base_observada"
+              if ! git apply --index ../habitat-publicacion.patch; then
+                echo "no se pudo reaplicar la publicación sin conflicto; se conserva el estado remoto"
+                exit 1
+              fi
+              git commit --amend -m "estado: habitat ecosistema ${GITHUB_RUN_ID}"
+            fi
+          done
+
+          if [ "$publicado" -ne 1 ]; then
+            echo "PUBLICACION NO VERIFICADA tras 3 intentos"
+            exit 1
+          fi
           cabecera=$(git rev-parse HEAD)
           remoto=$(git ls-remote origin refs/heads/estado | cut -f1)
           if [ "$cabecera" != "$remoto" ]; then
