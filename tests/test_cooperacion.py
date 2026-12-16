@@ -114,5 +114,42 @@ class TestCooperacionEntreColonias(unittest.TestCase):
         self.assertEqual(descubrimiento["resultado"]["necesidades"], [])
 
 
+    def test_infiere_necesidad_desde_deficit_de_evaluacion(self):
+        necesidad = self.plan.encolar(
+            "detectar_necesidad_capacidad", self.solicitante["id"],
+            {"evidencia": {"evaluaciones": [
+                {"tarea": "extraccion", "score": 0.7, "objetivo": 0.8},
+                {"tarea": "clasificacion", "score": 0.2, "objetivo": 0.8},
+            ]}})
+        self.plan.procesar()
+        self.assertEqual(necesidad["estado"], "completada")
+        self.assertEqual(necesidad["resultado"]["publicacion"]["datos"]["capacidad"],
+                         "clasificacion")
+
+    def test_solicitud_cerrada_no_se_vuelve_a_ofertar(self):
+        necesidad = self.plan.encolar(
+            "detectar_necesidad_capacidad", self.solicitante["id"],
+            {"capacidad": "suma", "especialidades": ["calculo"],
+             "evidencia": {"score": 0.1}})
+        self.plan.procesar()
+        solicitud_id = necesidad["resultado"]["solicitud_id"]
+        oferta = self.plan.encolar(
+            "ofrecer_capacidad", self.oferente["id"],
+            {"solicitud_id": solicitud_id, "herramienta": self.herramienta.id})
+        self.plan.procesar()
+        transferencia = self.plan.encolar(
+            "evaluar_transferencia_cooperativa", self.solicitante["id"],
+            {"solicitud_id": solicitud_id, "oferta_id": oferta["resultado"]["oferta_id"],
+             "casos_holdout": [
+                 {"entrada": {"valor": 1}, "salida": {"resultado": 2}},
+                 {"entrada": {"valor": 2}, "salida": {"resultado": 3}},
+             ]})
+        self.plan.procesar()
+        self.assertTrue(transferencia["resultado"]["ok"])
+        descubrimiento = self.plan.encolar(
+            "descubrir_necesidades", self.oferente["id"], {"especialidades": ["calculo"]})
+        self.plan.procesar()
+        self.assertEqual(descubrimiento["resultado"]["necesidades"], [])
+
 if __name__ == "__main__":
     unittest.main()
