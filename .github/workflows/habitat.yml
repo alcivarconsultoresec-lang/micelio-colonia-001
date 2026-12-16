@@ -176,6 +176,42 @@ jobs:
           } > .runs/adquisicion.log 2>&1
           cat .runs/adquisicion.log
 
+      - name: Integración de herramientas adquiridas en ecología y herencia
+        id: herramientas_ecologicas
+        if: steps.adquisicion.outcome == 'success'
+        run: |
+          set -euo pipefail
+          ultimo_aq=$(ls -d experimentos/habitat/EXP-ADQUISICION-* 2>/dev/null | sort | tail -1)
+          if [ -z "$ultimo_aq" ]; then
+            echo "No existe una adquisición para integrar"
+            exit 1
+          fi
+          herramienta=$(find "$ultimo_aq/habitat/herramientas" -maxdepth 1 -type f -name '*.json' | sort | tail -1)
+          if [ -z "$herramienta" ]; then
+            echo "La adquisición no produjo un manifiesto de herramienta"
+            exit 1
+          fi
+          mkdir -p .runs/herramientas-ecologicas
+          python -m micelio.colonizacion \
+            --generaciones 16 --tamano-colonia 6 --max-colonias 8 \
+            --habitat-inicial cuenca --seed 2026 --capacidades \
+            --cooperacion-ecologica --herramienta-adquirida "$herramienta" \
+            --base .runs/herramientas-ecologicas \
+            > .runs/herramientas-ecologicas.log 2>&1
+          cat .runs/herramientas-ecologicas.log
+          python - <<'PY'
+          import json
+          with open(".runs/herramientas-ecologicas/resumen.json", encoding="utf-8") as f:
+              resultado = json.load(f)
+          transferencias = resultado.get("transferencias_ejecutables", 0)
+          assert transferencias >= 1, (
+              "la herramienta adquirida no llegó a otra colonia: %r" % resultado
+          )
+          print("integración ejecutable verificada: %d transferencias; %d herramientas" % (
+              transferencias, resultado.get("herramientas_ejecutables", 0)
+          ))
+          PY
+
       - name: CHRONOS v0 (diario, vencimiento, supervision, subasta)
         run: |
           set +e
@@ -268,6 +304,10 @@ jobs:
             cp -r "$ultimo_aq/habitat" .pub/estado/habitat/adquisicion/estado_runtime 2>/dev/null
           fi
           cp .runs/adquisicion.log .pub/estado/habitat/adquisicion.log 2>/dev/null
+          if [ -d .runs/herramientas-ecologicas ]; then
+            cp -r .runs/herramientas-ecologicas .pub/estado/habitat/herramientas-ecologicas
+          fi
+          cp .runs/herramientas-ecologicas.log .pub/estado/habitat/herramientas-ecologicas.log 2>/dev/null
           ultimo_ch=$(ls -d experimentos/habitat/EXP-CHRONOS-* 2>/dev/null | sort | tail -1)
           if [ -n "$ultimo_ch" ]; then
             mkdir -p .pub/estado/habitat/chronos
@@ -332,3 +372,7 @@ jobs:
           echo "### Adquisición externa / failover" >> "$GITHUB_STEP_SUMMARY"
           echo "- Estado del paso: ${{ steps.adquisicion.outcome }}" >> "$GITHUB_STEP_SUMMARY"
           tail -n 20 .runs/adquisicion.log >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "- sin registro" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "### Transferencia ejecutable entre colonias" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Estado del paso: ${{ steps.herramientas_ecologicas.outcome }}" >> "$GITHUB_STEP_SUMMARY"
+          tail -n 20 .runs/herramientas-ecologicas.log >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "- sin registro" >> "$GITHUB_STEP_SUMMARY"
