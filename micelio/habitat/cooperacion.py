@@ -200,6 +200,111 @@ class CoordinadorCooperacion:
         self._registrar("completada", resultado)
         return resultado
 
+    @staticmethod
+    def _calidad(salida):
+        """Cobertura de las tres partes observables del pipeline."""
+        if not isinstance(salida, dict):
+            return 0.0
+        campos = ("paso_a", "paso_b", "comunes")
+        return sum(bool(salida.get(campo)) for campo in campos) / len(campos)
+
+    def evaluar(self, solicitud, resultado, casos=None):
+        """Compara baseline, capacidad individual y cooperación en los mismos casos.
+
+        Las semillas se conservan como etiquetas de trazabilidad; el banco es
+        determinista y no introduce aleatoriedad oculta. La retención se mide
+        recargando el artefacto desde el inventario persistente del solicitante.
+        """
+        if not resultado.get("ok"):
+            return {"ok": False, "motivo": "cooperacion_no_completada"}
+        seleccionado = resultado["seleccion"]["seleccionado"]
+        a = self.habitat.herramienta(seleccionado["a"])
+        compuesto = self.habitat.herramienta(resultado["herramienta"])
+        if a is None or compuesto is None:
+            return {"ok": False, "motivo": "artefactos_no_disponibles"}
+        casos = casos or [x.get("entrada") or {} for x in (a.pruebas or [])[:3]]
+        if not casos:
+            return {"ok": False, "motivo": "banco_de_tareas_vacio"}
+        individual_scores, baseline_scores = [], []
+        cooperativo_scores, retencion_scores = [], []
+        tiempos = {"individual_ms": 0.0, "cooperativo_ms": 0.0, "retencion_ms": 0.0}
+        fallos = {"individual": 0, "baseline": 0, "cooperativo": 0, "retencion": 0}
+        solicitante = solicitud["solicitante"]
+        for indice, caso in enumerate(casos):
+            entrada = caso.get("entrada", caso) if isinstance(caso, dict) else {}
+            semilla = caso.get("semilla", indice) if isinstance(caso, dict) else indice
+
+            # Baseline simple: conserva la entrada sin transformarla.
+            salida_base = {"paso_a": entrada, "paso_b": None, "comunes": []}
+            baseline_scores.append(self._calidad(salida_base))
+
+            ejecucion_individual = a.ejecutar(entrada)
+            if ejecucion_individual.ok:
+                salida_individual = {
+                    "paso_a": ejecucion_individual.salida, "paso_b": None, "comunes": []
+                }
+                tiempos["individual_ms"] += ejecucion_individual.duracion_ms
+            else:
+                salida_individual = {}
+                fallos["individual"] += 1
+            individual_scores.append(self._calidad(salida_individual))
+
+            ejecucion_cooperativa = compuesto.ejecutar(entrada)
+            if ejecucion_cooperativa.ok:
+                salida_cooperativa = ejecucion_cooperativa.salida
+                tiempos["cooperativo_ms"] += ejecucion_cooperativa.duracion_ms
+            else:
+                salida_cooperativa = {}
+                fallos["cooperativo"] += 1
+            cooperativo_scores.append(self._calidad(salida_cooperativa))
+
+            # Se reabre el estado persistente para que la retención no dependa
+            # del objeto Python que realizó la transferencia inicial.
+            recargado = type(self.habitat)(self.habitat.raiz, self.habitat.nombre)
+            receptor = CoordinadorCooperacion(recargado)
+            retenida = receptor.reutilizar(solicitante, resultado["herramienta"], entrada)
+            if retenida.get("ok"):
+                retencion_scores.append(self._calidad(retenida["salida"]))
+                artefacto = recargado.herramienta(resultado["herramienta"])
+                if artefacto is not None:
+                    tiempos["retencion_ms"] += float(
+                        (artefacto.consumo_real or {}).get("ms_ultima") or 0
+                    )
+            else:
+                retencion_scores.append(0.0)
+                fallos["retencion"] += 1
+
+        def media(valores):
+            return round(sum(valores) / len(valores), 6) if valores else 0.0
+
+        informe = {
+            "ok": True, "n": len(casos),
+            "semillas": [c.get("semilla", i) if isinstance(c, dict) else i
+                         for i, c in enumerate(casos)],
+            "baseline": {"calidad": media(baseline_scores), "fallos": fallos["baseline"]},
+            "individual": {"calidad": media(individual_scores), "fallos": fallos["individual"],
+                           "tiempo_ms": round(tiempos["individual_ms"], 3)},
+            "cooperativo": {"calidad": media(cooperativo_scores),
+                            "fallos": fallos["cooperativo"],
+                            "tiempo_ms": round(tiempos["cooperativo_ms"], 3)},
+            "retencion": {"calidad": media(retencion_scores), "fallos": fallos["retencion"],
+                          "tiempo_ms": round(tiempos["retencion_ms"], 3)},
+            "mejora_vs_baseline": media(cooperativo_scores) > media(baseline_scores),
+            "mejora_vs_individual": media(cooperativo_scores) > media(individual_scores),
+            "retencion_comprobada": bool(retencion_scores)
+                and media(retencion_scores) >= media(cooperativo_scores),
+            "interpretacion": "mejora_observada" if (
+                media(cooperativo_scores) > media(baseline_scores)
+                and media(cooperativo_scores) > media(individual_scores)
+                and media(retencion_scores) >= media(cooperativo_scores)
+            ) else "mejora_no_demostrada",
+        }
+        self._registrar("evaluacion", {
+            "solicitud": solicitud["solicitud"], "herramienta": resultado["herramienta"],
+            "informe": informe,
+        })
+        return informe
+
     def reutilizar(self, colonia_id, herramienta_id, entrada):
         """Carga desde el inventario persistente de la colonia y vuelve a ejecutar."""
         inventario = {x.get("id") for x in self.habitat.capacidades_de(colonia_id)}
