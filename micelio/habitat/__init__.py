@@ -28,7 +28,7 @@ def detectar():
     import os
     modulos = {}
     for nombre in ("nucleo", "sandbox", "manifiesto", "programador", "comunicacion",
-                   "misiones", "observatorio", "experimento", "cooperacion", "evolucion_familias",
+                   "misiones", "observatorio", "experimento", "cooperacion", "experimento_cooperacion", "evolucion_familias",
                    "mutacion", "adaptacion", "adquisicion", "chronos", "acumulacion"):
         modulos[nombre] = importlib.util.find_spec("micelio.habitat." + nombre) is not None
     familias = []

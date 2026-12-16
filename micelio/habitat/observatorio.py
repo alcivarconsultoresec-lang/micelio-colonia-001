@@ -180,14 +180,19 @@ def _bloque_cooperacion(estado):
         proveedores = datos.get("proveedores") or [
             elegido.get("proveedor_a"), elegido.get("proveedor_b")
         ]
+        por_semilla = informe.get("por_semilla") or []
         filas.append((
             evento.get("tipo"), datos.get("solicitud"),
             datos.get("solicitante") or datos.get("colonia"),
             ", ".join(str(x) for x in proveedores if x),
             datos.get("herramienta") or elegido.get("a"),
+            (datos.get("hash") or "")[:12],
             "%s / %s" % (cooperativo.get("calidad", "—"),
                          baseline.get("calidad", "—")) if informe else "—",
             retencion.get("calidad", "—") if informe else "—",
+            "%s casos / %s semillas" % (
+                informe.get("n", "—"), len(por_semilla)
+            ) if informe else "—",
             informe.get("interpretacion", "—"),
         ))
     if not filas:
@@ -200,7 +205,8 @@ Calidad cooperativa / baseline y retención solo se muestran cuando existe evalu
 Los registros representan decisiones y ejecuciones persistidas, no actividad simulada.</div>
 </section>""" % _tabla(
         ["evento", "solicitud", "solicitante", "proveedores",
-         "capacidad", "calidad coop./base", "retención", "resultado"], filas
+         "capacidad", "hash", "calidad coop./base", "retención",
+         "muestra", "resultado"], filas
     )
 
 
