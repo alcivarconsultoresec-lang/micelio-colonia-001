@@ -151,6 +151,12 @@ class Planificador:
                 importados = []
             return {"ok": True, "descubiertos": encontrados,
                     "importados": importados}
+        if tipo == "inferir_extension_microlenguaje":
+            from . import lenguajes
+            return lenguajes.inferir_extension_redondeo(
+                self.habitat, colonia, parametros["huella_base"],
+                parametros.get("ejemplos", []),
+                parametros.get("casos_validacion", []))
         if tipo == "proponer_extension_microlenguaje":
             from . import lenguajes
             return lenguajes.proponer_extension(
