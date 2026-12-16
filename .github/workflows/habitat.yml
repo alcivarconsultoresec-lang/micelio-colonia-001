@@ -191,11 +191,20 @@ jobs:
             echo "La adquisición no produjo un manifiesto de herramienta"
             exit 1
           fi
-          mkdir -p .runs/herramientas-ecologicas
+          mkdir -p .runs/herramientas-ecologicas/companions
+          python - <<'PY'
+          from micelio.habitat.programador import programar_aplicador_impuesto
+          herramienta = programar_aplicador_impuesto("fabrica-local")
+          ruta = herramienta.guardar(".runs/herramientas-ecologicas/companions")
+          print("herramienta compañera creada:", ruta, herramienta.id)
+          PY
+          herramienta_companera=$(find .runs/herramientas-ecologicas/companions -maxdepth 1 -type f -name '*.json' | sort | head -1)
+          test -n "$herramienta_companera"
           python -m micelio.colonizacion \
             --generaciones 16 --tamano-colonia 6 --max-colonias 8 \
             --habitat-inicial cuenca --seed 2026 --capacidades \
             --cooperacion-ecologica --herramienta-adquirida "$herramienta" \
+            --herramienta-adquirida "$herramienta_companera" \
             --base .runs/herramientas-ecologicas \
             > .runs/herramientas-ecologicas.log 2>&1
           cat .runs/herramientas-ecologicas.log
@@ -205,14 +214,22 @@ jobs:
               resultado = json.load(f)
           transferencias = resultado.get("transferencias_ejecutables", 0)
           misiones = resultado.get("misiones_herramientas_ejecutadas", 0)
+          compuestas = resultado.get("herramientas_compuestas", 0)
+          misiones_compuestas = resultado.get("misiones_compuestas_ejecutadas", 0)
           assert transferencias >= 1, (
               "la herramienta adquirida no llegó a otra colonia: %r" % resultado
           )
           assert misiones >= 1, (
               "la colonia receptora no usó la herramienta en una misión independiente: %r" % resultado
           )
-          print("integración verificada: %d transferencias; %d misiones ejecutadas; %d herramientas" % (
-              transferencias, misiones, resultado.get("herramientas_ejecutables", 0)
+          assert compuestas >= 1, (
+              "ninguna colonia produjo una herramienta compuesta: %r" % resultado
+          )
+          assert misiones_compuestas >= 1, (
+              "la herramienta compuesta no se transfirió y usó en una misión nueva: %r" % resultado
+          )
+          print("integración verificada: %d transferencias; %d misiones; %d herramientas compuestas; %d misiones compuestas" % (
+              transferencias, misiones, compuestas, misiones_compuestas
           ))
           PY
 
