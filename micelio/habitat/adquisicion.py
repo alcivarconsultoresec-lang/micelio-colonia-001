@@ -51,6 +51,17 @@ NUEVOS = [
     {"texto": "convertir 20 USD a GBP tasa 0,8", "esperado": {"importe": 16.0}},
 ]
 
+# Casos reservados para transferencia entre colonias. No participan en la
+# adquisición ni en sus métricas dev/reservado/nuevos.
+HOLDOUT_TRANSFERENCIA = [
+    {"nombre": "transferencia-gbp-eur",
+     "entrada": {"texto": "convertir 3 GBP a EUR tasa 1,25"},
+     "salida": {"importe": 3.75}},
+    {"nombre": "transferencia-cad-usd",
+     "entrada": {"texto": "convertir 17 CAD a USD tasa 0,74"},
+     "salida": {"importe": 12.58}},
+]
+
 # Repertorio existente: solo extrae importe y monedas. NO calcula la conversión.
 BASE = '''def main(entrada):
     import re
@@ -230,7 +241,8 @@ def ejecutar(raiz=None, consultar=None):
              "modelo": externo.get("modelo"), "proveedor": externo.get("proveedor"),
              "consultas_externas": 1,
              "novedad": "gen no presente en el repertorio"},
-            etiquetas=["moneda", "adquirida"])
+            etiquetas=["moneda", "adquirida", "conversion"],
+            casos_holdout=HOLDOUT_TRANSFERENCIA)
         for documento in RESERVADO:
             ejecucion = sandbox.ejecutar(herramienta.codigo,
                                          {"texto": documento["texto"]})
