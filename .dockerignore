@@ -1,0 +1,14 @@
+.git
+.env
+.env.*
+!.env.example
+.deps/
+.runs/
+runtime/
+dashboard/
+user_data/
+auditorias/
+.test-tmp/
+__pycache__/
+*.py[cod]
+*.sqlite

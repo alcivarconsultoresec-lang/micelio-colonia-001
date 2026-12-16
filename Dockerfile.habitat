@@ -1,0 +1,7 @@
+FROM python:3.12-slim
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+RUN python -m pip install --no-cache-dir "gymnasium>=1.0,<2"
+COPY . /app
+EXPOSE 8890
+CMD ["python", "-m", "micelio.habitat_externo.explorador_autonomo", "--servir", "--continuo", "--host", "0.0.0.0", "--puerto", "8890", "--episodios", "300", "--eval-semillas", "20", "--checkpoint-pasos", "50", "--salida", "/app/.runs/demostracion-viva"]
