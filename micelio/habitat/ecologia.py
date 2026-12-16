@@ -192,14 +192,24 @@ class PuenteEcologico:
         from . import programador
 
         if len(herramientas or []) < 2:
-            return []
+            return [{"ok": False, "evento": "composicion_sin_suficientes_herramientas",
+                     "cantidad": len(herramientas or [])}]
         registro = self.estado.setdefault("herramientas_ejecutables", {})
         resultados = []
-        for camino in programador.descubrir_caminos(herramientas, max_pasos=2):
+        caminos = programador.descubrir_caminos(herramientas, max_pasos=2)
+        if not caminos:
+            return [{"ok": False, "evento": "sin_pares_compatibles",
+                     "herramientas": [h.id for h in herramientas],
+                     "contratos": [h.contrato for h in herramientas]}]
+        for camino in caminos:
             if len(camino) != 2:
                 continue
             primera, segunda = camino
             if len(primera.casos_holdout) < 2 or not primera.casos_uso:
+                resultados.append({"ok": False, "evento": "composicion_sin_casos",
+                                   "dependencias": [primera.id, segunda.id],
+                                   "holdout": len(primera.casos_holdout),
+                                   "casos_uso": len(primera.casos_uso)})
                 continue
             dependencias = [primera.id, segunda.id]
             if any(set(ficha.get("dependencias") or []) == set(dependencias)
@@ -213,6 +223,13 @@ class PuenteEcologico:
                 if set(dependencias).issubset(local):
                     comunes.append(colonia)
             if not comunes:
+                resultados.append({"ok": False, "evento": "dependencias_no_co_localizadas",
+                                   "dependencias": dependencias,
+                                   "colonias": [x.get("id") for x in colonias],
+                                   "capacidades": {
+                                       x.get("id"): [v.get("id") for v in
+                                                     self.habitat.capacidades_de(self.identidad(x))]
+                                       for x in colonias}})
                 continue
             donante = max(comunes, key=lambda x: (
                 float(x.get("aptitud_holdout") or 0.0), str(x.get("id") or "")))
