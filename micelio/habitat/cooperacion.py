@@ -29,6 +29,13 @@ def _resuelta(habitat, solicitud_id):
     return any((p.get("datos") or {}).get("solicitud_id") == solicitud_id
                for p in _publicaciones(habitat, "necesidad_resuelta"))
 
+def _hash_valido(herramienta):
+    """Comprueba el contenido actual, no solo el hash almacenado en el JSON."""
+    try:
+        return herramienta.hash == herramienta._hash()
+    except Exception:  # noqa: BLE001 - un artefacto ilegible no es confiable
+        return False
+
 
 def detectar_necesidad(habitat, colonia_id, capacidad=None, evidencia=None,
                        especialidades=None, umbral=0.8):
@@ -118,6 +125,8 @@ def ofrecer_capacidad(habitat, colonia_id, solicitud_id, herramienta_id):
     capacidades_locales = {item.get("id") for item in habitat.capacidades_de(colonia_id)}
     if herramienta_id not in capacidades_locales:
         return {"ok": False, "motivo": "la colonia oferente no posee esta capacidad"}
+    if not _hash_valido(herramienta):
+        return {"ok": False, "motivo": "el contenido de la herramienta no coincide con su hash"}
     verificacion = herramienta.verificar()
     if not verificacion.get("ok"):
         return {"ok": False, "motivo": "la herramienta no supera sus pruebas",
@@ -163,8 +172,9 @@ def evaluar_y_transferir(habitat, colonia_id, solicitud_id, oferta_id,
     if solicitud.get("colonia_solicitante") != colonia_id:
         return {"ok": False, "motivo": "la solicitud no pertenece a esta colonia"}
     herramienta = habitat.herramienta(oferta["herramienta"])
-    if herramienta is None or herramienta.hash != oferta.get("hash"):
-        return {"ok": False, "motivo": "artefacto ausente o hash distinto"}
+    if (herramienta is None or herramienta.hash != oferta.get("hash")
+            or not _hash_valido(herramienta)):
+        return {"ok": False, "motivo": "artefacto ausente, alterado o hash distinto"}
     pruebas = []
     for indice, caso in enumerate(casos_holdout):
         ejecucion = herramienta.ejecutar(caso.get("entrada") or {})
