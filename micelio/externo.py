@@ -142,15 +142,21 @@ def _consultar_deepseek(prompt, api_key, timeout=140):
 def _consultar(prompt, preferido=None):
     """Prueba proveedores gratuitos en orden y devuelve el primero que responda."""
     errores = []
+    intentos = []
     orden = ["deepseek", "openrouter", "gemini"]
     if preferido:
         orden = [preferido]
 
     if "deepseek" in orden and os.getenv("DEEPSEEK_API_KEY", "").strip():
         try:
-            return _consultar_deepseek(prompt, os.getenv("DEEPSEEK_API_KEY", "").strip())
+            resultado = _consultar_deepseek(prompt, os.getenv("DEEPSEEK_API_KEY", "").strip())
+            intentos.append({"proveedor": "deepseek", "ok": True})
+            resultado["provider_attempts"] = intentos
+            return resultado
         except Exception as error:  # noqa: BLE001
-            errores.append("deepseek: %s: %s" % (type(error).__name__, str(error)[:300] or "(sin mensaje)"))
+            detalle = "%s: %s" % (type(error).__name__, str(error)[:300] or "(sin mensaje)")
+            errores.append("deepseek: " + detalle)
+            intentos.append({"proveedor": "deepseek", "ok": False, "error": detalle})
 
     if "openrouter" in orden and os.getenv("OPENROUTER_API_KEY", "").strip():
         try:
@@ -159,14 +165,24 @@ def _consultar(prompt, preferido=None):
                 [{"role": "user", "content": prompt}],
                 max_tokens=MAX_TOKENS, temperature=TEMPERATURA, attempts_limit=4)
             resultado["proveedor"] = "openrouter"
+            intentos.append({"proveedor": "openrouter", "ok": True,
+                             "model_attempts": resultado.get("attempts") or []})
+            resultado["provider_attempts"] = intentos
             return resultado
         except Exception as error:  # noqa: BLE001
-            errores.append("openrouter: %s: %s" % (type(error).__name__, str(error)[:200] or "(sin mensaje)"))
+            detalle = "%s: %s" % (type(error).__name__, str(error)[:200] or "(sin mensaje)")
+            errores.append("openrouter: " + detalle)
+            intentos.append({"proveedor": "openrouter", "ok": False, "error": detalle})
     if "gemini" in orden and os.getenv("GEMINI_API_KEY", "").strip():
         try:
-            return _consultar_gemini(prompt, os.getenv("GEMINI_API_KEY", "").strip())
+            resultado = _consultar_gemini(prompt, os.getenv("GEMINI_API_KEY", "").strip())
+            intentos.append({"proveedor": "gemini", "ok": True})
+            resultado["provider_attempts"] = intentos
+            return resultado
         except Exception as error:  # noqa: BLE001
-            errores.append("gemini: %s: %s" % (type(error).__name__, str(error)[:300] or "(sin mensaje)"))
+            detalle = "%s: %s" % (type(error).__name__, str(error)[:300] or "(sin mensaje)")
+            errores.append("gemini: " + detalle)
+            intentos.append({"proveedor": "gemini", "ok": False, "error": detalle})
     raise ProveedorError("sin proveedor disponible: %s" % " | ".join(errores)[-900:])
 
 
