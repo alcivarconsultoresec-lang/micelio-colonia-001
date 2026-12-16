@@ -111,3 +111,23 @@ misión y el entorno valida sus resultados. Todavía no se ha demostrado que
 invente por sí sola una nueva operación primitiva ni que negocie la extensión
 en lenguaje natural. La mejora aquí demostrada es composición y extensión
 controlada de un microlenguaje existente, con procedencia y validación externa.
+
+## Inferencia de una extensión a partir de ejemplos
+
+Se añade la misión `inferir_extension_microlenguaje`. En vez de recibir un
+paquete candidato ya construido, la colonia recibe ejemplos de entrada/salida,
+ejecuta su lenguaje base y busca una precisión de redondeo (0–8 decimales) que
+explique todos los ejemplos. Solo acepta una precisión única. Con ella compone
+una nueva versión añadiendo la regla `round_n` y el paso correspondiente.
+
+La versión candidata se valida después con casos holdout separados, que no
+participaron en la inferencia. Si falla uno, no se publica. La prueba de tres
+colonias verifica que B infiere redondeo a dos decimales a partir de dos
+ejemplos, supera dos casos holdout y C descubre y ejecuta la versión nueva en
+un caso adicional.
+
+**Alcance exacto:** esto es inferencia determinista de una transformación
+concreta dentro del repertorio de operadores ya disponible. No es invención
+libre de semántica ni aprendizaje general de cualquier lenguaje. Los ejemplos
+y casos holdout los suministra quien orquesta la misión; la independencia de
+ese evaluador y la generación espontánea de tareas quedan como trabajo futuro.
