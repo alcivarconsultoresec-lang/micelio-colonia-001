@@ -178,4 +178,31 @@ class Planificador:
                 herramienta.id, "ok" if ejecucion.ok else ejecucion.error))
             return {"ok": ejecucion.ok, "salida": ejecucion.salida,
                     "error": ejecucion.error, "ms": ejecucion.duracion_ms}
+        if tipo == "detectar_necesidad_capacidad":
+            from . import cooperacion
+            return cooperacion.detectar_necesidad(
+                self.habitat, colonia, parametros["capacidad"],
+                parametros.get("evidencia") or {},
+                parametros.get("especialidades"),
+                parametros.get("umbral", 0.8))
+        if tipo == "descubrir_necesidades":
+            from . import cooperacion
+            return {"ok": True, "necesidades": cooperacion.descubrir_necesidades(
+                self.habitat, colonia, parametros.get("especialidades"),
+                parametros.get("limite", 20))}
+        if tipo == "ofrecer_capacidad":
+            from . import cooperacion
+            return cooperacion.ofrecer_capacidad(
+                self.habitat, colonia, parametros["solicitud_id"],
+                parametros["herramienta"])
+        if tipo == "evaluar_transferencia_cooperativa":
+            from . import cooperacion
+            return cooperacion.evaluar_y_transferir(
+                self.habitat, colonia, parametros["solicitud_id"],
+                parametros["oferta_id"], parametros.get("casos_holdout", []))
+        if tipo == "ejecutar_feedback_capacidad":
+            from . import cooperacion
+            return cooperacion.ejecutar_y_devolver_feedback(
+                self.habitat, colonia, parametros["herramienta"],
+                parametros.get("entrada") or {}, parametros.get("esperado"))
         return {"ok": False, "error": "tipo de mision desconocido: %s" % tipo}
