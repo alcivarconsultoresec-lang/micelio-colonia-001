@@ -201,10 +201,12 @@ class CoordinadorCooperacion:
         return resultado
 
     @staticmethod
-    def _calidad(salida):
-        """Cobertura de las tres partes observables del pipeline."""
+    def _calidad(salida, esperado=None):
+        """Exactitud contra un oráculo o, si falta, cobertura estructural."""
         if not isinstance(salida, dict):
             return 0.0
+        if esperado is not None:
+            return 1.0 if salida.get("paso_b") == esperado else 0.0
         campos = ("paso_a", "paso_b", "comunes")
         return sum(bool(salida.get(campo)) for campo in campos) / len(campos)
 
@@ -222,7 +224,12 @@ class CoordinadorCooperacion:
         compuesto = self.habitat.herramienta(resultado["herramienta"])
         if a is None or compuesto is None:
             return {"ok": False, "motivo": "artefactos_no_disponibles"}
-        casos = casos or [x.get("entrada") or {} for x in (a.pruebas or [])[:3]]
+        casos = casos or [
+            {"entrada": x.get("entrada") or {},
+             "esperado": (x.get("salida") or {}).get("paso_b"),
+             "origen_oraculo": "regresion_generada"}
+            for x in (compuesto.pruebas or [])[:3]
+        ]
         if not casos:
             return {"ok": False, "motivo": "banco_de_tareas_vacio"}
         individual_scores, baseline_scores = [], []
@@ -232,11 +239,11 @@ class CoordinadorCooperacion:
         solicitante = solicitud["solicitante"]
         for indice, caso in enumerate(casos):
             entrada = caso.get("entrada", caso) if isinstance(caso, dict) else {}
-            semilla = caso.get("semilla", indice) if isinstance(caso, dict) else indice
+            esperado = caso.get("esperado") if isinstance(caso, dict) else None
 
             # Baseline simple: conserva la entrada sin transformarla.
             salida_base = {"paso_a": entrada, "paso_b": None, "comunes": []}
-            baseline_scores.append(self._calidad(salida_base))
+            baseline_scores.append(self._calidad(salida_base, esperado))
 
             ejecucion_individual = a.ejecutar(entrada)
             if ejecucion_individual.ok:
@@ -247,7 +254,7 @@ class CoordinadorCooperacion:
             else:
                 salida_individual = {}
                 fallos["individual"] += 1
-            individual_scores.append(self._calidad(salida_individual))
+            individual_scores.append(self._calidad(salida_individual, esperado))
 
             ejecucion_cooperativa = compuesto.ejecutar(entrada)
             if ejecucion_cooperativa.ok:
@@ -256,7 +263,7 @@ class CoordinadorCooperacion:
             else:
                 salida_cooperativa = {}
                 fallos["cooperativo"] += 1
-            cooperativo_scores.append(self._calidad(salida_cooperativa))
+            cooperativo_scores.append(self._calidad(salida_cooperativa, esperado))
 
             # Se reabre el estado persistente para que la retención no dependa
             # del objeto Python que realizó la transferencia inicial.
@@ -264,7 +271,7 @@ class CoordinadorCooperacion:
             receptor = CoordinadorCooperacion(recargado)
             retenida = receptor.reutilizar(solicitante, resultado["herramienta"], entrada)
             if retenida.get("ok"):
-                retencion_scores.append(self._calidad(retenida["salida"]))
+                retencion_scores.append(self._calidad(retenida["salida"], esperado))
                 artefacto = recargado.herramienta(resultado["herramienta"])
                 if artefacto is not None:
                     tiempos["retencion_ms"] += float(retenida.get("duracion_ms") or 0)
@@ -275,8 +282,14 @@ class CoordinadorCooperacion:
         def media(valores):
             return round(sum(valores) / len(valores), 6) if valores else 0.0
 
+        oraculo_independiente = all(
+            isinstance(c, dict) and c.get("esperado") is not None for c in casos
+        )
         informe = {
             "ok": True, "n": len(casos),
+            "metrica": "exactitud_paso_b" if oraculo_independiente
+                else "cobertura_estructural",
+            "oraculo_independiente": oraculo_independiente,
             "semillas": [c.get("semilla", i) if isinstance(c, dict) else i
                          for i, c in enumerate(casos)],
             "baseline": {"calidad": media(baseline_scores), "fallos": fallos["baseline"]},
@@ -291,11 +304,13 @@ class CoordinadorCooperacion:
             "mejora_vs_individual": media(cooperativo_scores) > media(individual_scores),
             "retencion_comprobada": bool(retencion_scores)
                 and media(retencion_scores) >= media(cooperativo_scores),
-            "interpretacion": "mejora_observada" if (
-                media(cooperativo_scores) > media(baseline_scores)
+            "interpretacion": "mejora_observada_en_muestra" if (
+                oraculo_independiente
+                and media(cooperativo_scores) > media(baseline_scores)
                 and media(cooperativo_scores) > media(individual_scores)
                 and media(retencion_scores) >= media(cooperativo_scores)
-            ) else "mejora_no_demostrada",
+            ) else ("sin_oraculo_independiente" if not oraculo_independiente
+                   else "mejora_no_demostrada"),
         }
         self._registrar("evaluacion", {
             "solicitud": solicitud["solicitud"], "herramienta": resultado["herramienta"],
