@@ -160,10 +160,13 @@ class TestColonias(unittest.TestCase):
         resultado = colonizacion.paso(estado, rng, config)
         registro = estado["herramientas_ejecutables"][herramienta.id]
         self.assertEqual(registro["colonia_oferente"], donante["id"])
-        self.assertIn(receptora["id"], registro["receptores"])
+        self.assertEqual(len(registro["receptores"]), 1)
+        self.assertNotEqual(registro["receptores"][0], donante["id"])
+        receptora_real = next(
+            c for c in estado["colonias"] if c["id"] == registro["receptores"][0])
         self.assertEqual(resultado["transferencias_ejecutables"], 1)
 
-        campeon = max(receptora["esporas"],
+        campeon = max(receptora_real["esporas"],
                       key=lambda e: float(e.get("aptitud_holdout") or 0.0))
         self.assertIn(herramienta.id, campeon["herramientas"])
         descendiente = colonizacion.nueva_espora(
@@ -181,9 +184,11 @@ class TestColonias(unittest.TestCase):
         self.assertIn("feedback_capacidad", tipos)
         compacto = colonizacion._compactar(estado)
         self.assertIn(herramienta.id, compacto["herramientas_ejecutables"])
+        colonia_compacta = next(
+            x for x in compacto["colonias"] if x["id"] == receptora_real["id"])
         self.assertTrue(any(
             herramienta.id in (espora.get("herramientas") or [])
-            for espora in compacto["colonias"][1]["esporas"]))
+            for espora in colonia_compacta["esporas"]))
 
     def test_la_serie_muestra_crecimiento(self):
         base = fresh_dir("colon-serie-")
