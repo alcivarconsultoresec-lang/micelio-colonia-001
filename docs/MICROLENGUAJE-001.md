@@ -53,3 +53,34 @@ Solo después de ejecutar estas pruebas en CI: añadir una colonia que proponga
 una regla compuesta nueva a partir de operadores existentes; medirla contra
 una línea base sin microlenguaje y comprobar compatibilidad/versionado. La
 evolución de operadores nuevos queda fuera de este primer paso.
+
+## Integración en el hábitat: transferencia entre colonias
+
+El siguiente incremento conecta el runtime con el hábitat persistente:
+
+- `micelio/habitat/lenguajes.py` publica el paquete en el tablero compartido,
+  permite que otra colonia lo descubra por identidad/proposito sin recibir el ID
+  de la emisora, valida la huella y guarda una copia local persistente.
+- `Planificador` expone tres misiones: `publicar_microlenguaje`,
+  `descubrir_microlenguaje` y `ejecutar_microlenguaje`.
+- La colonia receptora puede reiniciar el runtime, cargar el lenguaje desde su
+  propio almacenamiento y ejecutarlo con un contexto nuevo.
+- Cada publicación, descubrimiento, importación y ejecución deja eventos en el
+  registro del hábitat; la importación también queda en la memoria de la colonia.
+
+Prueba de integración:
+
+```bash
+python -m unittest tests.test_microlenguaje tests.test_lenguajes_habitat -v
+```
+
+La prueba crea dos colonias. La emisora publica; la receptora busca por el
+identificador del lenguaje sin conocer a la emisora, importa, ejecuta sobre un
+caso nuevo, reinicia el hábitat y vuelve a ejecutar usando su copia persistida.
+El resultado esperado del caso de 7 unidades es 15 y el del caso de 11 unidades
+tras reinicio es 23.
+
+**Límite que permanece:** el descubrimiento se hace mediante metadatos y consulta
+textual del tablero; la colonia todavía no inventa una semántica nueva ni
+negocia automáticamente una gramática. El ciclo de publicación, descubrimiento,
+importación, persistencia y ejecución sí queda conectado al runtime de misiones.
