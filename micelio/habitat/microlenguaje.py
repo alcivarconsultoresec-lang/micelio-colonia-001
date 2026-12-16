@@ -101,6 +101,10 @@ class Microlenguaje:
         self.fingerprint = hashlib.sha256(
             _canonico(self.package).encode("utf-8")
         ).hexdigest()
+        expected_fingerprint = package.get("fingerprint")
+        if (expected_fingerprint is not None
+                and expected_fingerprint != self.fingerprint):
+            raise ErrorMicrolenguaje("huella del paquete no coincide")
 
     @classmethod
     def cargar(cls, payload):
