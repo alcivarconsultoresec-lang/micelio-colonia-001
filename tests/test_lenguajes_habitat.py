@@ -151,21 +151,28 @@ class TestMicrolenguajeEnHabitat(unittest.TestCase):
         self.assertEqual(descubrir_base["resultado"]["importados"][0]["fingerprint"],
                          huella_base)
 
-        casos = [
+        # B infiere la operación y precisión a partir de ejemplos.
+        # Los casos holdout son distintos y no intervienen en la inferencia.
+        ejemplos = [
             {"contexto": {"pedido": {"total": "12.345"}}, "esperado": 14.69},
             {"contexto": {"pedido": {"total": "3.333"}}, "esperado": 3.97},
+        ]
+        holdout = [
             {"contexto": {"pedido": {"total": "1.005"}}, "esperado": 1.2},
+            {"contexto": {"pedido": {"total": "8.765"}}, "esperado": 10.43},
         ]
         propuesta = self.plan.encolar(
-            "proponer_extension_microlenguaje", receptora["id"],
+            "inferir_extension_microlenguaje", receptora["id"],
             {"huella_base": huella_base,
-             "paquete": extension_margen_redondeo(),
-             "casos_validacion": casos},
+             "ejemplos": ejemplos,
+             "casos_validacion": holdout},
         )
         self.plan.procesar()
         self.assertEqual(propuesta["estado"], "completada")
         resultado_propuesta = propuesta["resultado"]
-        self.assertEqual(resultado_propuesta["casos_superados"], 3)
+        self.assertEqual(resultado_propuesta["casos_superados"], 2)
+        self.assertEqual(resultado_propuesta["inferencia"]["operador"], "round")
+        self.assertEqual(resultado_propuesta["inferencia"]["decimales"], 2)
         self.assertEqual(resultado_propuesta["version"], 2)
         self.assertEqual(resultado_propuesta["extension_of"], huella_base)
 
