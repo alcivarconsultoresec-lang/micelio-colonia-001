@@ -60,6 +60,27 @@ class CooperacionAutonomaTests(unittest.TestCase):
         self.assertEqual(primera[0]["a"], segunda[0]["a"])
         self.assertNotEqual(primera[0]["proveedor_a"], primera[0]["proveedor_b"])
 
+    def test_compara_baseline_individual_cooperacion_y_retencion(self):
+        solicitante = self.colonias["colonia-solicitante"]["id"]
+        solicitud = self.coordinador.solicitar(solicitante, self._contrato())
+        resultado = self.coordinador.cooperar(solicitud)
+        self.assertTrue(resultado["ok"], resultado)
+        casos = [
+            {"semilla": 11, "entrada": {"texto": "Factura pedido: A-11 unidades: 2"}},
+            {"semilla": 23, "entrada": {"texto": "pedido: B-23 unidades: 4"}},
+            {"semilla": 47, "entrada": {"texto": "Factura pedido: C-47 precio: 9,5"}},
+        ]
+        informe = self.coordinador.evaluar(solicitud, resultado, casos)
+        self.assertTrue(informe["ok"], informe)
+        self.assertEqual(informe["n"], 3)
+        self.assertEqual(informe["semillas"], [11, 23, 47])
+        self.assertGreater(informe["cooperativo"]["calidad"],
+                           informe["baseline"]["calidad"], informe)
+        self.assertGreater(informe["cooperativo"]["calidad"],
+                           informe["individual"]["calidad"], informe)
+        self.assertTrue(informe["retencion_comprobada"], informe)
+        self.assertEqual(informe["interpretacion"], "mejora_observada")
+
     def test_rechaza_necesidad_sin_combinacion_compatible(self):
         solicitud = self.coordinador.solicitar(
             self.colonias["colonia-solicitante"]["id"],
