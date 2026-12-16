@@ -181,6 +181,144 @@ class PuenteEcologico:
             resultados.append(evento)
         return resultados
 
+    def _componer_herramientas_adquiridas(self, herramientas, colonias, generacion):
+        """Compone dos artefactos compatibles que una misma colonia ya posee.
+
+        La composición se deriva de contratos, pero no se acepta por compatibilidad
+        solamente: se construyen salidas esperadas ejecutando cada dependencia por
+        separado, se prueba el pipeline completo y se reservan casos independientes
+        para transferencia y misiones posteriores.
+        """
+        from . import programador
+
+        if len(herramientas or []) < 2:
+            return []
+        registro = self.estado.setdefault("herramientas_ejecutables", {})
+        resultados = []
+        for camino in programador.descubrir_caminos(herramientas, max_pasos=2):
+            if len(camino) != 2:
+                continue
+            primera, segunda = camino
+            if len(primera.casos_holdout) < 2 or not primera.casos_uso:
+                continue
+            dependencias = [primera.id, segunda.id]
+            if any(set(ficha.get("dependencias") or []) == set(dependencias)
+                   for ficha in registro.values()):
+                continue
+
+            comunes = []
+            for colonia in colonias:
+                local = {item.get("id") for item in
+                         self.habitat.capacidades_de(self.identidad(colonia))}
+                if set(dependencias).issubset(local):
+                    comunes.append(colonia)
+            if not comunes:
+                continue
+            donante = max(comunes, key=lambda x: (
+                float(x.get("aptitud_holdout") or 0.0), str(x.get("id") or "")))
+            donante_habitat = self.identidad(donante)
+            try:
+                compuesta = programador.sintetizar_cadena(donante_habitat, camino)
+            except (TypeError, ValueError, KeyError) as error:
+                resultados.append({"ok": False, "evento": "composicion_rechazada",
+                                   "dependencias": dependencias, "motivo": str(error)})
+                continue
+
+            def preparar_caso(caso, nombre, mision=None):
+                entrada = dict(caso.get("entrada") or {})
+                salida_a = primera.ejecutar(entrada)
+                if (not salida_a.ok or
+                        (caso.get("salida") is not None and salida_a.salida != caso.get("salida"))):
+                    return None
+                contrato_b = segunda.contrato.get("entrada") or {}
+                entrada_b = {}
+                for campo in contrato_b.get("campos") or []:
+                    if campo in (salida_a.salida or {}):
+                        entrada_b[campo] = salida_a.salida[campo]
+                    elif campo == "texto":
+                        entrada_b[campo] = entrada.get("texto")
+                    else:
+                        return None
+                for campo in contrato_b.get("opcionales") or []:
+                    if campo in (salida_a.salida or {}):
+                        entrada_b[campo] = salida_a.salida[campo]
+                salida_b = segunda.ejecutar(entrada_b)
+                if not salida_b.ok:
+                    return None
+                esperado = {"paso0": salida_a.salida, "paso1": salida_b.salida}
+                ejecucion = compuesta.ejecutar(entrada)
+                if not ejecucion.ok or ejecucion.salida != esperado:
+                    return None
+                ficha = {"nombre": nombre, "entrada": entrada, "salida": esperado}
+                if mision:
+                    ficha["mision"] = mision
+                    ficha["etiquetas"] = sorted(set(
+                        [primera.tipo, segunda.tipo] +
+                        list(primera.etiquetas) + list(segunda.etiquetas)))
+                return ficha
+
+            holdout = []
+            for indice, caso in enumerate(primera.casos_holdout):
+                ficha = preparar_caso(caso, "composicion-holdout-%d" % indice)
+                if ficha:
+                    holdout.append(ficha)
+            usos = []
+            sufijo = str(segunda.tipo or "herramienta").lower()
+            for indice, caso in enumerate(primera.casos_uso):
+                mision_base = str(caso.get("mision") or caso.get("nombre") or primera.id)
+                mision = "%s_compuesta_%s" % (mision_base, sufijo)
+                ficha = preparar_caso(
+                    caso, "composicion-uso-%d" % indice, mision=mision)
+                if ficha:
+                    usos.append(ficha)
+            if len(holdout) < 2 or not usos:
+                resultados.append({"ok": False, "evento": "composicion_rechazada",
+                                   "dependencias": dependencias,
+                                   "motivo": "no se pudieron generar dos holdouts y una misión"})
+                continue
+
+            compuesta.casos_holdout = holdout
+            compuesta.casos_uso = usos
+            compuesta.etiquetas = sorted(set(
+                ["composicion"] + [primera.tipo, segunda.tipo] +
+                list(primera.etiquetas) + list(segunda.etiquetas)))
+            compuesta.pruebas = [
+                {"nombre": caso["nombre"], "entrada": caso["entrada"],
+                 "salida": caso["salida"]} for caso in holdout
+            ]
+            compuesta.hash = compuesta._hash()
+            verificacion = compuesta.verificar()
+            if not verificacion.get("ok"):
+                resultados.append({"ok": False, "evento": "composicion_rechazada",
+                                   "dependencias": dependencias,
+                                   "motivo": "falló la verificación del artefacto compuesto",
+                                   "verificacion": verificacion})
+                continue
+
+            self.habitat.registrar_herramienta(compuesta, donante_habitat)
+            registro[compuesta.id] = {
+                "id": compuesta.id, "hash": compuesta.hash,
+                "tipo": compuesta.tipo, "etiquetas": list(compuesta.etiquetas),
+                "colonia_oferente": donante["id"], "receptores": [],
+                "generacion_adquirida": generacion,
+                "procedencia": compuesta.procedencia, "utilidad": {},
+                "dependencias": dependencias, "misiones": [],
+            }
+            evento = {
+                "herramienta": compuesta.id, "hash": compuesta.hash,
+                "dependencias": dependencias, "colonia": donante["id"],
+                "colonia_habitat": donante_habitat, "generacion": generacion,
+                "holdout": len(holdout), "misiones": len(usos),
+                "sintesis": "contratos_y_ejecucion_independiente",
+            }
+            self.habitat.tablero.publicar("herramienta_compuesta_disponible", evento)
+            self.habitat.evento("herramienta_compuesta_por_colonia", evento)
+            resultados.append({"ok": True, "evento": "compuesta",
+                               "herramienta": compuesta.id,
+                               "dependencias": dependencias,
+                               "colonia": donante["id"]})
+        return resultados
+
     def sincronizar_herramientas_ejecutables(self, rutas, colonias, generacion):
         """Introduce herramientas adquiridas en la ecología y propaga una por ciclo.
 
@@ -194,6 +332,7 @@ class PuenteEcologico:
 
         registro = self.estado.setdefault("herramientas_ejecutables", {})
         resultados = []
+        herramientas_nuevas = []
         for ruta in rutas or []:
             try:
                 herramienta = Herramienta.cargar(ruta)
@@ -252,9 +391,16 @@ class PuenteEcologico:
             }
             self.habitat.tablero.publicar("herramienta_ejecutable_disponible", publicacion)
             self.habitat.evento("herramienta_ejecutable_adquirida_por_ecologia", publicacion)
+            herramientas_nuevas.append(herramienta)
             resultados.append({"ok": True, "evento": "adquirida",
                                "herramienta": herramienta.id,
                                "donante": donante["id"]})
+
+        # La colonia que posee dos artefactos compatibles puede crear un tercero.
+        # El nuevo artefacto entra en el mismo circuito de necesidades y transferencia.
+        if herramientas_nuevas:
+            resultados.extend(self._componer_herramientas_adquiridas(
+                herramientas_nuevas, colonias, generacion))
 
         # Cada herramienta busca una sola receptora nueva por generación. La
         # demanda surge de la ausencia real del artefacto; se prioriza la colonia
