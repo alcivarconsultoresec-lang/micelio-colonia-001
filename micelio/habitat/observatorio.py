@@ -138,8 +138,11 @@ archivo de origen. Los valores ausentes se muestran como «sin datos».</footer>
 
 
     # Datos operativos de las colonias: misiones, comunicación y hábitat externo.
+    bloque_cooperacion = _bloque_cooperacion(estado)
     bloque_operacion = _bloque_operacion(estado)
-    documento = documento.replace("</main>", bloque_operacion + "</main>")
+    documento = documento.replace(
+        "</main>", bloque_cooperacion + bloque_operacion + "</main>"
+    )
 
     os.makedirs(os.path.dirname(destino) or ".", exist_ok=True)
     with open(destino, "w", encoding="utf-8") as handle:
@@ -157,6 +160,48 @@ def _bloque_extra(extra):
 <div class="origen">origen: %s</div></section>""" % (
         _tabla(["condición", "valor"], filas),
         _e(extra.get("_origen") or "experimentos/habitat"))
+
+
+def _bloque_cooperacion(estado):
+    """Actividad de cooperación construida solo desde eventos persistidos."""
+    eventos = [
+        e for e in (estado.get("eventos") or [])
+        if str(e.get("tipo") or "").startswith("cooperacion_")
+    ]
+    filas = []
+    for evento in eventos[-40:]:
+        datos = evento.get("datos") or {}
+        seleccion = datos.get("seleccion") or {}
+        elegido = seleccion.get("seleccionado") or {}
+        informe = datos.get("informe") or {}
+        cooperativo = informe.get("cooperativo") or {}
+        baseline = informe.get("baseline") or {}
+        retencion = informe.get("retencion") or {}
+        proveedores = datos.get("proveedores") or [
+            elegido.get("proveedor_a"), elegido.get("proveedor_b")
+        ]
+        filas.append((
+            evento.get("tipo"), datos.get("solicitud"),
+            datos.get("solicitante") or datos.get("colonia"),
+            ", ".join(str(x) for x in proveedores if x),
+            datos.get("herramienta") or elegido.get("a"),
+            "%s / %s" % (cooperativo.get("calidad", "—"),
+                         baseline.get("calidad", "—")) if informe else "—",
+            retencion.get("calidad", "—") if informe else "—",
+            informe.get("interpretacion", "—"),
+        ))
+    if not filas:
+        return ""
+    return """
+<section><h2>9 · Cooperación autónoma entre colonias</h2>
+%s
+<div class="origen">origen: eventos cooperacion_* y diario cooperacion/solicitudes.jsonl.
+Calidad cooperativa / baseline y retención solo se muestran cuando existe evaluación.
+Los registros representan decisiones y ejecuciones persistidas, no actividad simulada.</div>
+</section>""" % _tabla(
+        ["evento", "solicitud", "solicitante", "proveedores",
+         "capacidad", "calidad coop./base", "retención", "resultado"], filas
+    )
 
 
 def _bloque_operacion(estado):
