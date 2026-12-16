@@ -134,6 +134,30 @@ class Planificador:
             return {"ok": verificacion["ok"], "herramienta": compuesta.id,
                     "dependencias": compuesta.dependencias,
                     "verificacion": verificacion, "hash": compuesta.hash}
+        if tipo == "publicar_microlenguaje":
+            from . import lenguajes
+            return lenguajes.publicar(self.habitat, colonia, parametros["paquete"])
+        if tipo == "descubrir_microlenguaje":
+            from . import lenguajes
+            encontrados = lenguajes.descubrir(
+                self.habitat, colonia, parametros.get("consulta"),
+                limite=parametros.get("limite", 20))
+            if parametros.get("importar", True) and encontrados:
+                importados = [
+                    lenguajes.importar(self.habitat, colonia, item)
+                    for item in encontrados
+                ]
+            else:
+                importados = []
+            return {"ok": True, "descubiertos": encontrados,
+                    "importados": importados}
+        if tipo == "ejecutar_microlenguaje":
+            from . import lenguajes
+            salida = lenguajes.ejecutar(
+                self.habitat, colonia, parametros["fingerprint"],
+                parametros.get("contexto") or {})
+            return {"ok": True, "salida": salida,
+                    "fingerprint": parametros["fingerprint"]}
         if tipo == "usar":
             herramienta = self.habitat.herramienta(parametros["herramienta"])
             if herramienta is None:
