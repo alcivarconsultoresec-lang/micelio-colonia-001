@@ -84,3 +84,30 @@ tras reinicio es 23.
 textual del tablero; la colonia todavía no inventa una semántica nueva ni
 negocia automáticamente una gramática. El ciclo de publicación, descubrimiento,
 importación, persistencia y ejecución sí queda conectado al runtime de misiones.
+
+## Extensión propuesta por una colonia y validada antes de publicarse
+
+Se incorpora la misión `proponer_extension_microlenguaje`. Una colonia que ya
+importó un lenguaje puede proponer una versión siguiente. El validador exige:
+
+- mismo `language_id` y versión exactamente +1;
+- conservar sin cambios todas las reglas y pasos previos;
+- añadir al menos una regla y un paso que use una regla nueva;
+- superar al menos dos casos de validación suministrados por el entorno
+  evaluador (los casos esperados no se aceptan desde el paquete candidato).
+
+Solo después de superar los casos se publica la extensión en el tablero común,
+con la huella de la versión base como procedencia. Una tercera colonia puede
+descubrir la versión más reciente, importarla y ejecutarla en un contexto nuevo.
+
+Prueba de integración: A publica un lenguaje para calcular un margen; B lo
+descubre y propone una extensión que redondea el resultado a dos decimales; el
+validador comprueba tres casos; C descubre e importa esa versión y la ejecuta
+sobre un cuarto caso no usado en la validación. También se comprueba que una
+propuesta con resultado incorrecto se rechaza sin publicación.
+
+**Límite:** la colonia receptora propone un paquete candidato mediante una
+misión y el entorno valida sus resultados. Todavía no se ha demostrado que
+invente por sí sola una nueva operación primitiva ni que negocie la extensión
+en lenguaje natural. La mejora aquí demostrada es composición y extensión
+controlada de un microlenguaje existente, con procedencia y validación externa.
