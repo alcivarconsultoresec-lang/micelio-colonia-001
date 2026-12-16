@@ -73,14 +73,22 @@ class TestCatalogoCacheado(unittest.TestCase):
         os.makedirs(os.path.join(repo, "data"), exist_ok=True)
         payload = {
             "fetched_at": time.time(),
-            "total_models": 2,
-            "free_models": [{"id": "openrouter/free", "context_length": 200000}],
+            "total_models": 3,
+            # Simula un catálogo cacheado con el orden antiguo.
+            "free_models": [
+                {"id": "openrouter/free", "context_length": 200000},
+                {"id": "nvidia/nemotron-3-ultra-550b-a55b:free", "context_length": 1000000},
+                {"id": "recursive/flint-v1.1:free", "context_length": 262144},
+            ],
         }
         with open(os.path.join(repo, "data", "openrouter_catalog.json"), "w", encoding="utf-8") as handle:
             json.dump(payload, handle)
         obtenido = openrouter.catalog(repo_dir=repo, refresh=False)
         self.assertEqual(obtenido["free_models"][0]["id"], "openrouter/free")
-        self.assertEqual(openrouter.choose_models(repo_dir=repo, limit=3), ["openrouter/free"])
+        self.assertEqual(
+            openrouter.choose_models(repo_dir=repo, limit=3),
+            ["recursive/flint-v1.1:free", "openrouter/free",
+             "nvidia/nemotron-3-ultra-550b-a55b:free"])
 
 
 if __name__ == "__main__":
