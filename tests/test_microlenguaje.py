@@ -45,7 +45,7 @@ class TestMicrolenguajeTransferencia(unittest.TestCase):
     def test_lenguaje_se_puede_persistir_y_recuperar(self):
         primera = Microlenguaje(paquete_creado_por_colonia_a())
         paquete_transferido = primera.exportar()
-        huella = paquete_transferido.pop("fingerprint")
+        huella = paquete_transferido["fingerprint"]
 
         segunda = Microlenguaje.cargar(paquete_transferido)
         self.assertEqual(segunda.fingerprint, huella)
@@ -53,6 +53,12 @@ class TestMicrolenguajeTransferencia(unittest.TestCase):
             segunda.ejecutar({"pedido": {"unidades": 4}}),
             9,
         )
+
+    def test_rechaza_paquete_alterado_despues_de_firmar(self):
+        paquete = Microlenguaje(paquete_creado_por_colonia_a()).exportar()
+        paquete["program"][0]["args"]["path"] = "pedido.precio"
+        with self.assertRaises(ErrorMicrolenguaje):
+            Microlenguaje.cargar(paquete)
 
     def test_rechaza_operador_arbitrario(self):
         paquete = paquete_creado_por_colonia_a()
