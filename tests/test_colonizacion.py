@@ -278,7 +278,7 @@ class TestColonias(unittest.TestCase):
             in estado["herramientas_ejecutables"].items()
             if ficha.get("dependencias")
         ]
-        self.assertEqual(len(compuestas), 1)
+        self.assertEqual(len(compuestas), 1, "diagnóstico de composición: %r" % resultado.get("herramientas"))
         identificador, ficha = compuestas[0]
         self.assertEqual(set(ficha["dependencias"]), {conversor.id, impuesto.id})
         self.assertEqual(resultado["herramientas_compuestas"], 1)
