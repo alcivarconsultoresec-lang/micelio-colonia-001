@@ -16,7 +16,29 @@ El puente está en `micelio/habitat/ecologia.py`. El mapa de identidades se cons
 
 La capacidad aceptada se añade al repertorio del campeón receptor. La aptitud de la colonia se recalcula con el repertorio actualizado, de modo que la adquisición afecta a la evaluación de generaciones posteriores, selección y posibilidades de dispersión. El mecanismo no copia automáticamente el genoma del donante.
 
-**Importante:** aquí una capacidad ecológica es una competencia/tarea heredable del simulador, no un artefacto Python ejecutable. La transferencia de herramientas ejecutables del hábitat sigue siendo un mecanismo separado y más estricto.
+## Herramientas ejecutables dentro de la ecología
+
+La capa ejecutable ahora está conectada al mismo ciclo ecológico, pero conserva una identidad distinta de las competencias del genoma:
+
+1. Una herramienta adquirida se importa desde su manifiesto JSON al hábitat persistente y se asigna a una colonia donante seleccionada por compatibilidad entre sus etiquetas y las tareas del hábitat.
+2. La colonia publica el artefacto en el tablero compartido. Las demás colonias generan una necesidad cuando no poseen ese artefacto; la receptora se elige por déficit de aptitud holdout, no por una pareja preasignada.
+3. El donante descubre la necesidad y ofrece la herramienta. La receptora comprueba hash, contrato y pruebas internas, y ejecuta al menos dos casos holdout independientes que viajan en el manifiesto y forman parte de su hash.
+4. Solo si todos los casos pasan, la herramienta se instala en la colonia receptora, se ejecuta allí y devuelve feedback al tablero y a su memoria.
+5. La espora campeona receptora conserva el identificador de la herramienta en su inventario heredable. La descendencia recibe esa referencia al reproducirse; el código no se copia dentro del genoma y sigue ejecutándose en el sandbox del hábitat.
+
+Las métricas `transferencias_ejecutables`, `necesidades_herramientas` y `herramientas_ejecutables` distinguen este flujo de las transferencias ecológicas de tareas. Los manifiestos históricos sin holdout mantienen compatibilidad de hash, pero no pueden propagarse por esta ruta hasta que tengan dos casos independientes.
+
+Para integrar una adquisición concreta:
+
+```bash
+python -m micelio.colonizacion \
+  --generaciones 16 --tamano-colonia 6 --max-colonias 8 \
+  --capacidades --cooperacion-ecologica \
+  --herramienta-adquirida ruta/al/manifiesto.json \
+  --seed 2026 --base .runs/herramientas-ecologicas
+```
+
+El proceso conserva el mapa de herramientas ejecutables en el estado ecológico; la identidad de cada artefacto se mantiene en `herramientas_ejecutables`.
 
 ## Activación
 
