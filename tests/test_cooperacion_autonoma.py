@@ -100,6 +100,8 @@ class CooperacionAutonomaTests(unittest.TestCase):
         resultado = plan.procesar(limite=1)[0]
         self.assertEqual(resultado["estado"], "completada", resultado)
         self.assertTrue(resultado["resultado"]["ok"], resultado)
+        self.assertTrue(resultado["resultado"]["evaluacion"]["ok"])
+        self.assertIn("interpretacion", resultado["resultado"]["evaluacion"])
 
     def test_rechaza_necesidad_sin_combinacion_compatible(self):
         solicitud = self.coordinador.solicitar(
