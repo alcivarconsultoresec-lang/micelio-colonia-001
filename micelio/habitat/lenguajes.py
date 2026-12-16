@@ -221,3 +221,76 @@ def proponer_extension(habitat, colonia_id, huella_base, paquete_candidato,
         "resultados": resultados,
         "publicacion": publicacion["publicacion"],
     }
+
+
+
+def inferir_extension_redondeo(habitat, colonia_id, huella_base,
+                              ejemplos, casos_validacion):
+    """Infere una extensión de redondeo a partir de ejemplos y holdout.
+
+    La colonia no recibe el operador/dígitos a añadir: compara la salida de su
+    lenguaje base con los resultados objetivo y busca una precisión única entre
+    0 y 8 decimales. La extensión solo se publica si además supera casos
+    separados de validación.
+    """
+    from decimal import Decimal, ROUND_HALF_UP
+
+    base = cargar(habitat, colonia_id, huella_base)
+    if not isinstance(ejemplos, list) or len(ejemplos) < 2:
+        raise ValueError("se requieren al menos dos ejemplos para inferir")
+    candidatos = []
+    for digits in range(9):
+        quantum = Decimal("1").scaleb(-digits)
+        coincide = True
+        for ejemplo in ejemplos:
+            if (not isinstance(ejemplo, dict)
+                    or not isinstance(ejemplo.get("contexto"), dict)
+                    or "esperado" not in ejemplo):
+                raise ValueError("ejemplo de inferencia mal formado")
+            salida_base = base.ejecutar(ejemplo["contexto"])
+            try:
+                redondeada = Decimal(str(salida_base)).quantize(
+                    quantum, rounding=ROUND_HALF_UP)
+                esperado = Decimal(str(ejemplo["esperado"]))
+            except Exception:
+                coincide = False
+                break
+            if redondeada != esperado:
+                coincide = False
+                break
+        if coincide:
+            candidatos.append(digits)
+
+    if len(candidatos) != 1:
+        raise ValueError(
+            "no se infirió una precisión única; candidatas=%s" % candidatos
+        )
+    digits = candidatos[0]
+    paquete = json.loads(json.dumps(base.package, ensure_ascii=False))
+    paquete["version"] = base.package["version"] + 1
+    alias = "round_%s" % digits
+    while alias in paquete["rules"]:
+        alias = "_" + alias
+    paquete["rules"][alias] = {"opcode": "round"}
+    paquete["program"].append({
+        "rule": alias, "args": {"digits": digits}
+    })
+
+    resultado = proponer_extension(
+        habitat, colonia_id, huella_base, paquete, casos_validacion)
+    resultado["inferencia"] = {
+        "operador": "round",
+        "decimales": digits,
+        "ejemplos_usados": len(ejemplos),
+        "casos_holdout_superados": len(casos_validacion),
+    }
+    habitat.evento("microlenguaje_extension_inferida", {
+        "colonia": colonia_id,
+        "language_id": resultado["language_id"],
+        "fingerprint": resultado["fingerprint"],
+        "operador": "round",
+        "decimales": digits,
+        "ejemplos_usados": len(ejemplos),
+        "casos_holdout_superados": len(casos_validacion),
+    })
+    return resultado
