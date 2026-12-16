@@ -198,7 +198,10 @@ class Planificador:
                 colonia, parametros.get("contrato") or {},
                 solicitud_id=parametros.get("solicitud_id"),
             )
-            return coordinador.cooperar(solicitud)
+            resultado = coordinador.cooperar(solicitud)
+            if resultado.get("ok"):
+                resultado["evaluacion"] = coordinador.evaluar(solicitud, resultado)
+            return resultado
         if tipo == "transferir":
             resultado = self.habitat.transferir(parametros["origen"], colonia,
                                                 parametros["herramienta"])
