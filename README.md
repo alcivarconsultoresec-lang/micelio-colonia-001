@@ -97,10 +97,11 @@ registro de la negativa.
 ## Estructura
 
 ```
-micelio/         36 módulos: colonización, mundo abierto, banco de tareas,
-                 capacidades, economía, órganos, autoobservación, persistencia
-tests/           15 archivos, 114 pruebas
-experimentos/    10 experimentos con semillas, resultados y decisiones
+micelio/         colonización, mundo abierto, banco de tareas, capacidades,
+                 economía, órganos, autoobservación, persistencia y hábitat
+                 cooperativo con necesidades, ofertas, transferencia y feedback
+tests/           pruebas unitarias y de integración (ver CI para el total vigente)
+experimentos/    experimentos con semillas, resultados y decisiones
 reportes/        observatorio.html generado desde artefactos reales
 arrancar-micelio.ps1 / arrancar-colonizacion.ps1   arranque en Windows
 DIRECTIVA_OMEGA.md   directiva de propósito vigente
@@ -108,6 +109,9 @@ DIRECTIVA_OMEGA.md   directiva de propósito vigente
 
 ## Documentos de auditoría
 
+- `docs/COOPERACION-001.md` — ciclo de cinco saltos de cooperación entre colonias.
+- `docs/COOPERACION-ECOLOGICA-002.md` — conexión de cooperación con selección y evolución en `micelio/colonizacion.py`.
+- `docs/MICROLENGUAJE-001.md` — transferencia declarativa y extensión de lenguajes.
 - `AUDITORIA_EXTERNA_HANDOFF.md` — ubicación, verificación y limitaciones.
 - `AUDITORIA_PUBLICACION_GITHUB.md` — qué se publicó y cómo comprobarlo.
 - `MICELIO_AUTONOMY_NIGHT_REPORT.md`, `MICELIO_OMEGA_REPORT.md`,

@@ -1,0 +1,60 @@
+name: A-B cooperación ecológica
+
+on:
+  push:
+    paths:
+      - "micelio/colonizacion.py"
+      - "micelio/habitat/ecologia.py"
+      - "experimentos/cooperacion_ecologica.py"
+      - "tests/test_colonizacion.py"
+      - ".github/workflows/cooperacion-ab.yml"
+  pull_request:
+    paths:
+      - "micelio/colonizacion.py"
+      - "micelio/habitat/ecologia.py"
+      - "experimentos/cooperacion_ecologica.py"
+      - "tests/test_colonizacion.py"
+      - ".github/workflows/cooperacion-ab.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cooperacion-ab-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  comparacion-pareada:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pruebas del puente ecológico
+        env:
+          PYTHONHASHSEED: "0"
+        run: python -m unittest tests.test_colonizacion -v
+
+      - name: Experimento A-B pareado (10 semillas x 40 generaciones)
+        run: |
+          python -m experimentos.cooperacion_ecologica \
+            --semillas 10 --generaciones 40 \
+            --salida .runs/cooperacion-ecologica
+
+      - name: Publicar resultados reproducibles
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: micelio-ab-cooperacion-${{ github.run_id }}
+          path: .runs/cooperacion-ecologica/**
+          retention-days: 30
+          if-no-files-found: error
