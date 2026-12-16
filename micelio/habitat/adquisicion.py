@@ -62,6 +62,23 @@ HOLDOUT_TRANSFERENCIA = [
      "salida": {"importe": 12.58}},
 ]
 
+# Misiones de uso reservadas para el ciclo ecológico. No participan en la
+# selección de adquisición ni en la validación holdout de transferencia.
+CASOS_USO = [
+    {"nombre": "mision-usd-jpy", "mision": "conversion_moneda",
+     "etiquetas": ["moneda", "conversion"],
+     "entrada": {"texto": "convertir 23 USD a JPY tasa 149,25"},
+     "salida": {"importe": 3432.75}},
+    {"nombre": "mision-eur-chf", "mision": "conversion_moneda",
+     "etiquetas": ["moneda", "conversion"],
+     "entrada": {"texto": "convertir 18 EUR a CHF tasa 0,96"},
+     "salida": {"importe": 17.28}},
+    {"nombre": "mision-cad-usd", "mision": "conversion_moneda",
+     "etiquetas": ["moneda", "conversion"],
+     "entrada": {"texto": "convertir 125 CAD a USD tasa 0,74"},
+     "salida": {"importe": 92.5}},
+]
+
 # Repertorio existente: solo extrae importe y monedas. NO calcula la conversión.
 BASE = '''def main(entrada):
     import re
@@ -242,7 +259,8 @@ def ejecutar(raiz=None, consultar=None):
              "consultas_externas": 1,
              "novedad": "gen no presente en el repertorio"},
             etiquetas=["moneda", "adquirida", "conversion"],
-            casos_holdout=HOLDOUT_TRANSFERENCIA)
+            casos_holdout=HOLDOUT_TRANSFERENCIA,
+            casos_uso=CASOS_USO)
         for documento in RESERVADO:
             ejecucion = sandbox.ejecutar(herramienta.codigo,
                                          {"texto": documento["texto"]})
