@@ -9,7 +9,6 @@ import hashlib
 import json
 import os
 import random
-import tempfile
 import time
 
 from . import Habitat, programador
@@ -70,10 +69,8 @@ def _crear_habitat(raiz):
 def ejecutar(raiz=None, semillas=10, casos_por_semilla=3):
     if semillas < 1 or casos_por_semilla < 1:
         raise ValueError("semillas y casos_por_semilla deben ser >= 1")
-    temporal = None
     if raiz is None:
-        temporal = tempfile.TemporaryDirectory()
-        raiz = temporal.name
+        raiz = os.path.join(".runs", "cooperacion-semillas")
     inicio = time.perf_counter()
     os.makedirs(raiz, exist_ok=True)
     habitat, colonias = _crear_habitat(raiz)
@@ -114,7 +111,7 @@ def ejecutar(raiz=None, semillas=10, casos_por_semilla=3):
         "version": 1,
         "experimento": "cooperacion_autonoma_semillas",
         "veredicto": (
-            "cooperacion_generalizable_en_banco_sintetico"
+            "cooperacion_consistente_en_banco_sintetico"
             if cumplidas == len(condiciones) else "cooperacion_parcial"
         ),
         "configuracion": {
@@ -141,8 +138,6 @@ def ejecutar(raiz=None, semillas=10, casos_por_semilla=3):
     with open(ruta, "w", encoding="utf-8") as handle:
         json.dump(registro, handle, indent=2, ensure_ascii=False)
     registro["archivo"] = ruta
-    if temporal is not None:
-        temporal.cleanup()
     return registro
 
 
