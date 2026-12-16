@@ -23,6 +23,7 @@ def publicar(habitat, colonia_id, lenguaje, metadatos=None):
         "reglas": len(paquete["rules"]),
         "proposito": paquete.get("purpose", ""),
         "paquete": paquete,
+        "metadatos": metadatos or {},
     }
     publicacion = habitat.tablero.publicar("microlenguaje", anuncio)
     habitat.evento("microlenguaje_publicado", {
@@ -58,6 +59,7 @@ def descubrir(habitat, colonia_id, consulta=None, limite=20):
             "version": datos.get("version"),
             "fingerprint": datos.get("fingerprint"),
             "colonia_emisora": datos.get("colonia"),
+            "extension_of": (datos.get("metadatos") or {}).get("extension_of"),
             "publicacion": publicacion,
         })
         if len(encontrados) >= limite:
