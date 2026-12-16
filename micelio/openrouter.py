@@ -154,7 +154,13 @@ def catalog(repo_dir=".", refresh=False, ttl=CATALOG_TTL_SECONDS):
 
 
 def free_model_ids(repo_dir=".", refresh=False):
-    return [item["id"] for item in catalog(repo_dir, refresh=refresh)["free_models"] if item.get("id")]
+    # El catálogo puede estar cacheado desde una versión anterior de las
+    # preferencias. Reordenarlo en cada lectura aplica la política vigente
+    # sin obligar a descargar el catálogo de nuevo.
+    items = [item for item in catalog(repo_dir, refresh=refresh)["free_models"]
+             if item.get("id")]
+    items.sort(key=lambda item: _rank(item))
+    return [item["id"] for item in items]
 
 
 def choose_models(task="text", repo_dir=".", limit=3, refresh=False):
