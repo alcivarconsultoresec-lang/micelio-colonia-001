@@ -8,6 +8,16 @@ import unittest
 from micelio.habitat_externo.explorador_autonomo import ExploradorAutonomo, MapaHabitat
 
 
+def _hay_gym():
+    import sys
+    sys.path.insert(0, ".deps")
+    try:
+        import gymnasium
+    except Exception:
+        return False
+    return hasattr(gymnasium, "make")
+
+
 class ExploracionTests(unittest.TestCase):
     def setUp(self):
         self.raiz = os.path.join(".test-tmp", "autonomo")
@@ -25,6 +35,7 @@ class ExploracionTests(unittest.TestCase):
         c = MapaHabitat.cargar(ruta)
         self.assertEqual(len(c.estados), len(m.estados))
 
+    @unittest.skipUnless(_hay_gym(), "gymnasium no instalado")
     def test_explorador_formula_objetivos_y_dashboard(self):
         e = ExploradorAutonomo(self.raiz, semilla=3)
         identidad = e.identidad

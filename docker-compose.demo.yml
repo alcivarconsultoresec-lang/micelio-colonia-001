@@ -1,0 +1,20 @@
+services:
+  organismo-demo:
+    build:
+      context: .
+      dockerfile: Dockerfile.habitat
+    container_name: micelio-organismo-demo
+    environment:
+      MICELIO_RUN_NAME: ${MICELIO_RUN_NAME:-demostracion-viva}
+    command: ["python", "-m", "micelio.habitat_externo.explorador_autonomo", "--servir", "--continuo", "--host", "0.0.0.0", "--puerto", "8890", "--episodios", "300", "--eval-semillas", "20", "--checkpoint-pasos", "50", "--salida", "/app/.runs/${MICELIO_RUN_NAME:-demostracion-viva}"]
+    volumes:
+      - ./.runs:/app/.runs
+    ports:
+      - "127.0.0.1:8890:8890"
+    stop_grace_period: 12s
+    restart: "no"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8890/health', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
