@@ -109,6 +109,81 @@ class TestColonias(unittest.TestCase):
         compacto = colonizacion._compactar(estado)
         self.assertEqual(compacto["mapa_colonias_habitat"], {"c_1": "col-1"})
 
+    def test_herramienta_adquirida_se_descubre_transfiere_y_se_hereda(self):
+        import random
+        import shutil
+        from micelio.habitat.manifiesto import Herramienta
+
+        base = fresh_dir("colon-herramienta-ejecutable-")
+        ruta = os.path.join(base, "adquirida.json")
+        herramienta = Herramienta(
+            "clasificador-adquirido", "clasificador de texto adquirido",
+            "clasificacion",
+            "def main(entrada):\\n"
+            "    texto = (entrada.get('texto') or '').lower()\\n"
+            "    return {'categoria': 'factura' if 'factura' in texto else 'otro'}\\n",
+            {"entrada": {"texto": "texto"}, "salida": {"categoria": "etiqueta"}},
+            {"origen": "especialista-externo", "consultas_externas": 1},
+            etiquetas=["clasificacion", "texto"],
+            pruebas=[
+                {"nombre": "dev-factura", "entrada": {"texto": "Factura A-1"},
+                 "salida": {"categoria": "factura"}},
+                {"nombre": "dev-otro", "entrada": {"texto": "mensaje libre"},
+                 "salida": {"categoria": "otro"}},
+            ],
+            casos_holdout=[
+                {"nombre": "holdout-factura", "entrada": {"texto": "Factura B-9"},
+                 "salida": {"categoria": "factura"}},
+                {"nombre": "holdout-otro", "entrada": {"texto": "aviso general"},
+                 "salida": {"categoria": "otro"}},
+            ])
+        herramienta.guardar(base)
+
+        rng = random.Random(91)
+        donante = colonizacion.colonia_fundadora(rng, "cuenca", 3)
+        receptora = colonizacion.colonia_fundadora(rng, "ladera", 3)
+        estado = {
+            "generacion": 0,
+            "colonias": [donante, receptora],
+            "historia": [],
+            "espacios": {n: {"tareas": list(t)} for n, t in colonizacion.HABITATS.items()},
+            "adyacencia": {n: list(v) for n, v in colonizacion.ADYACENCIA.items()},
+            "mundo": colonizacion.mundo.inicial(),
+        }
+        config = self._config(2)
+        config.update({
+            "tamano_colonia": 3, "capacidades": True,
+            "cooperacion_ecologica": True,
+            "herramientas_adquiridas": [ruta],
+            "umbral_cooperacion": 0.0, "_base_run": os.path.join(base, "run"),
+        })
+
+        resultado = colonizacion.paso(estado, rng, config)
+        registro = estado["herramientas_ejecutables"][herramienta.id]
+        self.assertEqual(registro["colonia_oferente"], donante["id"])
+        self.assertIn(receptora["id"], registro["receptores"])
+        self.assertEqual(resultado["transferencias_ejecutables"], 1)
+
+        campeon = max(receptora["esporas"],
+                      key=lambda e: float(e.get("aptitud_holdout") or 0.0))
+        self.assertIn(herramienta.id, campeon["herramientas"])
+        descendiente = colonizacion.nueva_espora(
+            rng, generacion=2, padre=campeon, tareas=colonizacion.HABITATS["ladera"],
+            usar_capacidades=True, permitir_adquisicion=False)
+        self.assertIn(herramienta.id, descendiente["herramientas"])
+
+        raiz_habitat = os.path.join(config["_base_run"], "habitat")
+        with open(os.path.join(raiz_habitat, "tablero.json"), encoding="utf-8") as handle:
+            tablero = json.load(handle)
+        tipos = {p["tipo"] for p in tablero["publicaciones"]}
+        self.assertIn("necesidad_capacidad", tipos)
+        self.assertIn("oferta_capacidad", tipos)
+        self.assertIn("necesidad_resuelta", tipos)
+        self.assertIn("feedback_capacidad", tipos)
+        compacto = colonizacion._compactar(estado)
+        self.assertIn(herramienta.id, compacto["herramientas_ejecutables"])
+        self.assertIn(herramienta.id, compacto["colonias"][1]["esporas"][0].get("herramientas", []))
+
     def test_la_serie_muestra_crecimiento(self):
         base = fresh_dir("colon-serie-")
         resumen = colonizacion.ejecutar(self._config(16), base=base)
