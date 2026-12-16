@@ -34,13 +34,16 @@ DEFAULT_TIMEOUT = float(os.getenv("MICELIO_OPENROUTER_TIMEOUT", "90"))
 # Preferencia estable entre modelos gratuitos: primero texto puro y contextos
 # grandes. No se fija un modelo único para no depender de su disponibilidad.
 PREFERRED_HINTS = (
-    "openrouter/free",
+    # Modelo gratuito ya validado en la misión de adquisición de MICELIO.
+    # Se prioriza frente al router genérico, que puede elegir una salida
+    # sintácticamente válida pero inútil para la tarea.
+    "recursive/flint",
     "google/gemma-4-31b-it",
     "google/gemma-4-26b-a4b-it",
+    "openrouter/free",
     "nvidia/nemotron-3-ultra",
     "liquid/lfm-3-1.7b",
     "scaledown/toolcall",
-    "recursive/flint",
     "particle-ai/particle-1",
 )
 
@@ -151,7 +154,13 @@ def catalog(repo_dir=".", refresh=False, ttl=CATALOG_TTL_SECONDS):
 
 
 def free_model_ids(repo_dir=".", refresh=False):
-    return [item["id"] for item in catalog(repo_dir, refresh=refresh)["free_models"] if item.get("id")]
+    # El catálogo puede estar cacheado desde una versión anterior de las
+    # preferencias. Reordenarlo en cada lectura aplica la política vigente
+    # sin obligar a descargar el catálogo de nuevo.
+    items = [item for item in catalog(repo_dir, refresh=refresh)["free_models"]
+             if item.get("id")]
+    items.sort(key=lambda item: _rank(item))
+    return [item["id"] for item in items]
 
 
 def choose_models(task="text", repo_dir=".", limit=3, refresh=False):

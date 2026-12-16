@@ -51,6 +51,34 @@ NUEVOS = [
     {"texto": "convertir 20 USD a GBP tasa 0,8", "esperado": {"importe": 16.0}},
 ]
 
+# Casos reservados para transferencia entre colonias. No participan en la
+# adquisición ni en sus métricas dev/reservado/nuevos.
+HOLDOUT_TRANSFERENCIA = [
+    {"nombre": "transferencia-gbp-eur",
+     "entrada": {"texto": "convertir 3 GBP a EUR tasa 1,25"},
+     "salida": {"importe": 3.75}},
+    {"nombre": "transferencia-cad-usd",
+     "entrada": {"texto": "convertir 17 CAD a USD tasa 0,74"},
+     "salida": {"importe": 12.58}},
+]
+
+# Misiones de uso reservadas para el ciclo ecológico. No participan en la
+# selección de adquisición ni en la validación holdout de transferencia.
+CASOS_USO = [
+    {"nombre": "mision-usd-jpy", "mision": "conversion_moneda",
+     "etiquetas": ["moneda", "conversion"],
+     "entrada": {"texto": "convertir 23 USD a JPY tasa 149,25"},
+     "salida": {"importe": 3432.75}},
+    {"nombre": "mision-eur-chf", "mision": "conversion_moneda",
+     "etiquetas": ["moneda", "conversion"],
+     "entrada": {"texto": "convertir 18 EUR a CHF tasa 0,96"},
+     "salida": {"importe": 17.28}},
+    {"nombre": "mision-cad-usd", "mision": "conversion_moneda",
+     "etiquetas": ["moneda", "conversion"],
+     "entrada": {"texto": "convertir 125 CAD a USD tasa 0,74"},
+     "salida": {"importe": 92.5}},
+]
+
 # Repertorio existente: solo extrae importe y monedas. NO calcula la conversión.
 BASE = '''def main(entrada):
     import re
@@ -160,7 +188,7 @@ def evolucion_solo(semilla=2026):
 def adquirir_externo(consultar, semilla=2026):
     """Pide un programa al especialista y lo valida; devuelve dict con resultado."""
     inicio = time.time()
-    respuesta = consultar(PROMPT, preferido="deepseek")
+    respuesta = consultar(PROMPT)
     latencia = int((time.time() - inicio) * 1000)
     texto = respuesta.get("texto") or ""
     cercas = re.findall(r"```(?:python)?\s*(.*?)```", texto, re.S)
@@ -182,6 +210,8 @@ def adquirir_externo(consultar, semilla=2026):
             "nuevos": nuevos, "latencia_ms": latencia,
             "modelo": respuesta.get("modelo"),
             "proveedor": respuesta.get("proveedor"),
+            "provider_attempts": respuesta.get("provider_attempts") or [],
+            "model_attempts": respuesta.get("attempts") or [],
             "hash": hashlib.sha256(codigo.encode("utf-8")).hexdigest()}
 
 
@@ -228,7 +258,9 @@ def ejecutar(raiz=None, consultar=None):
              "modelo": externo.get("modelo"), "proveedor": externo.get("proveedor"),
              "consultas_externas": 1,
              "novedad": "gen no presente en el repertorio"},
-            etiquetas=["moneda", "adquirida"])
+            etiquetas=["moneda", "adquirida", "conversion"],
+            casos_holdout=HOLDOUT_TRANSFERENCIA,
+            casos_uso=CASOS_USO)
         for documento in RESERVADO:
             ejecucion = sandbox.ejecutar(herramienta.codigo,
                                          {"texto": documento["texto"]})
@@ -307,8 +339,8 @@ def ejecutar(raiz=None, consultar=None):
 
 
 def main(argv=None):
-    ejecutar()
-    return 0
+    resultado = ejecutar()
+    return 0 if resultado.get("veredicto") == "adquisicion_externa_funcional" else 3
 
 
 if __name__ == "__main__":  # pragma: no cover

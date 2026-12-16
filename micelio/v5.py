@@ -101,11 +101,13 @@ def consultar_externo(estado, max_consultas=CONSULTAS_MAX):
     estado["consultas_usadas"] = usadas + 1
 
     try:
-        from . import openrouter
+        from . import externo
 
-        resultado = openrouter.chat_with_fallback(
-            [{"role": "user", "content": prompt}],
-            max_tokens=700, temperature=0.2, attempts_limit=4)
+        # La colonia usa el mismo enrutador que las misiones del hábitat:
+        # DeepSeek -> OpenRouter -> Gemini. El modelo externo es un recurso
+        # del ciclo evolutivo, no una integración aislada con un proveedor.
+        resultado = externo._consultar(
+            prompt, max_tokens=700, temperature=0.2, attempts_limit=4)
     except Exception as error:  # proveedor caído: no se inventa capacidad
         estado.setdefault("consultas", []).append({
             "cuando": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -119,6 +121,9 @@ def consultar_externo(estado, max_consultas=CONSULTAS_MAX):
         "cuando": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "ok": True,
         "modelo": resultado.get("modelo"),
+        "proveedor": resultado.get("proveedor"),
+        "provider_attempts": resultado.get("provider_attempts") or [],
+        "model_attempts": resultado.get("attempts") or [],
         "latencia_ms": resultado.get("latencia_ms"),
         "local": local["score"],
         "externo": externo["score"],

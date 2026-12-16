@@ -100,6 +100,10 @@ def nueva_espora(rng, generacion=1, padre=None, tareas=None, usar_capacidades=Fa
         "linaje_id": (padre.get("linaje_id") if padre else None) or identificador,
         "genoma": {"id": "g_%06x" % rng.getrandbits(24), "estrategia": estrategia},
     }
+    if padre is not None and padre.get("herramientas"):
+        # Herencia vertical de artefactos ejecutables: el descendiente recibe
+        # referencias a herramientas verificadas, no copias de código en el genoma.
+        espora["herramientas"] = sorted(set(padre.get("herramientas") or []))
     if usar_capacidades and tareas:
         if padre is not None and padre.get("capacidades"):
             # herencia vertical de capacidades
@@ -309,6 +313,12 @@ def paso(estado, rng, config):
     expansiones = []
     dispersiones_descartadas = 0
     necesidades_ecologicas = 0
+    transferencias_ejecutables = []
+    necesidades_herramientas = 0
+    misiones_herramientas = []
+    herramientas_compuestas = 0
+    misiones_compuestas = 0
+    sincronizadas = []
     registro = []
 
     indice_mundo = mundo.indice(estado.get("mundo") or [])
@@ -612,6 +622,27 @@ def paso(estado, rng, config):
                          "aptitud": aptitud, "holdout": aptitud_holdout,
                          "esporas": len(colonia["esporas"])})
 
+    # La capa de herramientas ejecutables se acopla al ciclo ecológico sin
+    # convertir sus artefactos en etiquetas de tarea del genoma.
+    if puente_ecologico is not None and estado["colonias"]:
+        sincronizadas = puente_ecologico.sincronizar_herramientas_ejecutables(
+            config.get("herramientas_adquiridas") or [], estado["colonias"], generacion)
+        transferencias_ejecutables = [x for x in sincronizadas
+                                      if x.get("evento") == "transferida" and x.get("ok")]
+        necesidades_herramientas = sum(
+            1 for x in sincronizadas if x.get("evento") in
+            ("transferida", "no_descubierta", "oferta_rechazada", "transferencia_rechazada"))
+        misiones_herramientas = [
+            mision for resultado_herramienta in sincronizadas
+            for mision in (resultado_herramienta.get("misiones") or [])
+        ]
+        fichas_herramientas = list((estado.get("herramientas_ejecutables") or {}).values())
+        herramientas_compuestas = sum(1 for ficha in fichas_herramientas
+                                      if ficha.get("dependencias"))
+        misiones_compuestas = sum(
+            len(ficha.get("misiones") or []) for ficha in fichas_herramientas
+            if ficha.get("dependencias"))
+
     # 6. extinciones
     for colonia in list(estado["colonias"]):
         if int(colonia.get("sin_vitalidad", 0)) >= GENERACIONES_GRACIA:
@@ -635,6 +666,12 @@ def paso(estado, rng, config):
         "herramientas_exportadas": len(herramientas_exportadas),
         "transferencias_ecologicas": sum(1 for h in herramientas_exportadas if h.get("validada")),
         "necesidades_ecologicas": necesidades_ecologicas,
+        "transferencias_ejecutables": len(transferencias_ejecutables),
+        "necesidades_herramientas": necesidades_herramientas,
+        "misiones_herramientas_ejecutadas": len(misiones_herramientas),
+        "herramientas_compuestas": herramientas_compuestas,
+        "misiones_compuestas_ejecutadas": misiones_compuestas,
+        "herramientas_ejecutables": len(estado.get("herramientas_ejecutables") or {}),
         "catalogo_herramientas": len(estado.get("herramientas") or {}),
         "cuota_linaje_max": round(max(conteo_linajes.values()) / total_colonias, 4) if conteo_linajes else 0.0,
         "linajes_territorio": len(conteo_linajes),
@@ -654,6 +691,13 @@ def paso(estado, rng, config):
             "migraciones": len(migraciones),
             "transferencias_ecologicas": sum(1 for h in herramientas_exportadas if h.get("validada")),
             "necesidades_ecologicas": necesidades_ecologicas,
+            "transferencias_ejecutables": len(transferencias_ejecutables),
+            "necesidades_herramientas": necesidades_herramientas,
+            "misiones_herramientas_ejecutadas": len(misiones_herramientas),
+            "herramientas_compuestas": herramientas_compuestas,
+            "misiones_compuestas_ejecutadas": misiones_compuestas,
+            "herramientas_ejecutables": len(estado.get("herramientas_ejecutables") or {}),
+            "herramientas": sincronizadas,
         "cobertura_capacidades": round(
             sum(len(set(c["esporas"][0].get("capacidades") or []))
                 for c in estado["colonias"]) / max(1, len(estado["colonias"])), 2), "registro": registro}
@@ -663,7 +707,8 @@ def paso(estado, rng, config):
 # Ciclo con persistencia y reanudación
 # --------------------------------------------------------------------------
 
-CAMPOS_ESPORA = ("id", "generacion", "linaje_id", "genoma", "capacidades", "aptitud")
+CAMPOS_ESPORA = ("id", "generacion", "linaje_id", "genoma", "capacidades",
+                 "herramientas", "aptitud")
 CAMPOS_COLONIA = ("id", "habitat", "fundada_en", "origen", "linaje_id",
                   "sin_vitalidad", "aptitud", "aptitud_holdout", "historia")
 MAX_HISTORIA_ESTADO = 20
@@ -698,6 +743,7 @@ def _compactar(estado):
         "consultas": estado.get("consultas") or [],
         "consultas_usadas": estado.get("consultas_usadas", 0),
         "mapa_colonias_habitat": estado.get("mapa_colonias_habitat") or {},
+        "herramientas_ejecutables": estado.get("herramientas_ejecutables") or {},
     }
     if "cierre" in estado:
         compacto["cierre"] = estado["cierre"]
@@ -753,6 +799,7 @@ def ejecutar(config, base=BASE):
             estado["cognitivo_familia"] = familia
 
     estado.setdefault("mundo", mundo.inicial())
+    estado.setdefault("herramientas_ejecutables", {})
     config = dict(config)
     config["_base_run"] = base
     inicio = time.time()
@@ -835,6 +882,12 @@ def ejecutar(config, base=BASE):
         "migraciones": sum(h["migraciones"] for h in estado["historia"]),
         "transferencias_ecologicas": sum(h.get("transferencias_ecologicas", 0) for h in estado["historia"]),
         "necesidades_ecologicas": sum(h.get("necesidades_ecologicas", 0) for h in estado["historia"]),
+        "transferencias_ejecutables": sum(h.get("transferencias_ejecutables", 0) for h in estado["historia"]),
+        "necesidades_herramientas": sum(h.get("necesidades_herramientas", 0) for h in estado["historia"]),
+        "misiones_herramientas_ejecutadas": sum(h.get("misiones_herramientas_ejecutadas", 0) for h in estado["historia"]),
+        "herramientas_compuestas": sum(1 for ficha in (estado.get("herramientas_ejecutables") or {}).values() if ficha.get("dependencias")),
+        "misiones_compuestas_ejecutadas": sum(h.get("misiones_compuestas_ejecutadas", 0) for h in estado["historia"]),
+        "herramientas_ejecutables": len(estado.get("herramientas_ejecutables") or {}),
         "aptitud_media_final": estado["historia"][-1]["aptitud_media"] if estado["historia"] else None,
         "duracion_s": round(time.time() - inicio, 2),
         "serie": [{"gen": h["generacion"], "colonias": h["colonias"],
@@ -870,6 +923,8 @@ def main(argv=None):
     parser.add_argument("--inyectar-en", type=int, default=3)
     parser.add_argument("--herramientas", action="store_true",
                         help="permite exportar capacidades entre colonias vecinas")
+    parser.add_argument("--herramienta-adquirida", action="append", default=[],
+                        help="ruta a manifiesto JSON de una herramienta adquirida y validada; puede repetirse")
     parser.add_argument("--cooperacion-ecologica", action="store_true",
                         help="conecta necesidades, ofertas, holdout y feedback al hábitat persistente")
     parser.add_argument("--umbral-cooperacion", type=float, default=0.35,
@@ -900,6 +955,7 @@ def main(argv=None):
         "diversidad": args.diversidad,
         "mundo_abierto": args.mundo_abierto,
         "herramientas": args.herramientas,
+        "herramientas_adquiridas": args.herramienta_adquirida,
         "cooperacion_ecologica": args.cooperacion_ecologica,
         "umbral_cooperacion": args.umbral_cooperacion,
         "seleccion_intra": args.seleccion_intra,

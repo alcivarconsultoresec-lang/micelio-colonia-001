@@ -66,6 +66,31 @@ class TestHerramientas(unittest.TestCase):
         self.assertEqual(recargada.hash, herramienta.hash)
         self.assertTrue(recargada.verificar()["ok"])
 
+    def test_holdout_independiente_persiste_y_esta_protegido_por_hash(self):
+        herramienta = Herramienta(
+            "herr-holdout", "herramienta con holdout", "prueba",
+            "def main(entrada):\n    return {'y': entrada['x'] + 1}\n",
+            {"entrada": "x", "salida": "y"}, {"origen": "test"},
+            pruebas=[{"entrada": {"x": 1}, "salida": {"y": 2}}],
+            casos_holdout=[
+                {"entrada": {"x": 4}, "salida": {"y": 5}},
+                {"entrada": {"x": 8}, "salida": {"y": 9}},
+            ],
+            casos_uso=[
+                {"mision": "suma", "etiquetas": ["aritmetica"],
+                 "entrada": {"x": 10}, "salida": {"y": 11}},
+            ])
+        ruta = herramienta.guardar(_limpiar("holdout"))
+        recargada = Herramienta.cargar(ruta)
+        self.assertEqual(recargada.casos_holdout, herramienta.casos_holdout)
+        self.assertEqual(recargada.casos_uso, herramienta.casos_uso)
+        self.assertEqual(recargada.hash, herramienta.hash)
+        recargada.casos_uso[0]["salida"]["y"] = -2
+        self.assertNotEqual(recargada._hash(), recargada.hash)
+        recargada.casos_uso = herramienta.casos_uso
+        recargada.casos_holdout[0]["salida"]["y"] = -1
+        self.assertNotEqual(recargada._hash(), recargada.hash)
+
 
 class TestComposicion(unittest.TestCase):
     def test_compuesta_depende_de_ambas(self):

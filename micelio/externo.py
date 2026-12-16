@@ -50,7 +50,7 @@ def _red_autorizada():
     return os.getenv("MICELIO_ALLOW_NETWORK", "0") == "1"
 
 
-def _consultar_gemini(prompt, api_key, timeout=120):
+def _consultar_gemini(prompt, api_key, timeout=120, max_tokens=MAX_TOKENS, temperature=TEMPERATURA):
     """Consulta Gemini (Google AI Studio) por REST. La clave nunca se registra."""
     if not _red_autorizada():
         raise ProveedorError("red no autorizada (MICELIO_ALLOW_NETWORK=0)")
@@ -63,7 +63,7 @@ def _consultar_gemini(prompt, api_key, timeout=120):
         # y se amplia el presupuesto de salida.
         sin_razonamiento = ("2.5" in modelo or modelo.startswith("gemini-3"))
         for con_razonamiento in ((False, True) if sin_razonamiento else (True,)):
-            configuracion = {"temperature": TEMPERATURA, "maxOutputTokens": MAX_TOKENS}
+            configuracion = {"temperature": temperature, "maxOutputTokens": max_tokens}
             if sin_razonamiento and not con_razonamiento:
                 configuracion["thinkingConfig"] = {"thinkingBudget": 0}
             cuerpo = json.dumps({
@@ -106,15 +106,15 @@ DEEPSEEK_URL = os.getenv("MICELIO_DEEPSEEK_URL", "https://api.deepseek.com/v1/ch
 DEEPSEEK_MODELO = os.getenv("MICELIO_DEEPSEEK_MODELO", "deepseek-chat")
 
 
-def _consultar_deepseek(prompt, api_key, timeout=140):
+def _consultar_deepseek(prompt, api_key, timeout=140, max_tokens=MAX_TOKENS, temperature=TEMPERATURA):
     """Consulta DeepSeek (API compatible OpenAI). La clave nunca se registra."""
     if not _red_autorizada():
         raise ProveedorError("red no autorizada (MICELIO_ALLOW_NETWORK=0)")
     cuerpo = json.dumps({
         "model": DEEPSEEK_MODELO,
         "messages": [{"role": "user", "content": prompt}],
-        "temperature": TEMPERATURA,
-        "max_tokens": MAX_TOKENS,
+        "temperature": temperature,
+        "max_tokens": max_tokens,
         "stream": False,
     }).encode("utf-8")
     peticion = urllib.request.Request(DEEPSEEK_URL, data=cuerpo, method="POST", headers={
@@ -139,34 +139,53 @@ def _consultar_deepseek(prompt, api_key, timeout=140):
             "tokens": datos.get("usage")}
 
 
-def _consultar(prompt, preferido=None):
+def _consultar(prompt, preferido=None, max_tokens=MAX_TOKENS,
+               temperature=TEMPERATURA, attempts_limit=4):
     """Prueba proveedores gratuitos en orden y devuelve el primero que responda."""
     errores = []
+    intentos = []
     orden = ["deepseek", "openrouter", "gemini"]
     if preferido:
         orden = [preferido]
 
     if "deepseek" in orden and os.getenv("DEEPSEEK_API_KEY", "").strip():
         try:
-            return _consultar_deepseek(prompt, os.getenv("DEEPSEEK_API_KEY", "").strip())
+            resultado = _consultar_deepseek(prompt, os.getenv("DEEPSEEK_API_KEY", "").strip(),
+                                                max_tokens=max_tokens, temperature=temperature)
+            intentos.append({"proveedor": "deepseek", "ok": True})
+            resultado["provider_attempts"] = intentos
+            return resultado
         except Exception as error:  # noqa: BLE001
-            errores.append("deepseek: %s: %s" % (type(error).__name__, str(error)[:300] or "(sin mensaje)"))
+            detalle = "%s: %s" % (type(error).__name__, str(error)[:300] or "(sin mensaje)")
+            errores.append("deepseek: " + detalle)
+            intentos.append({"proveedor": "deepseek", "ok": False, "error": detalle})
 
     if "openrouter" in orden and os.getenv("OPENROUTER_API_KEY", "").strip():
         try:
             from . import openrouter
             resultado = openrouter.chat_with_fallback(
                 [{"role": "user", "content": prompt}],
-                max_tokens=MAX_TOKENS, temperature=TEMPERATURA, attempts_limit=4)
+                max_tokens=max_tokens, temperature=temperature, attempts_limit=attempts_limit)
             resultado["proveedor"] = "openrouter"
+            intentos.append({"proveedor": "openrouter", "ok": True,
+                             "model_attempts": resultado.get("attempts") or []})
+            resultado["provider_attempts"] = intentos
             return resultado
         except Exception as error:  # noqa: BLE001
-            errores.append("openrouter: %s: %s" % (type(error).__name__, str(error)[:200] or "(sin mensaje)"))
+            detalle = "%s: %s" % (type(error).__name__, str(error)[:200] or "(sin mensaje)")
+            errores.append("openrouter: " + detalle)
+            intentos.append({"proveedor": "openrouter", "ok": False, "error": detalle})
     if "gemini" in orden and os.getenv("GEMINI_API_KEY", "").strip():
         try:
-            return _consultar_gemini(prompt, os.getenv("GEMINI_API_KEY", "").strip())
+            resultado = _consultar_gemini(prompt, os.getenv("GEMINI_API_KEY", "").strip(),
+                                               max_tokens=max_tokens, temperature=temperature)
+            intentos.append({"proveedor": "gemini", "ok": True})
+            resultado["provider_attempts"] = intentos
+            return resultado
         except Exception as error:  # noqa: BLE001
-            errores.append("gemini: %s: %s" % (type(error).__name__, str(error)[:300] or "(sin mensaje)"))
+            detalle = "%s: %s" % (type(error).__name__, str(error)[:300] or "(sin mensaje)")
+            errores.append("gemini: " + detalle)
+            intentos.append({"proveedor": "gemini", "ok": False, "error": detalle})
     raise ProveedorError("sin proveedor disponible: %s" % " | ".join(errores)[-900:])
 
 
