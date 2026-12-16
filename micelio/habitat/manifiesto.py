@@ -17,7 +17,7 @@ class Herramienta:
     def __init__(self, identificador, nombre, tipo, codigo, contrato,
                  procedencia, dependencias=None, pruebas=None, version=VERSION_MANIFIESTO,
                  etiquetas=None, timeout=5.0, runtime="python-sandbox",
-                 casos_holdout=None):
+                 casos_holdout=None, casos_uso=None):
         if not callable(codigo) and "def main(" not in (codigo or ""):
             raise ValueError("el artefacto no define main(entrada)")
         self.id = identificador
@@ -29,6 +29,7 @@ class Herramienta:
         self.dependencias = list(dependencias or [])
         self.pruebas = list(pruebas or [])
         self.casos_holdout = list(casos_holdout or [])
+        self.casos_uso = list(casos_uso or [])
         self.version = version
         self.etiquetas = list(etiquetas or [])
         self.timeout = timeout
@@ -48,6 +49,8 @@ class Herramienta:
         # Mantiene compatibilidad de hash con manifiestos históricos sin holdout.
         if self.casos_holdout:
             datos["casos_holdout"] = self.casos_holdout
+        if self.casos_uso:
+            datos["casos_uso"] = self.casos_uso
         base = json.dumps(datos, sort_keys=True, ensure_ascii=False)
         return hashlib.sha256(base.encode("utf-8")).hexdigest()
 
@@ -79,6 +82,7 @@ class Herramienta:
                 "contrato": self.contrato, "procedencia": self.procedencia,
                 "dependencias": self.dependencias, "pruebas": self.pruebas,
                 "casos_holdout": self.casos_holdout,
+                "casos_uso": self.casos_uso,
                 "etiquetas": self.etiquetas, "runtime": self.runtime,
                 "permisos": self.permisos, "limites": self.limites,
                 "coste_estimado": self.coste_estimado,
@@ -102,7 +106,7 @@ class Herramienta:
                           datos.get("version", 1), datos.get("etiquetas"),
                           datos.get("timeout_s", datos.get("limites", {}).get("timeout_s", 5.0)),
                           datos.get("runtime", "python-sandbox"),
-                          datos.get("casos_holdout"))
+                          datos.get("casos_holdout"), datos.get("casos_uso"))
         herramienta.hash = datos["hash"]
         herramienta.historial = datos.get("historial") or herramienta.historial
         herramienta.descendencia = datos.get("descendencia") or []
