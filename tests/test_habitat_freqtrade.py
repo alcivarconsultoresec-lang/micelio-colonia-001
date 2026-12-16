@@ -251,7 +251,8 @@ class HabitatFreqtradeTests(unittest.TestCase):
             ))
             memoria_beta = app.habitat._memoria(app.mapa["beta"])
             self.assertTrue(any(
-                item.get("leccion", {}).get("tipo") == "capacidad_compuesta_recibida"
+                isinstance(item.get("leccion"), dict)
+                and item["leccion"].get("tipo") == "capacidad_compuesta_recibida"
                 for item in memoria_beta["lecciones"]
             ))
 
