@@ -66,9 +66,12 @@ class CooperacionAutonomaTests(unittest.TestCase):
         resultado = self.coordinador.cooperar(solicitud)
         self.assertTrue(resultado["ok"], resultado)
         casos = [
-            {"semilla": 11, "entrada": {"texto": "Factura pedido: A-11 unidades: 2"}},
-            {"semilla": 23, "entrada": {"texto": "pedido: B-23 unidades: 4"}},
-            {"semilla": 47, "entrada": {"texto": "Factura pedido: C-47 precio: 9,5"}},
+            {"semilla": 11, "entrada": {"texto": "Factura pedido: A-11 unidades: 2"},
+             "esperado": {"etiqueta": "etiqueta:factura"}},
+            {"semilla": 23, "entrada": {"texto": "pedido: B-23 unidades: 4"},
+             "esperado": {"etiqueta": "etiqueta:pedido"}},
+            {"semilla": 47, "entrada": {"texto": "Factura pedido: C-47 precio: 9,5"},
+             "esperado": {"etiqueta": "etiqueta:factura"}},
         ]
         informe = self.coordinador.evaluar(solicitud, resultado, casos)
         self.assertTrue(informe["ok"], informe)
@@ -79,7 +82,9 @@ class CooperacionAutonomaTests(unittest.TestCase):
         self.assertGreater(informe["cooperativo"]["calidad"],
                            informe["individual"]["calidad"], informe)
         self.assertTrue(informe["retencion_comprobada"], informe)
-        self.assertEqual(informe["interpretacion"], "mejora_observada")
+        self.assertEqual(informe["interpretacion"], "mejora_observada_en_muestra")
+        self.assertEqual(informe["metrica"], "exactitud_paso_b")
+        self.assertTrue(informe["oraculo_independiente"])
         from micelio.habitat import observatorio
         destino = self.tmp.name + "/observatorio.html"
         observatorio.generar(self.habitat.estado(), destino)
@@ -87,7 +92,7 @@ class CooperacionAutonomaTests(unittest.TestCase):
             dashboard = handle.read()
         self.assertIn("Cooperación autónoma entre colonias", dashboard)
         self.assertIn("calidad coop./base", dashboard)
-        self.assertIn("mejora_observada", dashboard)
+        self.assertIn("mejora_observada_en_muestra", dashboard)
 
     def test_planificador_ejecuta_mision_de_cooperacion_descubierta(self):
         from micelio.habitat import Planificador
