@@ -37,9 +37,14 @@ class TestFreeOnly(unittest.TestCase):
         modelos = [
             {"id": "zzz/modelo:free", "context_length": 999999},
             {"id": "openrouter/free", "context_length": 200000},
+            {"id": "nvidia/nemotron-3-ultra-550b-a55b:free", "context_length": 200000},
+            {"id": "recursive/flint-v1.1:free", "context_length": 32000},
         ]
         modelos.sort(key=openrouter._rank)
-        self.assertEqual(modelos[0]["id"], "openrouter/free")
+        self.assertEqual(modelos[0]["id"], "recursive/flint-v1.1:free")
+        self.assertLess(
+            openrouter._rank({"id": "recursive/flint-v1.1:free"}),
+            openrouter._rank({"id": "openrouter/free"}))
 
 
 class TestSinClave(unittest.TestCase):
