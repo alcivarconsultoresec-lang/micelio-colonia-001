@@ -129,11 +129,26 @@ class Planificador:
         if tipo == "cooperar_capacidades":
             # Alfa aporta extracción; beta, clasificación. Se sintetiza una
             # capacidad nueva en alfa, se transfiere y verifica en beta.
-            nombres = {c.get("nombre"): c.get("id") for c in self.habitat.colonias()}
+            # Resolver nombres visibles, IDs y alias de esporas al mismo
+            # identificador persistente de colonia. El llamador puede hablar
+            # en términos de "alfa"/"beta" aunque la colonia tenga un nombre
+            # descriptivo distinto (p. ej. "espora-alfa").
+            nombres = {}
+            for colonia_dato in self.habitat.colonias():
+                colonia_id = colonia_dato.get("id")
+                nombre = colonia_dato.get("nombre")
+                if nombre:
+                    nombres[nombre] = colonia_id
+                for espora in colonia_dato.get("esporas") or []:
+                    alias = espora.get("id") if isinstance(espora, dict) else None
+                    if alias:
+                        nombres[alias] = colonia_id
             origen = parametros.get("origen", "alfa")
             destino = parametros.get("destino", "beta")
             if origen not in nombres or destino not in nombres:
-                return {"ok": False, "error": "colonias de cooperación inexistentes"}
+                return {"ok": False, "error": "colonias de cooperación inexistentes",
+                        "origen_solicitado": origen, "destino_solicitado": destino,
+                        "alias_disponibles": sorted(nombres)}
             def buscar(nombre, tipo_capacidad):
                 for dato in self.habitat.capacidades_de(nombres[nombre]):
                     if dato.get("tipo") == tipo_capacidad:
