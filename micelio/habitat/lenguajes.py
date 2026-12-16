@@ -10,7 +10,7 @@ import os
 from .microlenguaje import Microlenguaje
 
 
-def publicar(habitat, colonia_id, lenguaje):
+def publicar(habitat, colonia_id, lenguaje, metadatos=None):
     if not isinstance(lenguaje, Microlenguaje):
         lenguaje = Microlenguaje.cargar(lenguaje)
     paquete = lenguaje.exportar()
@@ -138,3 +138,84 @@ def ejecutar(habitat, colonia_id, fingerprint, contexto):
         "resultado": resultado,
     })
     return resultado
+
+
+
+def proponer_extension(habitat, colonia_id, huella_base, paquete_candidato,
+                       casos_validacion):
+    """Valida una extensión compatible antes de anunciarla al resto del hábitat.
+
+    La colonia debe tener importado el lenguaje base. La extensión conserva
+    reglas y programa anteriores, aumenta versión y añade al menos una regla
+    y un paso. Los casos de validación los aporta el entorno evaluador, no el
+    paquete candidato.
+    """
+    base = cargar(habitat, colonia_id, huella_base)
+    candidata = Microlenguaje.cargar(paquete_candidato)
+    bp, cp = base.package, candidata.package
+
+    if cp["language_id"] != bp["language_id"]:
+        raise ValueError("la extensión debe conservar language_id")
+    if cp["version"] != bp["version"] + 1:
+        raise ValueError("la versión debe avanzar exactamente una unidad")
+    for nombre, regla in bp["rules"].items():
+        if cp["rules"].get(nombre) != regla:
+            raise ValueError("la extensión no puede alterar reglas existentes")
+    if len(cp["rules"]) <= len(bp["rules"]):
+        raise ValueError("la extensión debe añadir al menos una regla")
+    if cp["program"][:len(bp["program"])] != bp["program"]:
+        raise ValueError("la extensión debe conservar el programa anterior")
+    pasos_nuevos = cp["program"][len(bp["program"]):]
+    reglas_nuevas = set(cp["rules"]) - set(bp["rules"])
+    if not pasos_nuevos or not any(
+            paso.get("rule") in reglas_nuevas for paso in pasos_nuevos):
+        raise ValueError("los pasos nuevos deben utilizar una regla nueva")
+    if not isinstance(casos_validacion, list) or len(casos_validacion) < 2:
+        raise ValueError("se requieren al menos dos casos externos de validación")
+
+    resultados = []
+    for indice, caso in enumerate(casos_validacion):
+        if not isinstance(caso, dict) or not isinstance(caso.get("contexto"), dict):
+            raise ValueError("caso de validación mal formado: %s" % indice)
+        if "esperado" not in caso:
+            raise ValueError("falta resultado esperado en caso %s" % indice)
+        obtenido = candidata.ejecutar(caso["contexto"])
+        if obtenido != caso["esperado"]:
+            raise ValueError(
+                "falló validación %s: esperado %r, obtenido %r"
+                % (indice, caso["esperado"], obtenido)
+            )
+        resultados.append({"caso": indice, "esperado": caso["esperado"],
+                           "obtenido": obtenido, "ok": True})
+
+    metadatos = {
+        "extension_of": huella_base,
+        "tipo": "extension_validada",
+        "casos_superados": len(resultados),
+    }
+    publicacion = publicar(habitat, colonia_id, candidata, metadatos)
+    habitat.aprender(colonia_id, {
+        "tipo": "extension_microlenguaje_validada",
+        "language_id": cp["language_id"],
+        "version": cp["version"],
+        "fingerprint": candidata.fingerprint,
+        "extension_of": huella_base,
+        "casos_superados": len(resultados),
+    })
+    habitat.evento("microlenguaje_extension_validada", {
+        "colonia": colonia_id,
+        "language_id": cp["language_id"],
+        "fingerprint": candidata.fingerprint,
+        "extension_of": huella_base,
+        "casos_superados": len(resultados),
+    })
+    return {
+        "ok": True,
+        "language_id": cp["language_id"],
+        "version": cp["version"],
+        "fingerprint": candidata.fingerprint,
+        "extension_of": huella_base,
+        "casos_superados": len(resultados),
+        "resultados": resultados,
+        "publicacion": publicacion["publicacion"],
+    }
