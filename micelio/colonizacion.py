@@ -738,7 +738,7 @@ def ejecutar(config, base=BASE):
             "espacios": {nombre: {"tareas": list(tareas)} for nombre, tareas in HABITATS.items()},
             "adyacencia": {nombre: list(vecinos) for nombre, vecinos in ADYACENCIA.items()},
             "historia": [],
-            "config": {k: v for k, v in config.items() if k != "reanudar"},
+            "config": {k: v for k, v in config.items() if k not in ("reanudar", "_base_run")},
         }
         if config.get("cognitivo"):
             familia = config.get("cognitivo_familia") or "unidades"
