@@ -560,6 +560,9 @@ def paso(estado, rng, config):
                 capacidades_donante = set(campeon_donante.get("capacidades") or [])
                 ofrecibles = sorted((capacidades_donante & set(tareas)) - capacidades_campeon)
                 for capacidad in ofrecibles:
+                    if not puente_ecologico.necesidad_compatible(
+                            donante, colonia, capacidad):
+                        continue
                     score_donante = _aptitud(
                         campeon_donante, [capacidad], banco.SALT_HOLDOUT,
                         False, indice_mundo)[0]
