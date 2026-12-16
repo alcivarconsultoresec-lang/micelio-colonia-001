@@ -12,6 +12,7 @@ import json
 import os
 import random
 import unittest
+from unittest.mock import patch
 
 from micelio import banco, capacidades, v5
 
@@ -74,6 +75,38 @@ class TestCapacidades(unittest.TestCase):
 
     def test_catalogo_cubre_todas_las_tareas(self):
         self.assertEqual(sorted(self.catalogo), banco.ids())
+
+
+class TestCognicionExterna(unittest.TestCase):
+    def test_cognicion_usa_cadena_comun_y_registra_failover(self):
+        bateria = {"aritmetica": [], "extraccion": [], "clasificacion": []}
+        respuesta = {
+            "texto": "{\\"aritmetica\\": [], \\"extraccion\\": [], \\"clasificacion\\": []}",
+            "modelo": "recursive/flint-v1.1:free",
+            "proveedor": "openrouter",
+            "latencia_ms": 120,
+            "attempts": [{"model": "recursive/flint-v1.1:free"}],
+            "provider_attempts": [
+                {"proveedor": "deepseek", "ok": False, "error": "HTTP 402"},
+                {"proveedor": "openrouter", "ok": True},
+            ],
+        }
+        estado = {"consultas_usadas": 0}
+        with patch("micelio.real_tasks.build_battery", return_value=(bateria, "PROMPT MICELIO")), \\
+             patch("micelio.real_tasks.grade",
+                   side_effect=[{"score": 0.1}, {"score": 0.95}]), \\
+             patch("micelio.externo._consultar", return_value=respuesta) as consultar:
+            resultado = v5.consultar_externo(estado)
+
+        self.assertTrue(resultado["ok"])
+        consultar.assert_called_once_with(
+            "PROMPT MICELIO", max_tokens=700, temperature=0.2, attempts_limit=4)
+        registro = estado["consultas"][0]
+        self.assertEqual(registro["proveedor"], "openrouter")
+        self.assertEqual([x["proveedor"] for x in registro["provider_attempts"]],
+                         ["deepseek", "openrouter"])
+        self.assertFalse(registro["provider_attempts"][0]["ok"])
+        self.assertTrue(registro["provider_attempts"][1]["ok"])
 
 
 class TestColonia(unittest.TestCase):
