@@ -115,6 +115,9 @@ def ofrecer_capacidad(habitat, colonia_id, solicitud_id, herramienta_id):
     herramienta = habitat.herramienta(herramienta_id)
     if herramienta is None:
         return {"ok": False, "motivo": "herramienta inexistente"}
+    capacidades_locales = {item.get("id") for item in habitat.capacidades_de(colonia_id)}
+    if herramienta_id not in capacidades_locales:
+        return {"ok": False, "motivo": "la colonia oferente no posee esta capacidad"}
     verificacion = herramienta.verificar()
     if not verificacion.get("ok"):
         return {"ok": False, "motivo": "la herramienta no supera sus pruebas",
