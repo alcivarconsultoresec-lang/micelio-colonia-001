@@ -160,7 +160,7 @@ def evolucion_solo(semilla=2026):
 def adquirir_externo(consultar, semilla=2026):
     """Pide un programa al especialista y lo valida; devuelve dict con resultado."""
     inicio = time.time()
-    respuesta = consultar(PROMPT, preferido="deepseek")
+    respuesta = consultar(PROMPT)
     latencia = int((time.time() - inicio) * 1000)
     texto = respuesta.get("texto") or ""
     cercas = re.findall(r"```(?:python)?\s*(.*?)```", texto, re.S)
@@ -182,6 +182,8 @@ def adquirir_externo(consultar, semilla=2026):
             "nuevos": nuevos, "latencia_ms": latencia,
             "modelo": respuesta.get("modelo"),
             "proveedor": respuesta.get("proveedor"),
+            "provider_attempts": respuesta.get("provider_attempts") or [],
+            "model_attempts": respuesta.get("attempts") or [],
             "hash": hashlib.sha256(codigo.encode("utf-8")).hexdigest()}
 
 
@@ -307,8 +309,8 @@ def ejecutar(raiz=None, consultar=None):
 
 
 def main(argv=None):
-    ejecutar()
-    return 0
+    resultado = ejecutar()
+    return 0 if resultado.get("veredicto") == "adquisicion_externa_funcional" else 3
 
 
 if __name__ == "__main__":  # pragma: no cover
