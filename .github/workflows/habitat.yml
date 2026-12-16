@@ -18,6 +18,9 @@ on:
       - "tests/test_habitat_freqtrade.py"
       - "tests/test_cooperacion_autonoma.py"
       - "tests/test_experimento_cooperacion.py"
+      - "tests/test_provider_failover.py"
+      - "micelio/externo.py"
+      - "micelio/habitat/adquisicion.py"
       - ".github/workflows/habitat.yml"
 
 # segunda-corrida: verifica acumulacion entre ejecuciones
@@ -47,7 +50,7 @@ jobs:
       - name: Pruebas del hábitat
         env:
           PYTHONHASHSEED: "0"
-        run: python -m unittest tests.test_habitat tests.test_habitat_freqtrade tests.test_cooperacion_autonoma tests.test_experimento_cooperacion -v
+        run: python -m unittest tests.test_habitat tests.test_habitat_freqtrade tests.test_cooperacion_autonoma tests.test_experimento_cooperacion tests.test_provider_failover -v
 
       - name: Experimento multi-semilla de cooperación autónoma
         run: |
@@ -152,22 +155,22 @@ jobs:
           cat .runs/acumulacion.log
           exit 0
 
-      - name: Adquisicion externa de una capacidad ausente
+      - name: Adquisicion externa con failover DeepSeek -> OpenRouter -> Gemini
+        id: adquisicion
+        continue-on-error: true
         env:
           MICELIO_ALLOW_NETWORK: "1"
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY || secrets.DEEPSEEK_DESECHABLE || secrets.DEEPSEEK_KEY || secrets.DEEPSEEK_SECRET || secrets.DEEPSEEK }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_DESECHABLE || secrets.GEMINI_API_KEY }}
         run: |
-          set +e
+          set -o pipefail
           {
             echo "fecha: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            echo "claves -> deepseek: ${#DEEPSEEK_API_KEY} | openrouter: ${#OPENROUTER_API_KEY} | gemini: ${#GEMINI_API_KEY}"
+            echo "credenciales presentes -> deepseek: $([ -n "$DEEPSEEK_API_KEY" ] && echo si || echo no) | openrouter: $([ -n "$OPENROUTER_API_KEY" ] && echo si || echo no) | gemini: $([ -n "$GEMINI_API_KEY" ] && echo si || echo no)"
             python -m micelio.habitat.adquisicion
-            echo "adquisicion devolvio $?"
           } > .runs/adquisicion.log 2>&1
           cat .runs/adquisicion.log
-          exit 0
 
       - name: CHRONOS v0 (diario, vencimiento, supervision, subasta)
         run: |
@@ -299,3 +302,7 @@ jobs:
         run: |
           echo "## Hábitat MICELIO" >> "$GITHUB_STEP_SUMMARY"
           tail -n 30 .runs/habitat.log >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "- sin registro" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "### Adquisición externa / failover" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Estado del paso: ${{ steps.adquisicion.outcome }}" >> "$GITHUB_STEP_SUMMARY"
+          tail -n 20 .runs/adquisicion.log >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "- sin registro" >> "$GITHUB_STEP_SUMMARY"
