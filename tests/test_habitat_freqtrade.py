@@ -234,7 +234,7 @@ class HabitatFreqtradeTests(unittest.TestCase):
             app.encolar_mision("cooperar_capacidades", espora="alfa",
                                parametros={"origen": "alfa", "destino": "beta"})
             cooperacion = app.procesar_misiones(limite=1)[0]
-            self.assertEqual(cooperacion["estado"], "completada")
+            self.assertEqual(cooperacion["estado"], "completada", cooperacion)
             datos = cooperacion["resultado"]
             self.assertTrue(datos["ok"], datos)
             self.assertTrue(datos["verificacion"]["ok"])
