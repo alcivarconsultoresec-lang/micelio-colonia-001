@@ -318,6 +318,7 @@ def paso(estado, rng, config):
     misiones_herramientas = []
     herramientas_compuestas = 0
     misiones_compuestas = 0
+    sincronizadas = []
     registro = []
 
     indice_mundo = mundo.indice(estado.get("mundo") or [])
@@ -696,6 +697,7 @@ def paso(estado, rng, config):
             "herramientas_compuestas": herramientas_compuestas,
             "misiones_compuestas_ejecutadas": misiones_compuestas,
             "herramientas_ejecutables": len(estado.get("herramientas_ejecutables") or {}),
+            "herramientas": sincronizadas,
         "cobertura_capacidades": round(
             sum(len(set(c["esporas"][0].get("capacidades") or []))
                 for c in estado["colonias"]) / max(1, len(estado["colonias"])), 2), "registro": registro}
