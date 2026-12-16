@@ -308,6 +308,7 @@ def paso(estado, rng, config):
     fundaciones = []
     expansiones = []
     dispersiones_descartadas = 0
+    necesidades_ecologicas = 0
     registro = []
 
     indice_mundo = mundo.indice(estado.get("mundo") or [])
@@ -542,6 +543,7 @@ def paso(estado, rng, config):
             capacidades_campeon = set(campeon.get("capacidades") or [])
             deficits = [t for t in tareas if t not in capacidades_campeon]
             if deficits:
+                necesidades_ecologicas += 1
                 puente_ecologico.necesidad(
                     colonia, generacion,
                     [{"capacidad": cap, "motivo": "sin cobertura en el campeón"}
@@ -628,6 +630,8 @@ def paso(estado, rng, config):
         "tareas_mundo": len(estado.get("mundo") or []),
         "tareas_nuevas": max(0, len(estado.get("mundo") or []) - 12),
         "herramientas_exportadas": len(herramientas_exportadas),
+        "transferencias_ecologicas": sum(1 for h in herramientas_exportadas if h.get("validada")),
+        "necesidades_ecologicas": necesidades_ecologicas,
         "catalogo_herramientas": len(estado.get("herramientas") or {}),
         "cuota_linaje_max": round(max(conteo_linajes.values()) / total_colonias, 4) if conteo_linajes else 0.0,
         "linajes_territorio": len(conteo_linajes),
@@ -645,6 +649,8 @@ def paso(estado, rng, config):
             "habitats": sorted({c["habitat"] for c in estado["colonias"]}),
             "fundaciones": fundaciones, "extinciones": extinciones, "expansiones": expansiones,
             "migraciones": len(migraciones),
+            "transferencias_ecologicas": sum(1 for h in herramientas_exportadas if h.get("validada")),
+            "necesidades_ecologicas": necesidades_ecologicas,
         "cobertura_capacidades": round(
             sum(len(set(c["esporas"][0].get("capacidades") or []))
                 for c in estado["colonias"]) / max(1, len(estado["colonias"])), 2), "registro": registro}
@@ -824,6 +830,8 @@ def ejecutar(config, base=BASE):
         "extinciones": sum(h["extinciones"] for h in estado["historia"]),
         "expansiones": sum(h.get("expansiones", 0) for h in estado["historia"]),
         "migraciones": sum(h["migraciones"] for h in estado["historia"]),
+        "transferencias_ecologicas": sum(h.get("transferencias_ecologicas", 0) for h in estado["historia"]),
+        "necesidades_ecologicas": sum(h.get("necesidades_ecologicas", 0) for h in estado["historia"]),
         "aptitud_media_final": estado["historia"][-1]["aptitud_media"] if estado["historia"] else None,
         "duracion_s": round(time.time() - inicio, 2),
         "serie": [{"gen": h["generacion"], "colonias": h["colonias"],
