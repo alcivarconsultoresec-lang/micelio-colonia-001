@@ -39,6 +39,19 @@ class PuenteEcologico:
                                     "generacion": generacion, "deficits": deficits})
         return datos
 
+    def necesidad_compatible(self, donante, receptora, capacidad):
+        """Descubre en el tablero una necesidad abierta de la colonia receptora."""
+        receptora_id = self.identidad(receptora)
+        publicaciones = self.habitat.tablero.todo(limite=5000)
+        return any(
+            p.get("tipo") == "necesidad_ecologica"
+            and (p.get("datos") or {}).get("colonia_habitat") == receptora_id
+            and (p.get("datos") or {}).get("estado") == "abierta"
+            and any((d.get("capacidad") == capacidad)
+                    for d in ((p.get("datos") or {}).get("deficits") or []))
+            for p in publicaciones
+        )
+
     def oferta(self, donante, receptora, capacidad, generacion, score_holdout):
         desde, hacia = self.identidad(donante), self.identidad(receptora)
         datos = {"desde": donante["id"], "hacia": receptora["id"],
