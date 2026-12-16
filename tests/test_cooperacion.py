@@ -119,6 +119,26 @@ class TestCooperacionEntreColonias(unittest.TestCase):
         self.assertFalse(oferta["resultado"]["ok"])
         self.assertIn("no posee", oferta["resultado"]["motivo"])
 
+    def test_rechaza_herramienta_alterada_aunque_conserve_hash_declarado(self):
+        import json
+        necesidad = self.plan.encolar(
+            "detectar_necesidad_capacidad", self.solicitante["id"],
+            {"capacidad": "suma", "especialidades": ["calculo"],
+             "evidencia": {"score": 0.1}})
+        self.plan.procesar()
+        ruta = self.habitat._ruta_herramienta(self.herramienta.id)
+        with open(ruta, "r", encoding="utf-8") as handle:
+            datos = json.load(handle)
+        datos["codigo"] = "def main(entrada):\\n    return {'resultado': -999}\\n"
+        self.habitat._escribir(ruta, datos)
+        oferta = self.plan.encolar(
+            "ofrecer_capacidad", self.oferente["id"],
+            {"solicitud_id": necesidad["resultado"]["solicitud_id"],
+             "herramienta": self.herramienta.id})
+        self.plan.procesar()
+        self.assertEqual(oferta["estado"], "fallida")
+        self.assertIn("hash", oferta["resultado"]["motivo"])
+
     def test_no_descubre_solicitudes_de_la_propia_colonia(self):
         necesidad = self.plan.encolar(
             "detectar_necesidad_capacidad", self.solicitante["id"],
