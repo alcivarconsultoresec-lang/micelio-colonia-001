@@ -204,11 +204,15 @@ jobs:
           with open(".runs/herramientas-ecologicas/resumen.json", encoding="utf-8") as f:
               resultado = json.load(f)
           transferencias = resultado.get("transferencias_ejecutables", 0)
+          misiones = resultado.get("misiones_herramientas_ejecutadas", 0)
           assert transferencias >= 1, (
               "la herramienta adquirida no llegó a otra colonia: %r" % resultado
           )
-          print("integración ejecutable verificada: %d transferencias; %d herramientas" % (
-              transferencias, resultado.get("herramientas_ejecutables", 0)
+          assert misiones >= 1, (
+              "la colonia receptora no usó la herramienta en una misión independiente: %r" % resultado
+          )
+          print("integración verificada: %d transferencias; %d misiones ejecutadas; %d herramientas" % (
+              transferencias, misiones, resultado.get("herramientas_ejecutables", 0)
           ))
           PY
 
