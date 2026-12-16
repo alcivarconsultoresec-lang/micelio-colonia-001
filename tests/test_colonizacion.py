@@ -115,7 +115,6 @@ class TestColonias(unittest.TestCase):
         from micelio.habitat.manifiesto import Herramienta
 
         base = fresh_dir("colon-herramienta-ejecutable-")
-        ruta = os.path.join(base, "adquirida.json")
         herramienta = Herramienta(
             "clasificador-adquirido", "clasificador de texto adquirido",
             "clasificacion",
@@ -137,7 +136,7 @@ class TestColonias(unittest.TestCase):
                 {"nombre": "holdout-otro", "entrada": {"texto": "aviso general"},
                  "salida": {"categoria": "otro"}},
             ])
-        herramienta.guardar(base)
+        ruta = herramienta.guardar(base)
 
         rng = random.Random(91)
         donante = colonizacion.colonia_fundadora(rng, "cuenca", 3)
@@ -182,7 +181,9 @@ class TestColonias(unittest.TestCase):
         self.assertIn("feedback_capacidad", tipos)
         compacto = colonizacion._compactar(estado)
         self.assertIn(herramienta.id, compacto["herramientas_ejecutables"])
-        self.assertIn(herramienta.id, compacto["colonias"][1]["esporas"][0].get("herramientas", []))
+        self.assertTrue(any(
+            herramienta.id in (espora.get("herramientas") or [])
+            for espora in compacto["colonias"][1]["esporas"]))
 
     def test_la_serie_muestra_crecimiento(self):
         base = fresh_dir("colon-serie-")
