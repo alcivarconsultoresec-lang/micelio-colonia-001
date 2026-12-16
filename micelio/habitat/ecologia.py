@@ -331,6 +331,7 @@ class PuenteEcologico:
             misiones = self._ejecutar_misiones_herramienta(
                 self.habitat.herramienta(herramienta_id), receptora, generacion
             ) if feedback.get("ok") else []
+            ficha.setdefault("misiones", []).extend(misiones)
             evento = {
                 "herramienta": herramienta_id, "hash": herramienta.hash,
                 "desde": donante["id"], "hacia": receptora["id"],
