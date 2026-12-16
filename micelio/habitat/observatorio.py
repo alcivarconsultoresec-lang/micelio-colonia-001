@@ -136,6 +136,14 @@ archivo de origen. Los valores ausentes se muestran como «sin datos».</footer>
         bloque_aislamiento,
         _bloque_extra(extra))
 
+
+    # Datos operativos de las colonias: misiones, comunicación y hábitat externo.
+    bloque_cooperacion = _bloque_cooperacion(estado)
+    bloque_operacion = _bloque_operacion(estado)
+    documento = documento.replace(
+        "</main>", bloque_cooperacion + bloque_operacion + "</main>"
+    )
+
     os.makedirs(os.path.dirname(destino) or ".", exist_ok=True)
     with open(destino, "w", encoding="utf-8") as handle:
         handle.write(documento)
@@ -152,3 +160,106 @@ def _bloque_extra(extra):
 <div class="origen">origen: %s</div></section>""" % (
         _tabla(["condición", "valor"], filas),
         _e(extra.get("_origen") or "experimentos/habitat"))
+
+
+def _bloque_cooperacion(estado):
+    """Actividad de cooperación construida solo desde eventos persistidos."""
+    eventos = [
+        e for e in (estado.get("eventos") or [])
+        if str(e.get("tipo") or "").startswith("cooperacion_")
+    ]
+    filas = []
+    for evento in eventos[-40:]:
+        datos = evento.get("datos") or {}
+        seleccion = datos.get("seleccion") or {}
+        elegido = seleccion.get("seleccionado") or {}
+        informe = datos.get("informe") or {}
+        cooperativo = informe.get("cooperativo") or {}
+        baseline = informe.get("baseline") or {}
+        retencion = informe.get("retencion") or {}
+        proveedores = datos.get("proveedores") or [
+            elegido.get("proveedor_a"), elegido.get("proveedor_b")
+        ]
+        por_semilla = informe.get("por_semilla") or []
+        filas.append((
+            evento.get("tipo"), datos.get("solicitud"),
+            datos.get("solicitante") or datos.get("colonia"),
+            ", ".join(str(x) for x in proveedores if x),
+            datos.get("herramienta") or elegido.get("a"),
+            (datos.get("hash") or "")[:12],
+            "%s / %s" % (cooperativo.get("calidad", "—"),
+                         baseline.get("calidad", "—")) if informe else "—",
+            retencion.get("calidad", "—") if informe else "—",
+            "%s casos / %s semillas" % (
+                informe.get("n", "—"), len(por_semilla)
+            ) if informe else "—",
+            informe.get("interpretacion", "—"),
+        ))
+    if not filas:
+        return ""
+    return """
+<section><h2>9 · Cooperación autónoma entre colonias</h2>
+%s
+<div class="origen">origen: eventos cooperacion_* y diario cooperacion/solicitudes.jsonl.
+Calidad cooperativa / baseline y retención solo se muestran cuando existe evaluación.
+Los registros representan decisiones y ejecuciones persistidas, no actividad simulada.</div>
+</section>""" % _tabla(
+        ["evento", "solicitud", "solicitante", "proveedores",
+         "capacidad", "hash", "calidad coop./base", "retención",
+         "muestra", "resultado"], filas
+    )
+
+
+def _bloque_operacion(estado):
+    misiones = estado.get("misiones") or {}
+    registros = misiones.get("registros") or []
+    filas_misiones = [
+        (m.get("id"), m.get("tipo"), m.get("colonia"),
+         m.get("estado"), m.get("intentos"), m.get("creada"))
+        for m in registros[-30:]
+    ]
+    comunicacion = estado.get("comunicacion") or {}
+    buzones = comunicacion.get("buzones") or {}
+    filas_buzones = [(nombre, pendientes) for nombre, pendientes in buzones.items()]
+    mercado = estado.get("mercado") or {}
+    esporas = mercado.get("esporas") or []
+    filas_esporas = [
+        (e.get("identidad"), e.get("colonia"), e.get("par"),
+         e.get("ciclos"), e.get("actualizaciones_q"), e.get("entradas"),
+         e.get("salidas"), e.get("ultima_recompensa"), e.get("errores"))
+        for e in esporas
+    ]
+    eventos = estado.get("eventos") or []
+    actividad = [
+        (e.get("cuando"), e.get("tipo"),
+         json.dumps(e.get("datos") or {}, ensure_ascii=False)[:180])
+        for e in eventos[-30:]
+    ]
+    if not (misiones or comunicacion or mercado):
+        return ""
+    return """
+<section><h2>8 · Operación de colonias y misiones</h2>
+<div class="grid">
+<div class="kpi"><div class="v">%s</div><div class="l">misiones registradas</div></div>
+<div class="kpi"><div class="v">%s</div><div class="l">misiones pendientes</div></div>
+<div class="kpi"><div class="v">%s</div><div class="l">publicaciones en tablero</div></div>
+</div>
+%s
+<h3>Buzones persistentes</h3>%s
+<h3>Esporas conectadas al mercado · %s</h3>%s
+<h3>Actividad reciente</h3>%s
+<div class="origen">origen: misiones.json, buzones de colonia, estado del adaptador y eventos.jsonl. Los valores son los observados al generar este informe.</div>
+</section>""" % (
+        _e(misiones.get("total", len(registros))),
+        _e(misiones.get("pendientes", "sin datos")),
+        _e(comunicacion.get("tablero_publicaciones", "sin datos")),
+        _tabla(["misión", "tipo", "colonia", "estado", "intentos", "creada"], filas_misiones,
+               "No hay misiones registradas"),
+        _tabla(["colonia", "mensajes pendientes"], filas_buzones,
+               "No hay buzones registrados"),
+        _e(mercado.get("plataforma", "no conectado")),
+        _tabla(["espora", "colonia", "par", "ciclos", "updates Q", "entradas",
+                "salidas", "última recompensa", "errores"], filas_esporas,
+               "Sin esporas de mercado en este estado"),
+        _tabla(["cuando", "evento", "datos"], actividad, "Sin eventos recientes")
+    )

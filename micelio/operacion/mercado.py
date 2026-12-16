@@ -46,6 +46,7 @@ class EsporaMercado(threading.Thread):
         self.entrada = 0.0
         self.equity = CAPITAL
         self.realizado = 0.0
+        self.comision_entrada = 0.0
         self.historial = []
         self.ultima_accion = "WAIT"
         self.precios = []
@@ -67,6 +68,7 @@ class EsporaMercado(threading.Thread):
                 self.ciclos = d.get("ciclos", 0)
                 self.equity = d.get("equity", CAPITAL)
                 self.realizado = d.get("realizado", 0.0)
+                self.comision_entrada = d.get("comision_entrada", 0.0)
                 self.historial = d.get("historial", [])[-200:]
             except Exception:  # noqa: BLE001
                 pass
@@ -80,6 +82,7 @@ class EsporaMercado(threading.Thread):
                        "actualizaciones": self.actualizaciones,
                        "ciclos": self.ciclos, "equity": self.equity,
                        "realizado": self.realizado,
+                       "comision_entrada": self.comision_entrada,
                        "historial": self.historial[-200:],
                        "guardado": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())},
                       fh, ensure_ascii=False)
@@ -121,17 +124,24 @@ class EsporaMercado(threading.Thread):
         if accion == "BUY" and self.posicion == 0:
             self.posicion = 1
             self.entrada = ask
-            self.equity -= ask * QTY * FEE
+            self.comision_entrada = ask * QTY * FEE
+            self.equity -= self.comision_entrada
         elif accion == "SELL" and self.posicion == 0:
             self.posicion = -1
             self.entrada = bid
-            self.equity -= bid * QTY * FEE
+            self.comision_entrada = bid * QTY * FEE
+            self.equity -= self.comision_entrada
         elif accion == "CLOSE" and self.posicion != 0:
             salida = bid if self.posicion > 0 else ask
-            self.realizado += (salida - self.entrada) * self.posicion * QTY
-            self.equity += self.realizado * 0  # el realizado ya se refleja al cerrar
+            bruto = (salida - self.entrada) * self.posicion * QTY
+            comision_salida = salida * QTY * FEE
+            # El equity ya descontó la comisión de entrada al abrir.
+            # Al cerrar se acredita el P&L bruto menos la comisión de salida.
+            self.equity += bruto - comision_salida
+            self.realizado += bruto - comision_salida - self.comision_entrada
             self.posicion = 0
             self.entrada = 0.0
+            self.comision_entrada = 0.0
         self.ciclos += 1
         self.decisiones[accion] = self.decisiones.get(accion, 0) + 1
         self.ultima_accion = accion

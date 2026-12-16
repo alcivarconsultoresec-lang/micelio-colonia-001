@@ -14,8 +14,9 @@ Capas:
 from .manifiesto import Herramienta
 from .misiones import Planificador
 from .nucleo import Habitat
+from .freqtrade import HabitatFreqtrade
 
-__all__ = ["Habitat", "Herramienta", "Planificador", "detectar"]
+__all__ = ["Habitat", "Herramienta", "Planificador", "HabitatFreqtrade", "detectar"]
 
 
 def detectar():
@@ -27,7 +28,7 @@ def detectar():
     import os
     modulos = {}
     for nombre in ("nucleo", "sandbox", "manifiesto", "programador", "comunicacion",
-                   "misiones", "observatorio", "experimento", "evolucion_familias",
+                   "misiones", "observatorio", "experimento", "cooperacion", "experimento_cooperacion", "evolucion_familias",
                    "mutacion", "adaptacion", "adquisicion", "chronos", "acumulacion"):
         modulos[nombre] = importlib.util.find_spec("micelio.habitat." + nombre) is not None
     familias = []

@@ -37,6 +37,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Dependencias del hábitat externo
+        run: python -m pip install "gymnasium>=1.0,<2"
+
       - name: Inventario del entorno
         run: |
           python -c "import sys, platform; print(sys.version); print(platform.platform())"
