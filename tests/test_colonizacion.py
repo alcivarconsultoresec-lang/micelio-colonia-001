@@ -70,9 +70,11 @@ class TestColonias(unittest.TestCase):
         import random
         base = fresh_dir("colon-cooperacion-")
         rng = random.Random(77)
-        cuenca = colonizacion.colonia_fundadora(rng, "cuenca", 8)
-        cruce = colonizacion.colonia_fundadora(rng, "cruce", 8)
+        cuenca = colonizacion.colonia_fundadora(rng, "cuenca", 2)
+        cruce = colonizacion.colonia_fundadora(rng, "cruce", 2)
         capacidad = "clasificacion"
+        for espora in cuenca["esporas"]:
+            espora["capacidades"] = ["ordenamiento"]
         for espora in cruce["esporas"]:
             espora["capacidades"] = [capacidad]
         estado = {
@@ -84,6 +86,7 @@ class TestColonias(unittest.TestCase):
             "mundo": colonizacion.mundo.inicial(),
         }
         config = self._config(2)
+        config["tamano_colonia"] = 2
         config.update({"capacidades": True, "cooperacion_ecologica": True,
                        "umbral_cooperacion": 0.0, "max_colonias": 6,
                        "_base_run": base})
