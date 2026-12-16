@@ -267,9 +267,7 @@ class CoordinadorCooperacion:
                 retencion_scores.append(self._calidad(retenida["salida"]))
                 artefacto = recargado.herramienta(resultado["herramienta"])
                 if artefacto is not None:
-                    tiempos["retencion_ms"] += float(
-                        (artefacto.consumo_real or {}).get("ms_ultima") or 0
-                    )
+                    tiempos["retencion_ms"] += float(retenida.get("duracion_ms") or 0)
             else:
                 retencion_scores.append(0.0)
                 fallos["retencion"] += 1
@@ -325,4 +323,5 @@ class CoordinadorCooperacion:
             "colonia": colonia_id, "herramienta": herramienta_id,
             "hash": herramienta.hash, "salida": resultado.salida,
         })
-        return {"ok": True, "salida": resultado.salida}
+        return {"ok": True, "salida": resultado.salida,
+                "duracion_ms": resultado.duracion_ms}
