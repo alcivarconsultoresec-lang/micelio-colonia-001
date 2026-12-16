@@ -81,7 +81,7 @@ class TestCognicionExterna(unittest.TestCase):
     def test_cognicion_usa_cadena_comun_y_registra_failover(self):
         bateria = {"aritmetica": [], "extraccion": [], "clasificacion": []}
         respuesta = {
-            "texto": "{\\"aritmetica\\": [], \\"extraccion\\": [], \\"clasificacion\\": []}",
+            "texto": "respuesta de prueba",
             "modelo": "recursive/flint-v1.1:free",
             "proveedor": "openrouter",
             "latencia_ms": 120,
@@ -92,10 +92,12 @@ class TestCognicionExterna(unittest.TestCase):
             ],
         }
         estado = {"consultas_usadas": 0}
-        with patch("micelio.real_tasks.build_battery", return_value=(bateria, "PROMPT MICELIO")), \\
-             patch("micelio.real_tasks.grade",
-                   side_effect=[{"score": 0.1}, {"score": 0.95}]), \\
-             patch("micelio.externo._consultar", return_value=respuesta) as consultar:
+        with (
+            patch("micelio.real_tasks.build_battery", return_value=(bateria, "PROMPT MICELIO")),
+            patch("micelio.real_tasks.grade",
+                  side_effect=[{"score": 0.1}, {"score": 0.95}]),
+            patch("micelio.externo._consultar", return_value=respuesta) as consultar,
+        ):
             resultado = v5.consultar_externo(estado)
 
         self.assertTrue(resultado["ok"])
