@@ -124,7 +124,10 @@ class CoordinadorCooperacion:
             # La necesidad debe aceptar la entrada de A y el resultado de B.
             if not requeridos_entrada.issubset(_campos({"entrada": a["entrada"]}, "entrada")):
                 continue
-            if not requeridos_salida.issubset(_campos({"salida": b["salida"]}, "salida")):
+            # La síntesis de pipeline declara una salida estable, independiente
+            # de los tipos concretos de sus dos componentes.
+            salida_pipeline = {"paso_a", "paso_b", "comunes"}
+            if not requeridos_salida.issubset(salida_pipeline):
                 continue
             candidatos.append({
                 "a": par["a"], "b": par["b"],
