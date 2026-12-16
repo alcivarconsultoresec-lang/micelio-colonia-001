@@ -25,13 +25,39 @@ def _publicaciones(habitat, tipo, limite=1000):
             if p.get("tipo") == tipo]
 
 
-def detectar_necesidad(habitat, colonia_id, capacidad, evidencia,
+def _resuelta(habitat, solicitud_id):
+    return any((p.get("datos") or {}).get("solicitud_id") == solicitud_id
+               for p in _publicaciones(habitat, "necesidad_resuelta"))
+
+
+def detectar_necesidad(habitat, colonia_id, capacidad=None, evidencia=None,
                        especialidades=None, umbral=0.8):
-    """Publica una necesidad respaldada por evidencia observable."""
-    if not isinstance(capacidad, str) or not capacidad.strip():
-        raise ValueError("la necesidad debe identificar una capacidad")
+    """Infiere la capacidad ausente desde resultados y publica evidencia.
+
+    Si no se proporciona el nombre de la capacidad, selecciona la evaluación
+    con mayor déficit respecto a su objetivo y usa su tarea/capacidad como
+    necesidad. El nombre explícito queda disponible para diagnósticos externos.
+    """
     if not isinstance(evidencia, dict) or not evidencia:
         raise ValueError("la necesidad requiere evidencia")
+    if not capacidad:
+        evaluaciones = evidencia.get("evaluaciones") or []
+        deficientes = []
+        for item in evaluaciones:
+            try:
+                score = float(item.get("score"))
+                objetivo = float(item.get("objetivo", umbral))
+            except (TypeError, ValueError, AttributeError):
+                continue
+            if score < objetivo and (item.get("capacidad") or item.get("tarea")):
+                deficientes.append((score - objetivo, item))
+        if deficientes:
+            capacidad = min(deficientes, key=lambda par: par[0])[1].get(
+                "capacidad") or min(deficientes, key=lambda par: par[0])[1].get("tarea")
+        else:
+            capacidad = evidencia.get("capacidad") or evidencia.get("tarea")
+    if not isinstance(capacidad, str) or not capacidad.strip():
+        raise ValueError("la evidencia no permite inferir una capacidad ausente")
     solicitud_id = "nec-" + uuid.uuid4().hex[:12]
     datos = {
         "solicitud_id": solicitud_id,
@@ -59,7 +85,7 @@ def descubrir_necesidades(habitat, colonia_id, especialidades=None, limite=20):
     encontradas = []
     for publicacion in reversed(_publicaciones(habitat, "necesidad_capacidad")):
         datos = publicacion.get("datos") or {}
-        if datos.get("estado") != "abierta":
+        if datos.get("estado") != "abierta" or _resuelta(habitat, datos.get("solicitud_id")):
             continue
         if datos.get("colonia_solicitante") == colonia_id:
             continue
@@ -82,7 +108,7 @@ def ofrecer_capacidad(habitat, colonia_id, solicitud_id, herramienta_id):
         if datos.get("solicitud_id") == solicitud_id and datos.get("estado") == "abierta":
             solicitud = datos
             break
-    if solicitud is None:
+    if solicitud is None or _resuelta(habitat, solicitud_id):
         return {"ok": False, "motivo": "solicitud inexistente o cerrada"}
     if solicitud.get("colonia_solicitante") == colonia_id:
         return {"ok": False, "motivo": "una colonia no puede ofertarse a sí misma"}
@@ -129,8 +155,8 @@ def evaluar_y_transferir(habitat, colonia_id, solicitud_id, oferta_id,
         if datos.get("oferta_id") == oferta_id and datos.get("solicitud_id") == solicitud_id:
             oferta = datos
             break
-    if solicitud is None or oferta is None:
-        return {"ok": False, "motivo": "solicitud u oferta inexistente"}
+    if solicitud is None or oferta is None or _resuelta(habitat, solicitud_id):
+        return {"ok": False, "motivo": "solicitud u oferta inexistente o ya resuelta"}
     if solicitud.get("colonia_solicitante") != colonia_id:
         return {"ok": False, "motivo": "la solicitud no pertenece a esta colonia"}
     herramienta = habitat.herramienta(oferta["herramienta"])
