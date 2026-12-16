@@ -316,6 +316,8 @@ def paso(estado, rng, config):
     transferencias_ejecutables = []
     necesidades_herramientas = 0
     misiones_herramientas = []
+    herramientas_compuestas = 0
+    misiones_compuestas = 0
     registro = []
 
     indice_mundo = mundo.indice(estado.get("mundo") or [])
@@ -633,6 +635,12 @@ def paso(estado, rng, config):
             mision for resultado_herramienta in sincronizadas
             for mision in (resultado_herramienta.get("misiones") or [])
         ]
+        fichas_herramientas = list((estado.get("herramientas_ejecutables") or {}).values())
+        herramientas_compuestas = sum(1 for ficha in fichas_herramientas
+                                      if ficha.get("dependencias"))
+        misiones_compuestas = sum(
+            len(ficha.get("misiones") or []) for ficha in fichas_herramientas
+            if ficha.get("dependencias"))
 
     # 6. extinciones
     for colonia in list(estado["colonias"]):
@@ -660,6 +668,8 @@ def paso(estado, rng, config):
         "transferencias_ejecutables": len(transferencias_ejecutables),
         "necesidades_herramientas": necesidades_herramientas,
         "misiones_herramientas_ejecutadas": len(misiones_herramientas),
+        "herramientas_compuestas": herramientas_compuestas,
+        "misiones_compuestas_ejecutadas": misiones_compuestas,
         "herramientas_ejecutables": len(estado.get("herramientas_ejecutables") or {}),
         "catalogo_herramientas": len(estado.get("herramientas") or {}),
         "cuota_linaje_max": round(max(conteo_linajes.values()) / total_colonias, 4) if conteo_linajes else 0.0,
@@ -683,6 +693,8 @@ def paso(estado, rng, config):
             "transferencias_ejecutables": len(transferencias_ejecutables),
             "necesidades_herramientas": necesidades_herramientas,
             "misiones_herramientas_ejecutadas": len(misiones_herramientas),
+            "herramientas_compuestas": herramientas_compuestas,
+            "misiones_compuestas_ejecutadas": misiones_compuestas,
             "herramientas_ejecutables": len(estado.get("herramientas_ejecutables") or {}),
         "cobertura_capacidades": round(
             sum(len(set(c["esporas"][0].get("capacidades") or []))
@@ -871,6 +883,8 @@ def ejecutar(config, base=BASE):
         "transferencias_ejecutables": sum(h.get("transferencias_ejecutables", 0) for h in estado["historia"]),
         "necesidades_herramientas": sum(h.get("necesidades_herramientas", 0) for h in estado["historia"]),
         "misiones_herramientas_ejecutadas": sum(h.get("misiones_herramientas_ejecutadas", 0) for h in estado["historia"]),
+        "herramientas_compuestas": sum(1 for ficha in (estado.get("herramientas_ejecutables") or {}).values() if ficha.get("dependencias")),
+        "misiones_compuestas_ejecutadas": sum(h.get("misiones_compuestas_ejecutadas", 0) for h in estado["historia"]),
         "herramientas_ejecutables": len(estado.get("herramientas_ejecutables") or {}),
         "aptitud_media_final": estado["historia"][-1]["aptitud_media"] if estado["historia"] else None,
         "duracion_s": round(time.time() - inicio, 2),
