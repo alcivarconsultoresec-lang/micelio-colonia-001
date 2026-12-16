@@ -29,6 +29,35 @@ def paquete_a():
     }
 
 
+
+def paquete_margen_base():
+    return {
+        "schema_version": 1, "language_id": "espora-margen", "version": 1,
+        "rules": {
+            "¤": {"opcode": "get"},
+            "№": {"opcode": "number"},
+            "×": {"opcode": "multiply"},
+        },
+        "program": [
+            {"rule": "¤", "args": {"path": "pedido.total"}},
+            {"rule": "№", "args": {}},
+            {"rule": "×", "args": {"value": "1.19"}},
+        ],
+    }
+
+
+def extension_margen_redondeo():
+    base = paquete_margen_base()
+    return {
+        **base,
+        "version": 2,
+        "rules": {**base["rules"], "≈": {"opcode": "round"}},
+        "program": base["program"] + [
+            {"rule": "≈", "args": {"digits": 2}},
+        ],
+    }
+
+
 class TestMicrolenguajeEnHabitat(unittest.TestCase):
     def setUp(self):
         shutil.rmtree(BASE, ignore_errors=True)
@@ -100,6 +129,84 @@ class TestMicrolenguajeEnHabitat(unittest.TestCase):
         eventos = [x["tipo"] for x in habitat_reiniciado.eventos()]
         self.assertIn("microlenguaje_importado", eventos)
         self.assertIn("microlenguaje_ejecutado", eventos)
+
+    def test_receptora_extiende_valida_y_tercera_colonia_reutiliza(self):
+        emisora = self.habitat.crear_colonia("emisora-margen", ["calculo"])
+        receptora = self.habitat.crear_colonia("receptora-margen", ["aprendizaje"])
+        tercera = self.habitat.crear_colonia("tercera-margen", ["aplicacion"])
+
+        publicar = self.plan.encolar(
+            "publicar_microlenguaje", emisora["id"],
+            {"paquete": paquete_margen_base()},
+        )
+        self.plan.procesar()
+        huella_base = publicar["resultado"]["fingerprint"]
+
+        descubrir_base = self.plan.encolar(
+            "descubrir_microlenguaje", receptora["id"],
+            {"consulta": "espora-margen", "limite": 1, "importar": True},
+        )
+        self.plan.procesar()
+        self.assertEqual(descubrir_base["estado"], "completada")
+        self.assertEqual(descubrir_base["resultado"]["importados"][0]["fingerprint"],
+                         huella_base)
+
+        casos = [
+            {"contexto": {"pedido": {"total": "12.345"}}, "esperado": 14.69},
+            {"contexto": {"pedido": {"total": "3.333"}}, "esperado": 3.97},
+            {"contexto": {"pedido": {"total": "1.005"}}, "esperado": 1.2},
+        ]
+        propuesta = self.plan.encolar(
+            "proponer_extension_microlenguaje", receptora["id"],
+            {"huella_base": huella_base,
+             "paquete": extension_margen_redondeo(),
+             "casos_validacion": casos},
+        )
+        self.plan.procesar()
+        self.assertEqual(propuesta["estado"], "completada")
+        resultado_propuesta = propuesta["resultado"]
+        self.assertEqual(resultado_propuesta["casos_superados"], 3)
+        self.assertEqual(resultado_propuesta["version"], 2)
+        self.assertEqual(resultado_propuesta["extension_of"], huella_base)
+
+        # La tercera colonia no recibe identidad de la receptora ni su archivo.
+        descubrir_extension = self.plan.encolar(
+            "descubrir_microlenguaje", tercera["id"],
+            {"consulta": "espora-margen", "limite": 1, "importar": True},
+        )
+        self.plan.procesar()
+        self.assertEqual(descubrir_extension["estado"], "completada")
+        importado = descubrir_extension["resultado"]["importados"][0]
+        self.assertEqual(importado["fingerprint"], resultado_propuesta["fingerprint"])
+
+        ejecutar = self.plan.encolar(
+            "ejecutar_microlenguaje", tercera["id"],
+            {"fingerprint": importado["fingerprint"],
+             "contexto": {"pedido": {"total": "8.765"}}},
+        )
+        self.plan.procesar()
+        self.assertEqual(ejecutar["estado"], "completada")
+        self.assertEqual(ejecutar["resultado"]["salida"], 10.43)
+
+    def test_extension_que_no_supera_validacion_no_se_publica(self):
+        from micelio.habitat import lenguajes
+        emisora = self.habitat.crear_colonia("emisora-rechazo", ["calculo"])
+        receptora = self.habitat.crear_colonia("receptora-rechazo", ["aprendizaje"])
+        base = lenguajes.Microlenguaje(paquete_margen_base())
+        lenguajes.publicar(self.habitat, emisora["id"], base)
+        hallazgo = lenguajes.descubrir(
+            self.habitat, receptora["id"], "espora-margen", limite=1)[0]
+        lenguajes.importar(self.habitat, receptora["id"], hallazgo)
+        antes = len(self.habitat.tablero.todo(limite=1000))
+        with self.assertRaises(ValueError):
+            lenguajes.proponer_extension(
+                self.habitat, receptora["id"], base.fingerprint,
+                extension_margen_redondeo(),
+                [{"contexto": {"pedido": {"total": "12.345"}},
+                  "esperado": 999}],
+            )
+        despues = len(self.habitat.tablero.todo(limite=1000))
+        self.assertEqual(despues, antes)
 
     def test_busqueda_no_devuelve_paquetes_de_otra_categoria(self):
         self.plan.encolar(
