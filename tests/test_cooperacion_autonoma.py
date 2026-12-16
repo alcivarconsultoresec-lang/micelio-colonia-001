@@ -80,6 +80,14 @@ class CooperacionAutonomaTests(unittest.TestCase):
                            informe["individual"]["calidad"], informe)
         self.assertTrue(informe["retencion_comprobada"], informe)
         self.assertEqual(informe["interpretacion"], "mejora_observada")
+        from micelio.habitat import observatorio
+        destino = self.tmp.name + "/observatorio.html"
+        observatorio.generar(self.habitat.estado(), destino)
+        with open(destino, encoding="utf-8") as handle:
+            dashboard = handle.read()
+        self.assertIn("Cooperación autónoma entre colonias", dashboard)
+        self.assertIn("calidad coop./base", dashboard)
+        self.assertIn("mejora_observada", dashboard)
 
     def test_planificador_ejecuta_mision_de_cooperacion_descubierta(self):
         from micelio.habitat import Planificador
