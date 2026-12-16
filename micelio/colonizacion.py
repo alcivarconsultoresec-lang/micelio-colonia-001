@@ -315,6 +315,7 @@ def paso(estado, rng, config):
     necesidades_ecologicas = 0
     transferencias_ejecutables = []
     necesidades_herramientas = 0
+    misiones_herramientas = []
     registro = []
 
     indice_mundo = mundo.indice(estado.get("mundo") or [])
@@ -628,6 +629,10 @@ def paso(estado, rng, config):
         necesidades_herramientas = sum(
             1 for x in sincronizadas if x.get("evento") in
             ("transferida", "no_descubierta", "oferta_rechazada", "transferencia_rechazada"))
+        misiones_herramientas = [
+            mision for resultado_herramienta in sincronizadas
+            for mision in (resultado_herramienta.get("misiones") or [])
+        ]
 
     # 6. extinciones
     for colonia in list(estado["colonias"]):
@@ -654,6 +659,7 @@ def paso(estado, rng, config):
         "necesidades_ecologicas": necesidades_ecologicas,
         "transferencias_ejecutables": len(transferencias_ejecutables),
         "necesidades_herramientas": necesidades_herramientas,
+        "misiones_herramientas_ejecutadas": len(misiones_herramientas),
         "herramientas_ejecutables": len(estado.get("herramientas_ejecutables") or {}),
         "catalogo_herramientas": len(estado.get("herramientas") or {}),
         "cuota_linaje_max": round(max(conteo_linajes.values()) / total_colonias, 4) if conteo_linajes else 0.0,
@@ -676,6 +682,7 @@ def paso(estado, rng, config):
             "necesidades_ecologicas": necesidades_ecologicas,
             "transferencias_ejecutables": len(transferencias_ejecutables),
             "necesidades_herramientas": necesidades_herramientas,
+            "misiones_herramientas_ejecutadas": len(misiones_herramientas),
             "herramientas_ejecutables": len(estado.get("herramientas_ejecutables") or {}),
         "cobertura_capacidades": round(
             sum(len(set(c["esporas"][0].get("capacidades") or []))
@@ -863,6 +870,7 @@ def ejecutar(config, base=BASE):
         "necesidades_ecologicas": sum(h.get("necesidades_ecologicas", 0) for h in estado["historia"]),
         "transferencias_ejecutables": sum(h.get("transferencias_ejecutables", 0) for h in estado["historia"]),
         "necesidades_herramientas": sum(h.get("necesidades_herramientas", 0) for h in estado["historia"]),
+        "misiones_herramientas_ejecutadas": sum(h.get("misiones_herramientas_ejecutadas", 0) for h in estado["historia"]),
         "herramientas_ejecutables": len(estado.get("herramientas_ejecutables") or {}),
         "aptitud_media_final": estado["historia"][-1]["aptitud_media"] if estado["historia"] else None,
         "duracion_s": round(time.time() - inicio, 2),
