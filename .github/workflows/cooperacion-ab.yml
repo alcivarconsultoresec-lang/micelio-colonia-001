@@ -44,10 +44,10 @@ jobs:
           PYTHONHASHSEED: "0"
         run: python -m unittest tests.test_colonizacion -v
 
-      - name: Experimento A-B pareado (5 semillas x 30 generaciones)
+      - name: Experimento A-B pareado (10 semillas x 40 generaciones)
         run: |
           python -m experimentos.cooperacion_ecologica \
-            --semillas 5 --generaciones 30 \
+            --semillas 10 --generaciones 40 \
             --salida .runs/cooperacion-ecologica
 
       - name: Publicar resultados reproducibles
