@@ -189,6 +189,16 @@ class Planificador:
             return {"ok": True, "herramienta": compuesta.id,
                     "dependencias": compuesta.dependencias, "verificacion": verificacion,
                     "transferencia": transferencia, "ejecucion_destino": ejecucion.salida}
+        if tipo == "cooperar_descubierto":
+            # La necesidad declara contrato; el coordinador descubre proveedores
+            # y combinaciones sin recibir nombres ni tipos de colonia.
+            from .cooperacion import CoordinadorCooperacion
+            coordinador = CoordinadorCooperacion(self.habitat)
+            solicitud = coordinador.solicitar(
+                colonia, parametros.get("contrato") or {},
+                solicitud_id=parametros.get("solicitud_id"),
+            )
+            return coordinador.cooperar(solicitud)
         if tipo == "transferir":
             resultado = self.habitat.transferir(parametros["origen"], colonia,
                                                 parametros["herramienta"])
