@@ -81,6 +81,18 @@ class CooperacionAutonomaTests(unittest.TestCase):
         self.assertTrue(informe["retencion_comprobada"], informe)
         self.assertEqual(informe["interpretacion"], "mejora_observada")
 
+    def test_planificador_ejecuta_mision_de_cooperacion_descubierta(self):
+        from micelio.habitat import Planificador
+        plan = Planificador(self.habitat)
+        plan.encolar(
+            "cooperar_descubierto",
+            self.colonias["colonia-solicitante"]["id"],
+            {"contrato": self._contrato(), "solicitud_id": "desde-planificador"},
+        )
+        resultado = plan.procesar(limite=1)[0]
+        self.assertEqual(resultado["estado"], "completada", resultado)
+        self.assertTrue(resultado["resultado"]["ok"], resultado)
+
     def test_rechaza_necesidad_sin_combinacion_compatible(self):
         solicitud = self.coordinador.solicitar(
             self.colonias["colonia-solicitante"]["id"],
