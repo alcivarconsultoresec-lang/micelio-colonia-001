@@ -189,11 +189,11 @@ class TestMicrolenguajeEnHabitat(unittest.TestCase):
         ejecutar = self.plan.encolar(
             "ejecutar_microlenguaje", tercera["id"],
             {"fingerprint": importado["fingerprint"],
-             "contexto": {"pedido": {"total": "8.765"}}},
+             "contexto": {"pedido": {"total": "6.543"}}},
         )
         self.plan.procesar()
         self.assertEqual(ejecutar["estado"], "completada")
-        self.assertEqual(ejecutar["resultado"]["salida"], 10.43)
+        self.assertEqual(ejecutar["resultado"]["salida"], 7.79)
 
     def test_extension_que_no_supera_validacion_no_se_publica(self):
         from micelio.habitat import lenguajes
