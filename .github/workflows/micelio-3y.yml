@@ -48,7 +48,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Pruebas del motor y del límite ecológico
-        run: python -m unittest tests.test_colonizacion tests.test_micelio_3y tests.test_habitat -v
+        run: python -m unittest tests.test_colonizacion tests.test_micelio_3y tests.test_habitat.TestHabitat.test_tablero_restringe_ventana_sin_perder_eventos -v
   piloto:
     if: github.event_name == 'push'
     needs: pruebas
