@@ -35,16 +35,20 @@ class Tablero:
 
     def publicar(self, tipo, datos):
         publicaciones = self._datos.setdefault("publicaciones", [])
-        publicaciones.append({
-            "cuando": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-            "tipo": tipo, "datos": datos})
+        registro = {"cuando": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                    "tipo": tipo, "datos": datos}
+        publicaciones.append(registro)
         # El tablero es memoria de trabajo reciente, no el archivo histórico.
-        # La historia completa queda en eventos.jsonl; aquí retenemos una ventana
-        # acotada para que una colonia no vuelva a serializar años de publicaciones.
+        # Cada publicación se conserva en un journal append-only independiente;
+        # el snapshot JSON solo mantiene una ventana para búsquedas rápidas.
         if len(publicaciones) > MAX_PUBLICACIONES:
             self._datos["publicaciones"] = publicaciones[-MAX_PUBLICACIONES:]
+        journal = self.ruta + ".jsonl"
+        os.makedirs(os.path.dirname(journal) or ".", exist_ok=True)
+        with open(journal, "a", encoding="utf-8") as handle:
+            handle.write(json.dumps(registro, ensure_ascii=False) + "\\n")
         self._guardar()
-        return self._datos["publicaciones"][-1]
+        return registro
 
     def buscar(self, consulta, limite=20):
         terminos = [t for t in (consulta or "").lower().split() if t]
