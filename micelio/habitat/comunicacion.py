@@ -46,7 +46,7 @@ class Tablero:
         journal = self.ruta + ".jsonl"
         os.makedirs(os.path.dirname(journal) or ".", exist_ok=True)
         with open(journal, "a", encoding="utf-8") as handle:
-            handle.write(json.dumps(registro, ensure_ascii=False) + "\\n")
+            handle.write(json.dumps(registro, ensure_ascii=False) + "\n")
         self._guardar()
         return registro
 
