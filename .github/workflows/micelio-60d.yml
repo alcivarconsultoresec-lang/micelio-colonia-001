@@ -1,0 +1,58 @@
+name: MICELIO 60D accelerated life test
+on:
+  workflow_dispatch:
+    inputs:
+      dias:
+        description: "Días virtuales (1-60)"
+        required: true
+        default: "60"
+        type: string
+      ciclos_por_dia:
+        description: "Generaciones por día (24 = una por hora virtual)"
+        required: true
+        default: "24"
+        type: string
+      semilla:
+        description: "Semilla reproducible"
+        required: true
+        default: "20261216"
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: micelio-60d
+  cancel-in-progress: false
+jobs:
+  vida-acelerada:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: experiment/micelio-60d
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validar parámetros
+        env:
+          DIAS: \${{ inputs.dias }}
+          CICLOS: \${{ inputs.ciclos_por_dia }}
+        run: |
+          python -c "import os; d=int(os.environ['DIAS']); c=int(os.environ['CICLOS']); assert 1<=d<=60 and 1<=c<=24"
+      - name: Pruebas unitarias del ensayo
+        run: python -m unittest tests.test_micelio_60d -v
+      - name: Ejecutar 60 días virtuales
+        run: |
+          python -m experimentos.micelio_60d \\
+            --dias "\${{ inputs.dias }}" \\
+            --ciclos-por-dia "\${{ inputs.ciclos_por_dia }}" \\
+            --semilla "\${{ inputs.semilla }}" \\
+            --salida .runs/micelio-60d
+      - name: Publicar evidencia
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: micelio-60d-\${{ github.run_id }}
+          path: .runs/micelio-60d/
+          if-no-files-found: warn
+          retention-days: 30
