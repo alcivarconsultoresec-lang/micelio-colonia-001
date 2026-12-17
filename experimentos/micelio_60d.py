@@ -1,6 +1,6 @@
 """MICELIO-60D: vida acelerada sobre el motor evolutivo existente.
 
-Versión experimental: comando de workflow corregido para ejecutar 60 días virtuales.
+Reloj virtual de 60 días; los escenarios externos se documentan sin fingir fallos de proveedor.
 """
 import argparse, json, os, time
 from datetime import datetime, timedelta, timezone
@@ -74,7 +74,7 @@ def ejecutar(dias=60, ciclos_por_dia=24, semilla=20261216,
         fault = ESCENARIOS.get(day)
         if fault:
             item = {"dia_virtual":day, "tipo":fault,
-                "alcance":"inyección lógica; no es una caída real de proveedor",
+                "alcance":"escenario documentado; no se inyecta caída real ni se interrumpe el proveedor",
                 "recuperacion":"reanudar desde estado persistido"}
             fallos.append(item)
             append(events_path, item)
@@ -88,7 +88,7 @@ def ejecutar(dias=60, ciclos_por_dia=24, semilla=20261216,
             "habitats_ocupados":resumen["habitats_ocupados"],
             "transferencias_ecologicas":resumen.get("transferencias_ecologicas",0),
             "aptitud_media_final":resumen.get("aptitud_media_final"),
-            "fallo_inyectado":fault}
+            "escenario_fallo_documentado":fault}
         append(daily_path, row)
         cp = {"version":VERSION, "dia_virtual":day, "generaciones":target,
             "semilla":semilla, "ciclos_por_dia":ciclos_por_dia,
