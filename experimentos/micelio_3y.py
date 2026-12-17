@@ -22,7 +22,7 @@ GENERACIONES_POR_DIA = 24
 ANOS = 3
 GENERACIONES_OBJETIVO = DIAS_POR_ANO * GENERACIONES_POR_DIA * ANOS
 LIMITE_COLONIAS_SEGURIDAD = 512
-LIMITE_HABITATS_SEGURIDAD = 128
+LIMITE_HABITATS_SEGURIDAD = 256
 
 BRAZOS = (
     {"id": "A_aislamiento", "nombre": "A · colonias aisladas",
@@ -212,6 +212,9 @@ def ejecutar(dias=1095, generaciones_por_dia=24, semilla=20261216,
             "diversidad": 0.6,
             "cooperacion_ecologica": brazo["cooperacion_ecologica"],
             "cooperacion_cada": MISION["frecuencia_cooperacion_dias"] * GENERACIONES_POR_DIA,
+            "checkpoint_cada": GENERACIONES_POR_DIA,
+            "log_cada": GENERACIONES_POR_DIA,
+            "especializacion_cada": GENERACIONES_POR_DIA,
             "herramientas": brazo["herramientas"],
             "umbral_cooperacion": 0.35,
             "umbral_herramienta": 0.10,
