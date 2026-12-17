@@ -99,7 +99,8 @@ def ejecutar(dias=60, ciclos_por_dia=24, semilla=20261216,
     if not isinstance(state,dict): raise RuntimeError("estado evolutivo no persistido")
     actual = int(state.get("generacion",-1))
     ok = actual == dias*ciclos_por_dia
-    with open(daily_path, encoding="utf-8") as f:\n        daily_rows = [json.loads(line) for line in f if line.strip()]\n    report = {
+    with open(daily_path, encoding="utf-8") as f:
+        daily_rows = [json.loads(line) for line in f if line.strip()]\n    report = {
         "experimento":"MICELIO-60D", "version":VERSION,
         "estado":"completado" if ok else "incompleto",
         "dias_virtuales":dias, "ciclos_por_dia":ciclos_por_dia,
