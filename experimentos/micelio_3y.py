@@ -89,11 +89,11 @@ def _leer_jsonl(path):
     return rows
 
 
-def _hitos_anuales(historial):
+def _hitos_anuales(historial, generaciones_por_dia=GENERACIONES_POR_DIA):
     hitos = []
     max_gen = max((int(x.get("generacion", 0)) for x in historial), default=0)
     for ano in range(1, ANOS + 1):
-        gen = ano * DIAS_POR_ANO * GENERACIONES_POR_DIA
+        gen = ano * DIAS_POR_ANO * generaciones_por_dia
         if gen > max_gen:
             continue
         fila = next((x for x in reversed(historial)
@@ -178,7 +178,7 @@ def ejecutar(dias=1095, generaciones_por_dia=24, semilla=20261216,
         with open(estado_path, encoding="utf-8") as f:
             estado = json.load(f)
         historial = _leer_jsonl(os.path.join(base, "historial.jsonl"))
-        hitos = _hitos_anuales(historial)
+        hitos = _hitos_anuales(historial, generaciones_por_dia)
         resultado = {
             "brazo": brazo["id"], "nombre": brazo["nombre"],
             "estado": "completado" if resumen["generaciones"] == total else "incompleto",
