@@ -131,10 +131,10 @@ class TestLimiteEcologico(unittest.TestCase):
             "adyacencia": {n: list(v) for n, v in colonizacion.ADYACENCIA.items()},
             "mundo": colonizacion.mundo.inicial(),
         }
-        config = self._config(24)
-        config.update({"capacidades": True, "cooperacion_ecologica": True,
-                       "cooperacion_cada": 24, "_base_run": base,
-                       "tamano_colonia": 2})
+        config = {"generaciones": 24, "tamano_colonia": 2, "max_colonias": 6,
+                  "habitat_inicial": "cuenca", "seed": 2026, "reanudar": False,
+                  "capacidades": True, "cooperacion_ecologica": True,
+                  "cooperacion_cada": 24, "_base_run": base}
         colonizacion.paso(estado, rng, config)
         self.assertFalse(os.path.exists(os.path.join(base, "habitat")))
         estado["generacion"] = 23
