@@ -48,13 +48,7 @@ jobs:
       - name: Pruebas unitarias del ensayo
         run: python -m unittest tests.test_micelio_60d -v
       - name: Ejecutar 60 días virtuales
-        if: always()
-        run: |
-          python -m experimentos.micelio_60d \\
-            --dias "${{ inputs.dias || '60' }}" \\
-            --ciclos-por-dia "${{ inputs.ciclos_por_dia || '24' }}" \\
-            --semilla "${{ inputs.semilla || '20261216' }}" \\
-            --salida .runs/micelio-60d
+        run: python -m experimentos.micelio_60d --dias "${{ inputs.dias || '60' }}" --ciclos-por-dia "${{ inputs.ciclos_por_dia || '24' }}" --semilla "${{ inputs.semilla || '20261216' }}" --salida .runs/micelio-60d
       - name: Publicar evidencia
         if: always()
         uses: actions/upload-artifact@v4
