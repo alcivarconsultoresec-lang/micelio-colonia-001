@@ -63,6 +63,19 @@ GENERACIONES_GRACIA = 4         # generaciones antes de extinguirse
 FLUJO_GENICO = 0.15             # probabilidad de migración vecina por generación
 
 
+def _puede_crear_colonia(cantidad_actual, config):
+    """Aplica el límite ecológico y un fusible de seguridad independiente.
+
+    max_colonias=0 significa expansión ecológica sin techo configurado.
+    max_colonias_seguridad es un fusible operativo para evitar agotar el runner.
+    """
+    limite_ecologico = int(config.get("max_colonias", 6))
+    limite_seguridad = int(config.get("max_colonias_seguridad", 2000))
+    if limite_ecologico > 0 and cantidad_actual >= limite_ecologico:
+        return False
+    return cantidad_actual < limite_seguridad
+
+
 # --------------------------------------------------------------------------
 # Esporas y colonias
 # --------------------------------------------------------------------------
@@ -342,7 +355,8 @@ def paso(estado, rng, config):
     # Expansión del universo: si todo está ocupado, aparece un espacio nuevo.
     ocupados = {c["habitat"] for c in estado["colonias"]}
     if (len(ocupados) >= len(estado["espacios"])
-            and len(estado["colonias"]) < config["max_colonias"]):
+            and _puede_crear_colonia(len(estado["colonias"]), config)
+            and len(estado["espacios"]) < int(config.get("max_espacios_seguridad", 256))):
         nombre, tareas_nuevas, vecinos = _nuevo_espacio(rng, estado)
         if config.get("mundo_abierto"):
             creadas = mundo.mutar(estado["mundo"], rng, generacion, 1)
@@ -425,7 +439,7 @@ def paso(estado, rng, config):
             vecinos = [h for h in estado["adyacencia"][colonia["habitat"]]
                        if not any(c["habitat"] == h for c in estado["colonias"])]
             descartes = 0
-            if vecinos and len(estado["colonias"]) < config["max_colonias"]:
+            if vecinos and _puede_crear_colonia(len(estado["colonias"]), config):
                 predictiva = bool(config.get("dispersion_predictiva", False))
                 umbral = float(config.get("umbral_dispersion", 0.45))
                 if predictiva:
