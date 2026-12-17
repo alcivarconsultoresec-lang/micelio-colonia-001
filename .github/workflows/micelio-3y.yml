@@ -45,12 +45,12 @@ jobs:
         with:
           python-version: "3.12"
       - name: Pruebas del motor y del límite ecológico
-        run: python -m unittest tests.test_colonizacion -v
+        run: python -m unittest tests.test_colonizacion tests.test_micelio_3y -v
   piloto:
     if: github.event_name == 'push'
     needs: pruebas
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
