@@ -1,4 +1,4 @@
-"""Pruebas del reloj virtual y reanudación MICELIO-60D."""
+"""Pruebas del reloj virtual y reanudación MICELIO-60D; validación de métricas acumuladas."""
 import json, os, tempfile, unittest
 from experimentos import micelio_60d
 
