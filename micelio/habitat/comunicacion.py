@@ -9,6 +9,8 @@ import json
 import os
 import time
 
+MAX_PUBLICACIONES = 500
+
 
 class Tablero:
     """Tablero compartido de capacidades, ofertas y resultados."""
@@ -32,9 +34,15 @@ class Tablero:
         os.replace(temporal, self.ruta)
 
     def publicar(self, tipo, datos):
-        self._datos.setdefault("publicaciones", []).append({
+        publicaciones = self._datos.setdefault("publicaciones", [])
+        publicaciones.append({
             "cuando": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "tipo": tipo, "datos": datos})
+        # El tablero es memoria de trabajo reciente, no el archivo histórico.
+        # La historia completa queda en eventos.jsonl; aquí retenemos una ventana
+        # acotada para que una colonia no vuelva a serializar años de publicaciones.
+        if len(publicaciones) > MAX_PUBLICACIONES:
+            self._datos["publicaciones"] = publicaciones[-MAX_PUBLICACIONES:]
         self._guardar()
         return self._datos["publicaciones"][-1]
 
