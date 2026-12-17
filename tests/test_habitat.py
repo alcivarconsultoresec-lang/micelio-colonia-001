@@ -115,10 +115,10 @@ class TestHabitat(unittest.TestCase):
         recientes = self.habitat.tablero.todo(limite=MAX_PUBLICACIONES + 10)
         self.assertEqual(len(recientes), MAX_PUBLICACIONES)
         self.assertEqual(recientes[-1]["datos"]["indice"], MAX_PUBLICACIONES)
-        # La bitácora append-only conserva el historial completo.
-        with open(self.habitat.rutas["eventos"], encoding="utf-8") as f:
+        # El journal append-only conserva todas las publicaciones.
+        with open(self.habitat.rutas["tablero"] + ".jsonl", encoding="utf-8") as f:
             eventos = f.readlines()
-        self.assertGreaterEqual(len(eventos), MAX_PUBLICACIONES + 1)
+        self.assertEqual(len(eventos), MAX_PUBLICACIONES + 1)
 
     def test_descubrimiento_en_tablero(self):
         a = self.habitat.crear_colonia("a", ["extraccion"])
