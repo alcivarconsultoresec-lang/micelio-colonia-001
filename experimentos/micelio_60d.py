@@ -1,6 +1,6 @@
 """MICELIO-60D: vida acelerada sobre el motor evolutivo existente.
 
-Versión experimental con smoke test automático en cada actualización de la rama.
+Versión experimental con smoke test automático y ensayo acelerado completo al actualizar la rama.
 """
 import argparse, json, os, time
 from datetime import datetime, timedelta, timezone
