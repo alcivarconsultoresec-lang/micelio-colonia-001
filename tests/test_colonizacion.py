@@ -117,6 +117,19 @@ class TestColonias(unittest.TestCase):
         self.assertLessEqual(habitats[0], 2)  # arranca con una colonia (y puede fundar en la 1)
         self.assertGreaterEqual(habitats[-1], max(habitats) - 1)  # no colapsa
 
+class TestLimiteEcologico(unittest.TestCase):
+    def test_cero_significa_expansion_sin_techo_ecologico(self):
+        config = {"max_colonias": 0, "max_colonias_seguridad": 2000}
+        self.assertTrue(colonizacion._puede_crear_colonia(1, config))
+        self.assertTrue(colonizacion._puede_crear_colonia(1999, config))
+        self.assertFalse(colonizacion._puede_crear_colonia(2000, config))
+
+    def test_limite_positivo_se_conserva(self):
+        config = {"max_colonias": 8, "max_colonias_seguridad": 2000}
+        self.assertTrue(colonizacion._puede_crear_colonia(7, config))
+        self.assertFalse(colonizacion._puede_crear_colonia(8, config))
+
+
 
 if __name__ == "__main__":
     unittest.main()
