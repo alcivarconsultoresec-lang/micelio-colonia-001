@@ -328,7 +328,9 @@ def paso(estado, rng, config):
     tareas_nuevas_mundo = []
     herramientas_exportadas = []
     puente_ecologico = None
-    if config.get("cooperacion_ecologica"):
+    cooperacion_cada = max(1, int(config.get("cooperacion_cada", 1) or 1))
+    cooperacion_activa = bool(config.get("cooperacion_ecologica")) and generacion % cooperacion_cada == 0
+    if cooperacion_activa:
         from .habitat.ecologia import PuenteEcologico
         puente_ecologico = PuenteEcologico(
             os.path.join(config.get("_base_run", BASE), "habitat"), estado)
