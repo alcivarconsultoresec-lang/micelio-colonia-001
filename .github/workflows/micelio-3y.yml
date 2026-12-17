@@ -61,8 +61,8 @@ jobs:
       - name: Ejecutar piloto reproducible de los tres brazos
         run: >-
           python -m experimentos.micelio_3y
-          --dias 2
-          --generaciones-por-dia 2
+          --dias 60
+          --generaciones-por-dia 24
           --brazo todos
           --salida .runs/micelio-3y-piloto
       - name: Publicar evidencia del piloto
