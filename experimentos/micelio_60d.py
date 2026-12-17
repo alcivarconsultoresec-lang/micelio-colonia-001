@@ -1,6 +1,6 @@
 """MICELIO-60D: vida acelerada sobre el motor evolutivo existente.
 
-Versión experimental con smoke test automático y ensayo acelerado completo al actualizar la rama.
+Versión experimental: comando de workflow corregido para ejecutar 60 días virtuales.
 """
 import argparse, json, os, time
 from datetime import datetime, timedelta, timezone
