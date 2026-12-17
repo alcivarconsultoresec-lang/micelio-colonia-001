@@ -41,8 +41,8 @@ jobs:
           python-version: "3.12"
       - name: Validar parámetros
         env:
-          DIAS: \${{ inputs.dias }}
-          CICLOS: \${{ inputs.ciclos_por_dia }}
+          DIAS: ${{ inputs.dias || '2' }}
+          CICLOS: ${{ inputs.ciclos_por_dia || '2' }}
         run: |
           python -c "import os; d=int(os.environ['DIAS']); c=int(os.environ['CICLOS']); assert 1<=d<=60 and 1<=c<=24"
       - name: Pruebas unitarias del ensayo
@@ -53,13 +53,13 @@ jobs:
           python -m experimentos.micelio_60d \\
             --dias "\${{ inputs.dias }}" \\
             --ciclos-por-dia "\${{ inputs.ciclos_por_dia }}" \\
-            --semilla "\${{ inputs.semilla }}" \\
+            --semilla "${{ inputs.semilla || '20261216' }}" \\
             --salida .runs/micelio-60d
       - name: Publicar evidencia
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: micelio-60d-\${{ github.run_id }}
+          name: micelio-60d-${{ github.run_id }}
           path: .runs/micelio-60d/
           if-no-files-found: warn
           retention-days: 30
