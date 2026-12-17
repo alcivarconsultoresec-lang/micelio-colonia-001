@@ -108,6 +108,18 @@ class TestHabitat(unittest.TestCase):
         ids = [c["id"] for c in self.habitat.capacidades_de(b["id"])]
         self.assertIn(herramienta.id, ids)
 
+    def test_tablero_restringe_ventana_sin_perder_eventos(self):
+        from micelio.habitat.comunicacion import MAX_PUBLICACIONES
+        for i in range(MAX_PUBLICACIONES + 1):
+            self.habitat.tablero.publicar("prueba", {"indice": i})
+        recientes = self.habitat.tablero.todo(limite=MAX_PUBLICACIONES + 10)
+        self.assertEqual(len(recientes), MAX_PUBLICACIONES)
+        self.assertEqual(recientes[-1]["datos"]["indice"], MAX_PUBLICACIONES)
+        # La bitácora append-only conserva el historial completo.
+        with open(self.habitat.rutas["eventos"], encoding="utf-8") as f:
+            eventos = f.readlines()
+        self.assertGreaterEqual(len(eventos), MAX_PUBLICACIONES + 1)
+
     def test_descubrimiento_en_tablero(self):
         a = self.habitat.crear_colonia("a", ["extraccion"])
         herramienta = programador.programar_extractor(a["id"])
