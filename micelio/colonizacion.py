@@ -712,6 +712,9 @@ def _compactar(estado):
         "consultas": estado.get("consultas") or [],
         "consultas_usadas": estado.get("consultas_usadas", 0),
         "mapa_colonias_habitat": estado.get("mapa_colonias_habitat") or {},
+        # El catálogo de capacidades exportadas forma parte del estado científico:
+        # sin persistirlo, el informe final solo podría mostrar un contador.
+        "herramientas": estado.get("herramientas") or {},
     }
     if "cierre" in estado:
         compacto["cierre"] = estado["cierre"]
