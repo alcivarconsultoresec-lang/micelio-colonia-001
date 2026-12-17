@@ -116,6 +116,50 @@ def _hitos_anuales(historial, generaciones_por_dia=GENERACIONES_POR_DIA):
     return hitos
 
 
+def _resumir_eventos_ecologicos(base):
+    path = os.path.join(base, "habitat", "eventos.jsonl")
+    conteos = {}
+    transferencias = []
+    if not os.path.isfile(path):
+        return {"conteos_eventos": conteos, "transferencias_validadas": 0,
+                "ultimas_transferencias": []}
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            try:
+                evento = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            tipo = evento.get("tipo", "sin_tipo")
+            conteos[tipo] = conteos.get(tipo, 0) + 1
+            datos = evento.get("datos") or {}
+            if tipo == "transferencia_ecologica_validada" and datos.get("aceptada"):
+                transferencias.append({
+                    "generacion": datos.get("generacion"),
+                    "capacidad": datos.get("capacidad"),
+                    "desde": datos.get("desde"), "hacia": datos.get("hacia"),
+                    "holdout_donante": datos.get("score_holdout_donante"),
+                    "holdout_receptora": datos.get("score_holdout_receptora"),
+                })
+    return {"conteos_eventos": conteos,
+            "transferencias_validadas": len(transferencias),
+            "ultimas_transferencias": transferencias[-30:]}
+
+
+def _catalogo_colonias(estado):
+    salida = []
+    for colonia in estado.get("colonias") or []:
+        esporas = colonia.get("esporas") or []
+        campeon = max(esporas, key=lambda e: e.get("aptitud", 0.0)) if esporas else {}
+        salida.append({
+            "colonia": colonia.get("id"), "habitat": colonia.get("habitat"),
+            "linaje": colonia.get("linaje_id"), "aptitud": colonia.get("aptitud"),
+            "aptitud_holdout": colonia.get("aptitud_holdout"),
+            "esporas": len(esporas),
+            "capacidades_del_campeon": sorted(campeon.get("capacidades") or []),
+        })
+    return salida
+
+
 def _verificar_composicion_control():
     """Verifica composición ejecutable ya existente; no la atribuye a la evolución."""
     extractor = programador.programar_extractor("control-composicion")
@@ -192,6 +236,11 @@ def ejecutar(dias=1095, generaciones_por_dia=24, semilla=20261216,
             "transferencias_ecologicas_acumuladas": resumen["transferencias_ecologicas"],
             "necesidades_ecologicas_acumuladas": resumen["necesidades_ecologicas"],
             "catalogo_capacidades": int(historial[-1].get("catalogo_herramientas", 0)) if historial else 0,
+            "catalogo_herramientas": [
+                {"capacidad": nombre, **datos}
+                for nombre, datos in sorted((estado.get("herramientas") or {}).items())],
+            "colonias_y_capacidades": _catalogo_colonias(estado),
+            "eventos_cooperacion": _resumir_eventos_ecologicos(base),
             "tareas_mundo_finales": len(estado.get("mundo") or []),
             "aptitud_media_final": resumen["aptitud_media_final"],
             "hitos_anuales": hitos,
@@ -244,6 +293,20 @@ def ejecutar(dias=1095, generaciones_por_dia=24, semilla=20261216,
                    "|---:|---:|---:|---:|---:|---:|---:|"]
         for h in r["hitos_anuales"]:
             lineas.append("| {ano} | {colonias_vivas} | {habitats_ocupados} | {fundaciones_acumuladas} | {extinciones_acumuladas} | {transferencias_ecologicas_acumuladas} | {aptitud_media} |".format(**h))
+        lineas += ["", "**Capacidades/herramientas registradas**", "",
+                   "| Capacidad | Exportaciones | Ganancia media | Hábitats |",
+                   "|---|---:|---:|---|"]
+        for h in r["catalogo_herramientas"]:
+            lineas.append("| {capacidad} | {exportaciones} | {ganancia_media} | {espacios} |".format(**h))
+        if not r["catalogo_herramientas"]:
+            lineas.append("| Sin exportaciones registradas | 0 | — | — |")
+        lineas += ["", "**Colonias vivas y repertorio del campeón**", "",
+                   "| Colonia | Hábitat | Linaje | Aptitud | Capacidades |",
+                   "|---|---|---|---:|---|"]
+        for c in r["colonias_y_capacidades"][:30]:
+            lineas.append("| {colonia} | {habitat} | {linaje} | {aptitud} | {capacidades_del_campeon} |".format(**c))
+        if len(r["colonias_y_capacidades"]) > 30:
+            lineas.append(f"| … | … | … | … | {len(r['colonias_y_capacidades']) - 30} colonias adicionales en informe.json |")
         lineas.append("")
     lineas += [
         "## Límite de interpretación", "",
