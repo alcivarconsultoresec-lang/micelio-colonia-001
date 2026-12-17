@@ -4,6 +4,7 @@ on:
     branches: ["experiment/micelio-3y"]
     paths:
       - "micelio/colonizacion.py"
+      - "micelio/habitat/comunicacion.py"
       - "experimentos/micelio_3y.py"
       - "tests/test_colonizacion.py"
       - ".github/workflows/micelio-3y.yml"
@@ -45,7 +46,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Pruebas del motor y del límite ecológico
-        run: python -m unittest tests.test_colonizacion tests.test_micelio_3y -v
+        run: python -m unittest tests.test_colonizacion tests.test_micelio_3y tests.test_habitat -v
   piloto:
     if: github.event_name == 'push'
     needs: pruebas
