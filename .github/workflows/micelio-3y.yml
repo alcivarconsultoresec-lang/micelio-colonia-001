@@ -1,0 +1,81 @@
+name: MICELIO three-year ecology simulation
+on:
+  push:
+    branches: ["experiment/micelio-3y"]
+    paths:
+      - "micelio/colonizacion.py"
+      - "experimentos/micelio_3y.py"
+      - "tests/test_colonizacion.py"
+      - ".github/workflows/micelio-3y.yml"
+  workflow_dispatch:
+    inputs:
+      dias:
+        description: "Días virtuales (1-1095; 1095 = tres años)"
+        required: true
+        default: "1095"
+        type: string
+      generaciones_por_dia:
+        description: "Generaciones por día virtual"
+        required: true
+        default: "24"
+        type: string
+      brazo:
+        description: "Comparación ecológica"
+        required: true
+        default: "todos"
+        type: choice
+        options:
+          - todos
+          - A_aislamiento
+          - B_cooperacion
+          - C_cooperacion_herramientas
+permissions:
+  contents: read
+concurrency:
+  group: micelio-3y
+  cancel-in-progress: false
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: experiment/micelio-3y
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pruebas del motor y del límite ecológico
+        run: python -m unittest tests.test_colonizacion -v
+  simulacion:
+    if: github.event_name == 'workflow_dispatch'
+    needs: pruebas
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: experiment/micelio-3y
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validar horizonte y presupuesto
+        env:
+          DIAS: ${{ inputs.dias }}
+          GENERACIONES: ${{ inputs.generaciones_por_dia }}
+        run: |
+          python -c "import os; d=int(os.environ['DIAS']); g=int(os.environ['GENERACIONES']); assert 1<=d<=1095 and 1<=g<=24"
+      - name: Ejecutar misión MICELIO
+        run: >-
+          python -m experimentos.micelio_3y
+          --dias "${{ inputs.dias }}"
+          --generaciones-por-dia "${{ inputs.generaciones_por_dia }}"
+          --brazo "${{ inputs.brazo }}"
+          --salida .runs/micelio-3y
+      - name: Publicar evidencia
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: micelio-3y-${{ github.run_id }}
+          path: .runs/micelio-3y/
+          if-no-files-found: warn
+          retention-days: 30
