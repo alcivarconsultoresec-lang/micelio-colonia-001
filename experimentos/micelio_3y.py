@@ -71,7 +71,7 @@ def _escribir(path, data):
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
-        f.write("\\n")
+        f.write("\n")
     os.replace(tmp, path)
 
 
@@ -249,7 +249,7 @@ def ejecutar(dias=1095, generaciones_por_dia=24, semilla=20261216,
         "Los brazos comparten semilla, horizonte y fusibles. Los resultados comparan mecanismos del motor, no prueban uptime físico de tres años.",
     ]
     with open(os.path.join(salida, "informe.md"), "w", encoding="utf-8") as f:
-        f.write("\\n".join(lineas) + "\\n")
+        f.write("\n".join(lineas) + "\n")
     print(json.dumps(informe, indent=2, ensure_ascii=False))
     return informe
 
