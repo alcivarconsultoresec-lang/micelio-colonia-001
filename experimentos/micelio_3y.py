@@ -91,8 +91,11 @@ def _leer_jsonl(path):
 
 def _hitos_anuales(historial):
     hitos = []
+    max_gen = max((int(x.get("generacion", 0)) for x in historial), default=0)
     for ano in range(1, ANOS + 1):
         gen = ano * DIAS_POR_ANO * GENERACIONES_POR_DIA
+        if gen > max_gen:
+            continue
         fila = next((x for x in reversed(historial)
                      if int(x.get("generacion", 0)) <= gen), None)
         if fila is None:
@@ -141,8 +144,8 @@ def ejecutar(dias=1095, generaciones_por_dia=24, semilla=20261216,
         raise ValueError("brazo desconocido: " + brazos)
     os.makedirs(salida, exist_ok=True)
     _escribir(os.path.join(salida, "mision.json"), {
-        **MISION, "duracion": {**MISION["duracion"], "dias": dias,
-                               "generaciones_por_dia": generaciones_por_dia,
+        **MISION, "duracion": {**MISION["duracion"], "anos": round(dias / DIAS_POR_ANO, 3),
+                               "dias": dias, "generaciones_por_dia": generaciones_por_dia,
                                "generaciones_objetivo": total},
         "semilla": semilla, "brazos": list(seleccion),
     })
