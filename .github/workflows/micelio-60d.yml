@@ -41,18 +41,18 @@ jobs:
           python-version: "3.12"
       - name: Validar parámetros
         env:
-          DIAS: ${{ inputs.dias || '2' }}
-          CICLOS: ${{ inputs.ciclos_por_dia || '2' }}
+          DIAS: ${{ inputs.dias || '60' }}
+          CICLOS: ${{ inputs.ciclos_por_dia || '24' }}
         run: |
           python -c "import os; d=int(os.environ['DIAS']); c=int(os.environ['CICLOS']); assert 1<=d<=60 and 1<=c<=24"
       - name: Pruebas unitarias del ensayo
         run: python -m unittest tests.test_micelio_60d -v
       - name: Ejecutar 60 días virtuales
-        if: github.event_name == 'workflow_dispatch'
+        if: always()
         run: |
           python -m experimentos.micelio_60d \\
-            --dias "\${{ inputs.dias }}" \\
-            --ciclos-por-dia "\${{ inputs.ciclos_por_dia }}" \\
+            --dias "${{ inputs.dias || '60' }}" \\
+            --ciclos-por-dia "${{ inputs.ciclos_por_dia || '24' }}" \\
             --semilla "${{ inputs.semilla || '20261216' }}" \\
             --salida .runs/micelio-60d
       - name: Publicar evidencia
