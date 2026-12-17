@@ -46,6 +46,33 @@ jobs:
           python-version: "3.12"
       - name: Pruebas del motor y del límite ecológico
         run: python -m unittest tests.test_colonizacion -v
+  piloto:
+    if: github.event_name == 'push'
+    needs: pruebas
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: experiment/micelio-3y
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ejecutar piloto reproducible de los tres brazos
+        run: >-
+          python -m experimentos.micelio_3y
+          --dias 2
+          --generaciones-por-dia 2
+          --brazo todos
+          --salida .runs/micelio-3y-piloto
+      - name: Publicar evidencia del piloto
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: micelio-3y-piloto-${{ github.run_id }}
+          path: .runs/micelio-3y-piloto/
+          if-no-files-found: warn
+          retention-days: 30
   simulacion:
     if: github.event_name == 'workflow_dispatch'
     needs: pruebas
