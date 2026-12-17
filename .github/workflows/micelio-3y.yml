@@ -7,6 +7,8 @@ on:
       - "micelio/habitat/comunicacion.py"
       - "experimentos/micelio_3y.py"
       - "tests/test_colonizacion.py"
+      - "tests/test_micelio_3y.py"
+      - "tests/test_habitat.py"
       - ".github/workflows/micelio-3y.yml"
   workflow_dispatch:
     inputs:
