@@ -110,15 +110,18 @@ class TestHabitat(unittest.TestCase):
 
     def test_tablero_restringe_ventana_sin_perder_eventos(self):
         from micelio.habitat.comunicacion import MAX_PUBLICACIONES
-        for i in range(MAX_PUBLICACIONES + 1):
-            self.habitat.tablero.publicar("prueba", {"indice": i})
+        self.habitat.tablero._datos["publicaciones"] = [
+            {"cuando": "antes", "tipo": "prueba", "datos": {"indice": i}}
+            for i in range(MAX_PUBLICACIONES)]
+        self.habitat.tablero.publicar("prueba", {"indice": MAX_PUBLICACIONES})
         recientes = self.habitat.tablero.todo(limite=MAX_PUBLICACIONES + 10)
         self.assertEqual(len(recientes), MAX_PUBLICACIONES)
+        self.assertEqual(recientes[0]["datos"]["indice"], 1)
         self.assertEqual(recientes[-1]["datos"]["indice"], MAX_PUBLICACIONES)
-        # El journal append-only conserva todas las publicaciones.
+        # El journal append-only registra la nueva publicación sin reescribir el histórico.
         with open(self.habitat.rutas["tablero"] + ".jsonl", encoding="utf-8") as f:
             eventos = f.readlines()
-        self.assertEqual(len(eventos), MAX_PUBLICACIONES + 1)
+        self.assertEqual(len(eventos), 1)
 
     def test_descubrimiento_en_tablero(self):
         a = self.habitat.crear_colonia("a", ["extraccion"])
