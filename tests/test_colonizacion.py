@@ -118,6 +118,29 @@ class TestColonias(unittest.TestCase):
         self.assertGreaterEqual(habitats[-1], max(habitats) - 1)  # no colapsa
 
 class TestLimiteEcologico(unittest.TestCase):
+    def test_cooperacion_ecologica_puede_limitarse_a_un_ciclo_diario(self):
+        import random
+        base = fresh_dir("colon-coop-cada-")
+        rng = random.Random(2026)
+        colonia = colonizacion.colonia_fundadora(rng, "cuenca", 2)
+        for espora in colonia["esporas"]:
+            espora["capacidades"] = ["clasificacion"]
+        estado = {
+            "generacion": 0, "colonias": [colonia], "historia": [],
+            "espacios": {n: {"tareas": list(t)} for n, t in colonizacion.HABITATS.items()},
+            "adyacencia": {n: list(v) for n, v in colonizacion.ADYACENCIA.items()},
+            "mundo": colonizacion.mundo.inicial(),
+        }
+        config = self._config(24)
+        config.update({"capacidades": True, "cooperacion_ecologica": True,
+                       "cooperacion_cada": 24, "_base_run": base,
+                       "tamano_colonia": 2})
+        colonizacion.paso(estado, rng, config)
+        self.assertFalse(os.path.exists(os.path.join(base, "habitat")))
+        estado["generacion"] = 23
+        colonizacion.paso(estado, rng, config)
+        self.assertTrue(os.path.isfile(os.path.join(base, "habitat", "eventos.jsonl")))
+
     def test_catalogo_de_herramientas_se_conserva_en_checkpoint(self):
         estado = {
             "generacion": 1, "colonias": [], "historia": [],
