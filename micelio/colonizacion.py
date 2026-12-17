@@ -635,6 +635,14 @@ def paso(estado, rng, config):
             extinciones.append({"generacion": generacion, "colonia": colonia["id"],
                                 "habitat": colonia["habitat"], "motivo": "sin vitalidad"})
 
+    frecuencia_especializacion = max(1, int(config.get("especializacion_cada", 1) or 1))
+    especializacion_actualizada = (generacion % frecuencia_especializacion == 0
+                                   or not estado["historia"])
+    if especializacion_actualizada:
+        especializacion = _especializacion(estado)
+    else:
+        especializacion = estado["historia"][-1].get("especializacion") or {}
+
     estado["historia"].append({
         "generacion": generacion,
         "colonias": len(estado["colonias"]),
@@ -643,7 +651,8 @@ def paso(estado, rng, config):
         "expansiones": len(expansiones),
         "extinciones": len(extinciones),
         "migraciones": len(migraciones),
-        "especializacion": _especializacion(estado),
+        "especializacion": especializacion,
+        "especializacion_actualizada": especializacion_actualizada,
         "dispersiones_descartadas": dispersiones_descartadas,
         "perturbaciones": len(perturbaciones),
         "tareas_mundo": len(estado.get("mundo") or []),
@@ -776,6 +785,8 @@ def ejecutar(config, base=BASE):
     config["_base_run"] = base
     inicio = time.time()
     limite_segundos = float(config.get("max_segundos", 0) or 0)
+    checkpoint_cada = max(1, int(config.get("checkpoint_cada", 1) or 1))
+    log_cada = max(1, int(config.get("log_cada", 1) or 1))
     try:
         while (estado["generacion"] < config["generaciones"]
                and (limite_segundos <= 0 or time.time() - inicio < limite_segundos)):
@@ -828,13 +839,18 @@ def ejecutar(config, base=BASE):
                     "capacidad_inyectada": bool(estado.get("capacidad_inyectada")),
                 }
             estado["actualizado"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-            atomic_write_json(ruta, _compactar(estado))
+            if (estado["generacion"] == 1
+                    or estado["generacion"] % checkpoint_cada == 0
+                    or estado["generacion"] >= config["generaciones"]):
+                atomic_write_json(ruta, _compactar(estado))
             if estado["historia"]:
                 _anexar_historial(base, estado["historia"][-1])
-            print("gen %2d · colonias %d · espacios %d/%d · fundadas %d · extintas %d · aptitud %.4f" % (
-                resultado["generacion"], resultado["colonias"], len(resultado["habitats"]),
-                len(estado["espacios"]), len(resultado["fundaciones"]), len(resultado["extinciones"]),
-                estado["historia"][-1]["aptitud_media"]), flush=True)
+            if (estado["generacion"] % log_cada == 0
+                    or estado["generacion"] >= config["generaciones"]):
+                print("gen %2d · colonias %d · espacios %d/%d · fundadas %d · extintas %d · aptitud %.4f" % (
+                    resultado["generacion"], resultado["colonias"], len(resultado["habitats"]),
+                    len(estado["espacios"]), len(resultado["fundaciones"]), len(resultado["extinciones"]),
+                    estado["historia"][-1]["aptitud_media"]), flush=True)
     except KeyboardInterrupt:
         estado["cierre"] = {"motivo": "interrupcion",
                             "cuando": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
