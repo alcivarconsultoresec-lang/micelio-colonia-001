@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 from micelio import colonizacion
 
 VERSION = "1.0"
-FALLOS = {
+ESCENARIOS = {
     7: "proveedor_primario_no_disponible_simulado",
     15: "reinicio_de_proceso_simulado",
     30: "interrupcion_de_ejecucion_simulada",
@@ -66,11 +66,12 @@ def ejecutar(dias=60, ciclos_por_dia=24, semilla=20261216,
             "perturbacion_cada":max(1, ciclos_por_dia * 5),
             "perturbacion_tareas":2,
         }
-        # Cada día es un proceso nuevo: el motor debe reconstruir su estado desde disco.
+        # Cada día se invoca de nuevo el motor, que reconstruye el estado desde disco.
+        # El runner sigue vivo: esto no equivale a reiniciar el proceso del sistema.
         resumen = colonizacion.ejecutar(config, base=base_run)
         if int(resumen.get("generaciones", 0)) != target:
             raise RuntimeError("generaciones incompletas en día virtual %d" % day)
-        fault = FALLOS.get(day)
+        fault = ESCENARIOS.get(day)
         if fault:
             item = {"dia_virtual":day, "tipo":fault,
                 "alcance":"inyección lógica; no es una caída real de proveedor",
@@ -98,7 +99,7 @@ def ejecutar(dias=60, ciclos_por_dia=24, semilla=20261216,
     if not isinstance(state,dict): raise RuntimeError("estado evolutivo no persistido")
     actual = int(state.get("generacion",-1))
     ok = actual == dias*ciclos_por_dia
-    report = {
+    with open(daily_path, encoding="utf-8") as f:\n        daily_rows = [json.loads(line) for line in f if line.strip()]\n    report = {
         "experimento":"MICELIO-60D", "version":VERSION,
         "estado":"completado" if ok else "incompleto",
         "dias_virtuales":dias, "ciclos_por_dia":ciclos_por_dia,
@@ -106,12 +107,18 @@ def ejecutar(dias=60, ciclos_por_dia=24, semilla=20261216,
         "generaciones_alcanzadas":actual,
         "colonias_vivas_finales":len(state.get("colonias",[])),
         "habitats_totales":len(state.get("espacios",{})),
-        "transferencias_ecologicas_finales":resumen.get("transferencias_ecologicas",0),
+        "limite_colonias_configurado":max_colonias,
+        "fundaciones_acumuladas":sum((r.get("colonias_fundadas") or 0) for r in daily_rows),
+        "extinciones_acumuladas":sum((r.get("extinciones") or 0) for r in daily_rows),
+        "transferencias_ecologicas_acumuladas":sum((r.get("transferencias_ecologicas") or 0) for r in daily_rows),
+        "aptitud_minima_diaria":min((r["aptitud_media_final"] for r in daily_rows if r.get("aptitud_media_final") is not None), default=None),
+        "aptitud_maxima_diaria":max((r["aptitud_media_final"] for r in daily_rows if r.get("aptitud_media_final") is not None), default=None),
         "aptitud_media_final":resumen.get("aptitud_media_final"),
-        "fallos_logicos_inyectados":fallos,
+        "escenarios_de_fallo_documentados":fallos,
+        "fallos_externos_realmente_ejecutados":False,
         "persistencia_verificada":ok and os.path.isfile(cp_path),
         "duracion_real_s":round(time.monotonic()-started,3),
-        "limite_inferencia":"Reloj virtual acelerado sobre el motor real de colonización. No demuestra 60 días de uptime físico, fugas de memoria de un proceso único, disponibilidad real de proveedores ni recuperación de red. Las caídas externas son inyecciones lógicas."
+        "limite_inferencia":"Reloj virtual acelerado sobre el motor real de colonización. No demuestra 60 días de uptime físico, fugas de memoria de un proceso único, disponibilidad real de proveedores ni recuperación de red. Los escenarios externos son anotaciones: no se ejecutaron caídas reales ni se probó el fallback de DeepSeek/OpenRouter."
     }
     atomic(os.path.join(salida,"informe.json"),report)
     print(json.dumps(report,indent=2,ensure_ascii=False))
