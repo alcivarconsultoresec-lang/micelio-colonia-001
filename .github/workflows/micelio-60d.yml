@@ -1,5 +1,11 @@
 name: MICELIO 60D accelerated life test
 on:
+  push:
+    branches: ["experiment/micelio-60d"]
+    paths:
+      - "experimentos/micelio_60d.py"
+      - "tests/test_micelio_60d.py"
+      - ".github/workflows/micelio-60d.yml"
   workflow_dispatch:
     inputs:
       dias:
@@ -42,6 +48,7 @@ jobs:
       - name: Pruebas unitarias del ensayo
         run: python -m unittest tests.test_micelio_60d -v
       - name: Ejecutar 60 días virtuales
+        if: github.event_name == 'workflow_dispatch'
         run: |
           python -m experimentos.micelio_60d \\
             --dias "\${{ inputs.dias }}" \\
