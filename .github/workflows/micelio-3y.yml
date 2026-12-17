@@ -36,7 +36,7 @@ permissions:
   contents: read
 concurrency:
   group: micelio-3y
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   pruebas:
     runs-on: ubuntu-latest
@@ -50,7 +50,7 @@ jobs:
       - name: Pruebas del motor y del límite ecológico
         run: python -m unittest tests.test_colonizacion tests.test_micelio_3y tests.test_habitat.TestHabitat.test_tablero_restringe_ventana_sin_perder_eventos -v
   piloto:
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' && !contains(github.event.head_commit.message, '[run-3y]')
     needs: pruebas
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -77,7 +77,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
   simulacion:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[run-3y]'))
     needs: pruebas
     runs-on: ubuntu-latest
     timeout-minutes: 350
@@ -90,16 +90,16 @@ jobs:
           python-version: "3.12"
       - name: Validar horizonte y presupuesto
         env:
-          DIAS: ${{ inputs.dias }}
-          GENERACIONES: ${{ inputs.generaciones_por_dia }}
+          DIAS: ${{ inputs.dias || '1095' }}
+          GENERACIONES: ${{ inputs.generaciones_por_dia || '24' }}
         run: |
           python -c "import os; d=int(os.environ['DIAS']); g=int(os.environ['GENERACIONES']); assert 1<=d<=1095 and 1<=g<=24"
       - name: Ejecutar misión MICELIO
         run: >-
           python -m experimentos.micelio_3y
-          --dias "${{ inputs.dias }}"
-          --generaciones-por-dia "${{ inputs.generaciones_por_dia }}"
-          --brazo "${{ inputs.brazo }}"
+          --dias "${{ inputs.dias || '1095' }}"
+          --generaciones-por-dia "${{ inputs.generaciones_por_dia || '24' }}"
+          --brazo "${{ inputs.brazo || 'todos' }}"
           --salida .runs/micelio-3y
       - name: Publicar evidencia
         if: always()
