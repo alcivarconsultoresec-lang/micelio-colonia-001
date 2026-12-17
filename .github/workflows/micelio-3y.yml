@@ -33,7 +33,7 @@ permissions:
   contents: read
 concurrency:
   group: micelio-3y
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   pruebas:
     runs-on: ubuntu-latest
