@@ -118,6 +118,18 @@ class TestColonias(unittest.TestCase):
         self.assertGreaterEqual(habitats[-1], max(habitats) - 1)  # no colapsa
 
 class TestLimiteEcologico(unittest.TestCase):
+    def test_catalogo_de_herramientas_se_conserva_en_checkpoint(self):
+        estado = {
+            "generacion": 1, "colonias": [], "historia": [],
+            "herramientas": {"clasificacion": {
+                "exportaciones": 3, "ganancia_media": 0.25,
+                "espacios": ["cuenca", "ladera"]}},
+        }
+        compacto = colonizacion._compactar(estado)
+        self.assertEqual(compacto["herramientas"]["clasificacion"]["exportaciones"], 3)
+        self.assertEqual(compacto["herramientas"]["clasificacion"]["espacios"],
+                         ["cuenca", "ladera"])
+
     def test_cero_significa_expansion_sin_techo_ecologico(self):
         config = {"max_colonias": 0, "max_colonias_seguridad": 2000}
         self.assertTrue(colonizacion._puede_crear_colonia(1, config))
